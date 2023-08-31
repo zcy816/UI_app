@@ -42,15 +42,6 @@ DESIRED_CAPS = {
     'noReset': True
 }
 
-# 测试报告
-REPORT_CONFIG = {
-    'filename': 'UI 自动化测试报告.html',
-    'report_dir': os.path.join(BASE_DIR, 'reports'),
-    'title': '自动化测试报告',
-    'tester': '测试人',
-    'desc': '小7手游'
-}
-
 
 
 
