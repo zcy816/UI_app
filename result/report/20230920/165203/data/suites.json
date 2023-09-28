@@ -1,0 +1,30 @@
+{
+  "uid" : "98d3104e051c652961429bf95fa0b5d6",
+  "name" : "suites",
+  "children" : [ {
+    "name" : "testcases",
+    "children" : [ {
+      "name" : "test_logout",
+      "children" : [ {
+        "name" : "TestLogout",
+        "children" : [ {
+          "name" : "test_log_out",
+          "uid" : "e76583e0b32fccb",
+          "parentUid" : "9f5b881024a7e63e8c020bab27323012",
+          "status" : "broken",
+          "time" : {
+            "start" : 1695199926166,
+            "stop" : 1695199926166,
+            "duration" : 0
+          },
+          "flaky" : false,
+          "newFailed" : false,
+          "parameters" : [ ]
+        } ],
+        "uid" : "9f5b881024a7e63e8c020bab27323012"
+      } ],
+      "uid" : "e7ff5fef6367063e69de234e7d144d7c"
+    } ],
+    "uid" : "b51346658ccdb9db01a6b5f6c12deab1"
+  } ]
+}

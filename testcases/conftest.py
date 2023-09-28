@@ -9,8 +9,9 @@ from appium import webdriver
 
 import settings
 from page_objects.navigation_page import NavigationPage
-from page_objects.my_page import MyPage
 from page_objects.login_page import LoginPage
+from page_objects.my_page import MyPage
+
 
 @pytest.fixture(scope='class')
 def driver():
@@ -39,6 +40,20 @@ def to_login_page(driver):
     mp.enter_login_page()
     yield driver
 
+
+@pytest.fixture(scope='class')
+def login_driver(to_login_page):
+        # 1、登录
+        lp = LoginPage(to_login_page)
+        lp.login(**settings.TEST_USER)
+        # 2、延迟两秒等待登录
+        lp.delay(2)
+        yield to_login_page
+
+
+
+
+
 # @pytest.fixture(scope='class')
 # def login_in_driver(driver):
 #     """
@@ -55,11 +70,6 @@ def to_login_page(driver):
 #     lg = LoginPage(driver)
 #     lg.login('we123', '123456')
 #     yield driver
-
-
-
-
-
 
 
 

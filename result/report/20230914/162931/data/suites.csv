@@ -1,0 +1,5 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Thu Sep 14 16:31:43 CST 2023","Thu Sep 14 16:32:18 CST 2023","34985","testcases","test_login","TestLogin_U","","","test_login_fail[密码不正确]",""
+"broken","Thu Sep 14 16:32:19 CST 2023","Thu Sep 14 16:32:19 CST 2023","0","testcases","test_logout","TestLogout","","","test_log_out",""
+"passed","Thu Sep 14 16:30:05 CST 2023","Thu Sep 14 16:31:09 CST 2023","64472","testcases","test_login","TestLogin_U","","","test_login_fail[用户名为空]",""
+"passed","Thu Sep 14 16:31:09 CST 2023","Thu Sep 14 16:31:43 CST 2023","33842","testcases","test_login","TestLogin_U","","","test_login_fail[密码为空]",""

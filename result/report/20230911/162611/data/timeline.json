@@ -1,0 +1,26 @@
+{
+  "uid" : "ab17fc5a4eb3bca4b216b548c7f9fcbc",
+  "name" : "timeline",
+  "children" : [ {
+    "name" : "ceshixiaobin",
+    "children" : [ {
+      "name" : "21712-MainThread",
+      "children" : [ {
+        "name" : "test_login_success[登录成功]",
+        "uid" : "bcbd0bf3e3814589",
+        "parentUid" : "e147088bc610fb2aea67499d7644e597",
+        "status" : "broken",
+        "time" : {
+          "start" : 1694420772351,
+          "stop" : 1694420772351,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ "{'id': 1, 'title': '登录成功', 'request_data': \" {'username': 'we123', 'password': '123456'}\", 'nick_name': '风吹过八千里'}" ]
+      } ],
+      "uid" : "e147088bc610fb2aea67499d7644e597"
+    } ],
+    "uid" : "813522bd916151b691b4f7eb38bafec4"
+  } ]
+}

@@ -1,0 +1,26 @@
+{
+  "uid" : "4b4757e66a1912dae1a509f688f20b0f",
+  "children" : [ {
+    "name" : "Test defects",
+    "children" : [ {
+      "name" : "urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=4723): Max retries exceeded with url: /wd/hub/session (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020BA7EA05E0>: Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。'))",
+      "children" : [ {
+        "name" : "test_login_success[登录成功]",
+        "uid" : "cbd0e1e96b88be85",
+        "parentUid" : "895d87e8e592bc9f154beba953db183e",
+        "status" : "broken",
+        "time" : {
+          "start" : 1694485722181,
+          "stop" : 1694485722181,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ "{'id': 1, 'title': '登录成功', 'request_data': \" {'username': 'we123', 'password': '123456'}\", 'nick_name': '风吹过八千里'}" ]
+      } ],
+      "uid" : "895d87e8e592bc9f154beba953db183e"
+    } ],
+    "uid" : "bdbf199525818fae7a8651db9eafe741"
+  } ],
+  "name" : "categories"
+}

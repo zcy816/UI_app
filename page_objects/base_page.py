@@ -6,13 +6,16 @@
 # Software:PyCharm
 
 import os
+import re
 import time
 from datetime import datetime
 
-from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from appium.webdriver.webdriver import WebDriver
+from appium.webdriver.common.mobileby import MobileBy
+
 
 import settings
 from common import logger
@@ -74,7 +77,6 @@ class BasePage:
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, self.action, self.locator)
             )
             # 失败保存当前截图
-            self.get_page_screenshot()
             raise e
         else:
             self.logger.info(
@@ -112,7 +114,6 @@ class BasePage:
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, action, locator)
             )
             # 失败保存当前截图
-            self.get_page_screenshot()
             raise e
         else:
             self.logger.info(
@@ -128,9 +129,9 @@ class BasePage:
         :return:
         """
         try:
-            WebDriverWait(self.driver, 30).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, 10).until(lambda x: x.find_element(loc, vaule))
             return True
-        except:
+        except Exception as e:
             return False
 
     def send_keys(self, content):
@@ -150,6 +151,7 @@ class BasePage:
             self.get_page_screenshot()
             self.logger.error(
                 '在{}, {}操作的时候，对{}元素输入{}【失败】'.format(self.name, self.action, self.locator, content))
+            self.logger.error(e)
         else:
             self.logger.info(
                 '在{}, {}操作的时候，对{}元素输入{}【成功】'.format(self.name, self.action, self.locator, content))
@@ -378,6 +380,95 @@ class AppBasePage(BasePage):
             self.action = ''
 
 
+    def clear_message(self):
+        """
+        清空通知栏
+        :return:
+        """
+        # 通知栏消息
+        clear_btn_loc = (MobileBy.ID, 'com.android.systemui:id/dismiss_view')
+
+        # 打开通知栏
+        self.driver.open_notifications()
+        try:
+            if self.wait(MobileBy.ID, 'com.android.systemui:id/dismiss_view'):
+                self.wait_element_is_visible(clear_btn_loc, '清空通知栏消息').click()
+            else:
+                # 关闭通知栏
+                self.driver.press_keycode(4)
+        except Exception as e:
+            self.logger.error('通知栏清理消息异常')
+            raise e
+
+
+    def get_code(self):
+        """
+        获取短信验证码
+        :return:
+        """
+        # 打开通知栏
+        self.driver.open_notifications()
+        self.delay(15)
+        dx = self.driver.find_element(MobileBy.XPATH, '//*[contains(@text, "验证码用于登录")]')
+        code = ', '.join(re.findall(r'\d{6}', dx.text))
+        self.logger.info("---- 获取到的验证码是{} ----".format(code))
+        self.driver.press_keycode(4)
+        return code
+
+    def set_press_code(self, num):
+        """
+        通过键盘操作，仅支持安卓设备
+        :return:
+        """
+        num = int(num)
+        if num == 0:
+            self.driver.press_keycode(7)
+        elif num == 1:
+            self.driver.press_keycode(8)
+        elif num == 2:
+            self.driver.press_keycode(9)
+        elif num == 3:
+            self.driver.press_keycode(10)
+        elif num == 4:
+            self.driver.press_keycode(11)
+        elif num == 5:
+            self.driver.press_keycode(12)
+        elif num == 6:
+            self.driver.press_keycode(13)
+        elif num == 7:
+            self.driver.press_keycode(14)
+        elif num == 8:
+            self.driver.press_keycode(15)
+        elif num == 9:
+            self.driver.press_keycode(16)
+        else:
+            logger.error('输入的数字有误')
 
 
 
+
+if __name__ == '__main__':
+    from appium import webdriver
+    from appium.webdriver.common.mobileby import MobileBy
+
+    desird_caps = {
+        "platformName": "Android",
+        "deviceName": "5596f2",
+        "appPackage": "com.smwl.x7market",
+        # "automationName": 'UIAutomator2',
+        "appActivity": "com.smwl.x7market.activity.MainActivity"
+        ,
+        # 设置两个指令之间最大超时时间
+        "newCommandTimeout": 300,
+        "unicodeKeyboard": True,
+        # 不清理缓存数据
+        'noReset': True
+        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
+        # 'fullReset': True,
+        # 'app': 'D:../xx.apk'
+    }
+
+    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
+    ab = AppBasePage()
+    # a = ab.get_code()
+    # print(a)

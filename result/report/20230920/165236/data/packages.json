@@ -1,0 +1,22 @@
+{
+  "uid" : "83edc06c07f9ae9e47eb6dd1b683e4e2",
+  "name" : "packages",
+  "children" : [ {
+    "name" : "testcases.test_logout",
+    "children" : [ {
+      "name" : "test_log_out",
+      "uid" : "97469d23dac9d153",
+      "parentUid" : "d4e1508816655616336f19c81f49008a",
+      "status" : "broken",
+      "time" : {
+        "start" : 1695199958871,
+        "stop" : 1695199958871,
+        "duration" : 0
+      },
+      "flaky" : false,
+      "newFailed" : false,
+      "parameters" : [ ]
+    } ],
+    "uid" : "testcases.test_logout"
+  } ]
+}

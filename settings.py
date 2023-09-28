@@ -4,7 +4,6 @@
 # Author:xiaobin
 # File:settings.py
 # Software:PyCharm
-import datetime
 import os
 import datetime
 
@@ -36,12 +35,26 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "deviceName": "emulator-5560",
+    # "platformVersion" : "11",
+    # "platformVersion": "5.1.1",
+    "platformVersion": "10",
+    # "deviceName": "172QHFZH2222",
+    "deviceName": "5596f2",
+    # "deviceName": "emulator-5560",
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.MainActivity",
-    'noReset': True
+    "noReset": True,
+    "unieodeKeyboard": True,
+    "automationName": "Uiautomator2"
 }
 
+# test user
+TEST_USER = {
+    'username': 'we123',
+    'password': '123456'
+}
 
-
-
+# test phone
+TEST_PHONE = {
+    'phone': '15307565939'
+}

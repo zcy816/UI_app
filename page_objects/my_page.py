@@ -8,9 +8,10 @@ import time
 
 from appium.webdriver.common.mobileby import MobileBy
 
+import settings
 from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
-from common import logger
+from page_objects.login_page import LoginPage
 
 
 class MyPage(AppBasePage):
@@ -24,10 +25,6 @@ class MyPage(AppBasePage):
     # nickname 定位
     nick_name_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_name_tv')
 
-    # 退出登录按钮
-    loginout_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]')
-    # 确认退出登录
-    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     def enter_login_page(self):
         """
@@ -43,21 +40,7 @@ class MyPage(AppBasePage):
         """
         self.wait_element_is_visible(self.settings_btn_loc, '进入设置页面').click()
 
-    def login_out(self):
-        """
-        退出登录
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]'):
-                self.wait_element_is_visible(self.loginout_btn_loc, '退出登录').click()
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认退出按钮').click()
-                self.logger.info('退出登录成功')
-            else:
-                self.logger.info('当前处于未登录状态')
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
+
 
     def get_nick_name(self):
         """
@@ -65,6 +48,24 @@ class MyPage(AppBasePage):
         :return:
         """
         return self.wait_element_is_visible(self.nick_name_loc, '获取用户昵称').get_text()
+
+
+    def check_login(self):
+        """
+        检查是否有登录
+        :return:
+        """
+        try:
+            if self.get_nick_name() == '未登录':
+                self.enter_login_page()
+                lg = LoginPage()
+                lg.login(**settings.TEST_USER)
+            else:
+                self.logger.info('当前用户已登录')
+        except Exception as e:
+            self.logger.error("登录出错")
+            raise e
+
 
 
 if __name__ == '__main__':

@@ -1,0 +1,69 @@
+{
+  "uid" : "83edc06c07f9ae9e47eb6dd1b683e4e2",
+  "name" : "packages",
+  "children" : [ {
+    "name" : "testcases",
+    "children" : [ {
+      "name" : "test_login",
+      "children" : [ {
+        "name" : "test_login_fail[用户名为空]",
+        "uid" : "f4c7b855e8c34d80",
+        "parentUid" : "b3d5adb854320b63d55d1c2a744273d6",
+        "status" : "passed",
+        "time" : {
+          "start" : 1694680205188,
+          "stop" : 1694680269660,
+          "duration" : 64472
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ "{'id': 1, 'title': '用户名为空', 'request_data': \"{'username': '', 'password': '123456'}\", 'error_msg': '用户名或密码不能为空'}" ]
+      }, {
+        "name" : "test_login_fail[密码为空]",
+        "uid" : "ac891933ba047fa3",
+        "parentUid" : "b3d5adb854320b63d55d1c2a744273d6",
+        "status" : "passed",
+        "time" : {
+          "start" : 1694680269667,
+          "stop" : 1694680303509,
+          "duration" : 33842
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ "{'id': 2, 'title': '密码为空', 'request_data': \"{'username': 'we123', 'password': ''}\", 'error_msg': '用户名或密码不能为空'}" ]
+      }, {
+        "name" : "test_login_fail[密码不正确]",
+        "uid" : "6eda5ae3586fba42",
+        "parentUid" : "b3d5adb854320b63d55d1c2a744273d6",
+        "status" : "passed",
+        "time" : {
+          "start" : 1694680303525,
+          "stop" : 1694680338510,
+          "duration" : 34985
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ "{'id': 3, 'title': '密码不正确', 'request_data': \"{'username': 'we123', 'password': '111111'}\", 'error_msg': '账号或密码错误'}" ]
+      } ],
+      "uid" : "b3d5adb854320b63d55d1c2a744273d6"
+    }, {
+      "name" : "test_logout",
+      "children" : [ {
+        "name" : "test_log_out",
+        "uid" : "1c9bbf3d2843e889",
+        "parentUid" : "d4e1508816655616336f19c81f49008a",
+        "status" : "broken",
+        "time" : {
+          "start" : 1694680339878,
+          "stop" : 1694680339878,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "d4e1508816655616336f19c81f49008a"
+    } ],
+    "uid" : "141fa05f02bf329144b0086cf92149a8"
+  } ]
+}

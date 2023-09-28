@@ -1,0 +1,11 @@
+[ {
+  "uid" : "ca71878ede31059b",
+  "name" : "test_log_out",
+  "time" : {
+    "start" : 1695200009128,
+    "stop" : 1695200009128,
+    "duration" : 0
+  },
+  "status" : "broken",
+  "severity" : "normal"
+} ]

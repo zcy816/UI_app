@@ -1,0 +1,22 @@
+{
+  "9effe093108acbd1501243d16bce9a09" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "ba35b5c1865e8bea",
+      "status" : "broken",
+      "statusDetails" : "selenium.common.exceptions.InvalidArgumentException: Message: 'autoGrantPermissions' must be of type boolean\nStacktrace:\nInvalidArgumentError: 'autoGrantPermissions' must be of type boolean\n    at validateCaps (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\basedriver\\capabilities.js:52:11)\n    at parseCaps (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\basedriver\\capabilities.js:158:20)\n    at processCapabilities (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\basedriver\\capabilities.js:203:43)\n    at AndroidUiautomator2Driver.createSession (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\basedriver\\commands\\session.js:37:14)\n    at AndroidUiautomator2Driver.createSession (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-uiautomator2-driver\\lib\\driver.js:169:43)\n    at AppiumDriver.createSession (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\lib\\appium.js:358:43)\n    at processTicksAndRejections (internal/process/task_queues.js:85:5)",
+      "time" : {
+        "start" : 1694429239447,
+        "stop" : 1694429239447,
+        "duration" : 0
+      }
+    } ]
+  }
+}

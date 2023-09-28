@@ -5,8 +5,7 @@
 # File:login_page.py
 # Software:PyCharm
 
-import time
-
+import settings
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
@@ -27,53 +26,131 @@ class LoginPage(AppBasePage, BaseCase):
     privacy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_iv')
     # 隐私政策提示按钮
     privacy_hint_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
+    # 验证码登录按钮
+    verification_login_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv')
+    # 手机号输入框
+    phone_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/account_et')
+    # 获取验证码按钮
+    get_code_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv')
+    # 验证码输入框1
+    input_code_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1')
+
+
+
+
 
     def login(self, username, password):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                 self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
-                self.wait_element_is_visible(self.username_input_loc, '输入账号').send_keys(username)
-                self.wait_element_is_visible(self.password_input_loc, '输入密码').send_keys(password)
-                self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
-                try:
-                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                        self.logger.info('已勾选用户协议')
-                        return self.get_toast_msg()
-                    elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-                        self.wait_element_is_visible(self.privacy_btn_loc).click()
-                        self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
-                        self.logger.info('勾选用户协议成功')
-                        return self.get_toast_msg()
-                    else:
-                        self.logger.error('没有捕获到页面上的元素')
-
-                except Exception as e:
-                    self.get_page_screenshot()
-                    raise e
-
             else:
-                self.wait_element_is_visible(self.username_input_loc, '输入账号').send_keys(username)
-                self.wait_element_is_visible(self.password_input_loc, '输入密码').send_keys(password)
-                self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
-                try:
-                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                        self.logger.info('已勾选用户协议')
-                        return self.get_toast_msg()
-                    elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-                        self.wait_element_is_visible(self.privacy_btn_loc).click()
-                        self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
-                        self.logger.info('勾选用户协议成功')
-                        return self.get_toast_msg()
-                    else:
-                        pass
-
-                except Exception as e:
-                    self.get_page_screenshot()
-                    raise e
-
+                self.logger.info('当前处于账号密码登录页面')
         except Exception as e:
-            self.logger.info('目前处于账号密码登录页面')
+            self.logger.error('目前不在登录页面')
             self.get_page_screenshot()
             raise e
-        else:
-            pass
+        self.wait_element_is_visible(self.username_input_loc, '输入账号').send_keys(username)
+        self.wait_element_is_visible(self.password_input_loc, '输入密码').send_keys(password)
+        self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                self.logger.info('已勾选用户协议')
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.privacy_btn_loc).click()
+                self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
+                self.logger.info('勾选用户协议成功')
+            else:
+                self.logger.error('没有捕获到页面上的元素')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+
+    def mobilephone_login(self, phone):
+        """
+        手机号获取验证码
+        :param phone:
+        :return:
+        """
+
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
+                self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
+            else:
+                pass
+
+        except Exception as e:
+            self.logger.error('当前页面无法登录')
+            self.get_page_screenshot()
+            raise e
+
+        self.wait_element_is_visible(self.phone_input_loc, '手机号输入框').click()
+        self.wait_element_is_visible(self.phone_input_loc, '输入手机号').send_keys(phone)
+        LoginPage.clear_message(self)
+        self.delay(2)
+        self.wait_element_is_visible(self.get_code_btn_loc, '获取验证码').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                self.logger.info('已勾选用户协议')
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.privacy_btn_loc).click()
+                self.logger.info('勾选用户协议成功')
+                self.wait_element_is_visible(self.get_code_btn_loc, '获取验证码').click()
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
+                self.logger.info('首次获取验证码成功')
+            else:
+                self.wait_element_is_visible(self.get_code_btn_loc, '再次获取验证码').click()
+                self.logger.info('再次获取验证码')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+        self.delay(2)
+
+
+    def code_login(self, code):
+        """
+        测试验证码
+        :return:
+        """
+        # 获取验证码登录
+        # code = LoginPage.get_code(self)
+        self.wait_element_is_visible(self.input_code_loc, '输入验证码第一位').click()
+        for i in code:
+            self.set_press_code(i)
+        self.delay(2)
+
+
+
+
+if __name__ == '__main__':
+    from appium import webdriver
+    from appium.webdriver.common.mobileby import MobileBy
+    from page_objects.my_page import MyPage
+
+    desird_caps = {
+        "platformName": "Android",
+        "deviceName": "5596f2",
+        "appPackage": "com.smwl.x7market",
+        # "automationName": 'UIAutomator2',
+        "appActivity": "com.smwl.x7market.activity.MainActivity",
+        # 设置两个指令之间最大超时时间
+        "newCommandTimeout": 300,
+        "unicodeKeyboard": True,
+        # 不清理缓存数据
+        'noReset': True
+        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
+        # 'fullReset': True,
+        # 'app': 'D:../xx.apk'
+    }
+
+    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
+
+
+
+

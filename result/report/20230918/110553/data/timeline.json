@@ -1,0 +1,26 @@
+{
+  "uid" : "ab17fc5a4eb3bca4b216b548c7f9fcbc",
+  "name" : "timeline",
+  "children" : [ {
+    "name" : "ceshixiaobin",
+    "children" : [ {
+      "name" : "17056-MainThread",
+      "children" : [ {
+        "name" : "test_log_out",
+        "uid" : "bcd45d334917b11",
+        "parentUid" : "2cfb2664eff38d88f5a8efd7ebf9e48a",
+        "status" : "passed",
+        "time" : {
+          "start" : 1695006455910,
+          "stop" : 1695006467761,
+          "duration" : 11851
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "2cfb2664eff38d88f5a8efd7ebf9e48a"
+    } ],
+    "uid" : "813522bd916151b691b4f7eb38bafec4"
+  } ]
+}

@@ -1,0 +1,22 @@
+{
+  "181f69c8905fbc8bcc30a074c1f2d591" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "d667fab36a2f1397",
+      "status" : "broken",
+      "statusDetails" : "TypeError: login() got an unexpected keyword argument 'mobile'",
+      "time" : {
+        "start" : 1694680743529,
+        "stop" : 1694680743529,
+        "duration" : 0
+      }
+    } ]
+  }
+}

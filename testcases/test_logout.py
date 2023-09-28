@@ -1,0 +1,31 @@
+# !/usr/bin/env python3.8
+# encoding: utf-8
+# Time:2023/9/14 16:08
+# Author:xiaobin
+# File:test_logout.py
+# Software:PyCharm
+import pytest
+
+from common.base_case import BaseCase
+from page_objects.my_page import MyPage
+from page_objects.settings_page import SettingsPage
+
+class TestLogout(BaseCase):
+    name = '退出功能'
+
+    @pytest.mark.fail
+    def test_log_out(self, login_driver):
+        # 1、进入设置页面
+        mp = MyPage(login_driver)
+        mp.enter_settings_page()
+        # 2、退出
+        sp = SettingsPage(login_driver)
+        sp.logout()
+        # 3、断言
+        try:
+            assert mp.get_nick_name() == "未登录"
+        except AssertionError as e:
+            self.logger.error('退出功能测试失败')
+            raise e
+        else:
+            self.logger.info('退出功能测试成功')

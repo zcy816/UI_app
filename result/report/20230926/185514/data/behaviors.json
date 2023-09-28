@@ -1,0 +1,57 @@
+{
+  "uid" : "b1a8273437954620fa374b796ffaacdd",
+  "name" : "behaviors",
+  "children" : [ {
+    "name" : "test_log_out",
+    "uid" : "3fb84abb8f78b9c",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1695725748269,
+      "stop" : 1695725755137,
+      "duration" : 6868
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ ]
+  }, {
+    "name" : "test_login_fail[用户名为空]",
+    "uid" : "3e9f4758e9dc2749",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1695725768018,
+      "stop" : 1695725793750,
+      "duration" : 25732
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ "{'id': 1, 'title': '用户名为空', 'request_data': \"{'username': '', 'password': '123456'}\", 'error_msg': '用户名或密码不能为空'}" ]
+  }, {
+    "name" : "test_login_fail[密码为空]",
+    "uid" : "d23cea9b726162bd",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1695725793750,
+      "stop" : 1695725808140,
+      "duration" : 14390
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ "{'id': 2, 'title': '密码为空', 'request_data': \"{'username': 'we123', 'password': ''}\", 'error_msg': '用户名或密码不能为空'}" ]
+  }, {
+    "name" : "test_login_fail[密码不正确]",
+    "uid" : "1be2fb4ea48596c5",
+    "parentUid" : "b1a8273437954620fa374b796ffaacdd",
+    "status" : "passed",
+    "time" : {
+      "start" : 1695725808151,
+      "stop" : 1695725822737,
+      "duration" : 14586
+    },
+    "flaky" : false,
+    "newFailed" : false,
+    "parameters" : [ "{'id': 3, 'title': '密码不正确', 'request_data': \"{'username': 'we123', 'password': '111111'}\", 'error_msg': '账号或密码错误'}" ]
+  } ]
+}

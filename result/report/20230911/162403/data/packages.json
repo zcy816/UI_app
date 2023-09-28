@@ -1,0 +1,22 @@
+{
+  "uid" : "83edc06c07f9ae9e47eb6dd1b683e4e2",
+  "name" : "packages",
+  "children" : [ {
+    "name" : "testcases.test_login",
+    "children" : [ {
+      "name" : "test_login_success[登录成功]",
+      "uid" : "cb22719cec55af78",
+      "parentUid" : "b3d5adb854320b63d55d1c2a744273d6",
+      "status" : "broken",
+      "time" : {
+        "start" : 1694420644727,
+        "stop" : 1694420644727,
+        "duration" : 0
+      },
+      "flaky" : false,
+      "newFailed" : false,
+      "parameters" : [ "{'id': 1, 'title': '登录成功', 'request_data': \" {'username': 'we123', 'password': '123456'}\", 'nick_name': '风吹过八千里'}" ]
+    } ],
+    "uid" : "testcases.test_login"
+  } ]
+}

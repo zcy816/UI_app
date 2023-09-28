@@ -1,0 +1,25 @@
+INFO     UI 自动化:base_case.py:21 ==========================登录功能测试开始=========================
+INFO     UI 自动化:base_page.py:80 在导航栏，导航到我的操作的时候，等待('xpath', '//android.widget.TextView[@text="我的"]')元素可见【成功】
+INFO     UI 自动化:base_page.py:175 在导航栏，导航到我的操作的时候，对('xpath', '//android.widget.TextView[@text="我的"]')元素点击【成功】
+INFO     UI 自动化:base_page.py:80 在我的页面，进入登录页面操作的时候，等待('xpath', '//android.widget.TextView[@text="未登录"]')元素可见【成功】
+INFO     UI 自动化:base_page.py:175 在我的页面，进入登录页面操作的时候，对('xpath', '//android.widget.TextView[@text="未登录"]')元素点击【成功】
+INFO     UI 自动化:test_login.py:25 ================ 登录功能 开始测试================
+INFO     UI 自动化:base_page.py:80 在登录页面，输入账号操作的时候，等待('id', 'com.smwl.x7market:id/account_et')元素可见【成功】
+INFO     UI 自动化:base_page.py:154 在登录页面, 输入账号操作的时候，对('id', 'com.smwl.x7market:id/account_et')元素输入【成功】
+INFO     UI 自动化:base_page.py:80 在登录页面，输入密码操作的时候，等待('id', 'com.smwl.x7market:id/login_password_et')元素可见【成功】
+INFO     UI 自动化:base_page.py:154 在登录页面, 输入密码操作的时候，对('id', 'com.smwl.x7market:id/login_password_et')元素输入123456【成功】
+INFO     UI 自动化:base_page.py:80 在登录页面，点击登录操作的时候，等待('id', 'com.smwl.x7market:id/login_ensure_tv')元素可见【成功】
+INFO     UI 自动化:base_page.py:175 在登录页面，点击登录操作的时候，对('id', 'com.smwl.x7market:id/login_ensure_tv')元素点击【成功】
+INFO     UI 自动化:base_page.py:80 在登录页面，操作的时候，等待('id', 'com.smwl.x7market:id/login_protocol_iv')元素可见【成功】
+INFO     UI 自动化:base_page.py:175 在登录页面，操作的时候，对('id', 'com.smwl.x7market:id/login_protocol_iv')元素点击【成功】
+INFO     UI 自动化:base_page.py:80 在登录页面，点击登录操作的时候，等待('id', 'com.smwl.x7market:id/login_ensure_tv')元素可见【成功】
+INFO     UI 自动化:base_page.py:175 在登录页面，点击登录操作的时候，对('id', 'com.smwl.x7market:id/login_ensure_tv')元素点击【成功】
+INFO     UI 自动化:login_page.py:65 勾选用户协议成功
+INFO     UI 自动化:base_page.py:118 在登录页面，操作的时候，等待('xpath', '//*[@class="android.widget.Toast"]')元素可见【成功】
+INFO     UI 自动化:base_page.py:336 在登录页面页面，操作时，获取toast信息成功
+INFO     UI 自动化:base_page.py:209 在登录页面，操作的时候，获取('xpath', '//*[@class="android.widget.Toast"]')元素的text【成功】
+INFO     UI 自动化:base_page.py:118 在登录页面，操作的时候，等待('xpath', '//*[@class="android.widget.Toast"]')元素可见【成功】
+INFO     UI 自动化:base_page.py:336 在登录页面页面，操作时，获取toast信息成功
+INFO     UI 自动化:base_page.py:209 在登录页面，操作的时候，获取('xpath', '//*[@class="android.widget.Toast"]')元素的text【成功】
+INFO     UI 自动化:test_login.py:37 登录功能测试成功
+INFO     UI 自动化:test_login.py:39 ================ 登录功能 测试结束================

@@ -1,0 +1,11 @@
+[ {
+  "uid" : "3b8ecaf3643844b1",
+  "name" : "test_login_success[登录成功]",
+  "time" : {
+    "start" : 1694420921402,
+    "stop" : 1694420921402,
+    "duration" : 0
+  },
+  "status" : "broken",
+  "severity" : "normal"
+} ]

@@ -1,0 +1,11 @@
+[ {
+  "uid" : "d667fab36a2f1397",
+  "name" : "test_log_out",
+  "time" : {
+    "start" : 1694680743529,
+    "stop" : 1694680743529,
+    "duration" : 0
+  },
+  "status" : "broken",
+  "severity" : "normal"
+} ]
