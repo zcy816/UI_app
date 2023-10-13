@@ -9,6 +9,7 @@ import os
 import pytest
 import time
 
+
 if __name__ == '__main__':
     # 时间戳为文件夹命名
     name = time.strftime('%Y%m%d')
@@ -25,3 +26,18 @@ if __name__ == '__main__':
     #         '--tester=测试人',
     #         '--desc=报告描述信息',
     #         '--template=1'])
+"""
+
+if __name__ == '__main__':
+    class Test(object):
+        count = 666
+
+        def __init__(self, name):
+            self.name = name
+            print("__class__:", self.__class__)
+            print("__class__.__name__:", self.__class__.__name__)
+            print("attribute:", self.name)
+
+    Test('张三')
+
+"""
