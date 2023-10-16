@@ -25,6 +25,11 @@ class MyPage(AppBasePage):
     # nickname 定位
     nick_name_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_name_tv')
 
+    # 小7月卡按钮
+    monthcard_btn_loc = (MobileBy.XPATH, '//*[@text="小7月卡"]')
+
+    # 联系客服按钮
+    service_btn_loc = (MobileBy.XPATH, '//*[@text="联系客服"]')
 
     def enter_login_page(self):
         """
@@ -66,6 +71,19 @@ class MyPage(AppBasePage):
             self.logger.error("登录出错")
             raise e
 
+    def enter_monthcard_page(self):
+        """
+        进入月卡页面
+        :return:
+        """
+        self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡按钮').click()
+
+    def enter_service_page(self):
+        """
+        进入联系客服页面
+        :return:
+        """
+        self.wait_element_is_visible(self.service_btn_loc,'联系客服').click()
 
 
 if __name__ == '__main__':
@@ -88,5 +106,7 @@ if __name__ == '__main__':
     page = MyPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('我的')
-    page.enter_settings_page()
-    page.login_out()
+    page.enter_monthcard_page()
+    page.enter_service_page()
+    # page.enter_settings_page()
+    # page.login_out()

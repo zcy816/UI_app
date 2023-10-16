@@ -4,6 +4,8 @@
 # Author:xiaobin
 # File:conftest.py
 # Software:PyCharm
+import time
+
 import pytest
 from appium import webdriver
 
@@ -11,6 +13,8 @@ import settings
 from page_objects.navigation_page import NavigationPage
 from page_objects.login_page import LoginPage
 from page_objects.my_page import MyPage
+from page_objects.monthcard_page import MonthCardPage
+from page_objects.service_page import ServicePage
 
 
 @pytest.fixture(scope='class')
@@ -70,6 +74,36 @@ def login_driver(to_login_page):
 #     lg = LoginPage(driver)
 #     lg.login('we123', '123456')
 #     yield driver
+
+@pytest.fixture(scope='class')
+def to_monthcard_page(driver):
+    """
+    进入到月卡页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入月卡页面
+    mp = MyPage(driver)
+    mp.enter_monthcard_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_service_page(driver):
+    """
+    进入到联系客服页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入联系客服页面
+    mp = MyPage(driver)
+    mp.enter_service_page()
+    yield driver
 
 
 
