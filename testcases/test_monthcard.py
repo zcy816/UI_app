@@ -1,17 +1,12 @@
-#!/anaconda3/envs/FEALPy/bin python3.8
+# !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
-# ---
 # @Software: PyCharm
 # @File: test_monthcard.py
-# @Author: ---
-# @Institution: --- University, ---, China
-# @E-mail: ---@---.com, ---@---.edu.cn
-# @Site: 
-# @Time: 9月 26, 2023
-# ---
+# @Author:hejunrong
+# @Time: 2023/9/26
+
 import allure
 import pytest
-
 import settings
 from page_objects.base_page import BasePage
 from common.base_case import BaseCase

@@ -1,14 +1,10 @@
-#!/anaconda3/envs/FEALPy/bin python3.8
+# !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
-# ---
 # @Software: PyCharm
 # @File: service_page.py
-# @Author: ---
-# @Institution: --- University, ---, China
-# @E-mail: ---@---.com, ---@---.edu.cn
-# @Site: 
-# @Time: 10月 08, 2023
-# ---
+# @Author:hejunrong
+# @Time : 2023/10/08
+
 import time
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy

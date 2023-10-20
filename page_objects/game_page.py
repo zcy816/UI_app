@@ -9,8 +9,9 @@ from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.login_page import LoginPage
+from page_objects.navigation_page import NavigationPage
 
-class Gamepage(AppBasePage, BaseCase):
+class GamePage(AppBasePage, BaseCase):
 
     name = 'APP首页'
 
@@ -28,6 +29,12 @@ class Gamepage(AppBasePage, BaseCase):
 
     # 抽奖结果
     result_card = (MobileBy.LINK_TEXT, '恭喜你获得')
+
+    # 今日首发
+    first_launch = (MobileBy.ID,'com.smwl.x7market:id/firstPublish_time_word')
+
+    # 搜索游戏框
+    search_game = (MobileBy.ID,'com.smwl.x7market:id/search_content')
 
     def sign_in(self):
         self.wait_element_is_visible(self.sign_in_btn_loc, '右上角签到按钮').click()
@@ -62,3 +69,39 @@ class Gamepage(AppBasePage, BaseCase):
             self.logger.error('签到操作异常')
             raise e
 
+    def enter_firstlaunch_page(self):
+        """
+        点击今日首发游戏
+        :return:
+        """
+        self.wait_element_is_visible(self.first_launch, '今日首发').click()
+
+    def enter_searchgame_page(self):
+        """
+        点击搜素游戏
+        :return:
+        """
+        self.wait_element_is_visible(self.search_game, '搜索游戏').click()
+
+if __name__ == '__main__':
+    from appium import webdriver
+
+    desird_caps = {
+        "platformName": "Android",
+        "platformVersion": "10",
+        # "deviceName": "emulator-5560",
+        "deviceName": "79URX19327008558",
+        "appPackage": "com.smwl.x7market",
+        "appActivity": "com.smwl.x7market.activity.MainActivity",
+        # 设置两个指令之间最大超时时间
+        "newCommandTimeout": 300,
+        # 不清理缓存数据
+        'noReset': True
+        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
+        # 'fullReset': True,
+        # 'app': 'D:../xx.apk'
+    }
+    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
+    page = GamePage(driver)
+    pg = NavigationPage(driver)
+    pg.switch_navigation('游戏')
