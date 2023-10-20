@@ -1,14 +1,10 @@
-#!/anaconda3/envs/FEALPy/bin python3.8
+# !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
-# ---
 # @Software: PyCharm
 # @File: monthcard_page.py
-# @Author: ---
-# @Institution: --- University, ---, China
-# @E-mail: ---@---.com, ---@---.edu.cn
-# @Site: 
-# @Time: 9月 25, 2023
-# ---
+# @Author:hejunrong
+# @Time : 2023/9/25
+
 import time
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
@@ -19,7 +15,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     name = '月卡页面'
 
 # 游戏适用弹窗title
-    game_title_loc = (MobileBy.ID,'com.smwl.x7market:id/tv_month_game_vouchers_title')
+    game_application_title = (MobileBy.ID,'com.smwl.x7market:id/tv_month_game_vouchers_title')
 # 我知道了
     know_loc = (MobileBy.XPATH,'//*[@text="我知道了"]')
 # 联系客服按钮
@@ -42,7 +38,7 @@ class MonthCardPage(AppBasePage, BaseCase):
 # 月卡按钮
     month_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/month_card_right_price_tv')
 # 立即购买/月卡续费按钮
-    buy_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/btn_buy_card')
+    buycard_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/btn_buy_card')
 # 确认购买按钮
     confirm_btn_loc = (MobileBy.XPATH,'//*[@text="确认购买"]')
 
@@ -59,7 +55,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     def recommend(self):
         # self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡按钮').click()
         if self.wait(MobileBy.ID,'com.smwl.x7market:id/tv_month_game_vouchers_title'):
-            text = self.wait_element_is_visible(self.game_title_loc,'返回弹窗文本title').get_text()
+            text = self.wait_element_is_visible(self.game_application_title,'返回弹窗文本title').get_text()
             self.logger.info('存在游戏适用弹窗')
             return text
         else:
@@ -115,7 +111,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     # 月卡支付/续费
     def payment(self):
         self.wait_element_is_visible(self.weekly_btn_loc,'点击周卡按钮').click()
-        self.wait_element_is_visible(self.buy_btn_loc,'点击购买/续费按钮').click()
+        self.wait_element_is_visible(self.buycard_btn_loc,'点击购买/续费按钮').click()
         if self.wait(MobileBy.XPATH,'//*[@text="选择支付方式"]'):
             self.logger.info('支付弹窗正常')
         else:

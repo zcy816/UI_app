@@ -1,23 +1,22 @@
-#!/anaconda3/envs/FEALPy/bin python3.8
+# !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
-# ---
 # @Software: PyCharm
 # @File: test_service.py
-# @Author: ---
-# @Institution: --- University, ---, China
-# @E-mail: ---@---.com, ---@---.edu.cn
-# @Site: 
-# @Time: 10月 11, 2023
-# ---
+# @Author:hejunrong
+# @Time: 2023/10/11
+
 import allure
 import pytest
-
 import settings
 from page_objects.base_page import BasePage
 from common.base_case import BaseCase
 from page_objects.service_page import ServicePage
 from page_objects.my_page import MyPage
 from page_objects.navigation_page import NavigationPage
+from common.excel_handler import ExcelHandle
+
+S_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'service_success_cases')
+F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'service_fail_cases')
 
 class TestService(BaseCase):
     name = "客服功能"
