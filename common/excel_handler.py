@@ -34,5 +34,5 @@ if __name__ == '__main__':
     # e = ExcelHandle()
     # a = e.read_data('../test_data/cases.xlsx', 'fail_cases')
     # print(a)
-    fail_cases = ExcelHandle().read_data('../test_data/cases.xlsx', 'fail_cases')
+    fail_cases = ExcelHandle().read_data('../test_data/cases.xlsx', 'user_fail_cases')
     print(fail_cases)
