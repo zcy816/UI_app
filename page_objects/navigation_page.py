@@ -19,6 +19,9 @@ class NavigationPage(AppBasePage):
     # 我的按钮
     my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
 
+    # 我知道了按钮
+    know_btn_loc = (MobileBy.XPATH, '//*[@text="我知道了"]')
+
     def switch_navigation(self, nav_name):
         """
         切换到名字为nav_name的页面
@@ -31,6 +34,11 @@ class NavigationPage(AppBasePage):
             self.wait_element_is_visible(self.group_loc, '导航到群聊').click()
         elif nav_name == '回收':
             self.wait_element_is_visible(self.recovery_loc, '导航到回收').click()
+            if self.wait(MobileBy.XPATH,'//*[@text="小7温馨提示"]'):
+                self.wait_element_is_visible(self.know_btn_loc,'点击我知道了')
+                self.logger.info('提醒弹窗正常')
+            else:
+                pass
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_loc, '导航到我的').click()
         else:
@@ -40,7 +48,9 @@ if __name__ == '__main__':
     from appium import webdriver
     desird_caps = {
         "platformName": "Android",
-        "deviceName": "emulator-5560",
+        "platformVersion": "10",
+        # "deviceName": "emulator-5560",
+        "deviceName": "79URX19327008558",
         "appPackage": "com.smwl.x7market",
         "appActivity": "com.smwl.x7market.activity.MainActivity",
         # 设置两个指令之间最大超时时间

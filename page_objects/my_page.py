@@ -25,7 +25,20 @@ class MyPage(AppBasePage):
     # nickname 定位
     nick_name_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_name_tv')
 
+    # 小7月卡按钮
+    monthcard_btn_loc = (MobileBy.XPATH, '//*[@text="小7月卡"]')
 
+    # 联系客服按钮
+    service_btn_loc = (MobileBy.XPATH, '//*[@text="联系客服"]')
+
+    # 下载管理
+    download_management_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/download_iv')
+
+    # 我玩过的
+    played_btn_loc = (MobileBy.XPATH, '//*[@text="我玩过的"]')
+
+    # 预约的
+    reservation_btn_loc = (MobileBy.XPATH, '//*[@text="预约的"]')
     def enter_login_page(self):
         """
         进入登录页面
@@ -66,14 +79,49 @@ class MyPage(AppBasePage):
             self.logger.error("登录出错")
             raise e
 
+    def enter_monthcard_page(self):
+        """
+        进入月卡页面
+        :return:
+        """
+        self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡按钮').click()
 
+    def enter_service_page(self):
+        """
+        进入联系客服页面
+        :return:
+        """
+        self.wait_element_is_visible(self.service_btn_loc,'联系客服').click()
+
+    def enter_download_page(self):
+        """
+        进入下载管理
+        :return:
+        """
+        self.wait_element_is_visible(self.download_management_btn_loc,'下载管理').click()
+
+    def click_played_page(self):
+        """
+        点击我玩过的
+        :return:
+        """
+        self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
+
+    def click_reservation_page(self):
+        """
+        点击预约的
+        :return:
+        """
+        self.wait_element_is_visible(self.reservation_btn_loc, '预约的').click()
 
 if __name__ == '__main__':
     from appium import webdriver
 
     desird_caps = {
         "platformName": "Android",
-        "deviceName": "emulator-5560",
+        "platformVersion": "10",
+        # "deviceName": "emulator-5560",
+        "deviceName": "79URX19327008558",
         "appPackage": "com.smwl.x7market",
         "appActivity": "com.smwl.x7market.activity.MainActivity",
         # 设置两个指令之间最大超时时间
@@ -88,5 +136,7 @@ if __name__ == '__main__':
     page = MyPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('我的')
-    page.enter_settings_page()
-    page.login_out()
+    page.enter_monthcard_page()
+    page.enter_service_page()
+    # page.enter_settings_page()
+    # page.login_out()

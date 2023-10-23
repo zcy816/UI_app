@@ -4,6 +4,8 @@
 # Author:xiaobin
 # File:conftest.py
 # Software:PyCharm
+
+import time
 import pytest
 from appium import webdriver
 
@@ -11,6 +13,10 @@ import settings
 from page_objects.navigation_page import NavigationPage
 from page_objects.login_page import LoginPage
 from page_objects.my_page import MyPage
+from page_objects.monthcard_page import MonthCardPage
+from page_objects.service_page import ServicePage
+from page_objects.game_page import GamePage
+from page_objects.recovery_page import RecoveryPage
 
 
 @pytest.fixture(scope='class')
@@ -71,8 +77,93 @@ def login_driver(to_login_page):
 #     lg.login('we123', '123456')
 #     yield driver
 
+@pytest.fixture(scope='class')
+def to_monthcard_page(driver):
+    """
+    进入到月卡页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入月卡页面
+    mp = MyPage(driver)
+    mp.enter_monthcard_page()
+    yield driver
 
+@pytest.fixture(scope='class')
+def to_service_page(driver):
+    """
+    进入到联系客服页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入联系客服页面
+    mp = MyPage(driver)
+    mp.enter_service_page()
+    yield driver
 
+@pytest.fixture(scope='class')
+def to_download_page(driver):
+    """
+    进入到游戏下载页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入游戏下载页面
+    mp = MyPage(driver)
+    mp.enter_download_page()
+    yield driver
 
+@pytest.fixture(scope='class')
+def to_search_page(driver):
+    """
+    进入到搜索页面
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、搜索游戏
+    gp = GamePage(driver)
+    gp.enter_searchgame_page()
+    yield driver
 
+@pytest.fixture(scope='class')
+def to_reservation_page(driver):
+    """
+    点击个人中心-预约的
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、点击预约的
+    mp = MyPage(driver)
+    mp.click_reservation_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_emption_page(driver):
+    """
+    进入回收购买页面
+    :param driver:
+    :return:
+    """
+    # 1、进入回收页面
+    np = NavigationPage(driver)
+    np.switch_navigation('回收')
+    # 2、点击购买
+    rp = RecoveryPage(driver)
+    rp.enter_emption_page()
+    yield driver
 
