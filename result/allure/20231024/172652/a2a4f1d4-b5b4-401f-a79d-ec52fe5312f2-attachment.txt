@@ -1,0 +1,5 @@
+INFO     UI 自动化:base_case.py:21 ==========================游戏下载测试开始=========================
+INFO     UI 自动化:base_page.py:82 在导航栏，导航到游戏操作的时候，等待('xpath', '//android.widget.TextView[@text="游戏"]')元素可见【成功】
+INFO     UI 自动化:base_page.py:177 在导航栏，导航到游戏操作的时候，对('xpath', '//android.widget.TextView[@text="游戏"]')元素点击【成功】
+ERROR    UI 自动化:base_page.py:76 在APP首页，搜索游戏操作的时候，等待('id', 'com.smwl.x7market:id/search_content')元素可见【失败】
+INFO     UI 自动化:base_case.py:26 ==========================游戏下载测试结束=========================

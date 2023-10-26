@@ -1,0 +1,22 @@
+{
+  "0ec342e637554d89ba39948bcfc13854" : {
+    "statistic" : {
+      "failed" : 0,
+      "broken" : 1,
+      "skipped" : 0,
+      "passed" : 0,
+      "unknown" : 0,
+      "total" : 1
+    },
+    "items" : [ {
+      "uid" : "4760fc592e749982",
+      "status" : "broken",
+      "statusDetails" : "selenium.common.exceptions.TimeoutException: Message:",
+      "time" : {
+        "start" : 1698139614734,
+        "stop" : 1698139614734,
+        "duration" : 0
+      }
+    } ]
+  }
+}

@@ -6,7 +6,7 @@
 # Software:PyCharm
 
 from common.base_case import BaseCase
-from page_objects.game_page import Gamepage
+from page_objects.game_page import GamePage
 
 class Sign_In(BaseCase):
     name = '签到功能'

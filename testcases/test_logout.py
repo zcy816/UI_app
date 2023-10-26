@@ -14,7 +14,7 @@ class TestLogout(BaseCase):
     name = '退出功能'
 
     @pytest.mark.fail
-    def test_log_out(self, login_driver):
+    def test_login_out(self, login_driver):
         # 1、进入设置页面
         mp = MyPage(login_driver)
         mp.enter_settings_page()

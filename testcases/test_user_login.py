@@ -42,6 +42,7 @@ class TestLogin_U(BaseCase):
     @pytest.mark.success
     @pytest.mark.parametrize('case', T_cases)
     def test_login_success(self, case, to_login_page):
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
         lp = LoginPage(to_login_page)
         lp.login(**eval(case['request_data']))

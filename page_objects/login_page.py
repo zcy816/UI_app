@@ -34,6 +34,12 @@ class LoginPage(AppBasePage, BaseCase):
     get_code_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv')
     # 验证码输入框1
     input_code_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1')
+    # 一键登录
+    one_click_login_loc = (MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view')
+    # 一键登录同意按钮
+    one_click_login_agree_btn = (MobileBy.ID, 'com.smwl.x7market:id/authsdk_checkbox_view')
+    # 更多登录方式
+    more_login_loc = (MobileBy.XPATH, '//*[@text="更多登录方式"]')
 
 
 
@@ -41,7 +47,9 @@ class LoginPage(AppBasePage, BaseCase):
 
     def login(self, username, password):
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
+                self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                 self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
             else:
                 self.logger.info('当前处于账号密码登录页面')
@@ -74,7 +82,13 @@ class LoginPage(AppBasePage, BaseCase):
         """
 
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
+                self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
+                    self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
+                else:
+                    pass
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
                 self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
             else:
                 pass
@@ -125,6 +139,24 @@ class LoginPage(AppBasePage, BaseCase):
             self.set_press_code(i)
         self.delay(2)
 
+
+    def one_click_login(self):
+        """
+        一键登录
+        :return:
+        """
+
+        self.wait_element_is_visible(self.one_click_login_loc, '一键登录').click()
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.one_click_login_agree_btn).click()
+                self.wait_element_is_visible(self.one_click_login_loc, '一键登录').click()
+            else:
+                self.logger.info('已勾选用户协议')
+                self.logger.info('已登录')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
 

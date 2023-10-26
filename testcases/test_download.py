@@ -23,6 +23,7 @@ S_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'download_success_cas
 class TestDownload(BaseCase):
     name = "游戏下载"
 
+
     def test_home_search(self,to_search_page):
         self.logger.info('================ {} 开始测试================')
         # 1、搜索'爱琳诗篇'
@@ -42,6 +43,7 @@ class TestDownload(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
 
+    @pytest.mark.down
     def test_details_download(self,to_search_page):
         self.logger.info('================ {} 开始测试================')
         # 1、搜索'爱琳诗篇'
@@ -53,7 +55,6 @@ class TestDownload(BaseCase):
         # 4、断言
         try:
             assert toast == '已添加到下载管理中'
-            # assert case['error_msg'] in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

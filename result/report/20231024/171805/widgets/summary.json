@@ -1,0 +1,20 @@
+{
+  "reportName" : "Allure Report",
+  "testRuns" : [ ],
+  "statistic" : {
+    "failed" : 0,
+    "broken" : 1,
+    "skipped" : 0,
+    "passed" : 0,
+    "unknown" : 0,
+    "total" : 1
+  },
+  "time" : {
+    "start" : 1698139106064,
+    "stop" : 1698139160093,
+    "duration" : 54029,
+    "minDuration" : 54029,
+    "maxDuration" : 54029,
+    "sumDuration" : 54029
+  }
+}

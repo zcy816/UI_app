@@ -1,0 +1,40 @@
+# !/usr/bin/env python3.8
+# encoding: utf-8
+# Time:2023/10/23 19:26
+# Author:xiaobin
+# File:test_one_click_login.py
+# Software:PyCharm
+
+import pytest
+
+import settings
+from common.base_case import BaseCase
+from page_objects.login_page import LoginPage
+from page_objects.my_page import MyPage
+from common.excel_handler import ExcelHandle
+
+T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'one_click_login')
+
+class Test_One_Logout(BaseCase):
+    name = '一键登录'
+
+    @pytest.mark.success
+    @pytest.mark.parametrize('case', T_cases)
+    def test_one_click_login(self,case, to_login_page):
+        self.logger.info('================ {} 开始测试================'.format(self.name))
+        #1、登录
+        lp = LoginPage(to_login_page)
+        lp.one_click_login()
+        mp = MyPage(to_login_page)
+        # 2、断言
+        try:
+            assert case['nick_name'] == mp.get_nick_name()
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================'.format(self.name))
+
+

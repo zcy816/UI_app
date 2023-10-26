@@ -59,19 +59,18 @@ class DownloadPage(AppBasePage, BaseCase):
     cancel_download_btn_loc = (MobileBy.XPATH,'//*[@text="取消下载"]')
 # 确认取消按钮
     confirm_cancel_btn_loc= (MobileBy.XPATH,'//*[@text="确认取消"]')
-# toast提示
-    toast_title = (MobileBy.XPATH,'//*[@class="android.widget.Toast"]')
+
 
     # 进入游戏详情页
-    def home_search(self):
-        if self.wait(MobileBy.XPATH,'//*[@text="请输入游戏名"]'):
-            self.wait_element_is_visible(self.search_game,'搜索游戏').send_keys('爱琳诗篇')
+    def home_search(self, gamename):
+        if self.wait(MobileBy.ID,'com.smwl.x7market:id/search_content'):
+            self.wait_element_is_visible(self.search_game,'搜索游戏').send_keys(gamename)
             self.wait_element_is_visible(self.search_btn_loc,'点击搜索').click()
             text1 = self.wait_element_is_visible(self.alsp_game,'获取搜素结果文本').get_text()
             self.logger.info('搜索游戏功能正常')
 
             self.wait_element_is_visible(self.alsp_game,'进入游戏详情页').click()
-            if self.wait(MobileBy.XPATH,'//*[@text="爱琳诗篇-新征程"]') and self.wait(MobileBy.ID,'com.smwl.x7market:id/game_detail_gift_tv'):
+            if self.wait(MobileBy.XPATH,'//*[@text={}]'.format(gamename)) and self.wait(MobileBy.ID,'com.smwl.x7market:id/game_detail_gift_tv'):
                 text2 = self.wait_element_is_visible(self.details_gift,'获取控件文本').get_text()
                 self.logger.info('进入游戏详情页正常')
                 return text1,text2
@@ -83,40 +82,20 @@ class DownloadPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
 
     # 详情页下载功能
-    def details_download(self):
-        self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
+    def details_download(self, btn_loc):
+        self.wait_element_is_visible(btn_loc, '点击下载').click()
         try:
-            # if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-            if self.get_toast_msg() == '已添加到下载管理中':
-                toast = self.wait_element_is_visible(self.toast_title,'捕获toast文本').get_text()
-                self.logger.info('已添加到下载管理中')
-                return toast
-
-            elif self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.wait_element_is_visible(self.confirm_btn_loc, '点击确定').click()
-                self.logger.info('流量提醒弹窗正常')
-                try:
-                    # if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                    if self.get_toast_msg() == '已添加到下载管理中':
-                        toast = self.wait_element_is_visible(self.toast_title,'捕获toast文本内容').get_text()
-                        self.logger.info('已添加到下载管理中')
-                        return toast
-                    else:
-                        self.logger.error('下载toast获取失败')
-                        self.get_page_screenshot()
-                except Exception as e:
-                    self.logger.error('下载功能异常')
-                    self.get_page_screenshot()
-                    raise e
-
-            else:
-                self.logger.error('没有捕获到页面上的元素')
-                self.get_page_screenshot()
-
+            text = self.get_toast_msg()
+            return text
         except Exception as e:
-            self.logger.error('下载功能异常')
-            self.get_page_screenshot()
-            raise e
+            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
+                self.logger.info('流量提醒弹窗正常')
+                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
+                return self.get_toast_msg()
+            else:
+                self.logger.error('小7温馨提示未出现')
+                raise e
+
 
 
 
@@ -124,35 +103,17 @@ class DownloadPage(AppBasePage, BaseCase):
     def center_download(self):
         self.wait_element_is_visible(self.center_download_btn_loc,'点击下载').click()
         try:
-            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                toast = self.wait_element_is_visible(self.toast_title, '捕获toast文本内容').get_text()
-                self.logger.info('已添加到下载管理中')
-                return toast
-
-            elif self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.wait_element_is_visible(self.confirm_btn_loc, '点击确定').click()
-                self.logger.info('流量提醒弹窗正常')
-                try:
-                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                        toast = self.wait_element_is_visible(self.toast_title, '捕获toast文本内容').get_text()
-                        self.logger.info('已添加到下载管理中')
-                        return toast
-                    else:
-                        self.logger.error('下载toast获取失败')
-                        self.get_page_screenshot()
-                except Exception as e:
-                    self.logger.error('下载功能异常')
-                    self.get_page_screenshot()
-                    raise e
-
-            else:
-                self.logger.error('没有捕获到页面上的元素')
-                self.get_page_screenshot()
-
+            text = self.get_toast_msg()
+            return text
         except Exception as e:
-            self.logger.error('下载功能异常')
-            self.get_page_screenshot()
-            raise e
+            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
+                self.logger.info('流量提醒弹窗正常')
+                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
+                return self.get_toast_msg()
+            else:
+                self.logger.error('小7温馨提示未出现')
+                raise e
+
 
     def emption_search(self):  # 进入角色信息列表
         if self.wait(MobileBy.XPATH, '//*[@text="请输入游戏名"]'):
@@ -274,5 +235,4 @@ if __name__ == '__main__':
     pg.switch_navigation('游戏')
     page.enter_searchgame_page()
     dp = DownloadPage(driver)
-    dp.search()
-    dp.details_download()
+    dp.home_search()

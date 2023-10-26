@@ -1,0 +1,11 @@
+[ {
+  "uid" : "1bcc913d2b3a0aa4",
+  "name" : "test_details_download",
+  "time" : {
+    "start" : 1698139536152,
+    "stop" : 1698139578162,
+    "duration" : 42010
+  },
+  "status" : "passed",
+  "severity" : "normal"
+} ]

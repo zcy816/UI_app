@@ -1,0 +1,26 @@
+{
+  "uid" : "4b4757e66a1912dae1a509f688f20b0f",
+  "name" : "categories",
+  "children" : [ {
+    "name" : "Test defects",
+    "children" : [ {
+      "name" : "selenium.common.exceptions.WebDriverException: Message: An unknown server-side error occurred while processing the command. Original error: Error executing adbExec. Original error: 'Command 'D:\\\\android-sdk-windows\\\\platform-tools\\\\adb.exe -P 5037 -s 79URX19327008558 install -r C:\\\\Users\\\\栾福胜\\\\AppData\\\\Local\\\\Temp\\\\2023924-3484-1kelet5.vyrp\\\\appium-uiautomator2-server-v4.12.2.apk' timed out after 20000ms'. Try to increase the 20000ms adb execution timeout represented by 'uiautomator2ServerInstallTimeout' capability\nStacktrace:\nUnknownError: An unknown server-side error occurred while processing the command. Original error: Error executing adbExec. Original error: 'Command 'D:\\\\android-sdk-windows\\\\platform-tools\\\\adb.exe -P 5037 -s 79URX19327008558 install -r C:\\\\Users\\\\栾福胜\\\\AppData\\\\Local\\\\Temp\\\\2023924-3484-1kelet5.vyrp\\\\appium-uiautomator2-server-v4.12.2.apk' timed out after 20000ms'. Try to increase the 20000ms adb execution timeout represented by 'uiautomator2ServerInstallTimeout' capability\n    at getResponseForW3CError (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\protocol\\errors.js:804:9)\n    at asyncHandler (C:\\Program Files\\Appium\\resources\\app\\node_modules\\appium\\node_modules\\appium-base-driver\\lib\\protocol\\protocol.js:381:37)",
+      "children" : [ {
+        "name" : "test_details_download",
+        "uid" : "cc4bb10384669ac8",
+        "parentUid" : "9973e4f5721a0d75bc06962edbcc7e9b",
+        "status" : "broken",
+        "time" : {
+          "start" : 1698139047198,
+          "stop" : 1698139047198,
+          "duration" : 0
+        },
+        "flaky" : false,
+        "newFailed" : false,
+        "parameters" : [ ]
+      } ],
+      "uid" : "9973e4f5721a0d75bc06962edbcc7e9b"
+    } ],
+    "uid" : "bdbf199525818fae7a8651db9eafe741"
+  } ]
+}

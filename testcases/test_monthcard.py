@@ -22,7 +22,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp =  MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(2)
+        mcp.delay(2)
         # 2、查看推荐弹窗
         text = mcp.recommend()
         # 3、断言
@@ -40,7 +40,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(2)
+        mcp.delay(2)
         # 2、查看月卡规则页面
         text1,text2 = mcp.rule()
         # 3、断言
@@ -59,7 +59,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(2)
+        mcp.delay(2)
         # 2、查看0.1折游戏专属券
         text = mcp.exclusive()
         # 3、断言
@@ -77,7 +77,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(2)
+        mcp.delay(2)
         # 2、查看月卡不适用游戏
         text = mcp.unsuited()
         # 3、断言
@@ -95,7 +95,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(1)
+        mcp.delay(2)
         # 2、查看6元无门槛券和代金券规则
         text1,text2 = mcp.voucher1()
         # 3、断言
@@ -114,7 +114,7 @@ class TestMonthcard(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        BasePage(self).delay(1)
+        mcp.delay(2)
         # 2、查看月卡立返券和代金券规则
         text1,text2 = mcp.voucher2()
         # 3、断言
