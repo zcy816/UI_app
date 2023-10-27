@@ -13,8 +13,7 @@ import settings
 from page_objects.navigation_page import NavigationPage
 from page_objects.login_page import LoginPage
 from page_objects.my_page import MyPage
-from page_objects.monthcard_page import MonthCardPage
-from page_objects.service_page import ServicePage
+from page_objects.settings_page import SettingsPage
 from page_objects.game_page import GamePage
 from page_objects.recovery_page import RecoveryPage
 
@@ -48,17 +47,21 @@ def to_login_page(driver):
 
 
 @pytest.fixture(scope='class')
-def login_driver(to_login_page):
-        # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.login(**settings.TEST_USER)
-        # 2、延迟两秒等待登录
-        lp.delay(2)
-        yield to_login_page
-
-
-
-
+def login_driver(driver):
+        # 1、进入我的页面
+        np = NavigationPage(driver)
+        np.switch_navigation('我的')
+        mp = MyPage(driver)
+        a = mp.is_login()
+        lp = LoginPage(driver)
+        if a == True:
+            mp.enter_login_page()
+            lp.login(**settings.TEST_USER)
+            lp.delay(2)
+        else:
+            pass
+        # 2、进入登录页面
+        yield driver
 
 # @pytest.fixture(scope='class')
 # def login_in_driver(driver):
@@ -80,7 +83,7 @@ def login_driver(to_login_page):
 @pytest.fixture(scope='class')
 def to_monthcard_page(driver):
     """
-    进入到月卡页面
+    个人中心进入到月卡页面
     :param driver:
     :return:
     """
@@ -90,6 +93,21 @@ def to_monthcard_page(driver):
     # 2、进入月卡页面
     mp = MyPage(driver)
     mp.enter_monthcard_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_monthcard_page2(driver):
+    """
+    首页进入到月卡页面
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入月卡页面
+    gp = GamePage(driver)
+    gp.enter_monthcard_page()
     yield driver
 
 @pytest.fixture(scope='class')
@@ -135,6 +153,75 @@ def to_search_page(driver):
     # 2、搜索游戏
     gp = GamePage(driver)
     gp.enter_searchgame_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_firstlaunch_page(driver):
+    """
+    点击今日首发
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、点击今日首发
+    gp = GamePage(driver)
+    gp.enter_firstlaunch_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_signin_page(driver):
+    """
+    进入签到页面
+    :param driver:
+    :return:
+    """
+    # 1、校验登录
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    mp = MyPage(driver)
+    a = mp.is_login()
+    lp = LoginPage(driver)
+    if a == True:
+        mp.enter_login_page()
+        lp.login(**settings.TEST_USER)
+        lp.delay(2)
+    else:
+        pass
+    # 2、进入首页
+    np.switch_navigation('游戏')
+    # 3、点击签到
+    gp = GamePage(driver)
+    gp.enter_signin_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_signin_page2(driver):
+    """
+    进入签到页面
+    :param driver:
+    :return:
+    """
+    # 1、校验登录
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    mp = MyPage(driver)
+    a = mp.is_login()
+    lp = LoginPage(driver)
+    sp = SettingsPage(driver)
+    if a == False:
+        mp.enter_settings_page()
+        sp.logout()
+        mp.enter_login_page()
+        lp.login(**settings.TEST_USER2)
+    else:
+        pass
+    # 2、进入首页
+    np.switch_navigation('游戏')
+    # 3、点击签到
+    gp = GamePage(driver)
+    gp.enter_signin_page()
     yield driver
 
 @pytest.fixture(scope='class')

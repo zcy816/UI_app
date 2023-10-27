@@ -19,7 +19,7 @@ T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 class TestLogin_U(BaseCase):
     name = '账号密码登录'
 
-    @pytest.mark.fail
+    # @pytest.mark.fail
     @pytest.mark.parametrize('case', F_cases)
     def test_login_fail(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))

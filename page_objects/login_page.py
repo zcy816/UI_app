@@ -41,10 +41,6 @@ class LoginPage(AppBasePage, BaseCase):
     # 更多登录方式
     more_login_loc = (MobileBy.XPATH, '//*[@text="更多登录方式"]')
 
-
-
-
-
     def login(self, username, password):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
@@ -157,7 +153,6 @@ class LoginPage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             raise e
-
 
 
 if __name__ == '__main__':

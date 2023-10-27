@@ -4,15 +4,13 @@
 # Author:xiaobin
 # File:my_page.py
 # Software:PyCharm
+
 import time
-
-from appium.webdriver.common.mobileby import MobileBy
-
 import settings
+from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
 from page_objects.login_page import LoginPage
-
 
 class MyPage(AppBasePage):
     name = '我的页面'
@@ -31,6 +29,9 @@ class MyPage(AppBasePage):
     # 联系客服按钮
     service_btn_loc = (MobileBy.XPATH, '//*[@text="联系客服"]')
 
+    # 关闭登陆弹窗
+    close_login_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/login_close_iv')
+
     # 下载管理
     download_management_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/download_iv')
 
@@ -45,6 +46,16 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.login_page_loc, '进入登录页面').click()
+
+    def is_login(self):
+        """
+        判断登陆状态
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+            return True
+        else:
+            return False
 
     def enter_settings_page(self):
         """
@@ -84,7 +95,7 @@ class MyPage(AppBasePage):
         进入月卡页面
         :return:
         """
-        self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡按钮').click()
+        self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡').click()
 
     def enter_service_page(self):
         """
@@ -92,6 +103,10 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.service_btn_loc,'联系客服').click()
+        if self.wait(MobileBy.XPATH,'//*[@text="密码登录"]'):
+            self.wait_element_is_visible(self.close_login_btn_loc,'关闭登陆弹窗').click()
+        else:
+            pass
 
     def enter_download_page(self):
         """
@@ -136,7 +151,7 @@ if __name__ == '__main__':
     page = MyPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('我的')
-    page.enter_monthcard_page()
+    # page.enter_monthcard_page()
     page.enter_service_page()
     # page.enter_settings_page()
     # page.login_out()
