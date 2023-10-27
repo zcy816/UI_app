@@ -45,7 +45,7 @@ DESIRED_CAPS = {
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.MainActivity",
     "noReset": True,
-    "resetKeyboard": True,
+    # "resetKeyboard": True,
     "unieodeKeyboard": True,
     "automationName": "Uiautomator2"
 }
@@ -55,7 +55,10 @@ TEST_USER = {
     'username': 'we123',
     'password': '123456'
 }
-
+TEST_USER2 = {
+    'username': 'hejr0002',
+    'password': '123456'
+}
 # test phone
 TEST_PHONE = {
     'phone': '15307565939'

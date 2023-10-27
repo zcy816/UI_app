@@ -11,8 +11,6 @@ import settings
 from page_objects.base_page import BasePage
 from common.base_case import BaseCase
 from page_objects.monthcard_page import MonthCardPage
-from page_objects.my_page import MyPage
-from page_objects.navigation_page import NavigationPage
 
 class TestMonthcard(BaseCase):
     name = "月卡功能"

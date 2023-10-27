@@ -15,20 +15,13 @@ class GamePage(AppBasePage, BaseCase):
 
     name = 'APP首页'
 
+    # 小7月卡按钮
+    monthcard_btn_loc = (MobileBy.XPATH, '//android.widget.RelativeLayout[1]/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.view.ViewGroup[2]/android.widget.LinearLayout/android.widget.TextView[1]')
     # 右上角签到按钮
     sign_in_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/under_layer_iv')
 
-    # 签到按钮
-    sign_in_btn = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_tv')
-
-    # 登录弹窗
-    login_tv = (MobileBy.PARTIAL_LINK_TEXT, '登录')
-
-    # 选择签到抽奖卡片
-    draw_card = (MobileBy.ID, 'com.smwl.x7market:id/signature_reverse_cards_front_rl')
-
-    # 抽奖结果
-    result_card = (MobileBy.LINK_TEXT, '恭喜你获得')
+    # 密码登录按钮
+    login_tv = (MobileBy.XPATH,'//*[@text="密码登录"]')
 
     # 今日首发
     first_launch = (MobileBy.ID,'com.smwl.x7market:id/firstPublish_time_word')
@@ -36,38 +29,26 @@ class GamePage(AppBasePage, BaseCase):
     # 搜索游戏框
     search_game = (MobileBy.ID,'com.smwl.x7market:id/search_content')
 
-    def sign_in(self):
-        self.wait_element_is_visible(self.sign_in_btn_loc, '右上角签到按钮').click()
-        try:
-            self.wait_element_is_visible(self.sign_in_btn, '签到按钮').click()
-            if '登录' in self.wait(self.login_tv, '登录弹窗文本'):
-                LoginPage.login('we123', '123456')
-                self.wait_element_is_visible(self.sign_in_btn, '签到按钮').click()
-                self.wait_element_is_visible(self.draw_card, '卡片抽奖').click()
+    def enter_monthcard_page(self):
+        """
+        进入月卡页面
+        :return:
+        """
+        self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡').click()
 
-                if self.get_toast_msg() == '暂不支持使用模拟器进行签到哦~':
-                    return '模拟器不支持签到'
-                elif self.get_toast_msg() == '抱歉，您的小7账号已经签到过啦，请明天再来~':
-                    return '今天已签到'
-                elif self.wait(self.result_card, '签到奖励'):
-                    return '签到成功'
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('签到异常')
-            else:
-                if self.get_toast_msg() == '暂不支持使用模拟器进行签到哦~':
-                    return '模拟器不支持签到'
-                elif self.get_toast_msg() == '抱歉，您的小7账号已经签到过啦，请明天再来~':
-                    return '今天已签到'
-                elif self.wait(self.result_card, '签到奖励'):
-                    return '签到成功'
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('签到异常')
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('签到操作异常')
-            raise e
+    def enter_signin_page(self):
+        """
+        进入签到
+        :return:
+        """
+        self.wait_element_is_visible(self.sign_in_btn_loc, '签到').click()
+        if self.wait(MobileBy.XPATH,'//*[@text="忘记密码"]'):
+            LoginPage.login(self,'we123', '123456')
+        elif self.wait(MobileBy.XPATH,'//*[@text="验证码登录"]'):
+            self.wait_element_is_visible(self.login_tv,'密码登录')
+            LoginPage.login(self, 'we123', '123456')
+        else:
+            pass
 
     def enter_firstlaunch_page(self):
         """
@@ -105,3 +86,4 @@ if __name__ == '__main__':
     page = GamePage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('游戏')
+    page.enter_signin_page()

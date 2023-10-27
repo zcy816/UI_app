@@ -8,16 +8,11 @@
 import allure
 import pytest
 import settings
-from page_objects.base_page import BasePage
 from common.base_case import BaseCase
 from page_objects.download_page import DownloadPage
-from page_objects.game_page import GamePage
-from page_objects.my_page import MyPage
-from page_objects.recovery_page import RecoveryPage
-from page_objects.navigation_page import NavigationPage
 from common.excel_handler import ExcelHandle
 
-S_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'download_success_cases')
+# S_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'download_success_cases')
 
 
 class TestDownload(BaseCase):
@@ -51,7 +46,27 @@ class TestDownload(BaseCase):
         # 2、进入游戏详情页
         dp.home_search()
         # 3、下载游戏
-        toast = dp.details_download()
+        dp.details_download_wifi()
+        # 4、断言
+        try:
+            assert dp.get_toast_msg() == '已添加到下载管理中'
+            # assert case['error_msg'] in toast
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    def test_firstlaunch_download(self, to_firstlaunch_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、点击‘今日首发’游戏
+        dp = DownloadPage(to_firstlaunch_page)
+        # 2、进入游戏详情页
+        dp.details_download_wifi()
+        # 3、下载游戏
+        toast = dp.details_download_wifi()
         # 4、断言
         try:
             assert toast == '已添加到下载管理中'
@@ -68,7 +83,7 @@ class TestDownload(BaseCase):
         # 1、进入个人中心页面-我预约的
         dp = DownloadPage(to_reservation_page)
         # 2、点击下载
-        toast = dp.center_download()
+        toast = dp.center_download_wifi()
         # 3、断言
         try:
             assert toast == '已添加到下载管理中'
@@ -107,7 +122,7 @@ class TestDownload(BaseCase):
         # 3、点击售价80的角色详情页
         dp.screen80()
         # 4、点击下载
-        toast = dp.roles_download()
+        toast = dp.roles_download_wifi()
         # 5、断言
         try:
             assert toast == '已添加到下载管理中'
