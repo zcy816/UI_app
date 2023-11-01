@@ -60,18 +60,26 @@ class MonthCardPage(AppBasePage, BaseCase):
     idcard_input_loc = (MobileBy.XPATH,'//android.view.View/android.widget.EditText[2]')
     # 确认提交按钮
     submission_btn_loc = (MobileBy.XPATH,'//*[@text="确认提交"]')
+    # 认证成功title
+    authentication_success = (MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]')
+
 
     # 6元无门槛券按钮
     nothreshold_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/already_bought_daily_title_tv')
     # 月卡立返券按钮
     rebate_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/already_bought_immediately_title_tv')
+
     # 代金券规则按钮
     voucherrule_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/imageview_title_right')
     # 代金券title
     voucher_title_loc = (MobileBy.XPATH,"//*[@text='代金券']")
 
-    # 判断是否存在游戏适用弹窗
+
     def recommend(self):
+        """
+        游戏适用弹窗
+        :return:
+        """
         # self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡按钮').click()
         if self.wait(MobileBy.ID,'com.smwl.x7market:id/tv_month_game_vouchers_title'):
             text = self.wait_element_is_visible(self.game_application_title,'返回弹窗文本title').get_text()
@@ -81,44 +89,13 @@ class MonthCardPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('没有游戏适用弹窗')
 
-    # 判断用户是否为月卡用户
-    # def user(self):
-    #     try:
-    #         if self.wait(MobileBy.XPATH, "//*[@text='未开通']"):
-    #             self.logger.info('普通用户')
-    #
-    #             try:
-    #                 if self.wait(MobileBy.ID,"com.smwl.x7market:id/privilege_title_iv"):
-    #                     self.logger.info('普通用户月卡页面正常')
-    #                 else:
-    #                     self.get_page_screenshot()
-    #                     self.logger.error('普通用户月卡页面异常')
 
-    #             except Exception as e:
-    #                 self.get_page_screenshot()
-    #                 raise e
-    #
-    #         else:
-    #             self.wait(MobileBy.XPATH, "//*[@text='已开通']")
-    #             self.logger.info('月卡用户')
-    #
-    #             try:
-    #                 if self.wait(MobileBy.ID, "com.smwl.x7market:id/privilege_title_iv"):
-    #                     self.logger.info('月卡用户月卡页面正常')
-    #                 else:
-    #                     self.get_page_screenshot()
-    #                     self.logger.error('月卡用户月卡页面异常')
-    #
-    #             except Exception as e:
-    #                 self.get_page_screenshot()
-    #                 raise e
-    #
-    #     except Exception as e:
-    #         self.get_page_screenshot()
-    #         raise e
-
-    def unsuited(self): #查看不适用游戏页面
-        self.wait_element_is_visible(self.unsuited_btn_loc).click()
+    def unsuited(self,btn_loc):
+        """
+        不适用游戏页面
+        :return:
+        """
+        self.wait_element_is_visible(btn_loc,'不适用游戏').click()
         if self.wait(MobileBy.XPATH,"//*[@text='以下游戏不可用']"):
             text = self.wait_element_is_visible(self.know_loc,'我知道了').get_text()
             self.logger.info('存在游戏不可用弹窗')
@@ -127,8 +104,12 @@ class MonthCardPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('没有游戏不可用弹窗')
 
-    # 月卡支付/续费弹窗
+
     def payment(self):
+        """
+        月卡支付/续费弹窗
+        :return:
+        """
         self.wait_element_is_visible(self.weekly_btn_loc,'点击周卡按钮').click()
         self.wait_element_is_visible(self.buycard_btn_loc,'点击购买/续费按钮').click()
         if self.wait(MobileBy.XPATH,'//*[@text="选择支付方式"]'):
@@ -137,14 +118,23 @@ class MonthCardPage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('支付弹窗异常')
-    # 支付结果
-    def result(self):
-        self.wait_element_is_visible(self.confirm_btn_loc).click()
-        self.logger.info('调起支付成功')
-        # 可能会toast:"支付成功"
 
-    # 实名认证
+
+    def result(self):
+        """
+        支付/续费结果
+        :return: "支付成功"toast
+        """
+        self.wait_element_is_visible(self.confirm_btn_loc,'确认购买').click()
+        self.logger.info('调起支付成功')
+
+
+
     def authentication(self):
+        """
+        实名认证
+        :return:
+        """
         try:
             if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.logger.info('实名认证弹窗正常')
@@ -153,11 +143,8 @@ class MonthCardPage(AppBasePage, BaseCase):
                     self.wait_element_is_visible(self.realname_input_loc,'姓名').send_keys('陈铭')
                     self.wait_element_is_visible(self.idcard_input_loc,'身份证号码').send_keys('500104199807270010')
                     self.wait_element_is_visible(self.submission_btn_loc,'确认提交').click()
-                    if self.wait(MobileBy.XPATH,'//*[@text="恭喜你，验证成功"]'):
-                        self.logger.info('实名认证成功')
-                    else:
-                        self.get_page_screenshot()
-                        self.logger.error('实名认证失败')
+                    text = self.wait_element_is_visible(self.authentication_success, '获取文本信息').get_text()
+                    return text
                 else:
                     self.get_page_screenshot()
                     self.logger.error('实名认证页面异常')
@@ -168,73 +155,61 @@ class MonthCardPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    # 查看6元无门槛券
-    def voucher1(self):
-        self.wait_element_is_visible(self.nothreshold_btn_loc,'6元无门槛券').click()
+
+    def voucher(self,btn_loc):
+        """
+        月卡立返券/6元无门槛券
+        :return:
+        """
+        self.wait_element_is_visible(btn_loc,'6元无门槛券').click()
         if self.wait(MobileBy.XPATH, "//*[@text='待使用']") and self.wait(MobileBy.XPATH, "//*[@text='已使用']") and self.wait(MobileBy.XPATH, "//*[@text='已过期']"):
-            text1 = self.wait_element_is_visible(self.voucher_title_loc,'代金券title').get_text()
+            text = self.wait_element_is_visible(self.voucher_title_loc,'代金券title').get_text()
             self.logger.info('代金券页面正常')
+            return text
         else:
             self.get_page_screenshot()
             self.logger.error('代金券页面异常')
 
-    # 代金券规则
-        self.wait_element_is_visible(self.voucherrule_btn_loc).click()
+
+    def voucher_rule(self):
+        """
+        代金券规则
+        :return:
+        """
+        self.wait_element_is_visible(self.voucherrule_btn_loc,'代金券规则').click()
         if self.wait(MobileBy.XPATH, "//*[@text='小7温馨提示']"):
-            text2 = self.wait_element_is_visible(self.know_loc, '我知道了').get_text()
+            text = self.wait_element_is_visible(self.know_loc, '我知道了').get_text()
             self.logger.info('代金券规则弹窗正常')
+            return text
         else:
             self.get_page_screenshot()
             self.logger.info('代金券规则弹窗异常')
 
-        return text1,text2
 
-    # 查看月卡立返券
-    def voucher2(self):
-        self.wait_element_is_visible(self.nothreshold_btn_loc,'月卡立返券').click()
-        if self.wait(MobileBy.XPATH, "//*[@text='待使用']") and self.wait(MobileBy.XPATH, "//*[@text='已使用']") and self.wait(MobileBy.XPATH, "//*[@text='已过期']"):
-            text1 = self.wait_element_is_visible(self.voucher_title_loc,'代金券title').get_text()
-            self.logger.info('代金券页面正常')
-        else:
-            self.get_page_screenshot()
-            self.logger.error('代金券页面异常')
-
-    # 代金券规则
-        self.wait_element_is_visible(self.voucherrule_btn_loc).click()
-        if self.wait(MobileBy.XPATH, "//*[@text='小7温馨提示']"):
-            text2 = self.wait_element_is_visible(self.know_loc, '我知道了').get_text()
-            self.logger.info('代金券规则弹窗正常')
-        else:
-            self.get_page_screenshot()
-            self.logger.info('代金券规则弹窗异常')
-
-        return text1,text2
-
-    # 查看月卡规则页面
-    def rule(self):
-        self.wait_element_is_visible(self.rule_btn_loc,'点击月卡规则按钮').click()
+    def monthcard_rule(self):
+        """
+        月卡规则页面
+        :return:
+        """
+        self.wait_element_is_visible(self.rule_btn_loc,'月卡规则').click()
         if self.wait(MobileBy.XPATH,'//*[@text="联系客服"]'):
-            text1 = self.wait_element_is_visible(self.service_btn_loc,'获取按钮文本').get_text()
-            self.logger.info('规则页面正常')
+            text = self.wait_element_is_visible(self.service_btn_loc,'获取按钮文本').get_text()
+            self.logger.info('月卡规则页面正常')
+            return text
         else:
             self.get_page_screenshot()
-            self.logger.error('规则页面异常')
+            self.logger.error('月卡规则页面异常')
 
-        self.wait_element_is_visible(self.disable_btn_loc,'点击不适用游戏按钮').click()
-        if self.wait(MobileBy.XPATH, "//*[@text='以下游戏不可用']"):
-            text2 = self.wait_element_is_visible(self.know_loc, '我知道了').get_text()
-            self.logger.info('存在游戏不可用弹窗')
-            return text1,text2
-        else:
-            self.get_page_screenshot()
-            self.logger.error('没有游戏不可用弹窗')
 
-    # 查看0.1折游戏专属券
     def exclusive(self):
-        self.wait_element_is_visible(self.arrow_btn_loc).click()
+        """
+        0.1折游戏专属券
+        :return:
+        """
+        self.wait_element_is_visible(self.arrow_btn_loc,'0.1折游戏专属券').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/view_details_title_tv'):
             text = self.wait_element_is_visible(self.know_loc, '我知道了').get_text()
-            self.logger.info('0.1折游戏兑换规则弹窗正常')
+            self.logger.info('0.1折游戏兑换规则弹窗正常展示')
             return text
         else:
             self.get_page_screenshot()
@@ -258,4 +233,3 @@ if __name__ == '__main__':
     page.switch_navigation('我的')
     MC = MonthCardPage(driver)
     MC.recommend()
-    MC.rule()

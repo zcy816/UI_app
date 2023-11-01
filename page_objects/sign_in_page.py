@@ -28,7 +28,6 @@ class SignInPage(AppBasePage, BaseCase):
     # 登录按钮
     submit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv')
 
-
     # 右上角签到按钮
     sign_in_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/under_layer_iv')
     # 签到按钮
@@ -56,14 +55,23 @@ class SignInPage(AppBasePage, BaseCase):
     idcard_input_loc = (MobileBy.XPATH, '//android.view.View/android.widget.EditText[2]')
     # 确认提交按钮
     submission_btn_loc = (MobileBy.XPATH, '//*[@text="确认提交"]')
+    # 认证成功
+    authentication_success = (MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]')
 
-    # 签到
+
     def sign_in(self):
+        """
+        签到
+        :return: toast：1、2、3、4、5
+        """
         self.wait_element_is_visible(self.sign_in_btn,'签到按钮').click()
-        #toast：1、2、3、4、5
 
-    # 抽奖
+
     def raffle(self):
+        """
+        抽奖
+        :return:
+        """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/signature_reverse_cards_front_iv'):
             self.wait_element_is_visible(self.n,'随机选择一张卡片').click()
             try:
@@ -82,8 +90,12 @@ class SignInPage(AppBasePage, BaseCase):
         else:
             self.logger.info('账号已签到')
 
-    # 实名认证
+
     def authentication(self):
+        """
+        实名认证
+        :return:
+        """
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.logger.info('实名认证弹窗正常')
@@ -92,11 +104,8 @@ class SignInPage(AppBasePage, BaseCase):
                     self.wait_element_is_visible(self.realname_input_loc, '姓名').send_keys('陈铭')
                     self.wait_element_is_visible(self.idcard_input_loc, '身份证号码').send_keys('500104199807270010')
                     self.wait_element_is_visible(self.submission_btn_loc, '确认提交').click()
-                    if self.wait(MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]'):
-                        self.logger.info('实名认证成功')
-                    else:
-                        self.get_page_screenshot()
-                        self.logger.error('实名认证失败')
+                    text = self.wait_element_is_visible(self.authentication_success, '获取文本信息').get_text()
+                    return text
                 else:
                     self.get_page_screenshot()
                     self.logger.error('实名认证页面异常')
@@ -106,6 +115,7 @@ class SignInPage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             raise e
+
 
 if __name__ == '__main__':
     from appium import webdriver

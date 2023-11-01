@@ -26,6 +26,8 @@ class SettingsPage(AppBasePage):
     idcard_input_loc = (MobileBy.XPATH, '//android.view.View/android.widget.EditText[2]')
     # 确认提交按钮
     submission_btn_loc = (MobileBy.XPATH, '//*[@text="确认提交"]')
+    # 认证成功title
+    authentication_success = (MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]')
 
     def logout(self):
         """
@@ -68,11 +70,8 @@ class SettingsPage(AppBasePage):
                 self.wait_element_is_visible(self.realname_input_loc, '姓名').send_keys('陈铭')
                 self.wait_element_is_visible(self.idcard_input_loc, '身份证号码').send_keys('500104199807270010')
                 self.wait_element_is_visible(self.submission_btn_loc, '确认提交').click()
-                if self.wait(MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]'):
-                    self.logger.info('实名认证成功')
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('实名认证失败')
+                text = self.wait_element_is_visible(self.authentication_success,'获取文本信息').get_text()
+                return text
             else:
                 self.get_page_screenshot()
                 self.logger.error('实名认证页面异常')

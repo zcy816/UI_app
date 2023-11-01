@@ -11,7 +11,7 @@ import pytest
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
-from page_objects.my_page import MyPage
+from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
 
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')

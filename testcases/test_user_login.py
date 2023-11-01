@@ -4,13 +4,13 @@
 # Author:xiaobin
 # File:test_user_login.py
 # Software:PyCharm
+
 import allure
 import pytest
-
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
-from page_objects.my_page import MyPage
+from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
 
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases')
@@ -19,7 +19,7 @@ T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 class TestLogin_U(BaseCase):
     name = '账号密码登录'
 
-    # @pytest.mark.fail
+    @pytest.mark.fail
     @pytest.mark.parametrize('case', F_cases)
     def test_login_fail(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))

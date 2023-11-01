@@ -39,13 +39,13 @@ DESIRED_CAPS = {
     # "platformVersion": "5.1.1",
     "platformVersion": "10",
     # "deviceName": "172QHFZH2222",
-    "deviceName": "5596f2",
+    # "deviceName": "5596f2",
     # "deviceName": "emulator-5560",
-    # "deviceName": "79URX19327008558",
+    "deviceName": "79URX19327008558",
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.MainActivity",
     "noReset": True,
-    # "resetKeyboard": True,
+    "resetKeyboard": True,
     "unieodeKeyboard": True,
     "automationName": "Uiautomator2"
 }

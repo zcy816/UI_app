@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: recovery_page.py
+# @File: Recovery_page.py
 # @Author:hejunrong
 # @Time : 2023/10/17 19:05
 
@@ -31,6 +31,18 @@ class RecoveryPage(AppBasePage):
     # 记录按钮
     record_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/deal_home_record_layout')
 
+    # 搜索游戏框
+    search_game = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
+
+    # 搜索按钮
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
+
+    # 进入角色信息列表
+    role_list = (MobileBy.XPATH, '//android.widget.LinearLayout[1]/android.widget.LinearLayout/android.view.ViewGroup[1]')
+
+    # 进入角色详情页
+    role_game = (MobileBy.XPATH, '//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.view.ViewGroup/android.widget.TextView[1]')
+
 
     def enter_emption_page(self):
         """
@@ -39,12 +51,14 @@ class RecoveryPage(AppBasePage):
         """
         self.wait_element_is_visible(self.emption_btn_loc, '进入购买页面').click()
 
+
     def enter_recovery_page(self):
         """
         进入回收页面
         :return:
         """
         self.wait_element_is_visible(self.recovery_btn_loc, '进入回收页面').click()
+
 
     def enter_sell_page(self):
         """
@@ -53,6 +67,7 @@ class RecoveryPage(AppBasePage):
         """
         self.wait_element_is_visible(self.sell_btn_loc, '进入出售页面').click()
 
+
     def enter_init_account_page(self):
         """
         进入开局号页面
@@ -60,12 +75,26 @@ class RecoveryPage(AppBasePage):
         """
         self.wait_element_is_visible(self.initaccount_btn_loc, '进入开局号页面').click()
 
+
     def enter_record_page(self):
         """
         进入记录页面
         :return:
         """
         self.wait_element_is_visible(self.record_btn_loc, '进入记录页面').click()
+
+
+    def enter_roles_details(self,gamename):
+        """
+        进入角色详情页
+        :return:
+        """
+        self.wait_element_is_visible(self.emption_btn_loc, '购买').click()
+        self.wait_element_is_visible(self.search_game, '搜索游戏').send_keys(gamename)
+        self.wait_element_is_visible(self.search_btn_loc, '点击搜索').click()
+        self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
+        self.wait_element_is_visible(self.role_game, '进入角色详情页').click()
+
 
 if __name__ == '__main__':
     from appium import webdriver
@@ -89,4 +118,4 @@ if __name__ == '__main__':
     page = RecoveryPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('回收')
-    page.enter_init_account_page()
+    page.enter_roles_details()
