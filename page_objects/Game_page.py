@@ -17,21 +17,30 @@ class GamePage(AppBasePage, BaseCase):
 
     # 推荐分栏
     recommend_column_loc = (MobileBy.XPATH,'//*[@text="推荐"]')
+
     # 预约分栏
     reserve_column_loc = (MobileBy.XPATH,'//*[@text="预约"]')
+
     # 直播分栏
     live_column_loc = (MobileBy.XPATH,'//*[@text="直播"]')
+
     # 排行榜分栏
     rank_column_loc = (MobileBy.XPATH,'//*[@text="排行榜"]')
+
     # 新游分栏
     newgames_column_loc = (MobileBy.XPATH,'//*[@text="新游"]')
+
     # 小7月卡按钮
     monthcard_btn_loc = (MobileBy.XPATH,'//android.widget.RelativeLayout[1]/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.view.ViewGroup[2]/android.widget.LinearLayout/android.widget.TextView[1]')
+
     # 右上角签到按钮
     sign_in_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/under_layer_iv')
 
     # 密码登录按钮
     login_tv = (MobileBy.XPATH,'//*[@text="密码登录"]')
+
+    # 直播画面框
+    live_frame_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_display_cover_iv')
 
     # 今日首发
     first_launch = (MobileBy.ID,'com.smwl.x7market:id/firstPublish_time_word')
@@ -42,9 +51,18 @@ class GamePage(AppBasePage, BaseCase):
     # 搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
-    # 进入游戏详情页
+    # 游戏详情页
     game_details = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.ListView/android.widget.LinearLayout[1]')
 
+    # 顶部社区导航栏
+    community_loc = (MobileBy.XPATH,'//android.widget.HorizontalScrollView/android.widget.LinearLayout/android.widget.TextView[2]')
+
+    # 玩家圈子头像icon
+    head_sculpture_icon_loc = (
+    MobileBy.ID, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_user_avatar_iv"])[1]')
+
+    # 详情页云玩按钮
+    cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_cloud_game_ll')
 
     def click_recommend_column(self):
         """
@@ -109,6 +127,15 @@ class GamePage(AppBasePage, BaseCase):
             pass
 
 
+    def enter_live_page(self):
+        """
+        进入直播内页
+        :return:
+        """
+        self.wait_element_is_visible(self.live_column_loc, '直播').click()
+        self.wait_element_is_visible(self.live_frame_loc,'点击直播画面').click()
+
+
     def enter_firstlaunch_page(self):
         """
         进入今日首发游戏详情页
@@ -126,6 +153,31 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.search_game, '输入游戏名称').send_keys(gamename)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
         self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
+
+
+    def enter_community_page(self):
+        """
+        进入社区
+        :return:
+        """
+        self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
+
+
+    def enter_post_page(self):
+        """
+        进入帖子内页
+        :return:
+        """
+        self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
+        self.wait_element_is_visible(self.head_sculpture_icon_loc,'进入帖子内页').click()
+
+
+    def click_cloud_game(self):
+        """
+        点击云玩
+        :return:
+        """
+        self.wait_element_is_visible(self.cloud_game_btn_loc, '点击云玩').click()
 
 
 if __name__ == '__main__':

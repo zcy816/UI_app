@@ -117,6 +117,106 @@ def to_settings_page(driver):
 
 
 @pytest.fixture(scope='class')
+def to_authentication_page(driver):
+    """
+    设置进入到实名认证页面
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入设置页面
+    sp = SettingsPage(driver)
+    # 3、进入实名认证页面
+    sp.security()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_cloudgame_page(driver):
+    """
+    进入到云玩页面
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    # 3、点击云玩
+    gp.click_cloud_game()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_community_page(driver):
+    """
+    进入到社区页面
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    # 3、点击社区
+    gp.enter_community_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_post_page(driver):
+    """
+    进入到帖子内页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    # 3、点击帖子内页
+    gp.enter_post_page()
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_message_page(driver):
+    """
+    进入到消息列表
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入消息列表
+    mp = MyPage(driver)
+    mp.enter_message_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_vouchers_page(driver):
+    """
+    进入代金券页面
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入代金券页面
+    mp = MyPage(driver)
+    mp.enter_vouchers_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_monthcard_page(driver):
     """
     个人中心进入到月卡页面
@@ -149,18 +249,18 @@ def to_service_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_award_page(driver):
+def to_trial_award_page(driver):
     """
-    进入到有奖任务页面
+    进入到试玩有奖页面
     :param driver:
     :return:
     """
     # 1、进入个人中心页面
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    # 2、进入有奖任务页面
+    # 2、进入试玩有奖页面
     mp = MyPage(driver)
-    mp.enter_award_page()
+    mp.enter_trial_award_page()
     yield driver
 
 
@@ -208,9 +308,27 @@ def to_gamedetails_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(G_data[2]['request_data']))
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
     yield driver
 
+
+@pytest.fixture(scope='class')
+def to_live_list(driver):
+    """
+    首页直播分栏
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、点击直播分栏
+    gp = GamePage(driver)
+    gp.click_live_column()
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_live_page(driver):
     """
     首页直播分栏
@@ -220,10 +338,11 @@ def to_live_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    # 2、搜索游戏
+    # 2、进入直播内页
     gp = GamePage(driver)
-    gp.click_live_column()
+    gp.enter_live_page()
     yield driver
+
 
 @pytest.fixture(scope='class')
 def to_firstlaunch_page(driver):
@@ -304,10 +423,10 @@ def to_im_page(driver):
     :param driver:
     :return:
     """
-    # 1、进入群聊
+    # 1、点击群聊列表
     np = NavigationPage(driver)
     np.switch_navigation('群聊')
-    # 2、点击群聊
+    # 2、进入群聊内页
     Impage(driver)
     yield driver
 
@@ -339,7 +458,7 @@ def to_roledetails_page(driver):
     np.switch_navigation('回收')
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_roles_details(**eval(G_data[1]['request_data']))
+    rp.enter_roles_details(**eval(G_data[0]['request_data']))
     yield driver
 
 

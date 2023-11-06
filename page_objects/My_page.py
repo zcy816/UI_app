@@ -32,11 +32,32 @@ class MyPage(AppBasePage):
     # 有奖任务按钮
     award_btn_loc = (MobileBy.XPATH,'//*[@text="有奖任务"]')
 
+    # 试玩有奖按钮
+    trial_award = (MobileBy.XPATH, '//*[@text="试玩有奖"]')
+
+    # 邀请有奖按钮
+    invite_award = (MobileBy.XPATH, '//*[@text="邀请有奖"]')
+
+    # 绑定微信有奖按钮
+    bind_award = (MobileBy.XPATH, '//*[@text="绑定微信有奖"]')
+
     # 关闭登陆弹窗
     close_login_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/login_close_iv')
 
     # 下载管理
     download_management_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/download_iv')
+
+    # 消息
+    message_btn_loc = (MobileBy.XPATH,'//*[@text="消息"]')
+
+    # 个人主页
+    personal_homepage = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
+
+    # 代金券
+    voucher_btn_loc = (MobileBy.ID, "com.smwl.x7market:id/vouchers_tv")
+
+    # 余额
+    balance_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/balance_tv')
 
     # 我玩过的
     played_btn_loc = (MobileBy.XPATH, '//*[@text="我玩过的"]')
@@ -44,20 +65,11 @@ class MyPage(AppBasePage):
     # 预约的
     reservation_btn_loc = (MobileBy.XPATH, '//*[@text="预约的"]')
 
-    # 个人中心下载按钮
-    center_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_download_tv')
+    # 云挂机
+    cloud_onhook_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="云挂机"]')
 
-    # 确定按钮
-    confirm_btn_loc = (MobileBy.XPATH, '//*[@text="确定"]')
-
-    # 下载安装按钮
-    install_btn_loc = (MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.TextView[4]')
-    # 下载操作按钮
-    download_operation_btn_loc = (MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.LinearLayout')
-    # 取消下载按钮
-    cancel_download_btn_loc = (MobileBy.XPATH,'//*[@text="取消下载"]')
-    # 确认取消按钮
-    confirm_cancel_btn_loc= (MobileBy.XPATH,'//*[@text="确认取消"]')
+    # 双开
+    double_open_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="双开"]')
 
 
     def enter_login_page(self):
@@ -111,6 +123,42 @@ class MyPage(AppBasePage):
             self.logger.error("登录出错")
             raise e
 
+    def enter_homepage(self):
+        """
+        进入个人主页
+        :return:
+        """
+        self.wait_element_is_visible(self.personal_homepage, '个人主页').click()
+
+
+    def enter_message_page(self):
+        """
+        进入消息列表
+        :return:
+        """
+        self.wait_element_is_visible(self.message_btn_loc,'消息').click()
+
+
+    def enter_vouchers_page(self):
+        """
+        进入代金券页面
+        :return:
+        """
+        self.wait_element_is_visible(self.voucher_btn_loc, '代金券').click()
+
+
+    def enter_recharge_page(self):
+        """
+        进入充值页面
+        :return:
+        """
+        self.wait_element_is_visible(self.balance_btn_loc,'余额').click()
+        if self.wait(MobileBy.ID, "com.smwl.x7market:id/pay_way_choose_title"):
+            self.logger.info('充值页面正常')
+        else:
+            self.get_page_screenshot()
+            self.logger.info('充值页面异常')
+
 
     def enter_monthcard_page(self):
         """
@@ -132,12 +180,31 @@ class MyPage(AppBasePage):
             pass
 
 
-    def enter_award_page(self):
+    def enter_trial_award_page(self):
         """
-        进入有奖任务页面
+        进入试玩有奖页面
         :return:
         """
-        self.wait_element_is_visible(self.award_btn_loc,'有奖任务').click()
+        self.wait_element_is_visible(self.award_btn_loc, '有奖任务').click()
+        self.wait_element_is_visible(self.trial_award,'试玩有奖').click()
+
+
+    def enter_invite_award_page(self):
+        """
+        进入邀请有奖页面
+        :return:
+        """
+        self.wait_element_is_visible(self.award_btn_loc, '有奖任务').click()
+        self.wait_element_is_visible(self.invite_award, '邀请有奖').click()
+
+
+    def enter_bind_award_page(self):
+        """
+        进入绑定微信有奖页面
+        :return:
+        """
+        self.wait_element_is_visible(self.award_btn_loc, '有奖任务').click()
+        self.wait_element_is_visible(self.bind_award, '绑定微信有奖').click()
 
 
     def enter_download_page(self):
@@ -164,59 +231,20 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.reservation_btn_loc, '预约的').click()
 
 
-    def center_download(self):
+    def click_cloud_onhook(self):
         """
-        个人中心下载功能
+        点击云挂机
         :return:
         """
-        self.wait_element_is_visible(self.center_download_btn_loc,'点击下载').click()
-        try:
-            text = self.get_toast_msg()
-            return text
-        except Exception as e:
-            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('流量提醒弹窗正常')
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                return self.get_toast_msg()
-            else:
-                self.logger.error('小7温馨提示未出现')
-                raise e
+        self.wait_element_is_visible(self.cloud_onhook_loc,'云挂机')
 
 
-    def download_result(self):
+    def click_double_open(self):
         """
-        查看游戏下载情况
+        双开
         :return:
         """
-        if self.wait(MobileBy.XPATH,'//*[@text="demoandroid"]'):
-            text = self.wait_element_is_visible(self.install_btn_loc,'获取按钮控件文本').get_text()
-            self.logger.info('游戏正在下载/已下载完成')
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('游戏安装失败')
-
-
-    def cancer_download(self):
-        """
-        取消下载游戏
-        :return:
-        """
-        if self.wait(MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.LinearLayout'):
-            self.wait_element_is_visible(self.download_operation_btn_loc,'点击下载操作管理').click()
-            self.logger.info('游戏正在下载/已下载完成')
-            if self.wait(MobileBy.XPATH, '//*[@text="取消下载"]'):
-                text = self.wait_element_is_visible(self.cancel_download_btn_loc, '获取按钮控件文本').get_text()
-                self.wait_element_is_visible(self.cancel_download_btn_loc, '点击取消下载').click()
-                self.wait_element_is_visible(self.confirm_cancel_btn_loc, '点击确认取消').click()
-                self.logger.info('取消下载成功')
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error('取消下载失败')
-        else:
-            self.get_page_screenshot()
-            self.logger.error('游戏已安装/未添加下载列表')
+        self.wait_element_is_visible(self.double_open_loc, '双开')
 
 
 if __name__ == '__main__':
@@ -241,4 +269,4 @@ if __name__ == '__main__':
     page = MyPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('我的')
-    page.enter_award_page()
+    page.enter_vouchers_page()

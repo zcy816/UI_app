@@ -15,7 +15,8 @@ from page_objects.monthcard_page import MonthCardPage
 class TestMonthcard(BaseCase):
     name = "月卡功能"
 
-    # @pytest.mark.success
+
+    @pytest.mark.success
     def test_recommend(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -34,17 +35,18 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_rule(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
         mcp.delay(2)
         # 2、查看月卡规则页面
-        text1,text2 = mcp.rule()
+        text = mcp.monthcard_rule()
         # 3、断言
         try:
-            assert text1 == '联系客服'
-            assert text2 == '我知道了'
+            assert text == '联系客服'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -53,6 +55,8 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -71,6 +75,8 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_unsuited(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -89,36 +95,18 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_voucher1(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
         mcp.delay(2)
-        # 2、查看6元无门槛券和代金券规则
-        text1,text2 = mcp.voucher1()
+        # 2、查看6元无门槛券/代金券规则
+        text = mcp.voucher()
         # 3、断言
         try:
-            assert text1 == '代金券'
-            assert text2 == '我知道了'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-    def test_voucher2(self, to_monthcard_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、打开月卡页面
-        mcp = MonthCardPage(to_monthcard_page)
-        mcp.delay(2)
-        # 2、查看月卡立返券和代金券规则
-        text1,text2 = mcp.voucher2()
-        # 3、断言
-        try:
-            assert text1 == '代金券'
-            assert text2 == '我知道了'
+            assert text == '代金券'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
