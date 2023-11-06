@@ -19,7 +19,8 @@ F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'service_fail_cases')
 class TestService(BaseCase):
     name = "客服功能"
 
-    # @pytest.mark.success
+
+    @pytest.mark.success
     def test_robot(self, to_service_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开客服页面
@@ -37,6 +38,8 @@ class TestService(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_contact(self, to_service_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开客服页面
@@ -54,6 +57,8 @@ class TestService(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_schedule(self, to_service_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开客服页面
@@ -71,6 +76,8 @@ class TestService(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
+    @pytest.mark.success
     def test_purchasere(self, to_service_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开客服页面
