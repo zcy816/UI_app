@@ -2,7 +2,7 @@
 # encoding: utf-8
 # Time:2023/8/16 17:14
 # Author:xiaobin
-# File:my_page.py
+# File:My_page.py
 # Software:PyCharm
 
 import time
@@ -29,6 +29,9 @@ class MyPage(AppBasePage):
     # 联系客服按钮
     service_btn_loc = (MobileBy.XPATH, '//*[@text="联系客服"]')
 
+    # 有奖任务按钮
+    award_btn_loc = (MobileBy.XPATH,'//*[@text="有奖任务"]')
+
     # 关闭登陆弹窗
     close_login_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/login_close_iv')
 
@@ -40,12 +43,30 @@ class MyPage(AppBasePage):
 
     # 预约的
     reservation_btn_loc = (MobileBy.XPATH, '//*[@text="预约的"]')
+
+    # 个人中心下载按钮
+    center_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_download_tv')
+
+    # 确定按钮
+    confirm_btn_loc = (MobileBy.XPATH, '//*[@text="确定"]')
+
+    # 下载安装按钮
+    install_btn_loc = (MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.TextView[4]')
+    # 下载操作按钮
+    download_operation_btn_loc = (MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.LinearLayout')
+    # 取消下载按钮
+    cancel_download_btn_loc = (MobileBy.XPATH,'//*[@text="取消下载"]')
+    # 确认取消按钮
+    confirm_cancel_btn_loc= (MobileBy.XPATH,'//*[@text="确认取消"]')
+
+
     def enter_login_page(self):
         """
         进入登录页面
         :return:
         """
         self.wait_element_is_visible(self.login_page_loc, '进入登录页面').click()
+
 
     def is_login(self):
         """
@@ -57,13 +78,13 @@ class MyPage(AppBasePage):
         else:
             return False
 
+
     def enter_settings_page(self):
         """
         进入设置页面
         :return:
         """
         self.wait_element_is_visible(self.settings_btn_loc, '进入设置页面').click()
-
 
 
     def get_nick_name(self):
@@ -90,12 +111,14 @@ class MyPage(AppBasePage):
             self.logger.error("登录出错")
             raise e
 
+
     def enter_monthcard_page(self):
         """
         进入月卡页面
         :return:
         """
         self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡').click()
+
 
     def enter_service_page(self):
         """
@@ -108,12 +131,22 @@ class MyPage(AppBasePage):
         else:
             pass
 
+
+    def enter_award_page(self):
+        """
+        进入有奖任务页面
+        :return:
+        """
+        self.wait_element_is_visible(self.award_btn_loc,'有奖任务').click()
+
+
     def enter_download_page(self):
         """
         进入下载管理
         :return:
         """
         self.wait_element_is_visible(self.download_management_btn_loc,'下载管理').click()
+
 
     def click_played_page(self):
         """
@@ -122,12 +155,69 @@ class MyPage(AppBasePage):
         """
         self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
 
+
     def click_reservation_page(self):
         """
         点击预约的
         :return:
         """
         self.wait_element_is_visible(self.reservation_btn_loc, '预约的').click()
+
+
+    def center_download(self):
+        """
+        个人中心下载功能
+        :return:
+        """
+        self.wait_element_is_visible(self.center_download_btn_loc,'点击下载').click()
+        try:
+            text = self.get_toast_msg()
+            return text
+        except Exception as e:
+            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
+                self.logger.info('流量提醒弹窗正常')
+                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
+                return self.get_toast_msg()
+            else:
+                self.logger.error('小7温馨提示未出现')
+                raise e
+
+
+    def download_result(self):
+        """
+        查看游戏下载情况
+        :return:
+        """
+        if self.wait(MobileBy.XPATH,'//*[@text="demoandroid"]'):
+            text = self.wait_element_is_visible(self.install_btn_loc,'获取按钮控件文本').get_text()
+            self.logger.info('游戏正在下载/已下载完成')
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('游戏安装失败')
+
+
+    def cancer_download(self):
+        """
+        取消下载游戏
+        :return:
+        """
+        if self.wait(MobileBy.XPATH,'//android.view.ViewGroup[1]/android.widget.LinearLayout'):
+            self.wait_element_is_visible(self.download_operation_btn_loc,'点击下载操作管理').click()
+            self.logger.info('游戏正在下载/已下载完成')
+            if self.wait(MobileBy.XPATH, '//*[@text="取消下载"]'):
+                text = self.wait_element_is_visible(self.cancel_download_btn_loc, '获取按钮控件文本').get_text()
+                self.wait_element_is_visible(self.cancel_download_btn_loc, '点击取消下载').click()
+                self.wait_element_is_visible(self.confirm_cancel_btn_loc, '点击确认取消').click()
+                self.logger.info('取消下载成功')
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('取消下载失败')
+        else:
+            self.get_page_screenshot()
+            self.logger.error('游戏已安装/未添加下载列表')
+
 
 if __name__ == '__main__':
     from appium import webdriver
@@ -151,7 +241,4 @@ if __name__ == '__main__':
     page = MyPage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('我的')
-    # page.enter_monthcard_page()
-    page.enter_service_page()
-    # page.enter_settings_page()
-    # page.login_out()
+    page.enter_award_page()

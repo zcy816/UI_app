@@ -6,12 +6,8 @@
 # Software:PyCharm
 
 from appium.webdriver.common.mobileby import MobileBy
-
 from page_objects.base_page import AppBasePage
-
 from appium.webdriver.common.touch_action import TouchAction
-
-
 
 
 class Impage(AppBasePage):
@@ -23,8 +19,21 @@ class Impage(AppBasePage):
     send_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_tv')
     # 撤回按钮
     back_loc = (MobileBy.XPATH, '//*[@resource-id="com.smwl.x7market:id/message_long_press_rv"]/android.view.View[2]/android.widget.TextView[1]')
+    # 列表右上角操作按钮
+    operate_loc = (MobileBy.ID,'com.smwl.x7market:id/act_myGroup_more_operate_iv')
+    # 创建群聊
+    create_group = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[1]/android.widget.TextView')
+    # 搜索群聊
+    search_group = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView')
 
-
+    # 立即认证
+    authenticate_btn_loc = (MobileBy.XPATH, '//*[@text="立即认证"]')
+    # 真实姓名
+    realname_input_loc = (MobileBy.XPATH, '//android.view.View/android.widget.EditText[1]')
+    # 身份证号码
+    idcard_input_loc = (MobileBy.XPATH, '//android.view.View/android.widget.EditText[2]')
+    # 确认提交按钮
+    submission_btn_loc = (MobileBy.XPATH, '//*[@text="确认提交"]')
 
     def select_Im_by_name(self, name):
         """
@@ -44,7 +53,7 @@ class Impage(AppBasePage):
             # 2、先找一下对应群聊
             try:
                 self.wait_element_is_visible(loc, action).click()
-            except  Exception as e:
+            except Exception as e:
                 # 3、没有找到就向下滑
                 self.swipe_by_direction('down', action = action, duration=200, distance=500)
                 self.delay(1)
@@ -114,6 +123,51 @@ class Impage(AppBasePage):
             raise e
 
 
+    def authentication(self):
+        """
+        实名认证
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
+                self.logger.info('实名认证弹窗正常')
+                self.wait_element_is_visible(self.authenticate_btn_loc, '立即认证').click()
+                if self.wait(MobileBy.XPATH, '//*[@text="根据国家相关法律，需要进行实名认证"]'):
+                    self.wait_element_is_visible(self.realname_input_loc, '姓名').send_keys('陈铭')
+                    self.wait_element_is_visible(self.idcard_input_loc, '身份证号码').send_keys('500104199807270010')
+                    self.wait_element_is_visible(self.submission_btn_loc, '确认提交').click()
+                    if self.wait(MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]'):
+                        self.logger.info('实名认证成功')
+                    else:
+                        self.get_page_screenshot()
+                        self.logger.error('实名认证失败')
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('实名认证页面异常')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('无需实名认证')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+
+    def create(self):
+        """
+        创建群聊
+        :return:
+        """
+        self.wait_element_is_visible(self.operate_loc,'右上角操作').click()
+        self.wait_element_is_visible(self.create_group,'创建群聊').click()
+
+
+    def search(self):
+        """
+        搜索群聊
+        :return:
+        """
+        self.wait_element_is_visible(self.operate_loc, '右上角操作').click()
+        self.wait_element_is_visible(self.search_group, '搜索群聊').click()
 
 
 if __name__ == '__main__':

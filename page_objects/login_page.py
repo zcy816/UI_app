@@ -158,7 +158,7 @@ class LoginPage(AppBasePage, BaseCase):
 if __name__ == '__main__':
     from appium import webdriver
     from appium.webdriver.common.mobileby import MobileBy
-    from page_objects.my_page import MyPage
+    from page_objects.My_page import MyPage
 
     desird_caps = {
         "platformName": "Android",
