@@ -39,9 +39,6 @@ class GamePage(AppBasePage, BaseCase):
     # 密码登录按钮
     login_tv = (MobileBy.XPATH,'//*[@text="密码登录"]')
 
-    # 直播画面框
-    live_frame_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_display_cover_iv')
-
     # 今日首发
     first_launch = (MobileBy.ID,'com.smwl.x7market:id/firstPublish_time_word')
 
@@ -58,8 +55,7 @@ class GamePage(AppBasePage, BaseCase):
     community_loc = (MobileBy.XPATH,'//android.widget.HorizontalScrollView/android.widget.LinearLayout/android.widget.TextView[2]')
 
     # 玩家圈子头像icon
-    head_sculpture_icon_loc = (
-    MobileBy.ID, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_user_avatar_iv"])[1]')
+    head_sculpture_icon_loc = (MobileBy.ID, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_user_avatar_iv"])[1]')
 
     # 详情页云玩按钮
     cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_cloud_game_ll')
@@ -127,15 +123,6 @@ class GamePage(AppBasePage, BaseCase):
             pass
 
 
-    def enter_live_page(self):
-        """
-        进入直播内页
-        :return:
-        """
-        self.wait_element_is_visible(self.live_column_loc, '直播').click()
-        self.wait_element_is_visible(self.live_frame_loc,'点击直播画面').click()
-
-
     def enter_firstlaunch_page(self):
         """
         进入今日首发游戏详情页
@@ -144,14 +131,22 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.first_launch, '今日首发').click()
 
 
-    def enter_details_page(self,gamename):
+    def enter_search_page(self,gamename):
         """
-        进入游戏详情页
+        搜索游戏
+        :param gamename:
         :return:
         """
         self.wait_element_is_visible(self.search_game, '进入搜索内页').click()
         self.wait_element_is_visible(self.search_game, '输入游戏名称').send_keys(gamename)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
+
+
+    def enter_details_page(self):
+        """
+        进入游戏详情页
+        :return:
+        """
         self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
 
 
@@ -163,16 +158,7 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
 
 
-    def enter_post_page(self):
-        """
-        进入帖子内页
-        :return:
-        """
-        self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
-        self.wait_element_is_visible(self.head_sculpture_icon_loc,'进入帖子内页').click()
-
-
-    def click_cloud_game(self):
+    def click_cloudgame(self):
         """
         点击云玩
         :return:

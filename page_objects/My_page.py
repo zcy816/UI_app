@@ -71,6 +71,18 @@ class MyPage(AppBasePage):
     # 双开
     double_open_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="双开"]')
 
+    # 6元无门槛券按钮
+    nothreshold_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/already_bought_daily_title_tv')
+
+    # 月卡立返券按钮
+    rebate_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/already_bought_immediately_title_tv')
+
+    # 遍历代金券按钮
+    voucher = [nothreshold_btn_loc,rebate_btn_loc]
+
+    # 我知道了
+    know_btn_loc = (MobileBy.XPATH, '//*[@text="我知道了"]')
+
 
     def enter_login_page(self):
         """
@@ -147,6 +159,19 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.voucher_btn_loc, '代金券').click()
 
 
+    def monthcard_enter_vouchers_page(self):
+        """
+        月卡进入代金券页面
+        :return:
+        """
+        self.wait_element_is_visible(self.monthcard_btn_loc, '小7月卡').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
+            self.wait_element_is_visible(self.know_btn_loc,'我知道了').click()
+        else:
+            pass
+        self.wait_element_is_visible(self.voucher[1], '代金券').click()
+
+
     def enter_recharge_page(self):
         """
         进入充值页面
@@ -166,6 +191,11 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.monthcard_btn_loc,'小7月卡').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
+            self.wait_element_is_visible(self.know_btn_loc,'我知道了').click()
+        else:
+            pass
+
 
 
     def enter_service_page(self):
@@ -236,7 +266,7 @@ class MyPage(AppBasePage):
         点击云挂机
         :return:
         """
-        self.wait_element_is_visible(self.cloud_onhook_loc,'云挂机')
+        self.wait_element_is_visible(self.cloud_onhook_loc,'云挂机').click()
 
 
     def click_double_open(self):
@@ -244,7 +274,7 @@ class MyPage(AppBasePage):
         双开
         :return:
         """
-        self.wait_element_is_visible(self.double_open_loc, '双开')
+        self.wait_element_is_visible(self.double_open_loc, '双开').click()
 
 
 if __name__ == '__main__':

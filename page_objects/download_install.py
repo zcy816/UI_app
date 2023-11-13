@@ -195,6 +195,7 @@ if __name__ == '__main__':
     page = GamePage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('游戏')
+    page.enter_search_page('demoandroid')
     page.enter_details_page()
     dp = DownloadInstall(driver)
     dp.details_download()

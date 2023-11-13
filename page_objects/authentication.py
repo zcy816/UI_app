@@ -47,18 +47,23 @@ class Authentication(AppBasePage, BaseCase):
             raise e
 
 
-    def to_authentication(self):
+    def to_authentication(self,name,IDcard):
         """
         实名认证
+        :param name:
+        :param IDcard:
         :return:
         """
         try:
             if self.wait(MobileBy.XPATH, '//*[@text="根据国家相关法律，需要进行实名认证"]'):
-                self.wait_element_is_visible(self.realname_input_loc, '姓名').send_keys('陈铭')
-                self.wait_element_is_visible(self.idcard_input_loc, '身份证号码').send_keys('500104199807270010')
+                self.wait_element_is_visible(self.realname_input_loc, '姓名').send_keys(name)
+                self.wait_element_is_visible(self.idcard_input_loc, '身份证号码').send_keys(IDcard)
                 self.wait_element_is_visible(self.submission_btn_loc, '确认提交').click()
-                text = self.wait_element_is_visible(self.authentication_success,'获取文本信息').get_text()
-                return text
+                if self.wait(MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]'):
+                    text = self.wait_element_is_visible(self.authentication_success,'获取文本信息').get_text()
+                    return text
+                else:
+                    pass
             else:
                 self.get_page_screenshot()
                 self.logger.error('实名认证页面异常')

@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: test_download.py
+# @File: test_download_install.py
 # @Author:hejunrong
 # @Time : 2023/10/18 9:28
 
@@ -11,15 +11,15 @@ import settings
 from common.base_case import BaseCase
 from page_objects.download_install import DownloadInstall
 
-class TestDownload(BaseCase):
-    name = "游戏下载"
+class TestDownloadInstall(BaseCase):
+    name = "下载安装"
 
 
-    @pytest.mark.download
-    def test_details_download(self,to_gamedetails_page):
+    @pytest.mark.download_install
+    def test_details_download(self,to_game_details_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入游戏详情页
-        di = DownloadInstall(to_gamedetails_page)
+        di = DownloadInstall(to_game_details_page)
         # 2、下载游戏
         toast = di.details_download()
         # 3、安装
@@ -37,8 +37,8 @@ class TestDownload(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
 
-    @pytest.mark.download
-    def test_firstlaunch_download(self, to_firstlaunch_page):
+    @pytest.mark.download_install
+    def test_firstlaunch_download(self, to_first_launch_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入"今日首发"游戏详情页
         dp = DownloadInstall(to_firstlaunch_page)
@@ -59,11 +59,11 @@ class TestDownload(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
 
-    @pytest.mark.download
-    def test_role_download(self,to_roledetails_page):
+    @pytest.mark.download_install
+    def test_role_download(self,to_role_details_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入角色详情页
-        di = DownloadInstall(to_roledetails_page)
+        di = DownloadInstall(to_role_details_page)
         # 2、点击下载
         toast = di.role_download()
         # 3、安装
@@ -81,7 +81,7 @@ class TestDownload(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
 
-    @pytest.mark.download
+    @pytest.mark.download_install
     def test_center_download(self,to_reservation_page):
         self.logger.info('================ {} 开始测试================')
         # 1、个人中心-我预约的

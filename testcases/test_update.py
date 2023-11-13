@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: test_function_update.py
+# @File: test_update.py
 # @Author:hejunrong
 # @Time : 2023/11/2 10:10
 
@@ -9,17 +9,17 @@ import allure
 import pytest
 import settings
 from common.base_case import BaseCase
-from page_objects.function_update import FunctionUpdate
+from page_objects.update_page import UpdatePage
 
-class TestDownload(BaseCase):
-    name = "指定功能强更"
+class TestUpdate(BaseCase):
+    name = "更新功能"
 
 
     @pytest.mark.update
     def test_monthcard_update(self,to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡页面
-        fu = FunctionUpdate(to_monthcard_page)
+        fu = UpdatePage(to_monthcard_page)
         # 2、功能强更
         text = fu.function_update()
         # 3、断言
@@ -38,7 +38,7 @@ class TestDownload(BaseCase):
     def test_signin_update(self, to_signin_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
-        fu = FunctionUpdate(to_signin_page)
+        fu = UpdatePage(to_signin_page)
         # 2、功能强更
         text = fu.function_update()
         # 3、断言
@@ -57,7 +57,7 @@ class TestDownload(BaseCase):
     def test_award_update(self, to_trial_award_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入试玩有奖页面
-        fu = FunctionUpdate(to_trial_award_page)
+        fu = UpdatePage(to_trial_award_page)
         # 2、功能强更
         text = fu.function_update()
         # 3、断言

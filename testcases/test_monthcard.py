@@ -12,28 +12,9 @@ from page_objects.base_page import BasePage
 from common.base_case import BaseCase
 from page_objects.monthcard_page import MonthCardPage
 
+
 class TestMonthcard(BaseCase):
     name = "月卡功能"
-
-
-    @pytest.mark.success
-    def test_recommend(self, to_monthcard_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、打开月卡页面
-        mcp =  MonthCardPage(to_monthcard_page)
-        mcp.delay(2)
-        # 2、查看推荐弹窗
-        text = mcp.recommend()
-        # 3、断言
-        try:
-            assert text == '最近玩过的游戏是否可用代金券'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
 
 
     @pytest.mark.success
@@ -87,26 +68,6 @@ class TestMonthcard(BaseCase):
         # 3、断言
         try:
             assert text == '我知道了'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-
-    @pytest.mark.success
-    def test_voucher1(self, to_monthcard_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、打开月卡页面
-        mcp = MonthCardPage(to_monthcard_page)
-        mcp.delay(2)
-        # 2、查看6元无门槛券/代金券规则
-        text = mcp.voucher()
-        # 3、断言
-        try:
-            assert text == '代金券'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

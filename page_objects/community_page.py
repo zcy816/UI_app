@@ -21,8 +21,11 @@ class CommunityPage(AppBasePage, BaseCase):
     # 点赞图标
     like_icon_loc = (MobileBy.XPATH,'(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/click_like_iv"])[1]')
 
-    #头像icon
-    head_sculpture_icon_loc = (MobileBy.ID,'(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_user_avatar_iv"])[1]')
+    # 点赞数
+    like_num_loc =(MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_like_amount_tv"])[1]')
+
+    #评论图标
+    comment_icon_loc = (MobileBy.XPATH,'(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_replies_icon_iv"])[1]')
 
     # 内容编辑
     edit_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/ed_user_comment')
@@ -39,47 +42,115 @@ class CommunityPage(AppBasePage, BaseCase):
     # 评论发送icon
     send_icon_loc = (MobileBy.ID,'com.smwl.x7market:id/yunXin_messageEdit_commit_iv')
 
+    # 最新帖子
+    new_post_loc = (MobileBy.XPATH,'(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/more_operate_iv"])[1]')
 
-    def community_create(self):
+    # 编辑
+    edit_btn_loc2 = (MobileBy.XPATH,'//android.widget.TextView[@text="编辑"]')
+
+    # 删除
+    delete_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/x7_edit_send_comment_delete_iv')
+
+    # 确定
+    confirm_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+
+
+    def create_post(self):
         """
         新建帖子
         :return:
         """
         self.wait_element_is_visible(self.create_icon_loc, '新建').click()
         self.wait_element_is_visible(self.edit_btn_loc, '输入文本').send_keys('这个游戏好玩吗?')
+
+
+    def release_post(self):
+        """
+        发布帖子
+        :return:
+        toast:发布成功
+        """
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
+        return self.get_toast_msg()
 
 
-    def community_like(self):
+    def edit_post(self):
         """
-        社区页点赞
+        编辑帖子
         :return:
         """
+        self.wait_element_is_visible(self.new_post_loc,'最新发布').click()
+        self.wait_element_is_visible(self.edit_btn_loc2,'编辑').click()
+
+
+    def delete_post(self):
+        """
+        删除帖子
+        :return:
+        toast:删除成功
+        """
+        self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
+        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        return self.get_toast_msg()
+
+
+    def like_post(self):
+        """
+        点赞帖子
+        :return:
+        """
+        text1 = self.wait_element_is_visible(self.like_num_loc, '点赞数').get_text()
+        self.delay(2)
+        self.wait_element_is_visible(self.like_icon_loc, '点赞').click()
+        text2 = self.wait_element_is_visible(self.like_num_loc, '点赞数').get_text()
+        return text1,text2
+
+
+    def comment_post(self):
+        """
+        评论帖子
+        :return:
+        toast:发布成功
+        """
         try:
-            if self.wait(MobileBy.XPATH,'//*[@text="只看楼主"]'):
-                self.wait_element_is_visible(self.like_icon_loc, '点赞').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('帖子内页异常')
+            self.wait_element_is_visible(self.comment_icon_loc, '评论图标').click()
+            self.wait_element_is_visible(self.comment_btn_loc,'点击评论输入框').click()
+            self.wait_element_is_visible(self.comment_input_loc,'输入评论内容').send_keys('这个游戏好玩吗?')
+            self.wait_element_is_visible(self.send_icon_loc, '发送').click()
+            return self.get_toast_msg()
         except Exception as e:
             self.get_page_screenshot()
             raise e
 
+if __name__ == '__main__':
+    from appium import webdriver
+    from appium.webdriver.common.mobileby import MobileBy
+    from common.base_case import BaseCase
+    from page_objects.Game_page import GamePage
 
-    def community_comment(self):
-        """
-        社区页评论
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.XPATH,'//*[@text="只看楼主"]'):
-                self.wait_element_is_visible(self.comment_btn_loc,'点击评论输入框').click()
-                self.wait_element_is_visible(self.comment_input_loc,'输入评论内容').send_keys('这个游戏好玩吗?')
-                self.wait_element_is_visible(self.send_icon_loc, '发送').click()
-                self.logger.info('帖子内页正常')
-            else:
-                self.get_page_screenshot()
-                self.logger.error('帖子内页异常')
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
+
+    desird_caps = {
+        "platformName": "Android",
+        "deviceName": "79URX19327008558",
+        "appPackage": "com.smwl.x7market",
+        # "automationName": 'UIAutomator2',
+        "appActivity": "com.smwl.x7market.activity.MainActivity",
+        # 设置两个指令之间最大超时时间
+        "newCommandTimeout": 300,
+        "unicodeKeyboard": True,
+        # 不清理缓存数据
+        'noReset': True
+        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
+        # 'fullReset': True,
+        # 'app': 'D:../xx.apk'
+    }
+
+    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
+    page = GamePage(driver)
+    pg = NavigationPage(driver)
+    pg.switch_navigation('游戏')
+    page.enter_search_page('爱琳诗篇-新征程')
+    page.enter_details_page()
+    page.enter_community_page()
+    cp = CommunityPage(driver)
+    cp.like_post()

@@ -26,7 +26,7 @@ class RecoveryPage(AppBasePage):
     sell_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/deal_home_sell_layout')
 
     # 开局号按钮
-    initaccount_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/deal_home_init_account_layout')
+    init_account_loc = (MobileBy.ID,'com.smwl.x7market:id/deal_home_init_account_layout')
 
     # 记录按钮
     record_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/deal_home_record_layout')
@@ -42,6 +42,22 @@ class RecoveryPage(AppBasePage):
 
     # 进入角色详情页
     role_game = (MobileBy.XPATH, '//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.view.ViewGroup/android.widget.TextView[1]')
+
+    # 进入开局号列表页
+    init_account_list = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/item_init_account_cl"])[1]')
+
+    # 开局号特殊说明
+    special_remarks_title = (MobileBy.XPATH, '//*[@text="开局号特殊说明"]')
+
+    # 当天不再提醒
+    close_remind_loc = (MobileBy.ID,'com.smwl.x7market:id/x7_select_iv')
+
+    # 我知道了
+    know_btn_loc = (MobileBy.XPATH, '//*[@text="我知道了"]')
+
+    # 右上角提醒toast
+    remind_toast = (MobileBy.ID,'com.smwl.x7market:id/item_normal_hint_tv')
+
 
 
     def enter_emption_page(self):
@@ -73,7 +89,7 @@ class RecoveryPage(AppBasePage):
         进入开局号页面
         :return:
         """
-        self.wait_element_is_visible(self.initaccount_btn_loc, '进入开局号页面').click()
+        self.wait_element_is_visible(self.init_account_loc, '进入开局号页面').click()
 
 
     def enter_record_page(self):
@@ -95,6 +111,22 @@ class RecoveryPage(AppBasePage):
         self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
         self.wait_element_is_visible(self.role_game, '进入角色详情页').click()
 
+    def enter_init_account_list(self):
+        """
+        进入开局号列表页
+        :return:
+        """
+        self.wait_element_is_visible(self.init_account_loc, '进入开局号页面').click()
+        self.wait_element_is_visible(self.init_account_list, '进入开局号列表页').click()
+        if self.wait(MobileBy.XPATH,'//*[@text="开局号特殊说明"]'):
+            self.wait_element_is_visible(self.close_remind_loc, '当天不再提醒').click()
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            if self.wait(MobileBy.ID,'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.remind_toast,'去掉右上角提醒toast').click()
+            else:
+                pass
+        else:
+            pass
 
 if __name__ == '__main__':
     from appium import webdriver
