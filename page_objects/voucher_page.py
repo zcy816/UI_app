@@ -46,7 +46,7 @@ class VoucherPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.voucherrule_btn_loc,'代金券规则').click()
         if self.wait(MobileBy.XPATH, "//*[@text='小7温馨提示']"):
-            text = self.wait_element_is_visible(self.know_btn_loc, '我知道了').get_text()
+            text = self.wait_element_is_visible(self.know_btn_loc, '获取控件文本').get_text()
             self.logger.info('代金券规则弹窗正常')
             return text
         else:

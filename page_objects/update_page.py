@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: function_update.py
+# @File: update_page.py
 # @Author:hejunrong
 # @Time : 2023/11/2 10:13
 
@@ -12,8 +12,8 @@ from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
 from appium import webdriver
 
-class FunctionUpdate(AppBasePage, BaseCase):
-    name = '功能强更'
+class UpdatePage(AppBasePage, BaseCase):
+    name = '更新功能'
 
     # 就不升级
     no_upgrade_loc = (MobileBy.ID,'com.smwl.x7market:id/cancel')
@@ -32,6 +32,28 @@ class FunctionUpdate(AppBasePage, BaseCase):
 
     # 同意并进入
     agree_privacy = (MobileBy.ID,'com.smwl.x7market:id/privacy_policy_agree_tv')
+
+
+    def vision_update(self):
+        """
+        首页版本更新
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="发现新版本"]'):
+                self.wait_element_is_visible(self.install_now_loc,'立即安装').click()
+                self.wait_element_is_visible(self.continue_install, '继续安装').click()
+                if self.wait(MobileBy.ID, 'com.huawei.appmarket:id/install_confirm_normal_loading_text'):
+                    self.wait_element_is_visible(self.open_btn_loc, '打开APP').click()
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('更新失败')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('已是最新版本')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def function_update(self):

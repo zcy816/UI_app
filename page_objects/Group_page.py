@@ -2,7 +2,7 @@
 # encoding: utf-8
 # Time:2023/9/18 15:15
 # Author:xiaobin
-# File:IM_page.py
+# File:Group_page.py
 # Software:PyCharm
 
 from appium.webdriver.common.mobileby import MobileBy
@@ -10,7 +10,7 @@ from page_objects.base_page import AppBasePage
 from appium.webdriver.common.touch_action import TouchAction
 
 
-class Impage(AppBasePage):
+class GroupPage(AppBasePage):
     name = '群聊页面'
 
     # 群聊输入框
@@ -22,12 +22,12 @@ class Impage(AppBasePage):
     # 列表右上角操作按钮
     operate_loc = (MobileBy.ID,'com.smwl.x7market:id/act_myGroup_more_operate_iv')
     # 创建群聊
-    create_group = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[1]/android.widget.TextView')
+    create_group_loc = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[1]/android.widget.TextView')
     # 搜索群聊
-    search_group = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView')
+    search_group_loc = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView')
 
 
-    def select_Im_by_name(self, name):
+    def select_group_by_name(self, name):
         """
         根据群聊名称进入指定群聊页面
         :param name:
@@ -115,22 +115,22 @@ class Impage(AppBasePage):
             raise e
 
 
-    def create(self):
+    def create_group(self):
         """
         创建群聊
         :return:
         """
         self.wait_element_is_visible(self.operate_loc,'右上角操作').click()
-        self.wait_element_is_visible(self.create_group,'创建群聊').click()
+        self.wait_element_is_visible(self.create_group_loc,'创建群聊').click()
 
 
-    def search(self):
+    def search_group(self):
         """
         搜索群聊
         :return:
         """
         self.wait_element_is_visible(self.operate_loc, '右上角操作').click()
-        self.wait_element_is_visible(self.search_group, '搜索群聊').click()
+        self.wait_element_is_visible(self.search_group_loc, '搜索群聊').click()
 
 
 if __name__ == '__main__':
@@ -157,7 +157,7 @@ if __name__ == '__main__':
     np = NavigationPage(driver)
     np.switch_navigation('群聊')
     # page = Impage(driver)
-    # page.select_Im_by_name('西游女儿国')
+    # page.select_group_by_name('西游女儿国')
     # page.delay(2)
     # page.send_messages('什么东西')
     # page.delay(2)

@@ -72,6 +72,16 @@ class PaymentPage(AppBasePage, BaseCase):
     # 确认购买(月卡)
     m_confirm_btn_loc = (MobileBy.XPATH,'//*[@text="确认购买"]')
 
+    # 支付宝页面
+    Alipay_content_loc = (MobileBy.XPATH,'//*[@text="去支付宝付款"]')
+
+    # 银联在线页面
+    Unionpay_content_loc = (MobileBy.ID,'com.unionpay:id/logo_image')
+
+    # 微信支付中间页
+    # WechatPay_content_loc = (MobileBy.XPATH, "//android.widget.TextView[contains(@text,'请在微信中进行支付')]")
+    WechatPay_content_loc = (MobileBy.XPATH, "//*[contains(@text,'请在微信中进行支付')]")
+
     # 角色购买
     role_buy_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/roledetail_btn_buy')
 
@@ -112,16 +122,13 @@ class PaymentPage(AppBasePage, BaseCase):
             self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('调起支付失败')
+            self.logger.error('支付页面异常')
 
 
-    def monthcard_payment(self):
+    def monthcard_Alipay(self):
         """
         月卡支付
         :return:
-        toast1:正在唤起支付宝支付
-        toast2:正在唤起银联支付
-        toast2:正在唤起微信支付
         """
         self.wait_element_is_visible(self.c,'选择周卡/月卡').click()
         self.wait_element_is_visible(self.buycard_btn_loc, '购买').click()
@@ -131,16 +138,13 @@ class PaymentPage(AppBasePage, BaseCase):
             self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('调起支付失败')
+            self.logger.error('支付页面异常')
 
 
     def monthcard_renewal(self):
         """
         月卡续费
         :return:
-        toast1:正在唤起支付宝支付
-        toast2:正在唤起银联支付
-        toast2:正在唤起微信支付
         """
         self.wait_element_is_visible(self.buycard_btn_loc, '续费').click()
         if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_deal_notices_title'):
@@ -150,7 +154,7 @@ class PaymentPage(AppBasePage, BaseCase):
             self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('调起支付失败')
+            self.logger.error('支付页面异常')
 
 
     def trade_buy(self):
@@ -162,10 +166,10 @@ class PaymentPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_deal_notices_title'):
             self.wait_element_is_visible(self.already_btn_loc, '已阅读买家须知').click()
             self.wait_element_is_visible(self.s_buy_btn_loc, '购买').click()
-            self.logger.info('跳转支付页面正常')
+            self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('跳转支付页面异常')
+            self.logger.error('支付页面异常')
 
 
     def trade_Alipay(self):
@@ -180,7 +184,7 @@ class PaymentPage(AppBasePage, BaseCase):
             self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('调起支付失败')
+            self.logger.error('支付页面异常')
 
 
     def trade_UnionPay(self):
@@ -195,7 +199,7 @@ class PaymentPage(AppBasePage, BaseCase):
             self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('调起支付失败')
+            self.logger.error('支付页面异常')
 
 
     def init_account_buy(self):
@@ -205,10 +209,10 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         if self.wait(MobileBy.XPATH,'//*[@text="开局号详情"]'):
             self.wait_element_is_visible(self.i_buy_btn_loc, '购买').click()
-            self.logger.info('跳转支付页面正常')
+            self.logger.info('调起支付成功')
         else:
             self.get_page_screenshot()
-            self.logger.error('跳转支付页面异常')
+            self.logger.error('支付页面异常')
 
 
     def init_account_free(self):
