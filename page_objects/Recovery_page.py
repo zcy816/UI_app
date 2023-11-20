@@ -37,14 +37,21 @@ class RecoveryPage(AppBasePage):
     # 搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
-    # 进入角色信息列表
-    role_list = (MobileBy.XPATH, '//android.widget.LinearLayout[1]/android.widget.LinearLayout/android.view.ViewGroup[1]')
+    # 角色信息列表
+    role_list = (MobileBy.ID, 'com.smwl.x7market:id/item_choice_sellgame_top_rl')
 
-    # 进入角色详情页
-    role_game = (MobileBy.XPATH, '//android.widget.LinearLayout[1]/android.widget.FrameLayout/android.view.ViewGroup/android.widget.TextView[1]')
+    # 角色详情页
+    role_details = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe"])[1]')
 
-    # 进入开局号列表页
+    # 开局号列表页
     init_account_list = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/item_init_account_cl"])[1]')
+
+    # 开局号列表页价格
+    init_account_price = (MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/trumpet_amount_tv"])[1]')
+
+    # 开局号详情页
+    init_account_details1 = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/root_cl"])[1]')
+    init_account_details2 = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/root_cl"])[2]')
 
     # 开局号特殊说明
     special_remarks_title = (MobileBy.XPATH, '//*[@text="开局号特殊说明"]')
@@ -109,7 +116,8 @@ class RecoveryPage(AppBasePage):
         self.wait_element_is_visible(self.search_game, '搜索游戏').send_keys(gamename)
         self.wait_element_is_visible(self.search_btn_loc, '点击搜索').click()
         self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
-        self.wait_element_is_visible(self.role_game, '进入角色详情页').click()
+        self.wait_element_is_visible(self.role_details, '进入角色详情页').click()
+
 
     def enter_init_account_list(self):
         """
@@ -118,15 +126,39 @@ class RecoveryPage(AppBasePage):
         """
         self.wait_element_is_visible(self.init_account_loc, '进入开局号页面').click()
         self.wait_element_is_visible(self.init_account_list, '进入开局号列表页').click()
+
+    def close_init_account_popup(self):
+        """
+        关闭开局号列表页弹窗
+        :return:
+        """
         if self.wait(MobileBy.XPATH,'//*[@text="开局号特殊说明"]'):
             self.wait_element_is_visible(self.close_remind_loc, '当天不再提醒').click()
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-            if self.wait(MobileBy.ID,'com.smwl.x7market:id/item_normal_hint_tv'):
-                self.wait_element_is_visible(self.remind_toast,'去掉右上角提醒toast').click()
-            else:
-                pass
         else:
             pass
+
+    def close_init_account_toast(self):
+        """
+        关闭开局号列表toast
+        :return:
+        """
+        if self.wait(MobileBy.ID,'com.smwl.x7market:id/item_normal_hint_tv'):
+            self.wait_element_is_visible(self.remind_toast,'去掉右上角提醒toast').click()
+        else:
+            pass
+
+
+    def enter_init_account_details(self):
+        """
+        进入开局号详情页
+        :return:
+        """
+        if self.wait_element_is_visible(self.init_account_price,'价格').get_text() == '0.00':
+            self.wait_element_is_visible(self.init_account_details2, '进入开局号详情页1').click()
+        else:
+            self.wait_element_is_visible(self.init_account_details1,'进入开局号详情页2').click()
+
 
 if __name__ == '__main__':
     from appium import webdriver

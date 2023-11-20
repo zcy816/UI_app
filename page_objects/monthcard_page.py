@@ -24,29 +24,17 @@ class MonthCardPage(AppBasePage, BaseCase):
     # 联系客服按钮
     service_btn_loc = (MobileBy.XPATH,'//*[@text="联系客服"]')
 
-    # 规则按钮
+    # 规则
     rule_btn_loc = (MobileBy.XPATH,'//*[@text="规则"]')
 
-    # 查看不适用游戏按钮
+    # 返回
+    back_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/imageview_title_left')
+
+    # 查看不适用游戏
     unsuited_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/unavailable_game_cl')
 
-    # 0.1折专属券按钮
+    # 0.1折专属券
     arrow_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/arrow_icon_iv')
-
-
-    def unsuited(self):
-        """
-        不适用游戏页面
-        :return:
-        """
-        self.wait_element_is_visible(self.unsuited_btn_loc,'不适用游戏').click()
-        if self.wait(MobileBy.XPATH,"//*[@text='以下游戏不可用']"):
-            text = self.wait_element_is_visible(self.know_btn_loc,'我知道了').get_text()
-            self.logger.info('存在游戏不可用弹窗')
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('没有游戏不可用弹窗')
 
 
     def monthcard_rule(self):
@@ -57,6 +45,7 @@ class MonthCardPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.rule_btn_loc,'月卡规则').click()
         if self.wait(MobileBy.XPATH,'//*[@text="联系客服"]'):
             text = self.wait_element_is_visible(self.service_btn_loc,'获取按钮文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc,'返回').click()
             self.logger.info('月卡规则页面正常')
             return text
         else:
@@ -64,14 +53,31 @@ class MonthCardPage(AppBasePage, BaseCase):
             self.logger.error('月卡规则页面异常')
 
 
+    def unsuited(self):
+        """
+        不适用游戏页面(普通用户)
+        :return:
+        """
+        self.wait_element_is_visible(self.unsuited_btn_loc, '不适用游戏').click()
+        if self.wait(MobileBy.XPATH, "//*[@text='以下游戏不可用']"):
+            text = self.wait_element_is_visible(self.know_btn_loc, '我知道了').get_text()
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            self.logger.info('存在游戏不可用弹窗')
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有游戏不可用弹窗')
+
+
     def exclusive(self):
         """
-        0.1折游戏专属券
+        0.1折游戏专属券(月卡用户)
         :return:
         """
         self.wait_element_is_visible(self.arrow_btn_loc,'0.1折游戏专属券').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/view_details_title_tv'):
             text = self.wait_element_is_visible(self.know_btn_loc, '我知道了').get_text()
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             self.logger.info('0.1折游戏兑换规则弹窗正常展示')
             return text
         else:
@@ -97,4 +103,3 @@ if __name__ == '__main__':
     mp = MyPage(driver)
     mp.enter_monthcard_page()
     MC = MonthCardPage(driver)
-    MC.voucher()

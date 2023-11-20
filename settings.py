@@ -37,11 +37,11 @@ DESIRED_CAPS = {
     "platformName": "Android",
     # "platformVersion" : "11",
     # "platformVersion": "5.1.1",
-    "platformVersion": "10",
+    # "platformVersion": "10",
     # "deviceName": "172QHFZH2222",
     # "deviceName": "5596f2",
-    # "deviceName": "emulator-5560",
-    "deviceName": "79URX19327008558",
+    "deviceName": "emulator-5554",
+    # "deviceName": "79URX19327008558",
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.MainActivity",
     "noReset": True,
@@ -52,11 +52,11 @@ DESIRED_CAPS = {
 
 # test user
 TEST_USER = {
-    'username': 'we123',
+    'username': 'hejr0000',
     'password': '123456'
 }
 TEST_USER2 = {
-    'username': 'hejr0002',
+    'username': 'hejr0001',
     'password': '123456'
 }
 # test phone

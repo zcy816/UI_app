@@ -15,6 +15,7 @@ from appium import webdriver
 class LivePage(AppBasePage, BaseCase):
     name = '直播页面'
 
+
     # 直播分栏画面
     live_frame_loc = (MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/living_tv"])[1]')
 
@@ -111,6 +112,7 @@ class LivePage(AppBasePage, BaseCase):
 
     # 复制链接
     shark_link_loc = (MobileBy.ID,'com.smwl.x7market:id/live_share_link_tv')
+
 
     def list_to_live(self):
         """

@@ -60,8 +60,12 @@ class CommunityPage(AppBasePage, BaseCase):
         新建帖子
         :return:
         """
-        self.wait_element_is_visible(self.create_icon_loc, '新建').click()
-        self.wait_element_is_visible(self.edit_btn_loc, '输入文本').send_keys('这个游戏好玩吗?')
+        try:
+            self.wait_element_is_visible(self.create_icon_loc, '新建').click()
+            self.wait_element_is_visible(self.edit_btn_loc, '输入文本').send_keys('这个游戏好玩吗?')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def release_post(self):
@@ -70,8 +74,12 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         toast:发布成功
         """
-        self.wait_element_is_visible(self.release_btn_loc, '发布').click()
-        return self.get_toast_msg()
+        try:
+            self.wait_element_is_visible(self.release_btn_loc, '发布').click()
+            return self.get_toast_msg()
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def edit_post(self):
@@ -79,8 +87,12 @@ class CommunityPage(AppBasePage, BaseCase):
         编辑帖子
         :return:
         """
-        self.wait_element_is_visible(self.new_post_loc,'最新发布').click()
-        self.wait_element_is_visible(self.edit_btn_loc2,'编辑').click()
+        try:
+            self.wait_element_is_visible(self.new_post_loc,'最新发布').click()
+            self.wait_element_is_visible(self.edit_btn_loc2,'编辑').click()
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def delete_post(self):
@@ -89,9 +101,13 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         toast:删除成功
         """
-        self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
-        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        return self.get_toast_msg()
+        try:
+            self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
+            self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+            return self.get_toast_msg()
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def like_post(self):
@@ -99,11 +115,16 @@ class CommunityPage(AppBasePage, BaseCase):
         点赞帖子
         :return:
         """
-        text1 = self.wait_element_is_visible(self.like_num_loc, '点赞数').get_text()
-        self.delay(2)
-        self.wait_element_is_visible(self.like_icon_loc, '点赞').click()
-        text2 = self.wait_element_is_visible(self.like_num_loc, '点赞数').get_text()
-        return text1,text2
+        try:
+            text1 = self.wait_element_is_visible(self.like_num_loc, '点赞数1').get_text()
+            self.delay(2)
+            self.wait_element_is_visible(self.like_icon_loc, '点赞').click()
+            self.delay(3)
+            text2 = self.wait_element_is_visible(self.like_num_loc, '点赞数2').get_text()
+            return text1,text2
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
 
     def comment_post(self):
@@ -122,6 +143,7 @@ class CommunityPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
+
 if __name__ == '__main__':
     from appium import webdriver
     from appium.webdriver.common.mobileby import MobileBy
@@ -131,7 +153,7 @@ if __name__ == '__main__':
 
     desird_caps = {
         "platformName": "Android",
-        "deviceName": "79URX19327008558",
+        "deviceName": "emulator-5554",
         "appPackage": "com.smwl.x7market",
         # "automationName": 'UIAutomator2',
         "appActivity": "com.smwl.x7market.activity.MainActivity",

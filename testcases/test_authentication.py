@@ -8,6 +8,7 @@
 import allure
 import pytest
 import settings
+from appium import webdriver
 from common.base_case import BaseCase
 from page_objects.authentication import Authentication
 from page_objects.community_page import CommunityPage
@@ -25,7 +26,7 @@ class TestAuthentication(BaseCase):
 
     @pytest.mark.fail
     @pytest.mark.parametrize('case', F_cases)
-    def test_settings_authentication(self,case, to_authentication_page):
+    def test_fail_authentication(self,case, to_authentication_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入设置页面
         A = Authentication(to_authentication_page)
@@ -51,7 +52,9 @@ class TestAuthentication(BaseCase):
         A = Authentication(to_authentication_page)
         # 2、实名认证
         text = A.to_authentication(**eval(case['request_data']))
-        # 3、断言
+        # 3、返回个人中心
+        A.back_to_person()
+        # 4、断言
         try:
             assert text == '恭喜你，验证成功'
         except AssertionError as e:
@@ -62,6 +65,7 @@ class TestAuthentication(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+
     @pytest.mark.success
     @pytest.mark.parametrize('case', S_cases)
     def test_award_authentication(self,case,to_trial_award_page):
@@ -71,7 +75,9 @@ class TestAuthentication(BaseCase):
         # 2、实名认证
         A.authentication_popur()
         text = A.to_authentication(**eval(case['request_data']))
-        # 3、断言
+        # 3、返回个人中心
+        A.back_to_person()
+        # 4、断言
         try:
             assert text == '恭喜你，验证成功'
         except AssertionError as e:
@@ -152,7 +158,7 @@ class TestAuthentication(BaseCase):
         # 1、进入玩家圈子
         cp = CommunityPage(to_community_page)
         # 2、新建帖子
-        cp.community_create()
+        cp.create_post()
         # 3、实名认证
         A = Authentication(to_community_page)
         A.authentication_popur()
@@ -175,7 +181,7 @@ class TestAuthentication(BaseCase):
         # 1、进入玩家圈子
         cp = CommunityPage(to_community_page)
         # 2、评论内容
-        cp.community_comment()
+        cp.comment_post()
         # 3、实名认证
         A = Authentication(to_community_page)
         A.authentication_popur()
