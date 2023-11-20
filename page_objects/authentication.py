@@ -30,6 +30,20 @@ class Authentication(AppBasePage, BaseCase):
     # 认证成功text
     authentication_success = (MobileBy.XPATH, '//*[@text="恭喜你，验证成功"]')
 
+    # 实名返回
+    back_authentication_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
+    # 个人中心/详情页返回
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+    # 支付返回
+    back_payment_loc = (MobileBy.ID,'com.smwl.x7market:id/back_iv')
+    # 月卡返回
+    back_monthcard_loc = (MobileBy.ID,'com.smwl.x7market:id/month_card_back_iv')
+    # 签到返回
+    back_signin_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_back_iv')
+    # 搜索返回
+    back_search_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_back_iv')
+
+
 
     def authentication_popur(self):
         """
@@ -70,3 +84,13 @@ class Authentication(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             raise e
+
+
+    def back_to_person(self):
+        """
+        设置返回个人中心
+        :return:
+        """
+        self.wait_element_is_visible(self.back_authentication_loc,'返回实名页面').click()
+        self.wait_element_is_visible(self.back_btn_loc,'返回个人中心页面1').click()
+        self.wait_element_is_visible(self.back_btn_loc,'返回个人中心页面2').click()

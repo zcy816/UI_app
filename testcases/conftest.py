@@ -532,7 +532,7 @@ def to_role_details_page(driver):
     np.switch_navigation('回收')
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_roles_details(**eval(G_data[0]['request_data']))
+    rp.enter_roles_details(**eval(G_data[1]['request_data']))
     yield driver
 
 
@@ -549,6 +549,32 @@ def to_init_account_list_page(driver):
     # 2、进入开局号列表页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list()
+    # 3、关闭开局号列表页弹窗
+    rp.close_init_account_popup4()
+    # 4、关闭开局号列表toast
+    rp.close_init_account_toast()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_init_account_details_page(driver):
+    """
+    进入开局号详情页
+    :param driver:
+    :return:
+    """
+    # 1、进入回收页面
+    np = NavigationPage(driver)
+    np.switch_navigation('回收')
+    # 2、进入开局号列表页
+    rp = RecoveryPage(driver)
+    rp.enter_init_account_list()
+    # 3、关闭开局号列表页弹窗
+    rp.close_init_account_popup()
+    # 4、关闭开局号列表toast
+    rp.close_init_account_toast()
+    # 5、进入开局号详情页
+    rp.enter_init_account_details()
     yield driver
 
 

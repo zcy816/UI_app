@@ -43,7 +43,7 @@ class TestMonthcard(BaseCase):
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
         mcp.delay(2)
-        # 2、查看0.1折游戏专属券
+        # 2、查看月卡用户券
         text = mcp.exclusive()
         # 3、断言
         try:
@@ -63,7 +63,7 @@ class TestMonthcard(BaseCase):
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
         mcp.delay(2)
-        # 2、查看月卡不适用游戏
+        # 2、查看普通用户券
         text = mcp.unsuited()
         # 3、断言
         try:

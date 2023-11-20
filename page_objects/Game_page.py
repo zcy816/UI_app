@@ -31,7 +31,7 @@ class GamePage(AppBasePage, BaseCase):
     newgames_column_loc = (MobileBy.XPATH,'//*[@text="新游"]')
 
     # 小7月卡按钮
-    monthcard_btn_loc = (MobileBy.XPATH,'//android.widget.RelativeLayout[1]/android.widget.LinearLayout[2]/android.widget.LinearLayout/android.view.ViewGroup[2]/android.widget.LinearLayout/android.widget.TextView[1]')
+    monthcard_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/second_mainTopic_cl')
 
     # 右上角签到按钮
     sign_in_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/under_layer_iv')
@@ -49,13 +49,10 @@ class GamePage(AppBasePage, BaseCase):
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
     # 游戏详情页
-    game_details = (MobileBy.XPATH,'/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.FrameLayout/android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.ListView/android.widget.LinearLayout[1]')
+    game_details = (MobileBy.XPATH,'//android.widget.ListView/android.widget.LinearLayout[1]')
 
     # 顶部社区导航栏
-    community_loc = (MobileBy.XPATH,'//android.widget.HorizontalScrollView/android.widget.LinearLayout/android.widget.TextView[2]')
-
-    # 玩家圈子头像icon
-    head_sculpture_icon_loc = (MobileBy.ID, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/comment_user_avatar_iv"])[1]')
+    community_loc = (MobileBy.XPATH,'//android.widget.TextView[contains(@text,"社区")]')
 
     # 详情页云玩按钮
     cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_cloud_game_ll')
@@ -188,4 +185,5 @@ if __name__ == '__main__':
     gp = GamePage(driver)
     pg = NavigationPage(driver)
     pg.switch_navigation('游戏')
-    gp.enter_details_page('demoandroid')
+    gp.enter_search_page('demoandroid')
+    gp.enter_details_page()

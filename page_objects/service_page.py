@@ -99,6 +99,7 @@ class ServicePage(AppBasePage, BaseCase):
     #         self.get_page_screenshot()
     #         self.logger.error('自提工单异常')
 
+
     def contact(self):
         """
         联系人工客服
@@ -134,7 +135,6 @@ class ServicePage(AppBasePage, BaseCase):
         :return: toast:“已收到您的催单，正在加急处理中，请耐心等待”
         """
         self.wait_element_is_visible(self.end_session_btn_loc,'点击结束会话').click()
-
 
 
     def endsession_top(self):
@@ -223,6 +223,7 @@ class ServicePage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('未弹出输入反馈')
+
 
     def purchasere(self):
         """

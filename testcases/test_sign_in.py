@@ -14,7 +14,7 @@ from page_objects.sign_in_page import SignInPage
 class TestSignIn(BaseCase):
     name = "签到功能"
 
-    # 未签到
+    # 签到成功
     @pytest.mark.success
     def test_sign_in(self,to_signin_page):
         self.logger.info('================ {} 开始测试================')
@@ -41,7 +41,7 @@ class TestSignIn(BaseCase):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
         sip = SignInPage(to_signin_page)
-        # 2、点击签到按钮
+        # 2、再次点击签到按钮
         sip.sign_in()
         # 3、断言
         try:
@@ -58,7 +58,7 @@ class TestSignIn(BaseCase):
     @pytest.mark.fail
     def test_sign_in3(self,to_signin_page2):
         self.logger.info('================ {} 开始测试================')
-        # 1、进入签到页面
+        # 1、切换账号进入签到页面
         sip = SignInPage(to_signin_page2)
         # 2、点击签到按钮
         sip.sign_in()
@@ -77,7 +77,7 @@ class TestSignIn(BaseCase):
     @pytest.mark.fail
     def test_sign_in4(self,to_signin_page):
         self.logger.info('================ {} 开始测试================')
-        # 1、进入签到页面
+        # 1、模拟器进入签到页面
         sip = SignInPage(to_signin_page)
         # 2、点击签到按钮
         sip.sign_in()
@@ -92,7 +92,7 @@ class TestSignIn(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    # 实名账号已签到
+    # 实名账号已签到（没有条件测试）
     # @pytest.mark.fail
     # def test_sign_in5(self,to_signin_page):
     #     self.logger.info('================ {} 开始测试================')

@@ -8,6 +8,7 @@
 import os
 import re
 import time
+import subprocess
 from datetime import datetime
 
 from selenium.webdriver.remote.webelement import WebElement
@@ -238,7 +239,7 @@ class BasePage:
             )
             return attr
         finally:
-            self.__clear_cache
+            self.__clear_cache()
 
 
     def get_page_screenshot(self):
@@ -444,7 +445,14 @@ class AppBasePage(BasePage):
         else:
             logger.error('输入的数字有误')
 
-
+    def restart_app(self):
+        """
+        重新启动APP，还原APP
+        :return:
+        """
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
 
 
 if __name__ == '__main__':
@@ -453,7 +461,8 @@ if __name__ == '__main__':
 
     desird_caps = {
         "platformName": "Android",
-        "deviceName": "5596f2",
+        # "deviceName": "5596f2",
+        "deviceName": "79URX19327008558",
         "appPackage": "com.smwl.x7market",
         # "automationName": 'UIAutomator2',
         "appActivity": "com.smwl.x7market.activity.MainActivity"
@@ -469,6 +478,7 @@ if __name__ == '__main__':
     }
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
-    ab = AppBasePage()
+    ab = AppBasePage(driver)
+    ab.restart_app()
     # a = ab.get_code()
     # print(a)

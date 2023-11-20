@@ -37,7 +37,7 @@ class TestLive(BaseCase):
     @pytest.mark.live
     def test_search_live(self,to_search_page):
         self.logger.info('================ {} 开始测试================')
-        # 1、进入直播列表
+        # 1、进入搜索游戏页
         lp = LivePage(to_search_page)
         # 2、进入直播内页
         text = lp.search_to_live()
@@ -56,7 +56,7 @@ class TestLive(BaseCase):
     @pytest.mark.live
     def test_details_live(self,to_game_details_page):
         self.logger.info('================ {} 开始测试================')
-        # 1、进入直播列表
+        # 1、进入游戏详情页
         lp = LivePage(to_game_details_page)
         # 2、进入直播内页
         text = lp.details_to_live()
@@ -73,10 +73,10 @@ class TestLive(BaseCase):
 
 
     @pytest.mark.live
-    def test_live_speak(self,list_live_page):
+    def test_live_speak(self,list_to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播列表
-        lp = LivePage(list_live_page)
+        lp = LivePage(list_to_live_page)
         # 2、进入直播内页
         lp.list_to_live()
         # 3、直播发言
