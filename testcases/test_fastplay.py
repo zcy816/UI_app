@@ -38,6 +38,24 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+    @pytest.mark.fail
+    def test_simulator_fastgame(self,to_fastplay_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入快玩卡片页
+        fp = FastPlayPage(to_fastplay_page)
+        # 2、选择游戏
+        fp.simulator_fastgame()
+        # 3、断言
+        try:
+            assert fp.get_toast_msg() == '该设备暂不适配双开功能'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
 
     @pytest.mark.fail
     @pytest.mark.parametrize('data',F_data)

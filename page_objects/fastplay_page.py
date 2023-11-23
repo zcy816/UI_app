@@ -94,6 +94,15 @@ class FastPlayPage(AppBasePage, BaseCase):
     double_open_funtion = (MobileBy.ID,'com.smwl.x7market:id/x7_double_opening_tv')
 
 
+    def simulator_fastgame(self):
+        """
+        模拟器不支持快玩
+        :return:
+        toast：该设备暂不适配双开功能
+        """
+        self.wait_element_is_visible(self.select_game_loc,"选择游戏").click()
+
+
     def search_fastgame(self,gamename):
         """
         搜索快玩游戏
