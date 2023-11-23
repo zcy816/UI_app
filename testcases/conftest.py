@@ -264,6 +264,22 @@ def to_trial_award_page(driver):
 
 
 @pytest.fixture(scope='class')
+def to_invite_award_page(driver):
+    """
+    进入到邀请有奖页面
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入邀请有奖页面
+    mp = MyPage(driver)
+    mp.enter_invite_award_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_reservation_page(driver):
     """
     点击个人中心-预约的

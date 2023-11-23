@@ -82,6 +82,7 @@ class TestCommunity(BaseCase):
         cp = CommunityPage(to_community_page)
         # 2、评论帖子
         cp.comment_post()
+        cp.delay(3)
         # 3、断言
         try:
             assert cp.get_toast_msg() == '发布成功'
