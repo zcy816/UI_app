@@ -21,9 +21,10 @@ F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases
 class TestLogin_P(BaseCase):
     name = '手机验证码登录'
 
+
     @pytest.mark.fail
     @pytest.mark.parametrize('case', F_cases)
-    def test_phone_login(self, case, to_login_page):
+    def test_phone_login_F(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
         lp = LoginPage(to_login_page)
@@ -39,12 +40,12 @@ class TestLogin_P(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
+
     @pytest.mark.fail
     @pytest.mark.parametrize('case', F_code_cases)
-    def test_code_login(self, case, to_login_page):
+    def test_code_login(self, case, to_code_page):
         # 1、登录
-        lg = LoginPage(to_login_page)
-        lg.mobilephone_login(**settings.TEST_PHONE)
+        lg = LoginPage(to_code_page)
         lg.code_login(**eval(case['request_data']))
         # 2、断言
         try:
@@ -56,9 +57,8 @@ class TestLogin_P(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
 
 
-
     @pytest.mark.success
-    def test_phone_login(self, to_login_page):
+    def test_phone_login_P(self, to_login_page):
         #1、登录
         lp = LoginPage(to_login_page)
         lp.mobilephone_login(**settings.TEST_PHONE)

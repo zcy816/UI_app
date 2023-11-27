@@ -41,7 +41,14 @@ class LoginPage(AppBasePage, BaseCase):
     # 更多登录方式
     more_login_loc = (MobileBy.XPATH, '//*[@text="更多登录方式"]')
 
+
     def login(self, username, password):
+        """
+        账号密码登录
+        :param username:
+        :param password:
+        :return:
+        """
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
@@ -76,7 +83,6 @@ class LoginPage(AppBasePage, BaseCase):
         :param phone:
         :return:
         """
-
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
@@ -88,7 +94,6 @@ class LoginPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
             else:
                 pass
-
         except Exception as e:
             self.logger.error('当前页面无法登录')
             self.get_page_screenshot()
@@ -141,7 +146,6 @@ class LoginPage(AppBasePage, BaseCase):
         一键登录
         :return:
         """
-
         self.wait_element_is_visible(self.one_click_login_loc, '一键登录').click()
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
