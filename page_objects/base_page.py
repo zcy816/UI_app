@@ -15,7 +15,10 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
-from appium.webdriver.common.mobileby import MobileBy
+
+from page_objects.navigation_page import NavigationPage
+from page_objects.My_page import MyPage
+from page_objects.login_page import LoginPage
 
 
 import settings
@@ -444,6 +447,25 @@ class AppBasePage(BasePage):
             self.driver.press_keycode(16)
         else:
             logger.error('输入的数字有误')
+
+
+    def check_login(self):
+        """
+        校验登录状态
+        """
+        # 我的按钮
+        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
+        self.wait_element_is_visible(my_loc,'我的').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+                LoginPage.login(**settings.TEST_USER)
+                self.delay(2)
+            else:
+                pass
+        except Exception as e:
+            self.logger.error('登录状态异常')
+            raise e
+
 
     def restart_app(self):
         """

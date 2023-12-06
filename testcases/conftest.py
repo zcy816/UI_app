@@ -158,11 +158,21 @@ def to_homepage(driver):
     :param driver:
     :return:
     """
+
     # 1、进入个人中心页面
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    # 2、进入个人主页
+    # 2、校验登录
     mp = MyPage(driver)
+    a = mp.is_login()
+    lp = LoginPage(driver)
+    if a == True:
+        mp.enter_login_page()
+        lp.login(**settings.TEST_USER)
+        lp.delay(2)
+    else:
+        pass
+    # 3、进入个人主页
     mp.enter_homepage()
     yield driver
 
@@ -456,9 +466,10 @@ def to_signin_page(driver):
     :param driver:
     :return:
     """
-    # 1、校验登录
+    # 1、进入个人中心
     np = NavigationPage(driver)
     np.switch_navigation('我的')
+    # 2、校验登录
     mp = MyPage(driver)
     a = mp.is_login()
     lp = LoginPage(driver)
@@ -468,9 +479,9 @@ def to_signin_page(driver):
         lp.delay(2)
     else:
         pass
-    # 2、进入首页
+    # 3、进入首页
     np.switch_navigation('游戏')
-    # 3、点击签到
+    # 4、点击签到
     gp = GamePage(driver)
     gp.enter_signin_page()
     yield driver
@@ -483,9 +494,10 @@ def to_signin_page2(driver):
     :param driver:
     :return:
     """
-    # 1、校验登录
+    # 1、进入个人中心
     np = NavigationPage(driver)
     np.switch_navigation('我的')
+    # 2、切换账号
     mp = MyPage(driver)
     a = mp.is_login()
     lp = LoginPage(driver)
@@ -497,9 +509,9 @@ def to_signin_page2(driver):
         lp.login(**settings.TEST_USER2)
     else:
         pass
-    # 2、进入首页
+    # 3、进入首页
     np.switch_navigation('游戏')
-    # 3、点击签到
+    # 4、点击签到
     gp = GamePage(driver)
     gp.enter_signin_page()
     yield driver
