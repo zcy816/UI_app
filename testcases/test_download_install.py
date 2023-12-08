@@ -41,7 +41,7 @@ class TestDownloadInstall(BaseCase):
     def test_firstlaunch_download(self, to_first_launch_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入"今日首发"游戏详情页
-        dp = DownloadInstall(to_firstlaunch_page)
+        dp = DownloadInstall(to_first_launch_page)
         # 2、下载游戏
         toast = dp.details_download()
         # 3、安装
