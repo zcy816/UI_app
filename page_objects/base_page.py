@@ -452,6 +452,7 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
 
     def check_login(self):
         """
@@ -471,6 +472,16 @@ class AppBasePage(BasePage):
         except Exception as e:
             self.logger.error('登录状态异常')
             raise e
+
+    def check_monthcard_type(self):
+        """
+        判断用户是否开通月卡
+        :return:
+        """
+        if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="未开通"]'):
+            return True
+        else:
+            return False
 
 
 if __name__ == '__main__':
@@ -498,6 +509,6 @@ if __name__ == '__main__':
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     ab = AppBasePage(driver)
     # ab.restart_app()
-    ab.check_login()
+    # ab.check_login()
     # a = ab.get_code()
     # print(a)
