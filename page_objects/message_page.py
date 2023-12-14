@@ -1,4 +1,4 @@
-z# !/usr/bin/env python3.12
+# !/usr/bin/env python3.12
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: message_page.py
