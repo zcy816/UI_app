@@ -20,12 +20,13 @@ from page_objects.login_page import LoginPage
 class TestMonthcard(BaseCase):
     name = "月卡功能"
 
+    @pytest.mark.mon
     @pytest.mark.success
     def test_rule(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        mcp.delay(2)
+        mcp.delay(1)
         # 2、查看月卡规则页面
         text = mcp.monthcard_rule()
         # 3、断言
@@ -39,6 +40,7 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
+    @pytest.mark.mon
     @pytest.mark.success
     def test_unsuited(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
@@ -69,15 +71,17 @@ class TestMonthcard(BaseCase):
             mp.enter_login_page()
             lp = LoginPage(to_monthcard_page)
             lp.login(**settings.TEST_USER)
-            lp.delay(2)
+            mp.enter_monthcard_page()
             self.logger.info('================ {} 测试结束================')
 
+    @pytest.mark.mon
     @pytest.mark.success
     def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
+        self.logger.info('1')
         mcp = MonthCardPage(to_monthcard_page)
-        mcp.delay(2)
+        self.logger.info('2')
         # 2、查看月卡用户兑换规则
         text = mcp.exclusive()
         # 3、断言

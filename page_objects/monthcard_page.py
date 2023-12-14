@@ -42,16 +42,12 @@ class MonthCardPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.rule_btn_loc,'月卡规则').click()
-        # 滑动寻找按钮
-
-        if self.wait(MobileBy.XPATH,'//*[@text="联系客服"]'):
-            text = self.wait_element_is_visible(self.service_btn_loc,'获取按钮文本').get_text()
-            self.wait_element_is_visible(self.back_btn_loc,'返回').click()
-            self.logger.info('月卡规则页面正常')
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('月卡规则页面异常')
+        self.delay(1)
+        self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=1500)
+        text = self.wait_element_is_visible(self.service_btn_loc,'获取控件文本').get_text()
+        self.wait_element_is_visible(self.back_btn_loc,'返回').click()
+        self.logger.info('月卡规则页面正常')
+        return text
 
 
     def unsuited(self):
@@ -75,16 +71,19 @@ class MonthCardPage(AppBasePage, BaseCase):
         兑换规则(月卡用户)
         :return:
         """
-        self.wait_element_is_visible(self.arrow_btn_loc,'0.1折游戏专属券').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/view_details_title_tv'):
-            text = self.wait_element_is_visible(self.know_btn_loc, '我知道了').get_text()
-            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-            self.logger.info('0.1折游戏兑换规则弹窗正常展示')
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('0.1折游戏兑换规则弹窗异常')
-
+        try:
+            self.delay(2)
+            self.wait_element_is_visible(self.arrow_btn_loc,'0.1折游戏专属券').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/view_details_title_tv'):
+                text = self.wait_element_is_visible(self.know_btn_loc, '我知道了').get_text()
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                self.logger.info('0.1折游戏兑换规则弹窗正常展示')
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('0.1折游戏兑换规则弹窗异常')
+        except Exception as e:
+            raise e
 
 if __name__ == '__main__':
     desird_caps = {
@@ -104,3 +103,4 @@ if __name__ == '__main__':
     mp = MyPage(driver)
     mp.enter_monthcard_page()
     MC = MonthCardPage(driver)
+    MC.exclusive()
