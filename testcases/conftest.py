@@ -20,7 +20,7 @@ from page_objects.Group_page import GroupPage
 from common.excel_handler import ExcelHandle
 
 G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'gamedata')
-for Gamedata in G_data:
+for download_data in G_data:
     break
 
 @pytest.fixture(scope='class')
@@ -363,6 +363,22 @@ def to_search_page(driver):
 
 
 @pytest.fixture(scope='class')
+def search_to_live_page(driver):
+    """
+    首页搜索进入直播
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、搜索游戏
+    gp = GamePage(driver)
+    gp.enter_search_page(**eval(G_data[3]['request_data']))
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_game_details_page(driver):
     """
     游戏详情页
@@ -375,6 +391,24 @@ def to_game_details_page(driver):
     # 2、搜索游戏
     gp = GamePage(driver)
     gp.enter_search_page(**eval(G_data[0]['request_data']))
+    # 3、进入游戏详情页
+    gp.enter_details_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def details_page_to_live(driver):
+    """
+    游戏详情页进入直播
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、搜索游戏
+    gp = GamePage(driver)
+    gp.enter_search_page(**eval(G_data[3]['request_data']))
     # 3、进入游戏详情页
     gp.enter_details_page()
     yield driver
@@ -421,7 +455,7 @@ def to_community_page(driver):
 
 
 @pytest.fixture(scope='class')
-def list_to_live_page(driver):
+def to_live_list(driver):
     """
     首页直播分栏
     :param driver:
@@ -465,7 +499,7 @@ def to_signin_page(driver):
     mp = MyPage(driver)
     a = mp.is_login()
     lp = LoginPage(driver)
-    if a == True:
+    if a:
         mp.enter_login_page()
         lp.login(**settings.TEST_USER)
         lp.delay(2)
@@ -493,7 +527,7 @@ def to_signin_page2(driver):
     a = mp.is_login()
     lp = LoginPage(driver)
     sp = SettingsPage(driver)
-    if a == False:
+    if not a:
         mp.enter_settings_page()
         sp.logout()
         mp.enter_login_page()
@@ -535,7 +569,7 @@ def to_emption_page(driver):
     np.switch_navigation('回收')
     # 2、点击购买
     rp = RecoveryPage(driver)
-    rp.enter_roles_details()
+    rp.enter_roles_details(**eval(G_data[1]['request_data']))
     yield driver
 
 
@@ -569,7 +603,7 @@ def to_init_account_list_page(driver):
     rp = RecoveryPage(driver)
     rp.enter_init_account_list()
     # 3、关闭开局号列表页弹窗
-    rp.close_init_account_popup4()
+    rp.close_init_account_popup()
     # 4、关闭开局号列表toast
     rp.close_init_account_toast()
     yield driver

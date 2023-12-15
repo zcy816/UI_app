@@ -13,6 +13,7 @@ from page_objects.message_page import MessagePage
 
 class TestMessage(BaseCase):
     name = "私信消息"
+    # 后台发送两条私信
 
     @pytest.mark.run(order=12)
     @pytest.mark.message
