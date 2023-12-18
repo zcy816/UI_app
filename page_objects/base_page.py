@@ -17,11 +17,14 @@ from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
 
+<<<<<<< HEAD
 import pytesseract
 from PIL import Image
 import pyautogui
 
 
+=======
+>>>>>>> 9b012f39d9f8c52856d5956b5a46fb79e532ad2a
 import settings
 from common import logger
 
@@ -457,6 +460,36 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def check_login(self):
+        """
+        校验登录状态
+        """
+        # 我的按钮
+        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
+        # 登录按钮
+        login_loc = (MobileBy.ID,'com.smwl.x7market:id/user_login_arrow_iv')
+        self.wait_element_is_visible(my_loc,'我的').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+                self.wait_element_is_visible(login_loc, '登录').click()
+                return False
+            else:
+                return True
+        except Exception as e:
+            self.logger.error('登录状态异常')
+            raise e
+
+    def check_monthcard_type(self):
+        """
+        判断用户是否开通月卡
+        :return:
+        """
+        if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="未开通"]'):
+            return True
+        else:
+            return False
 
 
     def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
@@ -486,8 +519,8 @@ if __name__ == '__main__':
 
     desird_caps = {
         "platformName": "Android",
-        # "deviceName": "5596f2",
-        "deviceName": "79URX19327008558",
+        "deviceName": "5596f2",
+        # "deviceName": "79URX19327008558",
         "appPackage": "com.smwl.x7market",
         # "automationName": 'UIAutomator2',
         "appActivity": "com.smwl.x7market.activity.MainActivity"
@@ -504,7 +537,8 @@ if __name__ == '__main__':
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     ab = AppBasePage(driver)
-    ab.restart_app()
+    # ab.restart_app()
+    # ab.check_login()
     # a = ab.get_code()
     # print(a)
     ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
