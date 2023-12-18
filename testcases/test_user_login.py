@@ -14,6 +14,7 @@ from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
 from page_objects.settings_page import SettingsPage
 
+
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases')
 T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
@@ -42,6 +43,7 @@ class TestLogin_U(BaseCase):
 
     @pytest.mark.run(order=4)
     @pytest.mark.success
+    @pytest.mark.mon
     @pytest.mark.parametrize('case', T_cases)
     def test_login_success(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
@@ -58,6 +60,7 @@ class TestLogin_U(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 后置操作，退出登录，重新回到账号密码输入页面
             mp.enter_settings_page()
             sp = SettingsPage(to_login_page)
             sp.logout()

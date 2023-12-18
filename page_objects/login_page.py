@@ -188,7 +188,9 @@ if __name__ == '__main__':
 
     desird_caps = {
         "platformName": "Android",
-        "deviceName": "5596f2",
+        # "deviceName": "5596f2",
+        "deviceName": "172QHFZH2222",
+        "platformVersion": "11",
         "appPackage": "com.smwl.x7market",
         # "automationName": 'UIAutomator2',
         "appActivity": "com.smwl.x7market.activity.MainActivity",

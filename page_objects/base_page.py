@@ -17,6 +17,10 @@ from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
 
+import pytesseract
+from PIL import Image
+import pyautogui
+
 
 import settings
 from common import logger
@@ -455,6 +459,27 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
 
 
+    def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
+        """
+        ocr 指定坐标截图识别功能
+        :param image_path: 指定图片路径
+        :param pixel_coordinates: 需要截图的坐标,已列表传入[1,2,3,4]
+        :param output_path: 输出存放截图的路径
+        :return:
+        """
+
+        name = self.driver.save_screenshot('./screenshots/image')
+
+        image_path = ''
+        image = Image.open(image_path)
+        cropped_image = image.crop((pixel_coordinates[0], pixel_coordinates[1], pixel_coordinates[2], pixel_coordinates[3]))
+        cropped_image.save(output_path)
+        cropped_text = pytesseract.image_to_string(cropped_image)
+        return cropped_text
+
+
+
+
 if __name__ == '__main__':
     from appium import webdriver
     from appium.webdriver.common.mobileby import MobileBy
@@ -482,3 +507,4 @@ if __name__ == '__main__':
     ab.restart_app()
     # a = ab.get_code()
     # print(a)
+    ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
