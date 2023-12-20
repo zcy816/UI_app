@@ -17,14 +17,11 @@ from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
 
-<<<<<<< HEAD
+
 import pytesseract
 from PIL import Image
 import pyautogui
 
-
-=======
->>>>>>> 9b012f39d9f8c52856d5956b5a46fb79e532ad2a
 import settings
 from common import logger
 
@@ -541,4 +538,4 @@ if __name__ == '__main__':
     # ab.check_login()
     # a = ab.get_code()
     # print(a)
-    ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
+    # ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
