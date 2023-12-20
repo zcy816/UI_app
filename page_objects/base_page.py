@@ -483,6 +483,19 @@ class AppBasePage(BasePage):
         else:
             return False
 
+    def click_location(self,driver: WebDriver):
+        """
+        点击指定坐标
+        :return:
+        """
+        self.driver = driver
+        w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
+        h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
+        x = 540 / 1080  # 绝对坐标和手机屏幕的宽比例
+        y = 1170 / 2340  # 绝对坐标和手机屏幕的高比例
+        self.driver.tap([(x * w, y * h)])  # 点击相对坐标
+        self.delay(3)
+
 
 if __name__ == '__main__':
     from appium import webdriver
@@ -508,7 +521,4 @@ if __name__ == '__main__':
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     ab = AppBasePage(driver)
-    # ab.restart_app()
-    # ab.check_login()
-    # a = ab.get_code()
-    # print(a)
+    ab.click_location()
