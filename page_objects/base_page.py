@@ -10,17 +10,10 @@ import re
 import time
 import subprocess
 from datetime import datetime
-
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
-
-from page_objects.navigation_page import NavigationPage
-from page_objects.My_page import MyPage
-from page_objects.login_page import LoginPage
-
-
 import settings
 from common import logger
 
