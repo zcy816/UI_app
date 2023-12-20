@@ -38,6 +38,9 @@ class TestMonthcard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            ab = AppBasePage(to_monthcard_page)
+            ab.click_location()
+            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.mon
