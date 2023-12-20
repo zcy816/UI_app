@@ -41,7 +41,7 @@ class TestFastPlay(BaseCase):
     #     finally:
     #         self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=25)
     @pytest.mark.fail
     @pytest.mark.parametrize('data',F_data)
     def test_firing_unsupport(self,data,to_fastplay_page):
@@ -63,7 +63,7 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=26)
     @pytest.mark.success
     @pytest.mark.parametrize('data',S_data)
     def test_firing_uninstall(self,data,to_fastplay_page):
@@ -94,7 +94,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=27)
     @pytest.mark.fastplay
     def test_firing_install(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -122,7 +122,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=28)
     @pytest.mark.fastplay
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
