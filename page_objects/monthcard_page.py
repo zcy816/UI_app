@@ -102,4 +102,5 @@ if __name__ == '__main__':
     page.switch_navigation('我的')
     mp = MyPage(driver)
     mp.enter_monthcard_page()
-    MC = MonthCardPage(driver)
+    mc = MonthCardPage(driver)
+    mc.monthcard_rule()

@@ -33,7 +33,7 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             abp = AppBasePage(to_recharge_page)
-            abp.switch_app()
+            abp.restart_app()
             self.logger.info('================ {} 测试结束================')
 
 
