@@ -363,7 +363,7 @@ def to_search_page(driver):
 
 
 @pytest.fixture(scope='class')
-def search_to_live_page(driver):
+def search_to_live(driver):
     """
     首页搜索进入直播
     :param driver:
@@ -397,7 +397,7 @@ def to_game_details_page(driver):
 
 
 @pytest.fixture(scope='class')
-def details_page_to_live(driver):
+def details_to_live(driver):
     """
     游戏详情页进入直播
     :param driver:

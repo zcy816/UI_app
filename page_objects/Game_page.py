@@ -24,6 +24,9 @@ class GamePage(AppBasePage, BaseCase):
     # 直播分栏
     live_column_loc = (MobileBy.XPATH,'//*[@text="直播"]')
 
+    # 直播分栏画面
+    live_frame_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/living_tv"])[1]')
+
     # 排行榜分栏
     rank_column_loc = (MobileBy.XPATH,'//*[@text="排行榜"]')
 
@@ -79,6 +82,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_column_loc,'直播').click()
+        self.wait_element_is_visible(self.live_frame_loc, '点击直播画面').click()
 
 
     def click_reserve_column(self):

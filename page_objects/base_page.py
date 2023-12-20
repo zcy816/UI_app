@@ -488,6 +488,19 @@ class AppBasePage(BasePage):
         else:
             return False
 
+    def click_location(self,driver: WebDriver):
+        """
+        点击指定坐标
+        :return:
+        """
+        self.driver = driver
+        w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
+        h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
+        x = 540 / 1080  # 绝对坐标和手机屏幕的宽比例
+        y = 1170 / 2340  # 绝对坐标和手机屏幕的高比例
+        self.driver.tap([(x * w, y * h)])  # 点击相对坐标
+        self.delay(3)
+
 
     def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
         """
@@ -534,8 +547,12 @@ if __name__ == '__main__':
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     ab = AppBasePage(driver)
+<<<<<<< HEAD
     # ab.restart_app()
     # ab.check_login()
     # a = ab.get_code()
     # print(a)
     # ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
+=======
+    ab.click_location()
+>>>>>>> 9ea0da6cf0a491f7e4555c478e6367c0e383c02b
