@@ -441,25 +441,6 @@ class AppBasePage(BasePage):
         else:
             logger.error('输入的数字有误')
 
-
-    def check_login(self):
-        """
-        校验登录状态
-        """
-        # 我的按钮
-        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
-        self.wait_element_is_visible(my_loc,'我的').click()
-        try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
-                LoginPage.login(**settings.TEST_USER)
-                self.delay(2)
-            else:
-                pass
-        except Exception as e:
-            self.logger.error('登录状态异常')
-            raise e
-
-
     def restart_app(self):
         """
         重新启动APP，还原APP

@@ -15,19 +15,19 @@ class TestGroup(BaseCase):
     name = "群聊页面"
 
 
+    @pytest.mark.success
     @pytest.mark.group
-    def test_group_send_message(self,to_group_page):
+    def test_send_message(self,to_group_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
-        gp.delay(2)
-        # 3、群聊发言
-        gp.send_messages('autotest')
+        gp.select_group_by_name('测试05')
+        # 3、发送消息
+        gp.send_messages('halo')
         # 4、断言
         try:
-            assert 1 == 1
+            assert gp.check_message() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -38,18 +38,40 @@ class TestGroup(BaseCase):
 
 
     @pytest.mark.group
-    def test_group_withdraw(self,to_group_page):
+    def test_withdraw_message(self,to_group_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
-        gp.delay(3)
+        gp.select_group_by_name('测试05')
         # 3、撤回消息
-        gp.withdraw_messages('autotest')
+        gp.delay(3)
+        gp.withdraw_messages('halo')
         # 4、断言
         try:
-            assert 1 == 1
+            assert gp.check_message() == False
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+
+    @pytest.mark.fail
+    @pytest.mark.group
+    def test_violation_message(self, to_group_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入群聊列表页
+        gp = GroupPage(to_group_page)
+        # 2、进入群聊
+        gp.select_group_by_name('测试05')
+        # 3、发送违规消息
+        gp.send_messages('习近平')
+        # 4、断言
+        try:
+            assert gp.alert_message() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -60,17 +82,39 @@ class TestGroup(BaseCase):
 
 
     @pytest.mark.group
-    def test_group_send_emoji(self,to_group_page):
+    def test_delete_message(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
+        gp.select_group_by_name('测试05')
+        gp.delay(3)
+        # 3、删除消息
+        gp.delete_message('习近平')
+        # 4、断言
+        try:
+            assert gp.alert_message() == False
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+
+    @pytest.mark.group
+    def test_send_emoji(self,to_group_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入群聊列表页
+        gp = GroupPage(to_group_page)
+        # 2、进入群聊
+        gp.select_group_by_name('测试05')
         # 3、发送通用表情
         gp.send_emoji()
         # 4、断言
         try:
-            assert 1 == 1
+            assert gp.check_emoji() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -81,14 +125,36 @@ class TestGroup(BaseCase):
 
 
     @pytest.mark.group
-    def test_add_customize_emoji(self,to_group_page):
+    def test_send_emoji(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
+        gp.select_group_by_name('测试05')
+        gp.delay(3)
+        # 3、撤回通用表情
+        gp.withdraw_emoji()
+        # 4、断言
+        try:
+            assert gp.check_emoji() == False
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+
+    @pytest.mark.group
+    def test_add_emoji(self,to_group_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入群聊列表页
+        gp = GroupPage(to_group_page)
+        # 2、进入群聊
+        gp.select_group_by_name('测试05')
         # 3、添加自定义表情
-        gp.add_customize_emoji()
+        gp.add_emoji()
         # 4、断言
         try:
             assert gp.get_toast_msg() == '成功添加1张图片到我的收藏'
@@ -107,9 +173,9 @@ class TestGroup(BaseCase):
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
+        gp.select_group_by_name('测试05')
         # 3、删除自定义表情
-        gp.delete_customize_emoji()
+        gp.delete_emoji()
         # 4、断言
         try:
             assert gp.get_toast_msg() == '成功删除1个表情'
@@ -128,13 +194,12 @@ class TestGroup(BaseCase):
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
+        gp.select_group_by_name('测试05')
         # 3、发送图片
         gp.send_picture()
-        gp.delay(3)
         # 4、断言
         try:
-            assert 1 == 1
+            assert gp.check_picture() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -145,20 +210,18 @@ class TestGroup(BaseCase):
 
 
     @pytest.mark.group
-    def test_integral_gift(self,to_group_page):
+    def test_send_picture(self,to_group_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('自动化测试群')
-        # 3、进入群聊详情页
-        gp.enter_group_detail()
-        # 4、领取积分礼包
-        gp.integral_gift()
+        gp.select_group_by_name('测试05')
         gp.delay(3)
-        # 5、断言
+        # 3、撤回图片
+        gp.withdraw_picture()
+        # 4、断言
         try:
-            assert gp.get_toast_msg() == '领取礼包成功！'or '未满足条件或已过期'
+            assert gp.check_picture() == False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -166,3 +229,26 @@ class TestGroup(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             self.logger.info('================ {} 测试结束================')
+
+
+    # @pytest.mark.group
+    # def test_integral_gift(self,to_group_page):
+    #     self.logger.info('================ {} 开始测试================')
+    #     # 1、进入群聊列表页
+    #     gp = GroupPage(to_group_page)
+    #     # 2、进入群聊
+    #     gp.select_group_by_name('测试05')
+    #     # 3、进入群聊详情页
+    #     gp.enter_group_detail()
+    #     # 4、领取积分礼包
+    #     gp.integral_gift()
+    #     # 5、断言
+    #     try:
+    #         assert gp.get_toast_msg() == '领取礼包成功！'or '未满足条件或已过期'
+    #     except AssertionError as e:
+    #         self.logger.error('{}测试失败'.format(self.name))
+    #         raise e
+    #     else:
+    #         self.logger.info('{}测试成功'.format(self.name))
+    #     finally:
+    #         self.logger.info('================ {} 测试结束================')
