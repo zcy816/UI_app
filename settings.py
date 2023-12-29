@@ -58,8 +58,8 @@ TEST_USER = {
     'password': '123456'
 }
 TEST_USER2 = {
-    'username': '19830933017',
-    'password': '123456'
+    'username': 'we123',
+    'password': '121212'
 }
 # test phone
 TEST_PHONE = {

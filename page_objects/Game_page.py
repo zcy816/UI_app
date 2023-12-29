@@ -115,13 +115,6 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.sign_in_btn_loc, '签到').click()
-        if self.wait(MobileBy.XPATH,'//*[@text="忘记密码"]'):
-            LoginPage.login(self,'we123', '123456')
-        elif self.wait(MobileBy.XPATH,'//*[@text="验证码登录"]'):
-            self.wait_element_is_visible(self.login_tv,'密码登录')
-            LoginPage.login(self, 'we123', '123456')
-        else:
-            pass
 
 
     def enter_firstlaunch_page(self):

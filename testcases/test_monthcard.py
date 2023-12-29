@@ -96,5 +96,19 @@ class TestMonthcard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重启驱动
+            ab = AppBasePage(to_monthcard_page)
+            ab.restart_app()
+            ab.delay(3)
+            # 切换账号
+            np = NavigationPage(to_monthcard_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_monthcard_page)
+            mp.enter_settings_page()
+            sp = SettingsPage(to_monthcard_page)
+            sp.logout()
+            mp.enter_login_page()
+            lp = LoginPage(to_monthcard_page)
+            lp.login(**settings.TEST_USER2)
             self.logger.info('================ {} 测试结束================')
 
