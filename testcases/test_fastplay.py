@@ -43,6 +43,7 @@ class TestFastPlay(BaseCase):
 
     @pytest.mark.run(order=25)
     @pytest.mark.fail
+    @pytest.mark.double
     @pytest.mark.parametrize('data',F_data)
     def test_firing_unsupport(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -65,6 +66,7 @@ class TestFastPlay(BaseCase):
 
     @pytest.mark.run(order=26)
     @pytest.mark.success
+    @pytest.mark.double
     @pytest.mark.parametrize('data',S_data)
     def test_firing_uninstall(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -95,7 +97,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=27)
-    @pytest.mark.fastplay
+    @pytest.mark.double
     def test_firing_install(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
@@ -123,7 +125,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=28)
-    @pytest.mark.fastplay
+    @pytest.mark.double
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页

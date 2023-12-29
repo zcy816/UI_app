@@ -22,6 +22,7 @@ class TestCloudOnHook(BaseCase):
 
     @pytest.mark.run(order=21)
     @pytest.mark.fail
+    @pytest.mark.cloud
     @pytest.mark.parametrize('data',F_data)
     def test_firing_onhook_unsupport(self,data,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
@@ -44,6 +45,7 @@ class TestCloudOnHook(BaseCase):
 
     @pytest.mark.run(order=22)
     @pytest.mark.success
+    @pytest.mark.cloud
     @pytest.mark.parametrize('data',S_data)
     def test_firing_onhook_support(self,data,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
@@ -67,7 +69,7 @@ class TestCloudOnHook(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=23)
-    @pytest.mark.cloudonhook
+    @pytest.mark.cloud
     def test_firing_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页
@@ -88,7 +90,7 @@ class TestCloudOnHook(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=24)
-    @pytest.mark.cloudonhook
+    @pytest.mark.cloud
     def test_exit_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页

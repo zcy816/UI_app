@@ -16,7 +16,7 @@ class TestVoucher(BaseCase):
     name = "代金券页面"
 
     @pytest.mark.run(order=15)
-    @pytest.mark.voucher
+    @pytest.mark.vou
     def test_monthcard_voucher(self, monthcard_to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡代金券页面
@@ -39,7 +39,7 @@ class TestVoucher(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=16)
-    @pytest.mark.voucher
+    @pytest.mark.vou
     def test_voucher(self,to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入代金券页面
@@ -58,7 +58,7 @@ class TestVoucher(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=17)
-    @pytest.mark.voucher
+    @pytest.mark.vou
     def test_voucher_rule(self, to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入代金券页面

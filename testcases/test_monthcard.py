@@ -21,8 +21,8 @@ class TestMonthcard(BaseCase):
     name = "月卡功能"
 
     @pytest.mark.run(order=18)
-    @pytest.mark.mon
     @pytest.mark.success
+    @pytest.mark.mon
     def test_rule(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -42,8 +42,8 @@ class TestMonthcard(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=19)
-    @pytest.mark.mon
     @pytest.mark.success
+    @pytest.mark.mon
     def test_unsuited(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -77,8 +77,8 @@ class TestMonthcard(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=20)
-    @pytest.mark.mon
     @pytest.mark.success
+    @pytest.mark.mon
     def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面

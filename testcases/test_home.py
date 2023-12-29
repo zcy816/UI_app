@@ -16,6 +16,7 @@ class TestHome(BaseCase):
 
     @pytest.mark.run(order=8)
     @pytest.mark.success
+    @pytest.mark.home
     def test_personal_played(self,to_homepage):
         self.logger.info('================ {} 开始测试================')
         # 1、进入个人主页
@@ -35,6 +36,7 @@ class TestHome(BaseCase):
 
     @pytest.mark.run(order=9)
     @pytest.mark.success
+    @pytest.mark.home
     def test_personal_release(self,to_homepage):
         self.logger.info('================ {} 开始测试================')
         # 1、进入个人主页
@@ -54,6 +56,7 @@ class TestHome(BaseCase):
 
     @pytest.mark.run(order=10)
     @pytest.mark.success
+    @pytest.mark.home
     def test_personal_like(self,to_homepage):
         self.logger.info('================ {} 开始测试================')
         # 1、进入个人主页
@@ -73,6 +76,7 @@ class TestHome(BaseCase):
 
     @pytest.mark.run(order=11)
     @pytest.mark.success
+    @pytest.mark.home
     def test_personal_reply(self,to_homepage):
         self.logger.info('================ {} 开始测试================')
         # 1、进入个人主页

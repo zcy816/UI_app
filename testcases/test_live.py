@@ -142,8 +142,8 @@ class TestLive(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=35)
-    @pytest.mark.live
     @pytest.mark.success
+    @pytest.mark.live
     def test_gift_s(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
@@ -301,8 +301,8 @@ class TestLive(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=42)
-    @pytest.mark.live
     @pytest.mark.fail
+    @pytest.mark.live
     def test_feedback_f(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
@@ -321,8 +321,8 @@ class TestLive(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=43)
-    @pytest.mark.live
     @pytest.mark.success
+    @pytest.mark.live
     def test_feedback_s(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
