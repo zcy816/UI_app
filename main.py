@@ -15,7 +15,7 @@ if __name__ == '__main__':
     name = time.strftime('%Y%m%d')
     reportName = time.strftime('%H%M%S')
     # 生成allure的json文件
-    os.system('pytest -vs -q -m run --alluredir ./result/allure/{}/{}'.format(name, reportName))
+    os.system('pytest -vs -q --alluredir ./result/allure/{}/{}'.format(name, reportName))
     # 生成测试报告
     os.system('allure generate ./result/allure/{}/{} -o ./result/report/{}/{}'.format(
         name, reportName, name, reportName
