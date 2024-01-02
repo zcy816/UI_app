@@ -130,6 +130,8 @@ class FastPlayPage(AppBasePage, BaseCase):
         toast:已添加到下载管理中
         """
         self.wait_element_is_visible(self.firing_btn_loc,'启动').click()
+        text = self.wait_element_is_visible(self.background_loading_loc, '获取控件文本').get_text()
+        return text
 
 
     def close_add_desktop(self):

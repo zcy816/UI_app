@@ -20,7 +20,7 @@ from page_objects.login_page import LoginPage
 class TestMonthcard(BaseCase):
     name = "月卡功能"
 
-    @pytest.mark.run(order=18)
+    @pytest.mark.run(order=15)
     @pytest.mark.success
     @pytest.mark.mon
     def test_rule(self, to_monthcard_page):
@@ -41,7 +41,7 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=19)
+    @pytest.mark.run(order=16)
     @pytest.mark.success
     @pytest.mark.mon
     def test_unsuited(self, to_monthcard_page):
@@ -76,7 +76,7 @@ class TestMonthcard(BaseCase):
             mp.enter_monthcard_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=20)
+    @pytest.mark.run(order=17)
     @pytest.mark.success
     @pytest.mark.mon
     def test_exclusive(self, to_monthcard_page):
@@ -96,19 +96,5 @@ class TestMonthcard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
-            ab = AppBasePage(to_monthcard_page)
-            ab.restart_app()
-            ab.delay(3)
-            # 切换账号
-            np = NavigationPage(to_monthcard_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_monthcard_page)
-            mp.enter_settings_page()
-            sp = SettingsPage(to_monthcard_page)
-            sp.logout()
-            mp.enter_login_page()
-            lp = LoginPage(to_monthcard_page)
-            lp.login(**settings.TEST_USER2)
             self.logger.info('================ {} 测试结束================')
 

@@ -22,7 +22,7 @@ class TestSignIn(BaseCase):
     name = "签到功能"
 
     # 签到成功
-    @pytest.mark.run(order=60)
+    @pytest.mark.run(order=21)
     @pytest.mark.success
     @pytest.mark.sign
     def test_signin_s(self,to_signin_page):
@@ -30,13 +30,13 @@ class TestSignIn(BaseCase):
         # 1、进入签到页面
         sip = SignInPage(to_signin_page)
         # 2、点击签到按钮
+        sip.delay(1)
         sip.sign_in()
         # 3、查看签到抽奖结果
-        sip.raffle()
+        text = sip.raffle()
         # 4、断言
         try:
-            assert 1 == 1
-            # assert text == '恭喜你获得'
+            assert text == '恭喜你获得'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -52,7 +52,7 @@ class TestSignIn(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     # 今天已签到
-    @pytest.mark.run(order=61)
+    @pytest.mark.run(order=22)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_signin_f1(self,to_signin_page):
@@ -60,6 +60,7 @@ class TestSignIn(BaseCase):
         # 1、进入签到页面
         sip = SignInPage(to_signin_page)
         # 2、再次点击签到按钮
+        sip.delay(1)
         sip.sign_in()
         # 3、断言
         try:
@@ -90,7 +91,7 @@ class TestSignIn(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     # 设备已签到
-    @pytest.mark.run(order=62)
+    @pytest.mark.run(order=23)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_signin_f2(self,to_signin_page):
@@ -98,6 +99,7 @@ class TestSignIn(BaseCase):
         # 1、切换账号进入签到页面
         sip = SignInPage(to_signin_page)
         # 2、点击签到按钮
+        sip.delay(1)
         sip.sign_in()
         # 3、断言
         try:

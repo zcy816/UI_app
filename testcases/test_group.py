@@ -123,7 +123,7 @@ class TestGroup(BaseCase):
         # 1、进入群聊
         gp = GroupPage(to_group_page)
         # 2、撤回通用表情
-        gp.delay(2)
+        gp.delay(3)
         gp.withdraw_emoji()
         # 3、断言
         try:

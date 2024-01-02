@@ -20,7 +20,7 @@ class TestCloudOnHook(BaseCase):
     name = "云挂机功能"
     # 后台发放一台云挂机设备
 
-    @pytest.mark.run(order=21)
+    @pytest.mark.run(order=60)
     @pytest.mark.fail
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',F_data)
@@ -43,7 +43,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=22)
+    @pytest.mark.run(order=61)
     @pytest.mark.success
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',S_data)
@@ -55,9 +55,11 @@ class TestCloudOnHook(BaseCase):
         coh.search_onhook(**eval(data['request_data']))
         # 3、闲置中启动支持云挂机的游戏
         text1 = coh.firing_onhook_support()
+        coh.delay(1)
         # 4、返回云挂机卡片
         text2 = coh.back_to_onhook()
-        # 4、断言
+        coh.delay(1)
+        # 5、断言
         try:
             assert text1 == '返回' and text2 == '挂机中'
         except AssertionError as e:
@@ -68,7 +70,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=23)
+    @pytest.mark.run(order=62)
     @pytest.mark.cloud
     def test_firing_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
@@ -76,8 +78,10 @@ class TestCloudOnHook(BaseCase):
         coh = CloudOnHook(to_cloud_onhook_page)
         # 2、挂机中启动云挂机游戏
         text1 = coh.firing_onhook()
+        coh.delay(1)
         # 3、返回云挂机卡片
         text2 = coh.back_to_onhook()
+        coh.delay(1)
         # 4、断言
         try:
             assert text1 == '返回' and text2 == '挂机中'
@@ -89,7 +93,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=24)
+    @pytest.mark.run(order=63)
     @pytest.mark.cloud
     def test_exit_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')

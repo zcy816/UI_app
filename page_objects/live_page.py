@@ -143,7 +143,7 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_btn_loc,'点击输入框').click()
-        self.wait_element_is_visible(self.live_input_loc,'直播发言').send_keys("习近平")
+        self.wait_element_is_visible(self.live_input_loc,'直播发言').send_keys("共产党")
         self.wait_element_is_visible(self.send_btn_loc,'发送').click()
         self.wait_element_is_visible(self.retract_btn_loc,'收起底部键盘').click()
 

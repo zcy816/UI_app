@@ -43,7 +43,6 @@ class TestLive(BaseCase):
         lp = LivePage(to_live_list)
         # 2、直播送礼
         lp.live_gift()
-        lp.delay(2)
         # 3、送礼失败
         lp.gift_fail()
         # 4、断言
@@ -57,6 +56,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
+            ab.delay(1)
             ab.click_coordinate()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -163,6 +163,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
+            ab.delay(1)
             ab.click_coordinate()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -205,6 +206,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
+            ab.delay(1)
             ab.click_coordinate()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -228,6 +230,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
+            ab.delay(1)
             ab.click_coordinate()
             ab.delay(1)
             # 打开礼物特效
@@ -254,7 +257,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            lp.delay(3)
+            lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=40)
@@ -274,7 +277,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            lp.delay(3)
+            lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=41)
@@ -297,7 +300,7 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.click_coordinate()
-            ab.delay(1)
+            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=42)
