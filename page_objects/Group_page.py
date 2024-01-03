@@ -17,10 +17,13 @@ class GroupPage(AppBasePage):
     input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
     # 发送按钮
-    send_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_tv')
+    send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_tv')
 
     # 撤回按钮
-    withdraw_btn_loc = (MobileBy.XPATH, '//*[@resource-id="com.smwl.x7market:id/message_long_press_rv"]/android.view.View[2]/android.widget.TextView[1]')
+    withdraw_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_tv" and @text="撤回"]')
+
+    # 删除按钮
+    delete_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_tv" and @text="删除"]')
 
     # 表情按钮
     emoji_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/yunXin_messageEdit_emoji_iv')
@@ -29,13 +32,13 @@ class GroupPage(AppBasePage):
     universal_emoji_loc = (MobileBy.XPATH,'//androidx.viewpager.widget.ViewPager[@resource-id="com.smwl.x7market:id/scrPlugin"]/androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout[12]')
 
     # 自定义表情
-    customize_emoji = (MobileBy.XPATH,'//android.widget.HorizontalScrollView[@resource-id="com.smwl.x7market:id/emoj_tab_view_container"]/android.widget.ImageButton[2]')
+    customize_emoji = (MobileBy.XPATH,'//android.widget.ImageButton[2]')
 
     # 添加按钮
     add_btn_loc = (MobileBy.XPATH, '//android.widget.GridView/android.widget.LinearLayout[1]')
 
     # 添加表情
-    add_emoji = (MobileBy.XPATH,'//android.widget.GridView[@resource-id="com.smwl.x7market:id/act_x7FaceManage_gridView"]/android.widget.RelativeLayout[1]')
+    add_emoji_loc = (MobileBy.XPATH,'//android.widget.GridView[@resource-id="com.smwl.x7market:id/act_x7FaceManage_gridView"]/android.widget.RelativeLayout[1]')
 
     # 选择图片
     select_picture = (MobileBy.XPATH, '(//android.widget.FrameLayout[@resource-id="com.smwl.x7market:id/picker_photo_grid_item_select_hotpot"])[1]')
@@ -43,14 +46,23 @@ class GroupPage(AppBasePage):
     # 确定按钮
     confirm_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/x7_album_community_send_tv')
 
+    # 整理按钮
+    sort_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/toolbar_right_operate_tv')
+
+    # 选择表情
+    select_emoji = (MobileBy.XPATH,'(//android.widget.CheckBox[@resource-id="com.smwl.x7market:id/item_x7FaceManage_checkBox"])[1]')
+
+    # 删除表情
+    delete_emoji_loc = (MobileBy.ID,'com.smwl.x7market:id/act_x7FaceManage_delete_tv')
+
     # 返回按钮
     back_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/toolbar_back_iv')
 
     # 图片
     picture_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/yunXin_messageEdit_addPic_iv')
 
-    # 发送
-    send_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/x7_album_send_image_number_tv')
+    # 发送图片
+    send_picture_loc = (MobileBy.ID,'com.smwl.x7market:id/x7_album_send_image_number_tv')
 
     # 列表右上角按钮
     operate_loc = (MobileBy.ID,'com.smwl.x7market:id/act_myGroup_more_operate_iv')
@@ -153,11 +165,12 @@ class GroupPage(AppBasePage):
         try:
             self.wait_element_is_visible(self.input_loc, '群聊输入框').click()
             self.wait_element_is_visible(self.input_loc, '群聊输入框').send_keys(messages)
-            self.wait_element_is_visible(self.send_loc, '发送消息').click()
+            self.wait_element_is_visible(self.send_btn_loc, '发送消息').click()
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('定位群聊输入框异常')
             raise e
+
 
     def withdraw_messages(self, messages):
         """
@@ -167,14 +180,65 @@ class GroupPage(AppBasePage):
         """
         try:
             # 被撤回的消息
-            el = driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(messages)))
-            TouchAction(driver).long_press(el).perform()
-            self.delay(1)
+            el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(messages)))
+            TouchAction(self.driver).long_press(el).perform()
             self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
             self.logger.info('消息撤回成功')
+            self.delay(1)
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('定位群聊输入框异常')
+            raise e
+
+
+    def delete_message(self, messages):
+        """
+        删除违规消息
+        :param messages: 被删除的消息内容
+        :return:
+        """
+        try:
+            # 被删除的消息
+            el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(messages)))
+            TouchAction(self.driver).long_press(el).perform()
+            self.wait_element_is_visible(self.delete_btn_loc,'删除按钮').click()
+            self.logger.info('违规消息删除成功')
+            self.delay(1)
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('定位群聊输入框异常')
+            raise e
+
+
+    def check_message(self):
+        """
+        判断群聊消息发送
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@resource-id="com.smwl.x7market:id/nim_message_item_text_body"]'):
+                return True
+            else:
+                return False
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('消息发送失败')
+            raise e
+
+
+    def alert_message(self):
+        """
+        判断是否发言违规/发送失败
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
+                return True
+            else:
+                return False
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('发送正常')
             raise e
 
 
@@ -184,10 +248,45 @@ class GroupPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.emoji_btn_loc, '表情').click()
-        self.wait_element_is_visible(self.send_loc, '发送').click()
+        self.wait_element_is_visible(self.universal_emoji_loc, '选择通用表情').click()
+        self.wait_element_is_visible(self.send_btn_loc, '发送').click()
 
 
-    def add_customize_emoji(self):
+    def withdraw_emoji(self):
+        """
+        撤回通用表情
+        :return:
+        """
+        try:
+            # 被撤回的表情
+            el = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/nim_message_item_text_body')
+            TouchAction(self.driver).long_press(el).perform()
+            self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
+            self.logger.info('表情撤回成功')
+            self.delay(2)
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('定位群聊输入框异常')
+            raise e
+
+
+    def check_emoji(self):
+        """
+        判断表情发送
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/nim_message_item_text_body'):
+                return True
+            else:
+                return False
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('表情发送失败')
+            raise e
+
+
+    def add_emoji(self):
         """
         添加自定义表情
         :return:
@@ -195,9 +294,21 @@ class GroupPage(AppBasePage):
         """
         self.wait_element_is_visible(self.customize_emoji, '自定义表情').click()
         self.wait_element_is_visible(self.add_btn_loc, '添加').click()
-        self.wait_element_is_visible(self.add_emoji, '添加表情').click()
+        self.wait_element_is_visible(self.add_emoji_loc, '添加表情').click()
         self.wait_element_is_visible(self.select_picture, '选择图片').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+
+
+    def delete_emoji(self):
+        """
+        删除自定义表情
+        :return:
+        toast:成功删除1个表情
+        """
+        self.wait_element_is_visible(self.sort_btn_loc, '整理').click()
+        self.wait_element_is_visible(self.select_emoji, '选择表情').click()
+        self.wait_element_is_visible(self.delete_emoji_loc, '删除表情').click()
+        self.wait_element_is_visible(self.back_btn_loc, '返回群聊聊天页').click()
 
 
     def send_picture(self):
@@ -205,10 +316,44 @@ class GroupPage(AppBasePage):
         发送图片
         :return:
         """
-        self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
         self.wait_element_is_visible(self.select_picture, '选择图片').click()
-        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        self.wait_element_is_visible(self.send_picture_loc, '发送图片').click()
+        self.delay(5)
+
+
+    def withdraw_picture(self):
+        """
+        撤回图片
+        :return:
+        """
+        try:
+            # 被撤回的图片
+            el = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
+            TouchAction(self.driver).long_press(el).perform()
+            self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
+            self.logger.info('图片撤回成功')
+            self.delay(1)
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('定位群聊输入框异常')
+            raise e
+
+
+    def check_picture(self):
+        """
+        判断图片发送
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail'):
+                return True
+            else:
+                return False
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('图片发送失败')
+            raise e
 
 
     def enter_group_detail(self):
@@ -256,9 +401,14 @@ if __name__ == '__main__':
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     np = NavigationPage(driver)
     np.switch_navigation('群聊')
-    # page = Impage(driver)
-    # page.select_group_by_name('西游女儿国')
-    # page.delay(2)
-    # page.send_messages('什么东西')
-    # page.delay(2)
-    # page.back_messages('什么东西')
+    page = GroupPage(driver)
+    page.select_group_by_name('测试05')
+    # page.send_messages('test')
+    # page.send_messages('共产党')
+    # page.send_emoji()
+    # page.send_picture()
+    # page.delay(1)
+    # page.withdraw_messages('test')
+    # page.delete_message('共产党')
+    # page.withdraw_emoji()
+    # page.withdraw_picture()

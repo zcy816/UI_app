@@ -15,16 +15,17 @@ from page_objects.live_page import LivePage
 class TestLive(BaseCase):
     name = "直播页面"
 
+    @pytest.mark.run(order=29)
     @pytest.mark.live
     def test_live_speak(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
-        # 2、直播发言
+        # 2、违规发言
         lp.live_speak()
         # 3、断言
         try:
-            assert 1 == 1
+            assert lp.alert_message() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -33,15 +34,15 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=30)
     @pytest.mark.live
-    def test_live_gift1(self,to_live_list):
+    @pytest.mark.fail
+    def test_gift_f(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
         # 2、直播送礼
         lp.live_gift()
-        lp.delay(2)
         # 3、送礼失败
         lp.gift_fail()
         # 4、断言
@@ -55,11 +56,12 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
-            ab.delay(2)
+            ab.delay(1)
+            ab.click_coordinate()
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=31)
     @pytest.mark.live
     def test_live_group(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -78,9 +80,9 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=32)
     @pytest.mark.live
-    def test_live_group(self, to_live_list):
+    def test_exit_group(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
@@ -97,7 +99,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=33)
     @pytest.mark.live
     def test_clear_screen(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -116,7 +118,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=34)
     @pytest.mark.live
     def test_gift_effect(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -135,12 +137,14 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
-            ab.delay(2)
+            ab.click_coordinate()
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
+    @pytest.mark.run(order=35)
+    @pytest.mark.success
     @pytest.mark.live
-    def test_live_gift2(self, to_live_list):
+    def test_gift_s(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
@@ -159,13 +163,12 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
-            ab.delay(2)
-            # 打开礼物特效
-            lp.gift_effect()
+            ab.delay(1)
+            ab.click_coordinate()
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=36)
     @pytest.mark.live
     def test_play_background(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -182,20 +185,16 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 收起列表
-            ab = AppBasePage(to_live_list)
-            ab.click_location()
-            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=37)
     @pytest.mark.live
     def test_floating_window(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
         # 2、悬浮窗播放
-        text = lp.play_background()
+        text = lp.floating_window()
         # 3、断言
         try:
             assert text == "开启"
@@ -207,11 +206,12 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
-            ab.delay(2)
+            ab.delay(1)
+            ab.click_coordinate()
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=38)
     @pytest.mark.live
     def test_gift_confirm(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -230,18 +230,108 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
+            ab.delay(1)
+            ab.click_coordinate()
+            ab.delay(1)
+            # 打开礼物特效
+            lp.gift_effect()
+            ab.click_coordinate()
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=39)
+    @pytest.mark.live
+    def test_standard_definition(self, to_live_list):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入直播内页
+        lp = LivePage(to_live_list)
+        # 2、清晰度
+        lp.live_definition()
+        # 3、切换标清
+        lp.standard_definition()
+        # 4、断言
+        try:
+            assert lp.get_toast_msg() == "已切换为标清"
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            lp.delay(2)
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=40)
+    @pytest.mark.live
+    def test_fluent_definition(self, to_live_list):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入直播内页
+        lp = LivePage(to_live_list)
+        # 2、切换流畅
+        lp.fluent_definition()
+        # 3、断言
+        try:
+            assert lp.get_toast_msg() == "已切换为流畅"
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            lp.delay(2)
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=41)
+    @pytest.mark.live
+    def test_original_definition(self, to_live_list):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入直播内页
+        lp = LivePage(to_live_list)
+        # 2、切换原画
+        lp.original_definition()
+        # 3、断言
+        try:
+            assert lp.get_toast_msg() == "已切换为原画"
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 收起列表
+            ab = AppBasePage(to_live_list)
+            ab.click_coordinate()
             ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=42)
+    @pytest.mark.fail
     @pytest.mark.live
-    def test_live_feedback(self, to_live_list):
+    def test_feedback_f(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_list)
         # 2、直播反馈
-        lp.live_feedback()
+        lp.live_feedback_f()
+        # 3、断言
+        try:
+            assert '六个字以上' in lp.get_toast_msg()
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=43)
+    @pytest.mark.success
+    @pytest.mark.live
+    def test_feedback_s(self, to_live_list):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入直播内页
+        lp = LivePage(to_live_list)
+        # 2、直播反馈
+        lp.live_feedback_s()
         # 3、断言
         try:
             assert lp.get_toast_msg() == "感谢您的反馈"
@@ -253,7 +343,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=44)
     @pytest.mark.live
     def test_live_share(self, to_live_list):
         self.logger.info('================ {} 开始测试================')

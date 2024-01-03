@@ -63,8 +63,9 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    # @pytest.mark.run(order=26)
     @pytest.mark.success
+    @pytest.mark.double
     @pytest.mark.parametrize('data',S_data)
     def test_firing_uninstall(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -73,10 +74,10 @@ class TestFastPlay(BaseCase):
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
         # 3、启动未安装的支持快玩的游戏
-        fp.firing_uninstall()
+        text = fp.firing_uninstall()
         # 4、断言
         try:
-            assert fp.get_toast_msg() == '已添加到下载管理中'
+            assert text == '后台加载'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -85,7 +86,11 @@ class TestFastPlay(BaseCase):
         finally:
             # 重启驱动
             ab = AppBasePage(to_fastplay_page)
+<<<<<<< HEAD
             ab.delay(20)
+=======
+            ab.delay(3)
+>>>>>>> 17d71a0c36d575e58bbfcbdda3a638ed99e55c37
             ab.restart_app()
             # 回到快玩卡片页
             np = NavigationPage(to_fastplay_page)
@@ -94,8 +99,8 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
-    @pytest.mark.fastplay
+    # @pytest.mark.run(order=27)
+    @pytest.mark.double
     def test_firing_install(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
@@ -122,8 +127,8 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
-    @pytest.mark.fastplay
+    # @pytest.mark.run(order=28)
+    @pytest.mark.double
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页

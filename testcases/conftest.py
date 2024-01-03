@@ -493,50 +493,10 @@ def to_signin_page(driver):
     :param driver:
     :return:
     """
-    # 1、校验登录
+    # 1、进入首页
     np = NavigationPage(driver)
-    np.switch_navigation('我的')
-    mp = MyPage(driver)
-    a = mp.is_login()
-    lp = LoginPage(driver)
-    if a:
-        mp.enter_login_page()
-        lp.login(**settings.TEST_USER)
-        lp.delay(2)
-    else:
-        pass
-    # 2、进入首页
     np.switch_navigation('游戏')
-    # 3、点击签到
-    gp = GamePage(driver)
-    gp.enter_signin_page()
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_signin_page2(driver):
-    """
-    切换账号进入签到页面
-    :param driver:
-    :return:
-    """
-    # 1、校验登录
-    np = NavigationPage(driver)
-    np.switch_navigation('我的')
-    mp = MyPage(driver)
-    a = mp.is_login()
-    lp = LoginPage(driver)
-    sp = SettingsPage(driver)
-    if not a:
-        mp.enter_settings_page()
-        sp.logout()
-        mp.enter_login_page()
-        lp.login(**settings.TEST_USER2)
-    else:
-        pass
-    # 2、进入首页
-    np.switch_navigation('游戏')
-    # 3、点击签到
+    # 2、点击签到
     gp = GamePage(driver)
     gp.enter_signin_page()
     yield driver

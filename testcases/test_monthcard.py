@@ -20,8 +20,9 @@ from page_objects.login_page import LoginPage
 class TestMonthcard(BaseCase):
     name = "月卡功能"
 
-    @pytest.mark.mon
+    @pytest.mark.run(order=15)
     @pytest.mark.success
+    @pytest.mark.mon
     def test_rule(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -43,8 +44,9 @@ class TestMonthcard(BaseCase):
             ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.mon
+    @pytest.mark.run(order=16)
     @pytest.mark.success
+    @pytest.mark.mon
     def test_unsuited(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
@@ -77,8 +79,9 @@ class TestMonthcard(BaseCase):
             mp.enter_monthcard_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.mon
+    @pytest.mark.run(order=17)
     @pytest.mark.success
+    @pytest.mark.mon
     def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面

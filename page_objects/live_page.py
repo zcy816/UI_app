@@ -19,10 +19,15 @@ class LivePage(AppBasePage, BaseCase):
 
     # 直播输入框
     live_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/live_bottom_tv')
+
+    # 键盘输入框
     live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_et')
 
     # 发送
     send_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/live_send_tv')
+
+    # 违规发言icon
+    alert_message_loc = (MobileBy.ID,'com.smwl.x7market:id/message_item_alert')
 
     # 收起底部
     retract_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/game_live_clean_cl')
@@ -47,9 +52,6 @@ class LivePage(AppBasePage, BaseCase):
 
     # 确认支付
     ensure_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/alertdialog_btn_ensure')
-
-    # 收起列表
-    retract_list_loc = (MobileBy.ID,'com.smwl.x7market:id/root_fra_live_gift')
 
     # 直播群聊
     live_group_loc = (MobileBy.ID,'com.smwl.x7market:id/live_bottom_group_iv')
@@ -99,17 +101,25 @@ class LivePage(AppBasePage, BaseCase):
     # 暂不开启
     cancel_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/dialog_open_overlay_permission_cancel_btn')
 
-    # 送礼确认
-    gift_confirm_loc =(MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_gift_confirm_button"]/android.widget.LinearLayout')
+    gift_confirm_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_gift_confirm_button"]/android.widget.LinearLayout')
 
     # 送礼确认文本
-    gift_confirm_content = (MobileBy.ID,'com.smwl.x7market:id/send_gift_confirm_tv')
+    gift_confirm_content = (MobileBy.ID, 'com.smwl.x7market:id/send_gift_confirm_tv')
 
     # 清晰度
     definition_btn_loc =(MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_switch_definition_button"]/android.widget.LinearLayout')
 
     # 清晰度内容
     definition_content_loc = (MobileBy.ID,'com.smwl.x7market:id/live_select_definition_tips_tv')
+
+    # 原画
+    definition_original_loc = (MobileBy.ID,'com.smwl.x7market:id/live_select_definition_original_tv')
+
+    # 标清
+    definition_standard_loc = (MobileBy.ID,'com.smwl.x7market:id/live_select_definition_standard_tv')
+
+    # 流畅
+    definition_fluent_loc = (MobileBy.ID,'com.smwl.x7market:id/live_select_definition_fluent_tv')
 
     # 直播反馈
     live_feedback_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_feedback_button"]/android.widget.LinearLayout')
@@ -133,9 +143,23 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_btn_loc,'点击输入框').click()
-        self.wait_element_is_visible(self.live_input_loc,'直播发言').send_keys("习近平")
+        self.wait_element_is_visible(self.live_input_loc,'直播发言').send_keys("共产党")
         self.wait_element_is_visible(self.send_btn_loc,'发送').click()
         self.wait_element_is_visible(self.retract_btn_loc,'收起底部键盘').click()
+
+
+    def alert_message(self):
+        """
+        判断是否发言违规
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID,'com.smwl.x7market:id/message_item_alert'):
+                return True
+            else:
+                return False
+        except Exception as e:
+            raise e
 
 
     def live_gift(self):
@@ -179,14 +203,6 @@ class LivePage(AppBasePage, BaseCase):
                 pass
         except Exception as e:
             raise e
-
-
-    def retract_list(self):
-        """
-        收起列表
-        :return:
-        """
-        self.wait_element_is_visible(self.retract_list_loc, '收起列表').click()
 
 
     def live_group(self):
@@ -271,31 +287,64 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.gift_confirm_loc, '关闭送礼确认').click()
-        self.wait_element_is_visible(self.gift_confirm_loc, '打开送礼确认').click()
+        self.wait_element_is_visible(self.gift_confirm_loc, '送礼确认').click()
+        self.wait_element_is_visible(self.gift_confirm_content, '关闭送礼确认').click()
+        self.wait_element_is_visible(self.gift_confirm_content, '打开送礼确认').click()
         text = self.wait_element_is_visible(self.gift_confirm_content, '获取控件文本').get_text()
         return text
 
 
-    def definition(self):
+    def live_definition(self):
         """
-        清晰度
+        直播清晰度
         :return:
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
-        text = self.wait_element_is_visible(self.definition_content_loc, '获取控件文本').get_text()
-        return text
 
-
-    def live_feedback(self):
+    def standard_definition(self):
         """
-        直播反馈
+        清晰度_标清
         :return:
-        toast:感谢您的反馈
+        toast:已切换为标清
+        """
+        self.wait_element_is_visible(self.definition_standard_loc,'标清').click()
+
+    def fluent_definition(self):
+        """
+        清晰度_流畅
+        :return:
+        toast:已切换为流畅
+        """
+        self.wait_element_is_visible(self.definition_fluent_loc,'流畅').click()
+
+    def original_definition(self):
+        """
+        清晰度_原画
+        :return:
+        toast:已切换为原画
+        """
+        self.wait_element_is_visible(self.definition_original_loc,'原画').click()
+
+
+    def live_feedback_f(self):
+        """
+        反馈失败
+        :return:
+        toast:请输入六个字以上的问题描述。
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.live_feedback_loc, '直播反馈').click()
+        self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
+
+
+    def live_feedback_s(self):
+        """
+        反馈成功
+        :return:
+        toast:感谢您的反馈
+        """
+        self.wait_element_is_visible(self.feedback_input_loc, '输入框').click()
         self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys("测试测试测试")
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
 
@@ -329,4 +378,7 @@ if __name__ == '__main__':
     gp = GamePage(driver)
     gp.click_live_column()
     lp = LivePage(driver)
-    lp.clear_screen()
+    lp.live_definition()
+    lp.standard_definition()
+    lp.fluent_definition()
+    lp.original_definition()

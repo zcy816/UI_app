@@ -58,6 +58,10 @@ class LoginPage(AppBasePage, BaseCase):
             # 判断是否在一键登录页面
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
+                    self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
+                else:
+                    pass
             # 判断是否在验证码登录页面
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                 self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
