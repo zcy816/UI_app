@@ -123,28 +123,15 @@ class LoginPage(AppBasePage, BaseCase):
         self.delay(2)
         self.wait_element_is_visible(self.get_code_btn_loc, '获取验证码').click()
         try:
-            # 判断是否有toast提示，有toast提示已勾选用户协议
-            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                self.logger.info('页面存在toast')
             # 判断是否有登录弹窗
-            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
                 self.wait_element_is_visible(self.agree_btn).click()
-                self.logger.info('勾选用户协议成功')
+                self.logger.info('存在登录弹窗')
             else:
                 pass
         except Exception as e:
             self.get_page_screenshot()
             raise e
-
-        # try:
-        #     if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
-        #         self.logger.info('首次获取验证码成功')
-        #     else:
-        #         self.wait_element_is_visible(self.get_code_btn_loc, '再次获取验证码').click()
-        #         self.logger.info('再次获取验证码')
-        # except Exception as e:
-        #     self.get_page_screenshot()
-        #     raise e
 
 
     def code_login(self, code):
@@ -155,17 +142,26 @@ class LoginPage(AppBasePage, BaseCase):
         # 获取验证码登录
         # code = LoginPage.get_code(self)
         try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
+                self.logger.info('当前在输入验证码页面')
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
+                self.wait_element_is_visible(self.agree_btn).click()
+                self.logger.info('当前在登录弹窗页面')
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv'):
+                self.wait_element_is_visible(self.get_code_btn_loc, '再次获取验证码').click()
+                self.logger.info('当前在获取验证码页面')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('当前不知道在哪个页面')
+            self.delay(2)
             self.wait_element_is_visible(self.input_code_loc, '输入验证码第一位').click()
             for i in code:
                 self.set_press_code(i)
             self.delay(2)
         except Exception as e:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn).click()
-                self.code_login(self.get_code())
-            else:
-                self.get_page_screenshot()
-                raise e
+            self.logger.error(e)
+            self.get_page_screenshot()
+            raise e
 
     def one_click_login(self):
         """
@@ -189,12 +185,17 @@ if __name__ == '__main__':
     from appium import webdriver
     from appium.webdriver.common.mobileby import MobileBy
     from page_objects.My_page import MyPage
+    from page_objects.navigation_page import NavigationPage
+    from common.excel_handler import ExcelHandle
+
+    F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
     desird_caps = {
         "platformName": "Android",
-        # "deviceName": "5596f2",
-        "deviceName": "172QHFZH2222",
-        "platformVersion": "11",
+        "deviceName": "5596f2",
+        # "deviceName": "172QHFZH2222",
+        # "platformVersion": "11",
+        "platformVersion": "10",
         "appPackage": "com.smwl.x7market",
         # "automationName": 'UIAutomator2',
         "appActivity": "com.smwl.x7market.activity.MainActivity",
@@ -209,6 +210,16 @@ if __name__ == '__main__':
     }
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入登录页面
+    mp = MyPage(driver)
+    mp.enter_login_page()
+    lg = LoginPage(driver)
+    lg.mobilephone_login(**settings.TEST_PHONE)
+    request_data_dict = eval(F_code_cases[0]['request_data'])
+    lg.code_login(request_data_dict['code'])
+
 
 
 

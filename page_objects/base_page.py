@@ -546,13 +546,3 @@ if __name__ == '__main__':
 
     driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
     ab = AppBasePage(driver)
-<<<<<<< HEAD
-    # ab.restart_app()
-    # ab.check_login()
-    # a = ab.get_code()
-    # print(a)
-    # ab.ocr_crop_and_save('./screenshots/image', ('45', '1028', '520', '1260'), )
-    ab.click_location()
-=======
-    ab.click_coordinate()
->>>>>>> 17d71a0c36d575e58bbfcbdda3a638ed99e55c37
