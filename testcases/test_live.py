@@ -15,7 +15,7 @@ from page_objects.live_page import LivePage
 class TestLive(BaseCase):
     name = "直播页面"
 
-    @pytest.mark.run(order=29)
+    @pytest.mark.run(order=39)
     @pytest.mark.live
     def test_live_speak(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -34,7 +34,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=30)
+    @pytest.mark.run(order=40)
     @pytest.mark.live
     @pytest.mark.fail
     def test_gift_f(self,to_live_list):
@@ -57,11 +57,11 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=31)
+    @pytest.mark.run(order=41)
     @pytest.mark.live
     def test_live_group(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -80,7 +80,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=32)
+    @pytest.mark.run(order=42)
     @pytest.mark.live
     def test_exit_group(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -99,7 +99,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=33)
+    @pytest.mark.run(order=43)
     @pytest.mark.live
     def test_clear_screen(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -118,7 +118,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=34)
+    @pytest.mark.run(order=44)
     @pytest.mark.live
     def test_gift_effect(self,to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -137,11 +137,11 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=35)
+    @pytest.mark.run(order=45)
     @pytest.mark.success
     @pytest.mark.live
     def test_gift_s(self, to_live_list):
@@ -164,11 +164,11 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=36)
+    @pytest.mark.run(order=46)
     @pytest.mark.live
     def test_play_background(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -187,7 +187,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=37)
+    @pytest.mark.run(order=47)
     @pytest.mark.live
     def test_floating_window(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -207,11 +207,11 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=38)
+    @pytest.mark.run(order=48)
     @pytest.mark.live
     def test_gift_confirm(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -231,14 +231,14 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(1)
             # 打开礼物特效
             lp.gift_effect()
-            ab.click_coordinate()
+            ab.click_location()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=39)
+    @pytest.mark.run(order=49)
     @pytest.mark.live
     def test_standard_definition(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -260,7 +260,7 @@ class TestLive(BaseCase):
             lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=40)
+    @pytest.mark.run(order=50)
     @pytest.mark.live
     def test_fluent_definition(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -280,7 +280,7 @@ class TestLive(BaseCase):
             lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=41)
+    @pytest.mark.run(order=51)
     @pytest.mark.live
     def test_original_definition(self, to_live_list):
         self.logger.info('================ {} 开始测试================')
@@ -299,11 +299,11 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_coordinate()
+            ab.click_location()
             ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=42)
+    @pytest.mark.run(order=52)
     @pytest.mark.fail
     @pytest.mark.live
     def test_feedback_f(self, to_live_list):
@@ -323,7 +323,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=43)
+    @pytest.mark.run(order=53)
     @pytest.mark.success
     @pytest.mark.live
     def test_feedback_s(self, to_live_list):
@@ -343,7 +343,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=44)
+    @pytest.mark.run(order=54)
     @pytest.mark.live
     def test_live_share(self, to_live_list):
         self.logger.info('================ {} 开始测试================')

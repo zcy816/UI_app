@@ -39,9 +39,6 @@ class TestMonthcard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            ab = AppBasePage(to_monthcard_page)
-            ab.click_location()
-            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=16)
@@ -85,9 +82,7 @@ class TestMonthcard(BaseCase):
     def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
-        self.logger.info('1')
         mcp = MonthCardPage(to_monthcard_page)
-        self.logger.info('2')
         # 2、查看月卡用户兑换规则
         text = mcp.exclusive()
         # 3、断言

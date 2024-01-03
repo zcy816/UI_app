@@ -20,7 +20,7 @@ class TestCloudOnHook(BaseCase):
     name = "云挂机功能"
     # 后台发放一台云挂机设备
 
-    @pytest.mark.run(order=60)
+    @pytest.mark.run(order=55)
     @pytest.mark.fail
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',F_data)
@@ -43,7 +43,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=61)
+    @pytest.mark.run(order=56)
     @pytest.mark.success
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',S_data)
@@ -70,7 +70,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=62)
+    @pytest.mark.run(order=57)
     @pytest.mark.cloud
     def test_firing_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
@@ -93,7 +93,7 @@ class TestCloudOnHook(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=63)
+    @pytest.mark.run(order=58)
     @pytest.mark.cloud
     def test_exit_onhook(self,to_cloud_onhook_page):
         self.logger.info('================ {} 开始测试================')
