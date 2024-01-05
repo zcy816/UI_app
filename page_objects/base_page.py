@@ -488,15 +488,17 @@ class AppBasePage(BasePage):
         else:
             return False
 
-    def click_location(self):
+    def click_location(self,x1,y1):
         """
         点击指定坐标
+        :param x1:
+        :param y1:
         :return:
         """
         w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
         h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
-        x = 540 / 1080  # 绝对坐标和手机屏幕的宽比例
-        y = 1170 / 2340  # 绝对坐标和手机屏幕的高比例
+        x = x1 / 1080  # 绝对坐标和手机屏幕的宽比例
+        y = y1 / 2340  # 绝对坐标和手机屏幕的高比例
         self.driver.tap([(x * w, y * h)])  # 点击相对坐标
         self.delay(1)
 

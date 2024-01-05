@@ -57,7 +57,7 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
@@ -137,7 +137,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
@@ -164,7 +164,7 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
@@ -207,7 +207,7 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
@@ -231,11 +231,11 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_list)
             ab.delay(1)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(1)
             # 打开礼物特效
             lp.gift_effect()
-            ab.click_location()
+            ab.click_location(540,1170)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=49)
@@ -299,7 +299,7 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_list)
-            ab.click_location()
+            ab.click_location(540,1170)
             ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 

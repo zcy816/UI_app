@@ -22,7 +22,7 @@ class TestGroup(BaseCase):
         # 1、进入群聊列表页
         gp = GroupPage(to_group_page)
         # 2、进入群聊
-        gp.select_group_by_name('测试05')
+        gp.select_group_by_name('AUTO')
         # 3、发送消息
         gp.send_messages('test')
         gp.delay(3)

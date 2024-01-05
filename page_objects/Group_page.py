@@ -28,8 +28,8 @@ class GroupPage(AppBasePage):
     # 表情按钮
     emoji_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/yunXin_messageEdit_emoji_iv')
 
-    # emoji通用表情12
-    universal_emoji_loc = (MobileBy.XPATH,'//androidx.viewpager.widget.ViewPager[@resource-id="com.smwl.x7market:id/scrPlugin"]/androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout[12]')
+    # emoji通用表情
+    universal_emoji_loc = (MobileBy.XPATH,'//androidx.viewpager.widget.ViewPager[@resource-id="com.smwl.x7market:id/scrPlugin"]/androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout[1]')
 
     # 自定义表情
     customize_emoji = (MobileBy.XPATH,'//android.widget.ImageButton[2]')
@@ -201,6 +201,7 @@ class GroupPage(AppBasePage):
             # 被删除的消息
             el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(messages)))
             TouchAction(self.driver).long_press(el).perform()
+            self.delay(1)
             self.wait_element_is_visible(self.delete_btn_loc,'删除按钮').click()
             self.logger.info('违规消息删除成功')
             self.delay(1)
@@ -259,8 +260,9 @@ class GroupPage(AppBasePage):
         """
         try:
             # 被撤回的表情
-            el = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/nim_message_item_text_body')
+            el = self.driver.find_element(MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/nim_message_item_text_body" and @text="[可爱]"]')
             TouchAction(self.driver).long_press(el).perform()
+            self.delay(1)
             self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
             self.logger.info('表情撤回成功')
             self.delay(2)
@@ -276,7 +278,7 @@ class GroupPage(AppBasePage):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/nim_message_item_text_body'):
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/nim_message_item_text_body" and @text="[可爱]"]'):
                 return True
             else:
                 return False
@@ -346,7 +348,7 @@ class GroupPage(AppBasePage):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail') and self.wait(MobileBy.ID,'com.smwl.x7market:id/message_item_portrait_right'):
                 return True
             else:
                 return False

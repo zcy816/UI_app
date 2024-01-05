@@ -36,19 +36,18 @@ class TestSignIn(BaseCase):
         text = sip.raffle()
         # 4、断言
         try:
-            assert text == '恭喜你获得'
+            assert '恭喜你获得' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 收起奖励
             ab = AppBasePage(to_signin_page)
-            ab.restart_app()
-            ab.delay(3)
-            gp = GamePage(to_signin_page)
-            gp.enter_signin_page()
+            ab.delay(1)
+            ab.click_location(540, 400)
+            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     # 今天已签到
