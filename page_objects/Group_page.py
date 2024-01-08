@@ -40,7 +40,7 @@ class GroupPage(AppBasePage):
     # 添加表情
     add_emoji_loc = (MobileBy.XPATH,'//android.widget.GridView[@resource-id="com.smwl.x7market:id/act_x7FaceManage_gridView"]/android.widget.RelativeLayout[1]')
 
-    # 选择图片
+    # 选择图片1
     select_picture = (MobileBy.XPATH, '(//android.widget.FrameLayout[@resource-id="com.smwl.x7market:id/picker_photo_grid_item_select_hotpot"])[1]')
 
     # 确定按钮
