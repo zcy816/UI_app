@@ -6,16 +6,22 @@
 # Software:PyCharm
 
 import os
+import re
 import time
+import subprocess
 from datetime import datetime
 
-from selenium.webdriver.remote.webdriver import WebDriver
-from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from appium.webdriver.webdriver import WebDriver
+from appium.webdriver.common.mobileby import MobileBy
+
+# import pytesseract
+# from PIL import Image
 
 import settings
 from common import logger
+
 
 class BasePage:
     """
@@ -74,11 +80,10 @@ class BasePage:
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, self.action, self.locator)
             )
             # 失败保存当前截图
-            self.get_page_screenshot()
             raise e
         else:
             self.logger.info(
-                '在{}，{}操作的时候，等待{}元素可见【成功】'.format(self.name, self.action, self.locator)
+                '在{}，{}操作的时候，等待{}元素可见【成功】'.format(self.name, action, locator)
             )
             return self
 
@@ -112,7 +117,6 @@ class BasePage:
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, action, locator)
             )
             # 失败保存当前截图
-            self.get_page_screenshot()
             raise e
         else:
             self.logger.info(
@@ -128,9 +132,9 @@ class BasePage:
         :return:
         """
         try:
-            WebDriverWait(self.driver, 30).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, 10).until(lambda x: x.find_element(loc, vaule))
             return True
-        except:
+        except Exception as e:
             return False
 
     def send_keys(self, content):
@@ -150,6 +154,7 @@ class BasePage:
             self.get_page_screenshot()
             self.logger.error(
                 '在{}, {}操作的时候，对{}元素输入{}【失败】'.format(self.name, self.action, self.locator, content))
+            self.logger.error(e)
         else:
             self.logger.info(
                 '在{}, {}操作的时候，对{}元素输入{}【成功】'.format(self.name, self.action, self.locator, content))
@@ -165,7 +170,7 @@ class BasePage:
 
         try:
             self.element.click()
-        except  Exception as e:
+        except Exception as e:
             self.get_page_screenshot()
             self.logger.error(
                 '在{}，{}操作的时候，对{}元素点击【失败】'.format(self.name, self.action, self.locator)
@@ -179,12 +184,12 @@ class BasePage:
             self.__clear_cache()
 
     def get_element(self):
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
 
         try:
             return self.element
-        except  Exception as e:
+        except Exception as e:
             raise e
         finally:
             self.__clear_cache()
@@ -194,7 +199,7 @@ class BasePage:
         获取元素的text
         :return:
         """
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
 
         try:
@@ -236,8 +241,7 @@ class BasePage:
             )
             return attr
         finally:
-            self.__clear_cache
-
+            self.__clear_cache()
 
     def get_page_screenshot(self):
         """
@@ -247,7 +251,8 @@ class BasePage:
         """
         # 1、拼接错误截图的路径
         img_path = os.path.join(self.settings.ERROR_SCREENSHOT_DIR,
-                                "{}_{}_{}.png".format(self.name, self.action, datetime.now().strftime('%Y-%m-%d %H-%M-%S')))
+                                "{}_{}_{}.png".format(self.name, self.action,
+                                                      datetime.now().strftime('%Y-%m-%d %H-%M-%S')))
         if self.driver.save_screenshot(img_path):
             self.logger.info('生成错误截图：{} 【成功】'.format(img_path))
         else:
@@ -258,6 +263,7 @@ class BasePage:
         清空wait的缓存，让动作链之间相隔离
         :return:
         """
+        self.element = None
         self.element = None
         self.action = ''
 
@@ -296,7 +302,7 @@ class BasePage:
         通过js点击元素
         :return:
         """
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait方法之前调用元素上的方法')
         try:
             self.driver.execute_script('arguments[0].click()', self.element)
@@ -313,6 +319,7 @@ class BasePage:
         finally:
             self.__clear_cache()
 
+
 class AppBasePage(BasePage):
     name = 'app base 页面'
 
@@ -323,7 +330,7 @@ class AppBasePage(BasePage):
         :return:
         """
         self.loc = ('xpath', '//*[@class="android.widget.Toast"]')
-        self.action =  action
+        self.action = action
 
         try:
             self.wait_element_is_presence(self.loc, self.action)
@@ -347,15 +354,15 @@ class AppBasePage(BasePage):
         # 获取屏幕的尺寸
         size = self.driver.get_window_size()
         self.action = action
-        start_x = size['width']//2
-        start_y = size['height']*2//3
+        start_x = size['width'] // 2
+        start_y = size['height'] * 2 // 3
         direct = direct.strip().lower()
         if direct == 'up':
             end_x = start_x
             end_y = start_y - distance
         elif direct == 'down':
             end_x = start_x
-            start_y = size['height']//2
+            start_y = size['height'] // 2
             end_y = start_y + distance
         elif direct == 'left':
             end_x = start_x - distance
@@ -369,14 +376,147 @@ class AppBasePage(BasePage):
             self.driver.swipe(start_x, start_y, end_x, end_y, duration)
         except Exception as e:
             self.get_page_screenshot()
-            self.logger.error('在{}页面，{}操作的时候，向{}滑动{}像素时失败'.format(self.name, self.action, direct, distance))
+            self.logger.error(
+                '在{}页面，{}操作的时候，向{}滑动{}像素时失败'.format(self.name, self.action, direct, distance))
             raise e
         else:
-            self.logger.info('在{}页面，{}操作的时候，向{}滑动{}像素时成功'.format(self.name, self.action, direct, distance))
+            self.logger.info(
+                '在{}页面，{}操作的时候，向{}滑动{}像素时成功'.format(self.name, self.action, direct, distance))
         finally:
             self.action = ''
 
+    def clear_message(self):
+        """
+        清空通知栏
+        :return:
+        """
+        # 通知栏消息
+        clear_btn_loc = (MobileBy.ID, 'com.android.systemui:id/dismiss_view')
 
+        # 打开通知栏
+        self.driver.open_notifications()
+        try:
+            if self.wait(MobileBy.ID, 'com.android.systemui:id/dismiss_view'):
+                self.wait_element_is_visible(clear_btn_loc, '清空通知栏消息').click()
+            else:
+                # 关闭通知栏
+                self.driver.press_keycode(4)
+        except Exception as e:
+            self.logger.error('通知栏清理消息异常')
+            raise e
 
+    def get_code(self):
+        """
+        获取短信验证码
+        :return:
+        """
+        # 打开通知栏
+        self.driver.open_notifications()
+        self.delay(15)
+        dx = self.driver.find_element(MobileBy.XPATH, '//*[contains(@text, "验证码用于登录")]')
+        code = ', '.join(re.findall(r'\d{6}', dx.text))
+        self.logger.info("---- 获取到的验证码是{} ----".format(code))
+        self.driver.press_keycode(4)
+        return code
 
+    def set_press_code(self, num):
+        """
+        通过键盘操作，仅支持安卓设备
+        :return:
+        """
+        num = int(num)
+        if num == 0:
+            self.driver.press_keycode(7)
+        elif num == 1:
+            self.driver.press_keycode(8)
+        elif num == 2:
+            self.driver.press_keycode(9)
+        elif num == 3:
+            self.driver.press_keycode(10)
+        elif num == 4:
+            self.driver.press_keycode(11)
+        elif num == 5:
+            self.driver.press_keycode(12)
+        elif num == 6:
+            self.driver.press_keycode(13)
+        elif num == 7:
+            self.driver.press_keycode(14)
+        elif num == 8:
+            self.driver.press_keycode(15)
+        elif num == 9:
+            self.driver.press_keycode(16)
+        else:
+            logger.error('输入的数字有误')
 
+    def restart_app(self):
+        """
+        重新启动APP，还原APP
+        :return:
+        """
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,
+                         stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def check_login(self):
+        """
+        校验登录状态
+        """
+        # 我的按钮
+        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
+        # 登录按钮
+        login_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
+        self.wait_element_is_visible(my_loc, '我的').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+                self.wait_element_is_visible(login_loc, '登录').click()
+                return False
+            else:
+                return True
+        except Exception as e:
+            self.logger.error('登录状态异常')
+            raise e
+
+    def check_monthcard_type(self):
+        """
+        判断用户是否开通月卡
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未开通"]'):
+            return True
+        else:
+            return False
+
+    def click_location(self, x1, y1):
+        """
+        点击指定坐标
+        :param x1:
+        :param y1:
+        :return:
+        """
+        w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
+        h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
+        x = x1 / 1080  # 绝对坐标和手机屏幕的宽比例
+        y = y1 / 2340  # 绝对坐标和手机屏幕的高比例
+        self.driver.tap([(x * w, y * h)])  # 点击相对坐标
+        self.delay(1)
+
+    # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
+    #     """
+    #     ocr 指定坐标截图识别功能
+    #     :param image_path: 指定图片路径
+    #     :param pixel_coordinates: 需要截图的坐标,已列表传入[1,2,3,4]
+    #     :param output_path: 输出存放截图的路径
+    #     :return:
+    #     """
+    #
+    #     name = self.driver.save_screenshot('./screenshots/image')
+    #
+    #     image_path = ''
+    #     image = Image.open(image_path)
+    #     cropped_image = image.crop(
+    #         (pixel_coordinates[0], pixel_coordinates[1], pixel_coordinates[2], pixel_coordinates[3]))
+    #     cropped_image.save(output_path)
+    #     cropped_text = pytesseract.image_to_string(cropped_image)
+    #     return cropped_text

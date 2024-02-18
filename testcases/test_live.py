@@ -1,26 +1,25 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_live.py
 # @Author:hejunrong
 # @Time : 2023/11/6 20:14
 
-import allure
 import pytest
-import settings
 from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.live_page import LivePage
 
+
 class TestLive(BaseCase):
     name = "直播页面"
 
-    @pytest.mark.run(order=39)
+    @pytest.mark.run(order=47)
     @pytest.mark.live
-    def test_live_speak(self,to_live_list):
+    def test_live_speak(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、违规发言
         lp.live_speak()
         # 3、断言
@@ -34,13 +33,13 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=40)
+    @pytest.mark.run(order=48)
     @pytest.mark.live
     @pytest.mark.fail
-    def test_gift_f(self,to_live_list):
+    def test_gift_f(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播送礼
         lp.live_gift()
         # 3、送礼失败
@@ -55,18 +54,18 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
+            ab = AppBasePage(to_live_page)
             ab.delay(1)
-            ab.click_location(540,1170)
+            ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=41)
+    @pytest.mark.run(order=49)
     @pytest.mark.live
-    def test_live_group(self,to_live_list):
+    def test_live_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播入聊
         text = lp.live_group()
         # 3、断言
@@ -80,12 +79,12 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=42)
+    @pytest.mark.run(order=50)
     @pytest.mark.live
-    def test_exit_group(self, to_live_list):
+    def test_exit_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、退出群聊
         lp.exit_group()
         # 3、断言
@@ -99,12 +98,12 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=43)
+    @pytest.mark.run(order=51)
     @pytest.mark.live
-    def test_clear_screen(self,to_live_list):
+    def test_clear_screen(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、清屏模式
         text = lp.clear_screen()
         # 3、断言
@@ -118,12 +117,12 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=44)
+    @pytest.mark.run(order=52)
     @pytest.mark.live
-    def test_gift_effect(self,to_live_list):
+    def test_gift_effect(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、关闭礼物特效
         lp.gift_effect()
         # 3、断言
@@ -136,18 +135,18 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
-            ab.click_location(540,1170)
+            ab = AppBasePage(to_live_page)
+            ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=45)
+    @pytest.mark.run(order=53)
     @pytest.mark.success
     @pytest.mark.live
-    def test_gift_s(self, to_live_list):
+    def test_gift_s(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播送礼
         lp.live_gift()
         # 3、送礼成功
@@ -162,18 +161,18 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
+            ab = AppBasePage(to_live_page)
             ab.delay(1)
-            ab.click_location(540,1170)
+            ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=46)
+    @pytest.mark.run(order=54)
     @pytest.mark.live
-    def test_play_background(self, to_live_list):
+    def test_play_background(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、后台播放
         text = lp.play_background()
         # 3、断言
@@ -187,12 +186,12 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=47)
+    @pytest.mark.run(order=55)
     @pytest.mark.live
-    def test_floating_window(self, to_live_list):
+    def test_floating_window(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、悬浮窗播放
         text = lp.floating_window()
         # 3、断言
@@ -205,18 +204,18 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
+            ab = AppBasePage(to_live_page)
             ab.delay(1)
-            ab.click_location(540,1170)
+            ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=48)
+    @pytest.mark.run(order=56)
     @pytest.mark.live
-    def test_gift_confirm(self, to_live_list):
+    def test_gift_confirm(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、送礼确认
         text = lp.gift_confirm()
         # 3、断言
@@ -229,21 +228,21 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
+            ab = AppBasePage(to_live_page)
             ab.delay(1)
-            ab.click_location(540,1170)
+            ab.click_location(540, 1170)
             ab.delay(1)
             # 打开礼物特效
             lp.gift_effect()
-            ab.click_location(540,1170)
+            ab.click_location(540, 1170)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=49)
+    @pytest.mark.run(order=57)
     @pytest.mark.live
-    def test_standard_definition(self, to_live_list):
+    def test_standard_definition(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、清晰度
         lp.live_definition()
         # 3、切换标清
@@ -260,12 +259,12 @@ class TestLive(BaseCase):
             lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=50)
+    @pytest.mark.run(order=58)
     @pytest.mark.live
-    def test_fluent_definition(self, to_live_list):
+    def test_fluent_definition(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、切换流畅
         lp.fluent_definition()
         # 3、断言
@@ -280,12 +279,12 @@ class TestLive(BaseCase):
             lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=51)
+    @pytest.mark.run(order=59)
     @pytest.mark.live
-    def test_original_definition(self, to_live_list):
+    def test_original_definition(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、切换原画
         lp.original_definition()
         # 3、断言
@@ -298,18 +297,18 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_list)
-            ab.click_location(540,1170)
+            ab = AppBasePage(to_live_page)
+            ab.click_location(540, 1170)
             ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=52)
+    @pytest.mark.run(order=60)
     @pytest.mark.fail
     @pytest.mark.live
-    def test_feedback_f(self, to_live_list):
+    def test_feedback_f(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播反馈
         lp.live_feedback_f()
         # 3、断言
@@ -323,13 +322,13 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=53)
+    @pytest.mark.run(order=61)
     @pytest.mark.success
     @pytest.mark.live
-    def test_feedback_s(self, to_live_list):
+    def test_feedback_s(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播反馈
         lp.live_feedback_s()
         # 3、断言
@@ -343,12 +342,12 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=54)
+    @pytest.mark.run(order=62)
     @pytest.mark.live
-    def test_live_share(self, to_live_list):
+    def test_live_share(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
-        lp = LivePage(to_live_list)
+        lp = LivePage(to_live_page)
         # 2、直播分享
         lp.live_share()
         # 3、断言

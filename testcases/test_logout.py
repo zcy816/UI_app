@@ -10,6 +10,7 @@ from common.base_case import BaseCase
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 
+
 class TestLogout(BaseCase):
     name = '退出功能'
 

@@ -1,11 +1,10 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_monthcard.py
 # @Author:hejunrong
 # @Time: 2023/9/26
 
-import allure
 import pytest
 import settings
 from page_objects.base_page import AppBasePage
@@ -20,7 +19,8 @@ from page_objects.login_page import LoginPage
 class TestMonthcard(BaseCase):
     name = "月卡功能"
 
-    @pytest.mark.run(order=15)
+    # 执行需要后台发送1张月卡1天
+    @pytest.mark.run(order=23)
     @pytest.mark.success
     @pytest.mark.mon
     def test_rule(self, to_monthcard_page):
@@ -41,15 +41,15 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=16)
+    @pytest.mark.run(order=24)
     @pytest.mark.success
     @pytest.mark.mon
-    def test_unsuited(self, to_monthcard_page):
+    def test_exclusive(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        # 2、查看普通用户不适用游戏
-        text = mcp.unsuited()
+        # 2、查看月卡用户兑换规则
+        text = mcp.exclusive()
         # 3、断言
         try:
             assert text == '我知道了'
@@ -76,15 +76,15 @@ class TestMonthcard(BaseCase):
             mp.enter_monthcard_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=17)
+    @pytest.mark.run(order=25)
     @pytest.mark.success
     @pytest.mark.mon
-    def test_exclusive(self, to_monthcard_page):
+    def test_unsuited(self, to_monthcard_page):
         self.logger.info('================ {} 开始测试================')
         # 1、打开月卡页面
         mcp = MonthCardPage(to_monthcard_page)
-        # 2、查看月卡用户兑换规则
-        text = mcp.exclusive()
+        # 2、查看普通用户不适用游戏
+        text = mcp.unsuited()
         # 3、断言
         try:
             assert text == '我知道了'
@@ -95,4 +95,3 @@ class TestMonthcard(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             self.logger.info('================ {} 测试结束================')
-
