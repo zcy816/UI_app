@@ -76,7 +76,7 @@ class TestSignIn(BaseCase):
             sp.logout()
             mp.enter_login_page()
             lp = LoginPage(to_signin_page)
-            lp.login(**settings.TEST_USER)
+            lp.login(**settings.TEST_USER2)
             np.switch_navigation('游戏')
             gp = GamePage(to_signin_page)
             gp.enter_signin_page()
@@ -102,43 +102,3 @@ class TestSignIn(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             self.logger.info('================ {} 测试结束================')
-
-    # # 模拟器不支持签到
-    # @pytest.mark.fail
-    # @pytest.mark.sign
-    # def test_signin_F3(self,to_signin_page):
-    #     self.logger.info('================ {} 开始测试================')
-    #     # 1、模拟器进入签到页面
-    #     sip = SignInPage(to_signin_page)
-    #     # 2、点击签到按钮
-    #     sip.sign_in()
-    #     # 3、断言
-    #     try:
-    #         assert "暂不支持使用模拟器进行签到" in sip.get_toast_msg()
-    #     except AssertionError as e:
-    #         self.logger.error('{}测试失败'.format(self.name))
-    #         raise e
-    #     else:
-    #         self.logger.info('{}测试成功'.format(self.name))
-    #     finally:
-    #         self.logger.info('================ {} 测试结束================')
-
-    # 实名账号已签到（没有条件测试）
-    # @pytest.mark.fail
-    # @pytest.mark.sign
-    # def test_signin_F4(self,to_signin_page):
-    #     self.logger.info('================ {} 开始测试================')
-    #     # 1、进入签到页面
-    #     sip = SignInPage(to_signin_page)
-    #     # 2、点击签到按钮（使用模拟器设备）
-    #     sip.sign_in()
-    #     # 3、断言
-    #     try:
-    #         assert "实名账号已经签到过啦" in sip.get_toast_msg()
-    #     except AssertionError as e:
-    #         self.logger.error('{}测试失败'.format(self.name))
-    #         raise e
-    #     else:
-    #         self.logger.info('{}测试成功'.format(self.name))
-    #     finally:
-    #         self.logger.info('================ {} 测试结束================')
