@@ -118,7 +118,6 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.center_download_btn_loc, '点击下载').click()
         try:
             toast = self.get_toast_msg()
-            self.logger.info(toast)
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
@@ -138,6 +137,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         try:
             toast = self.get_toast_msg()
             self.logger.info(toast)
+            self.delay(5)
             if self.wait(MobileBy.ID,'com.smwl.x7market:id/title_tv'):
                 self.wait_element_is_visible(self.go_to_install,'前往安装').click()
             else:

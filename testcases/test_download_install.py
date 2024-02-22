@@ -14,6 +14,7 @@ from page_objects.download_install import DownloadInstall
 class TestDownloadInstall(BaseCase):
     name = "下载安装"
 
+    # 执行需要授权手机：小7APP安装未知应用权限
     @pytest.mark.run(order=72)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):

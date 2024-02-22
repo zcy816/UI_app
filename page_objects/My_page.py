@@ -251,6 +251,7 @@ class MyPage(AppBasePage):
         """
         self.delay(2)
         self.wait_element_is_visible(self.duration_btn_loc,'切换时长').click()
+        self.delay(3)
         self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
 
     def click_reservation_page(self):
