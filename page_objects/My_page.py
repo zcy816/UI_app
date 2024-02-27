@@ -130,22 +130,6 @@ class MyPage(AppBasePage):
         """
         return self.wait_element_is_visible(self.nick_name_loc, '获取用户昵称').get_text()
 
-
-    def check_login(self):
-        """
-        检查是否有登录
-        :return:
-        """
-        try:
-            if self.get_nick_name() == '未登录':
-                self.enter_login_page()
-                LoginPage.login(**settings.TEST_USER)
-            else:
-                self.logger.info('当前用户已登录')
-        except Exception as e:
-            self.logger.error("登录出错")
-            raise e
-
     def enter_homepage(self):
         """
         进入个人主页
