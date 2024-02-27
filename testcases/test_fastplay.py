@@ -86,11 +86,7 @@ class TestFastPlay(BaseCase):
         finally:
             # 重启驱动
             ab = AppBasePage(to_fastplay_page)
-<<<<<<< HEAD
-            ab.delay(20)
-=======
             ab.delay(3)
->>>>>>> 17d71a0c36d575e58bbfcbdda3a638ed99e55c37
             ab.restart_app()
             # 回到快玩卡片页
             np = NavigationPage(to_fastplay_page)

@@ -127,8 +127,7 @@ class MyPage(AppBasePage):
         try:
             if self.get_nick_name() == '未登录':
                 self.enter_login_page()
-                lg = LoginPage()
-                lg.login(**settings.TEST_USER)
+                LoginPage.login(**settings.TEST_USER)
             else:
                 self.logger.info('当前用户已登录')
         except Exception as e:
