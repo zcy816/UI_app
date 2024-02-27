@@ -1,2 +1,0 @@
-"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
-"broken","Tue Oct 24 17:18:26 CST 2023","Tue Oct 24 17:19:20 CST 2023","54029","testcases","test_download","TestDownload","","","test_details_download",""

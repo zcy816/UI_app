@@ -31,8 +31,6 @@ class ExcelHandle:
         return cases
 
 if __name__ == '__main__':
-    # e = ExcelHandle()
-    # a = e.read_data('../test_data/cases.xlsx', 'fail_cases')
-    # print(a)
-    fail_cases = ExcelHandle().read_data('../test_data/cases.xlsx', 'user_fail_cases')
-    print(fail_cases)
+    import settings
+    F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
+    print(F1_cases)

@@ -6,7 +6,6 @@
 # Software:PyCharm
 
 import os
-import pytest
 import time
 
 
