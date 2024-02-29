@@ -1,5 +1,4 @@
 # 项目模块介绍
-
 # common  -- 主要是放了封装了一些通用的方法
     # base_case.py  测试用例基类，执行用户的时候，会根据setup_class 和 teardown_class去优先执行
     # excel_handler.py  读取Excel文件中的数据转换成测试用例数据
