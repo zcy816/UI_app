@@ -455,7 +455,15 @@ class AppBasePage(BasePage):
         """
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def return_app(self):
+        """
+        返回APP，不杀死进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
     def check_login(self):
