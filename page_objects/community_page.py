@@ -171,37 +171,3 @@ class CommunityPage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             raise e
-
-
-if __name__ == '__main__':
-    from appium import webdriver
-    from appium.webdriver.common.mobileby import MobileBy
-    from common.base_case import BaseCase
-    from page_objects.Game_page import GamePage
-    from page_objects.navigation_page import NavigationPage
-
-
-    desird_caps = {
-        "platformName": "Android",
-        "deviceName": "5596f2",
-        "appPackage": "com.smwl.x7market",
-        # "automationName": 'UIAutomator2',
-        "appActivity": "com.smwl.x7market.activity.MainActivity",
-        # 设置两个指令之间最大超时时间
-        "newCommandTimeout": 300,
-        "unicodeKeyboard": True,
-        # 不清理缓存数据
-        'noReset': True
-        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
-        # 'fullReset': True,
-        # 'app': 'D:../xx.apk'
-    }
-
-    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
-    page = GamePage(driver)
-    pg = NavigationPage(driver)
-    pg.switch_navigation('游戏')
-    page.enter_search_page('demoandroid')
-    page.enter_community_page()
-    cp = CommunityPage(driver)
-    cp.delete_post()

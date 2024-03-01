@@ -38,7 +38,7 @@ DESIRED_CAPS = {
     "platformVersion": "10",
     "deviceName": "5596f2",
     "appPackage": "com.smwl.x7market",
-    "appActivity": "com.smwl.x7market.activity.MainActivity",
+    "appActivity": "com.smwl.x7market.activity.SplashActivity",
     "noReset": True,
     "resetKeyboard": True,
     "unieodeKeyboard": True,
