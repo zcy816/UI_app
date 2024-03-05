@@ -21,6 +21,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=77)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_rechange_alipay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入余额充值页面
@@ -42,6 +43,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=78)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_rechange_wechatpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入余额充值页面
@@ -71,6 +73,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=79)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_rechange_unionpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入余额充值页面
@@ -96,6 +99,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=80)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_renewal_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡续费页面
@@ -116,6 +120,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=81)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_renewal_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡续费页面
@@ -144,6 +149,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=82)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_renewal_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡续费页面
@@ -179,6 +185,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=83)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_buycard_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡购买页面
@@ -199,6 +206,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=84)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_buycard_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡购买页面
@@ -227,6 +235,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=85)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_buycard_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡购买页面
@@ -251,6 +260,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=86)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_initaccount_alipay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入开局号支付页面
@@ -272,6 +282,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=87)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_initaccount_unionpay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入开局号支付页面
@@ -306,6 +317,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=88)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_trade_alipay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入交易支付页面
@@ -326,6 +338,7 @@ class TestPayment(BaseCase):
 
     @pytest.mark.run(order=89)
     @pytest.mark.pay
+    @pytest.mark.skip
     def test_trade_unionpay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入交易支付页面

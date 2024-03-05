@@ -1,4 +1,4 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: community_page.py
@@ -110,7 +110,7 @@ class CommunityPage(AppBasePage, BaseCase):
             # 1、先获取当前页面的xml
             page_source = self.driver.page_source
             try:
-                self.wait_element_is_visible(loc, action).get_text()
+                self.wait_element_is_visible(loc, action).click()
             except Exception as e:
                 # 3、没有找到就向上滑
                 self.swipe_by_direction('up', action=action, duration=300, distance=500)
@@ -123,9 +123,6 @@ class CommunityPage(AppBasePage, BaseCase):
             else:
                 # 如果找到了，退出循环
                 break
-        text = self.wait_element_is_visible(self.like_num_loc,'获取控件文本').get_text()
-        self.wait_element_is_visible(loc, action).click()
-        return text
 
     def check_release(self,content):
         """
@@ -133,7 +130,7 @@ class CommunityPage(AppBasePage, BaseCase):
         :param content:
         :return:
         """
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(content)):
+        if self.wait(MobileBy.XPATH, '//android.view.View[@text="{}"]'.format(content)):
             return True
         else:
             return False

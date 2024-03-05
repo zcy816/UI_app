@@ -1,4 +1,4 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_community.py

@@ -17,7 +17,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
 
     # 联系客服按钮
-    service_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="联系客服"]')
+    service_btn_loc = (MobileBy.XPATH, '//android.view.View[@text="联系客服"]')
 
     # 规则
     rule_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="规则"]')
