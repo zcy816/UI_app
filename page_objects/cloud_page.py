@@ -44,7 +44,7 @@ class CloudPage(AppBasePage, BaseCase):
     cloud_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_cloud_on_hook_tv"])[1]')
 
     # 返回
-    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_text_tv')
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_fl')
 
     # 确定
     determine_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')

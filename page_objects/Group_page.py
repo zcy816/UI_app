@@ -40,6 +40,12 @@ class GroupPage(AppBasePage):
     # 添加表情
     add_emoji_loc = (MobileBy.XPATH, '//android.widget.GridView[@resource-id="com.smwl.x7market:id/act_x7FaceManage_gridView"]/android.widget.RelativeLayout[1]')
 
+    # 一键获取
+    request_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/request_tv')
+
+    # 仅在使用中允许
+    allow_btn_loc = (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button')
+
     # 选择图片
     select_picture = (MobileBy.XPATH, '(//android.widget.FrameLayout[@resource-id="com.smwl.x7market:id/picker_photo_grid_item_select_hotpot"])[1]')
 
@@ -305,6 +311,11 @@ class GroupPage(AppBasePage):
         self.wait_element_is_visible(self.customize_emoji, '自定义表情').click()
         self.wait_element_is_visible(self.add_btn_loc, '添加').click()
         self.wait_element_is_visible(self.add_emoji_loc, '添加表情').click()
+        if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="小7手游需获取如下权限"]'):
+           self.wait_element_is_visible(self.request_btn_loc,'一键获取').click()
+           self.wait_element_is_visible(self.allow_btn_loc,'允许').click()
+        else:
+            pass
         self.wait_element_is_visible(self.select_picture, '选择图片').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
 

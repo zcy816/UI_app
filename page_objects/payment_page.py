@@ -40,13 +40,13 @@ class PaymentPage(AppBasePage, BaseCase):
     other_price_input = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_et_other_price')
 
     # 支付宝
-    Alipay_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_way_badge_iv')
+    Alipay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="支付宝"]')
 
     # 银联在线
-    UnionPay_btn_loc = (MobileBy.XPATH, '//*[@text="银联在线"]')
+    UnionPay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="银联在线"]')
 
     # 微信支付
-    WechatPay_btn_loc = (MobileBy.XPATH, '//*[@text="微信支付"]')
+    WechatPay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="微信支付"]')
 
     # 随机支付
     pay = [Alipay_btn_loc, WechatPay_btn_loc, UnionPay_btn_loc]
@@ -69,16 +69,16 @@ class PaymentPage(AppBasePage, BaseCase):
     buycard_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/btn_buy_card')
 
     # 确认购买(月卡)
-    m_confirm_btn_loc = (MobileBy.XPATH, '//*[@text="确认购买"]')
+    m_confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认购买"]')
 
     # 支付宝页面
-    Alipay_content_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="本服务由支付宝(杭州)信息技术有限公司提供"]')
-
-    # 关闭支付宝
-    close_Alipay_loc = (MobileBy.XPATH,'//android.widget.Button[@content-desc="关闭"]/android.widget.ImageView')
+    Alipay_content_loc = (MobileBy.ID, 'com.ali.user.mobile.security.ui:id/profit_sms_cash_title')
 
     # 银联在线页面
     UnionPay_content_loc = (MobileBy.ID, 'com.unionpay:id/btn_register')
+
+    # 关闭银联
+    close_Unionpay_loc = (MobileBy.ID, 'com.unionpay:id/iv_title_left_image')
 
     # 微信小程序页面
     WechatPay_content_loc = (MobileBy.XPATH, '//android.widget.Button[@content-desc="认证"]')
@@ -133,14 +133,6 @@ class PaymentPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
 
-    def pay_alipay_fail(self):
-        """
-        支付失败(支付宝)
-        :return:
-        toast:支付失败:支付未完成。
-        """
-        self.wait_element_is_visible(self.close_Alipay_loc,'关闭').click()
-
     def balance_rechange_wechatpay(self):
         """
         余额充值(微信支付)
@@ -186,6 +178,13 @@ class PaymentPage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
+
+    def close_unionpay(self):
+        """
+        关闭银联页面
+        :return:
+        """
+        self.wait_element_is_visible(self.close_Unionpay_loc,'关闭银联支付').click()
 
     def buycard_alipay(self):
         """

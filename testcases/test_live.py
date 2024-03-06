@@ -55,7 +55,6 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_page)
-            ab.delay(1)
             ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -162,7 +161,6 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_page)
-            ab.delay(1)
             ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -205,7 +203,6 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_page)
-            ab.delay(1)
             ab.click_location(540, 1170)
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
@@ -229,12 +226,12 @@ class TestLive(BaseCase):
         finally:
             # 收起列表
             ab = AppBasePage(to_live_page)
-            ab.delay(1)
             ab.click_location(540, 1170)
             ab.delay(1)
             # 打开礼物特效
             lp.gift_effect()
             ab.click_location(540, 1170)
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=57)
@@ -256,7 +253,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            lp.delay(2)
+            lp.delay(1.5)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=58)
@@ -276,7 +273,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            lp.delay(2)
+            lp.delay(1.5)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=59)
@@ -299,7 +296,6 @@ class TestLive(BaseCase):
             # 收起列表
             ab = AppBasePage(to_live_page)
             ab.click_location(540, 1170)
-            ab.delay(2)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=60)
@@ -320,6 +316,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            lp.delay(0.5)
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=61)

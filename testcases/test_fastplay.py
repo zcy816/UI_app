@@ -32,7 +32,7 @@ class TestFastPlay(BaseCase):
         fp = FastPlayPage(to_fastplay_page)
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
-        # 3、启动未安装的不支持快玩的游戏
+        # 3、安装不支持的快玩游戏
         fp.firing_unsupport()
         # 4、断言
         try:
@@ -49,14 +49,14 @@ class TestFastPlay(BaseCase):
     @pytest.mark.success
     @pytest.mark.play
     @pytest.mark.parametrize('data',S_data)
-    def test_firing_uninstall(self,data,to_fastplay_page):
+    def test_install_fastgame(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fastplay_page)
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
-        # 3、启动未安装的支持快玩的游戏
-        text = fp.firing_uninstall()
+        # 3、安装并打开快玩游戏
+        text = fp.install_fastgame()
         # 4、断言
         try:
             assert '添加至桌面' in text
@@ -68,8 +68,8 @@ class TestFastPlay(BaseCase):
         finally:
             # 重启驱动
             ab = AppBasePage(to_fastplay_page)
-            ab.delay(3)
             ab.restart_app()
+            ab.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fastplay_page)
             np.switch_navigation('我的')
@@ -79,15 +79,15 @@ class TestFastPlay(BaseCase):
 
     @pytest.mark.run(order=70)
     @pytest.mark.play
-    def test_firing_install(self,to_fastplay_page):
+    def test_firing_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fastplay_page)
-        # 2、启动已安装的快玩游戏
-        text = fp.firing_install()
+        # 2、卡片页启动快玩游戏
+        text = fp.firing_fastgame()
         # 3、断言
         try:
-            assert text == '后台加载'
+            assert '添加至桌面' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

@@ -51,11 +51,14 @@ class RecoveryPage(AppBasePage):
     # 继续购买
     continue_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
-    # 开局号列表第一个
-    init_account_list = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/item_init_account_cl"])[1]')
-
     # 开局号详情页
     init_account_details = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/root_cl"])[1]')
+
+    # 游戏区服
+    game_district = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[1]')
+
+    # 指定区服
+    designative_district = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"Q247")]')
 
     # 购买(开局号)
     i_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_buy')
@@ -188,6 +191,8 @@ class RecoveryPage(AppBasePage):
         进入开局号支付页
         :return:
         """
+        self.wait_element_is_visible(self.game_district, '下拉选择区服').click()
+        self.wait_element_is_visible(self.designative_district, '选择指定区服').click()
         self.wait_element_is_visible(self.init_account_details, '进入开局号详情页').click()
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="开局号详情"]'):
             self.wait_element_is_visible(self.i_buy_btn_loc, '购买').click()
