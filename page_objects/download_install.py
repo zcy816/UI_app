@@ -189,7 +189,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(5)
+            self.delay(10)
             self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
         except Exception as e:
             self.get_page_screenshot()

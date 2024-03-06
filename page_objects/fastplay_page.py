@@ -107,6 +107,7 @@ class FastPlayPage(AppBasePage, BaseCase):
         toast:已添加到下载管理中，页面无法捕获元素
         """
         self.wait_element_is_visible(self.firing_btn_loc, '启动').click()
+        self.delay(20)
         if self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout'):
             text = self.wait_element_is_visible(self.add_title_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
