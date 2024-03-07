@@ -38,6 +38,9 @@ class FastPlayPage(AppBasePage, BaseCase):
     # 仅在使用中允许
     allow_btn_loc = (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button')
 
+    # 允许
+    allow_btn_loc2 = (MobileBy.ID, 'android:id/button1')
+
     # 取消
     cancel_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_cancel_btn')
 
@@ -107,8 +110,17 @@ class FastPlayPage(AppBasePage, BaseCase):
         toast:已添加到下载管理中，页面无法捕获元素
         """
         self.wait_element_is_visible(self.firing_btn_loc, '启动').click()
-        self.delay(20)
-        if self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout'):
+        if self.wait(MobileBy.ID,'com.miui.securitycenter:id/event_title'):
+            self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()
+            self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()
+            if self.wait(MobileBy.XPATH,'//android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout'):
+                text = self.wait_element_is_visible(self.add_title_loc, '获取控件文本').get_text()
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+                return text
+            else:
+                text = '添加至桌面'
+                return text
+        elif self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout'):
             text = self.wait_element_is_visible(self.add_title_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             if self.wait(MobileBy.ID, 'com.lbe.security.miui:id/permission_group_title'):

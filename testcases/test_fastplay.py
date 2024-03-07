@@ -57,6 +57,7 @@ class TestFastPlay(BaseCase):
         fp.search_fastgame(**eval(data['request_data']))
         # 3、安装并打开快玩游戏
         text = fp.install_fastgame()
+        fp.delay(3)
         # 4、断言
         try:
             assert '添加至桌面' in text
