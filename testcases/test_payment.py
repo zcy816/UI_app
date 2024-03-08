@@ -19,7 +19,7 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    @pytest.mark.run(order=77)
+    @pytest.mark.run(order=78)
     @pytest.mark.pay
     def test_rechange_unionpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -40,7 +40,7 @@ class TestPayment(BaseCase):
             pp.close_unionpay()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=78)
+    @pytest.mark.run(order=79)
     @pytest.mark.pay
     def test_rechange_alipay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -67,7 +67,7 @@ class TestPayment(BaseCase):
             mp.enter_recharge_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=79)
+    @pytest.mark.run(order=80)
     @pytest.mark.pay
     def test_rechange_wechatpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -91,7 +91,7 @@ class TestPayment(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=81)
     @pytest.mark.pay
     def test_renewal_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -112,7 +112,7 @@ class TestPayment(BaseCase):
             pp.close_unionpay()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=81)
+    @pytest.mark.run(order=82)
     @pytest.mark.pay
     def test_renewal_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -138,7 +138,7 @@ class TestPayment(BaseCase):
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=83)
     @pytest.mark.pay
     def test_renewal_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -172,7 +172,7 @@ class TestPayment(BaseCase):
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=84)
     @pytest.mark.pay
     def test_buycard_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -192,7 +192,7 @@ class TestPayment(BaseCase):
             pp.close_unionpay()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=85)
     @pytest.mark.pay
     def test_buycard_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -218,7 +218,7 @@ class TestPayment(BaseCase):
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=86)
     @pytest.mark.pay
     def test_buycard_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -241,7 +241,7 @@ class TestPayment(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=87)
     @pytest.mark.pay
     def test_initaccount_unionpay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
@@ -261,7 +261,7 @@ class TestPayment(BaseCase):
             pp.close_unionpay()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=87)
+    @pytest.mark.run(order=88)
     @pytest.mark.pay
     def test_initaccount_alipay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
@@ -294,7 +294,7 @@ class TestPayment(BaseCase):
             lp.login(**settings.TEST_USER2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=88)
+    @pytest.mark.run(order=89)
     @pytest.mark.pay
     def test_trade_unionpay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
@@ -314,7 +314,7 @@ class TestPayment(BaseCase):
             pp.close_unionpay()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=89)
+    @pytest.mark.run(order=90)
     @pytest.mark.pay
     def test_trade_alipay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
@@ -331,4 +331,15 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重置驱动
+            ab = AppBasePage(to_role_payment)
+            ab.restart_app()
+            ab.delay(3)
+            # 清除APP缓存
+            np = NavigationPage(to_role_payment)
+            np.switch_navigation('我的')
+            mp = MyPage(to_role_payment)
+            mp.enter_settings_page()
+            sp = SettingsPage(to_role_payment)
+            sp.clear_cache()
             self.logger.info('================ {} 测试结束================')

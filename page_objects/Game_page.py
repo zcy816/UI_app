@@ -32,7 +32,7 @@ class GamePage(AppBasePage, BaseCase):
     newgames_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="新游"]')
 
     # 小7月卡按钮
-    monthcard_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/topic_title_tv" and @text="小7月卡"]')
+    monthcard_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="小7月卡"]')
 
     # 右上角签到按钮
     sign_in_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/under_layer_iv')

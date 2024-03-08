@@ -466,6 +466,31 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
+    def return_desktop(self):
+        """
+        返回手机桌面
+        :return:
+        """
+        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def return_home(self):
+        """
+        返回APP首页
+        :return:
+        """
+        while True:
+            try:
+                subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE)
+                if self.wait(MobileBy.XPATH, '//*[@text="游戏"]') and self.wait(MobileBy.XPATH, '//*[@text="群聊"]') and self.wait(MobileBy.XPATH, '//*[@text="回收"]') and self.wait(MobileBy.XPATH, '//*[@text="我的"]'):
+                    break
+                else:
+                    continue
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('返回APP首页异常')
+                raise e
+
     def check_login(self):
         """
         校验登录状态

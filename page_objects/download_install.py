@@ -8,6 +8,7 @@
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
+from appium.webdriver.common.touch_action import TouchAction
 
 
 class DownloadInstall(AppBasePage, BaseCase):
@@ -51,20 +52,11 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 未下载游戏文本
     not_download_loc = (MobileBy.ID, 'com.smwl.x7market:id/no_data_tv')
 
-    # 不再提醒
-    never_remind_loc = (MobileBy.ID,'com.smwl.x7market:id/cb_no_prompt')
-
     # 我知道了
     know_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/tv_I_know')
 
     # 确定按钮
     confirm_btn_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="确定"]')
-
-    # 继续安装（荣耀10Lite）
-    continue_install_huawei = (MobileBy.ID, 'com.huawei.appmarket:id/hidden_card_install_button_continue')
-
-    # 安装成功（荣耀10Lite）
-    installed_success_huawei = (MobileBy.ID, 'com.huawei.appmarket:id/install_confirm_normal_loading_text')
 
     # 允许按钮（红米K20 PRO）
     allow_btn_loc = (MobileBy.ID, 'android:id/button2')
@@ -74,6 +66,16 @@ class DownloadInstall(AppBasePage, BaseCase):
 
     # 完成按钮（红米K20 PRO）
     finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+
+    game1 = (MobileBy.XPATH, '//android.widget.TextView[@text="古剑世界"]')
+    game2 = (MobileBy.XPATH, '//android.widget.TextView[@text="屠龙破晓"]')
+    game3 = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"小鸡符文")]')
+    game4 = (MobileBy.XPATH, '//android.widget.TextView[@text="洋葱骑士团"]')
+
+    uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
+    uninstall_btn_loc2 = (MobileBy.ID, 'android:id/button1')
+
+    finish_btn_loc2 = (MobileBy.XPATH, '//android.widget.TextView[@text="完成"]')
 
     def details_download(self):
         """
@@ -159,26 +161,6 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.logger.info('WIFI网络，无设备弹窗')
                 raise e
 
-    def game_install_huawei(self):
-        """
-        游戏安装（荣耀10Lite）
-        :return:
-        """
-        self.delay(30)
-        self.wait_element_is_visible(self.continue_install_huawei, '继续安装').click()
-        try:
-            self.delay(30)
-            if self.wait(MobileBy.ID, 'com.huawei.appmarket:id/install_confirm_status_left_icon'):
-                text = self.wait_element_is_visible(self.installed_success_huawei, '获取控件文本').get_text()
-                self.logger.info('安装成功')
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error('安装失败')
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
-
     def game_install_redmi(self):
         """
         游戏安装（红米K20 PRO）
@@ -239,3 +221,48 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.confirm_cancel_btn_loc, '点击确认取消').click()
         text = self.wait_element_is_visible(self.not_download_loc, '获取按钮控件文本').get_text()
         return text
+
+    def uninstall_game_redmi(self,x1, y1):
+        """
+        卸载手机已安装的游戏
+        :param x1: 长按x坐标
+        :param y1: 长按y坐标
+        :return:
+        """
+        while True:
+            try:
+                # 在消息坐标上长按
+                action = TouchAction(self.driver)
+                action.long_press(x=x1, y=y1, duration=2000).perform()
+                # 等待一段时间以确保长按操作完成
+                self.delay(2)
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="完成"]'):
+                    break
+                else:
+                    continue
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('长按时发生异常')
+                raise e
+
+        self.wait_element_is_visible(self.game1, '勾选游戏1').click()
+        self.wait_element_is_visible(self.game2, '勾选游戏2').click()
+        self.wait_element_is_visible(self.game3, '勾选游戏3').click()
+        self.wait_element_is_visible(self.game4, '勾选游戏4').click()
+        self.wait_element_is_visible(self.uninstall_btn_loc, '卸载').click()
+        if self.wait(MobileBy.ID,'com.miui.home:id/uninstall_dialog'):
+            self.wait_element_is_visible(self.uninstall_btn_loc2,'确认卸载').click()
+            self.wait_element_is_visible(self.finish_btn_loc2,'完成').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('卸载的游戏不存在')
+
+    def check_uninstall(self):
+        """
+        判断游戏受否下载成功
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//*[@text="古剑世界"]') or self.wait(MobileBy.XPATH, '//*[@text="屠龙破晓-新征程"]') or self.wait(MobileBy.XPATH, '//*[@text="小鸡符文战争"]') or self.wait(MobileBy.XPATH, '//*[@text="洋葱骑士团"]'):
+            return False
+        else:
+            return True
