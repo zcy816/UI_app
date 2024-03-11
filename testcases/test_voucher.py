@@ -69,10 +69,9 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重置驱动
+            # 返回首页
             ab = AppBasePage(to_vouchers_page)
-            ab.restart_app()
-            ab.delay(3)
+            ab.return_home()
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=19)

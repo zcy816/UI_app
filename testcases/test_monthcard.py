@@ -59,10 +59,9 @@ class TestMonthcard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 返回首页
             ab = AppBasePage(to_monthcard_page)
-            ab.restart_app()
-            ab.delay(3)
+            ab.return_home()
             # 切换账号
             np = NavigationPage(to_monthcard_page)
             np.switch_navigation('我的')
