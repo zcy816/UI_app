@@ -73,6 +73,7 @@ class TestSignIn(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_signin_page)
             sp.logout()
+            mp.delay(1)
             mp.enter_login_page()
             lp = LoginPage(to_signin_page)
             lp.login(**settings.TEST_USER2)

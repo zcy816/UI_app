@@ -65,9 +65,6 @@ class TestPayment(BaseCase):
             ab.return_app()
             pp.delay(3)
             pp.close_resultpage()
-            # 回到余额充值页面
-            mp = MyPage(to_recharge_page)
-            mp.enter_recharge_page()
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=76)
@@ -139,9 +136,6 @@ class TestPayment(BaseCase):
             ab.return_app()
             pp.delay(3)
             pp.close_resultpage()
-            # 回到月卡续费页面
-            mp = MyPage(to_monthcard_payment)
-            mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=79)
@@ -223,9 +217,6 @@ class TestPayment(BaseCase):
             ab.return_app()
             pp.delay(3)
             pp.close_resultpage()
-            # 回到月卡支付页面
-            mp = MyPage(to_monthcard_payment)
-            mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
     @pytest.mark.run(order=82)

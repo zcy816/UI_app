@@ -69,6 +69,7 @@ class TestMonthcard(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_monthcard_page)
             sp.logout()
+            mp.delay(1)
             mp.enter_login_page()
             lp = LoginPage(to_monthcard_page)
             lp.login(**settings.TEST_USER)

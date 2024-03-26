@@ -34,6 +34,9 @@ class MessagePage(AppBasePage, BaseCase):
     # 底部删除
     delete_bottom_loc = (MobileBy.ID, 'com.smwl.x7market:id/act_messagecenter_delete_tv')
 
+    # 确定按钮
+    comfirm_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+
     def view_message(self,msg):
         """
         查看消息内容
@@ -77,3 +80,7 @@ class MessagePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.select_all_message, '全选').click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
         self.delay(0.5)
+        if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_title_tv'):
+            self.wait_element_is_visible(self.comfirm_btn_loc, '确定').click()
+        else:
+            pass

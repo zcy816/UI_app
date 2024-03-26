@@ -455,7 +455,7 @@ class AppBasePage(BasePage):
         """
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
     def return_app(self):
@@ -463,7 +463,7 @@ class AppBasePage(BasePage):
         返回APP，不杀死进程
         :return:
         """
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
     def return_desktop(self):
@@ -490,6 +490,17 @@ class AppBasePage(BasePage):
                 self.get_page_screenshot()
                 self.logger.error('返回APP首页异常')
                 raise e
+
+    def clear_fastplay(self):
+        """
+        清除快玩启动器进程
+        :return:
+        """
+        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
 
     def check_login(self):
         """

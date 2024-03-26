@@ -68,9 +68,9 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 清除快玩进程，重启驱动
             ab = AppBasePage(to_fastplay_page)
-            ab.restart_app()
+            ab.clear_fastplay()
             ab.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fastplay_page)
@@ -96,9 +96,9 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 清除快玩进程，重启驱动
             ab = AppBasePage(to_fastplay_page)
-            ab.restart_app()
+            ab.clear_fastplay()
             ab.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fastplay_page)
@@ -124,9 +124,9 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 清除快玩进程，重启驱动
             ab = AppBasePage(to_fastplay_page)
-            ab.restart_app()
+            ab.clear_fastplay()
             ab.delay(3)
             # 清除APP缓存
             np = NavigationPage(to_fastplay_page)

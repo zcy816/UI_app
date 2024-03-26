@@ -185,6 +185,7 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.balance_btn_loc, '余额').click()
+        self.delay(3)
         if self.wait(MobileBy.ID, "com.smwl.x7market:id/pay_way_choose_title"):
             self.logger.info('充值页面正常')
         else:
