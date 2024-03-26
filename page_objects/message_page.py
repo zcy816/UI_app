@@ -65,6 +65,7 @@ class MessagePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.delete_top_loc, '删除').click()
         self.wait_element_is_visible(message_btn_loc, '选择指定消息').click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
+        self.delay(0.5)
 
     def delete_all_message(self):
         """
@@ -75,3 +76,4 @@ class MessagePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.delete_top_loc, '删除').click()
         self.wait_element_is_visible(self.select_all_message, '全选').click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
+        self.delay(0.5)

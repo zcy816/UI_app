@@ -67,6 +67,9 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 完成按钮（红米K20 PRO）
     finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
 
+    # 记住选择（红米K20 PRO）
+    remember_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/cb_do_show_again')
+
     game1 = (MobileBy.XPATH, '//android.widget.TextView[@text="古剑世界"]')
     game2 = (MobileBy.XPATH, '//android.widget.TextView[@text="屠龙破晓"]')
     game3 = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"小鸡符文")]')
@@ -85,7 +88,6 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
         try:
             toast = self.get_toast_msg()
-            self.logger.info(toast)
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
@@ -138,8 +140,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
             toast = self.get_toast_msg()
-            self.logger.info(toast)
-            self.delay(5)
+            self.delay(10)
             if self.wait(MobileBy.ID,'com.smwl.x7market:id/title_tv'):
                 self.wait_element_is_visible(self.go_to_install,'前往安装').click()
             else:
@@ -168,10 +169,11 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         try:
             if self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]'):
+                self.wait_element_is_visible(self.remember_btn_loc, '记住我的选择').click()
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.delay(10)
             else:
                 pass
-            self.delay(10)
             self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
         except Exception as e:
             self.get_page_screenshot()

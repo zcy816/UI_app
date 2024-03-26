@@ -58,11 +58,10 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_initaccount_page)
         # 2、查看规则说明
-        text1 = iap.rule_description()
-        text2 = "未成年用户"
+        text = iap.rule_description()
         # 3、断言
         try:
-            assert text2 in text1
+            assert text == "未成年用户无法获取开局号。  "
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -78,11 +77,10 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_initaccount_page)
         # 2、添加上架提醒
-        text1 = iap.list_remind()
-        text2 = "新服开服时，对老区服设置的提醒将不再生效"
+        text = iap.list_remind()
         # 3、断言
         try:
-            assert text1 == text2
+            assert text == "新服开服时，对老区服设置的提醒将不再生效"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -98,11 +96,10 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_initaccount_page)
         # 2、删除上架提醒
-        text1 = iap.delete_remind()
-        text2 = "您还没有添加上架提醒"
+        text = iap.delete_remind()
         # 3、断言
         try:
-            assert text1 == text2
+            assert text == "您还没有添加上架提醒"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

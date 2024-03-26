@@ -15,7 +15,7 @@ class TestDownloadInstall(BaseCase):
     name = "下载安装"
 
     # 执行需要授权手机：小7APP安装未知应用权限
-    @pytest.mark.run(order=72)
+    @pytest.mark.run(order=68)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):
         self.logger.info('================ {} 开始测试================')
@@ -44,7 +44,7 @@ class TestDownloadInstall(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=73)
+    @pytest.mark.run(order=69)
     @pytest.mark.down
     def test_details_download(self, to_game_details_page):
         self.logger.info('================ {} 开始测试================')
@@ -73,7 +73,7 @@ class TestDownloadInstall(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=74)
+    @pytest.mark.run(order=70)
     @pytest.mark.down
     def test_cloud_download(self, to_cloudgame_page):
         self.logger.info('================ {} 开始测试================')
@@ -102,7 +102,7 @@ class TestDownloadInstall(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=75)
+    @pytest.mark.run(order=71)
     @pytest.mark.down
     def test_center_download(self, to_played_page):
         self.logger.info('================ {} 开始测试================')
@@ -110,7 +110,7 @@ class TestDownloadInstall(BaseCase):
         di = DownloadInstall(to_played_page)
         # 2、点击下载
         toast = di.center_download()
-        di.delay(10)
+        di.delay(15)
         # 3、安装
         di.game_install_redmi()
         di.delay(5)
@@ -131,7 +131,7 @@ class TestDownloadInstall(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=76)
+    @pytest.mark.run(order=72)
     @pytest.mark.down
     def test_download_result(self,to_download_page):
         self.logger.info('================ {} 开始测试================')

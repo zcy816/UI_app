@@ -110,6 +110,7 @@ class FastPlayPage(AppBasePage, BaseCase):
         toast:已添加到下载管理中，页面无法捕获元素
         """
         self.wait_element_is_visible(self.firing_btn_loc, '启动').click()
+        self.delay(10)
         if self.wait(MobileBy.ID,'com.miui.securitycenter:id/event_title'):
             self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()
             self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()
@@ -173,7 +174,9 @@ class FastPlayPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv'):
             self.wait_element_is_visible(self.more_operate_loc, '更多操作').click()
             self.wait_element_is_visible(self.uninstall_btn_loc, '卸载游戏').click()
+            self.delay(0.5)
             self.wait_element_is_visible(self.confirm_add_loc, '确认').click()
+            self.delay(0.5)
             text = self.wait_element_is_visible(self.double_open_funtion, '获取控件文本').get_text()
             return text
 

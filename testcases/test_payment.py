@@ -19,7 +19,7 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    @pytest.mark.run(order=78)
+    @pytest.mark.run(order=74)
     @pytest.mark.pay
     def test_rechange_unionpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -38,9 +38,11 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             pp.close_unionpay()
+            pp.delay(3)
+            pp.close_resultpage()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=79)
+    @pytest.mark.run(order=75)
     @pytest.mark.pay
     def test_rechange_alipay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -61,13 +63,14 @@ class TestPayment(BaseCase):
             # 返回APP
             ab = AppBasePage(to_recharge_page)
             ab.return_app()
-            ab.delay(1)
+            pp.delay(3)
+            pp.close_resultpage()
             # 回到余额充值页面
             mp = MyPage(to_recharge_page)
             mp.enter_recharge_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=76)
     @pytest.mark.pay
     def test_rechange_wechatpay(self, to_recharge_page):
         self.logger.info('================ {} 开始测试================')
@@ -78,7 +81,7 @@ class TestPayment(BaseCase):
         toast = pp.balance_rechange_wechatpay()
         # 3、断言
         try:
-            assert '正在唤起微信支付' in toast
+            assert toast == '正在唤起微信支付...'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -91,7 +94,7 @@ class TestPayment(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=81)
+    @pytest.mark.run(order=77)
     @pytest.mark.pay
     def test_renewal_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -110,9 +113,11 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             pp.close_unionpay()
+            pp.delay(3)
+            pp.close_resultpage()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=78)
     @pytest.mark.pay
     def test_renewal_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -132,23 +137,24 @@ class TestPayment(BaseCase):
             # 返回APP
             ab = AppBasePage(to_monthcard_payment)
             ab.return_app()
-            ab.delay(1)
+            pp.delay(3)
+            pp.close_resultpage()
             # 回到月卡续费页面
             mp = MyPage(to_monthcard_payment)
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=79)
     @pytest.mark.pay
     def test_renewal_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡续费页面
         pp = PaymentPage(to_monthcard_payment)
         # 2、续费月卡(微信支付)
-        pp.renewalcard_wechatpay()
+        text = pp.renewalcard_wechatpay()
         # 3、断言
         try:
-            assert 1 == 1
+            assert text == '同意并登录'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -166,13 +172,14 @@ class TestPayment(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_monthcard_payment)
             sp.logout()
+            mp.delay(1)
             mp.enter_login_page()
             lp = LoginPage(to_monthcard_payment)
             lp.login(**settings.TEST_USER)
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=80)
     @pytest.mark.pay
     def test_buycard_unionpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -190,9 +197,11 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             pp.close_unionpay()
+            pp.delay(3)
+            pp.close_resultpage()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=81)
     @pytest.mark.pay
     def test_buycard_alipay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
@@ -212,23 +221,24 @@ class TestPayment(BaseCase):
             # 返回APP
             ab = AppBasePage(to_monthcard_payment)
             ab.return_app()
-            ab.delay(1)
+            pp.delay(3)
+            pp.close_resultpage()
             # 回到月卡支付页面
             mp = MyPage(to_monthcard_payment)
             mp.enter_monthcard_payment()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=82)
     @pytest.mark.pay
     def test_buycard_wechatpay(self, to_monthcard_payment):
         self.logger.info('================ {} 开始测试================')
         # 1、进入月卡购买页面
         pp = PaymentPage(to_monthcard_payment)
         # 2、购买月卡(微信支付)
-        pp.buycard_wechatpay()
+        text = pp.buycard_wechatpay()
         # 3、断言
         try:
-            assert 1 == 1
+            assert text == '同意并登录'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -241,7 +251,7 @@ class TestPayment(BaseCase):
             ab.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=87)
+    @pytest.mark.run(order=83)
     @pytest.mark.pay
     def test_initaccount_unionpay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
@@ -259,9 +269,13 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             pp.close_unionpay()
+            pp.delay(3)
+            pp.close_resultpage()
+            pp.delay(1)
+            pp.check_initpage()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=88)
+    @pytest.mark.run(order=84)
     @pytest.mark.pay
     def test_initaccount_alipay(self, to_initaccount_payment):
         self.logger.info('================ {} 开始测试================')
@@ -289,12 +303,13 @@ class TestPayment(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_initaccount_payment)
             sp.logout()
+            mp.delay(1)
             mp.enter_login_page()
             lp = LoginPage(to_initaccount_payment)
             lp.login(**settings.TEST_USER2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=89)
+    @pytest.mark.run(order=85)
     @pytest.mark.pay
     def test_trade_unionpay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
@@ -312,9 +327,11 @@ class TestPayment(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             pp.close_unionpay()
+            pp.delay(3)
+            pp.close_resultpage()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=90)
+    @pytest.mark.run(order=86)
     @pytest.mark.pay
     def test_trade_alipay(self, to_role_payment):
         self.logger.info('================ {} 开始测试================')
@@ -331,15 +348,4 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重置驱动
-            ab = AppBasePage(to_role_payment)
-            ab.restart_app()
-            ab.delay(3)
-            # 清除APP缓存
-            np = NavigationPage(to_role_payment)
-            np.switch_navigation('我的')
-            mp = MyPage(to_role_payment)
-            mp.enter_settings_page()
-            sp = SettingsPage(to_role_payment)
-            sp.clear_cache()
             self.logger.info('================ {} 测试结束================')

@@ -14,7 +14,7 @@ from page_objects.download_install import DownloadInstall
 class TestUninstallGame(BaseCase):
     name = "卸载游戏"
 
-    @pytest.mark.run(order=77)
+    @pytest.mark.run(order=73)
     @pytest.mark.down
     def test_uninstall_game(self,to_download_page):
         self.logger.info('================ {} 开始测试================')

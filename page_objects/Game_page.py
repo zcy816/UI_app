@@ -82,6 +82,10 @@ class GamePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_column_loc, '直播').click()
         self.wait_element_is_visible(self.live_frame_loc, '点击直播画面').click()
+        if self.wait(MobileBy.ID,'com.smwl.x7market:id/blessingBagCountDownTopCl'):
+            self.click_location(530,300)
+        else:
+            pass
 
     def click_reserve_column(self):
         """

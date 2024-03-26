@@ -324,11 +324,10 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         toast:感谢您的反馈
         """
-        self.wait_element_is_visible(self.feedback_input_loc, '输入框').click()
-        self.delay(0.5)
         self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys("测试测试测试")
-        self.delay(1)
+        self.delay(0.5)
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
+        self.delay(0.5)
 
     def live_share(self):
         """
@@ -340,3 +339,4 @@ class LivePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
         self.delay(0.5)
         self.wait_element_is_visible(self.shark_link_loc, '复制链接').click()
+        self.delay(0.5)

@@ -309,7 +309,7 @@ class TestLive(BaseCase):
         lp.live_feedback_f()
         # 3、断言
         try:
-            assert '六个字以上' in lp.get_toast_msg()
+            assert lp.get_toast_msg() == '请输入六个字以上的问题描述。'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -347,6 +347,7 @@ class TestLive(BaseCase):
         lp = LivePage(to_live_page)
         # 2、直播分享
         lp.live_share()
+        lp.delay(1)
         # 3、断言
         try:
             assert lp.get_toast_msg() == "链接已复制到手机剪切板~"
