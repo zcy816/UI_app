@@ -19,7 +19,7 @@ T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'one_click_login')
 class TestOneClickLogin(BaseCase):
     name = '一键登录'
 
-    @pytest.mark.run(order=1)
+    @pytest.mark.run(order=2)
     @pytest.mark.success
     @pytest.mark.one
     @pytest.mark.parametrize('case', T_cases)

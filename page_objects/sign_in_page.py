@@ -60,4 +60,5 @@ class SignInPage(AppBasePage, BaseCase):
                 self.logger.error('抽奖操作异常')
                 raise e
         else:
-            self.logger.info('账号已签到')
+            self.get_page_screenshot()
+            self.logger.error('账号已签到')

@@ -150,8 +150,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
-        # self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
-        self.click_location(530,165)
+        self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
 
     def click_cloudgame(self):
         """

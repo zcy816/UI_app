@@ -23,7 +23,7 @@ class TestFastPlay(BaseCase):
     name = "快玩功能"
 
     # 执行需要卸载快玩下载的游戏，安装64位和32位下载器
-    @pytest.mark.run(order=87)
+    @pytest.mark.run(order=70)
     @pytest.mark.fail
     @pytest.mark.play
     @pytest.mark.parametrize('data',F_data)
@@ -46,7 +46,7 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=88)
+    @pytest.mark.run(order=71)
     @pytest.mark.success
     @pytest.mark.play
     @pytest.mark.parametrize('data',S_data)
@@ -79,7 +79,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=89)
+    @pytest.mark.run(order=72)
     @pytest.mark.play
     def test_firing_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -107,7 +107,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=90)
+    @pytest.mark.run(order=73)
     @pytest.mark.play
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -124,15 +124,4 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 清除快玩进程，重启驱动
-            ab = AppBasePage(to_fastplay_page)
-            ab.clear_fastplay()
-            ab.delay(3)
-            # 清除APP缓存
-            np = NavigationPage(to_fastplay_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_fastplay_page)
-            mp.enter_settings_page()
-            sp = SettingsPage(to_fastplay_page)
-            sp.clear_cache()
             self.logger.info('================ {} 测试结束================')

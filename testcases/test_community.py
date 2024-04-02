@@ -13,7 +13,7 @@ from page_objects.community_page import CommunityPage
 class TestCommunity(BaseCase):
     name = "玩家圈子"
 
-    @pytest.mark.run(order=34)
+    @pytest.mark.run(order=46)
     @pytest.mark.post
     def test_create_post(self,to_community_page):
         self.logger.info('================ {} 开始测试================')
@@ -34,7 +34,7 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=35)
+    @pytest.mark.run(order=47)
     @pytest.mark.post
     def test_comment_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')
@@ -53,7 +53,7 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=36)
+    @pytest.mark.run(order=48)
     @pytest.mark.post
     def test_delete_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')

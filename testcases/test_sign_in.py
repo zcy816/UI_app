@@ -21,7 +21,7 @@ class TestSignIn(BaseCase):
     name = "签到功能"
 
     # 签到成功
-    @pytest.mark.run(order=26)
+    @pytest.mark.run(order=27)
     @pytest.mark.success
     @pytest.mark.sign
     def test_signin_p(self,to_signin_page):
@@ -44,7 +44,7 @@ class TestSignIn(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     # 今天已签到
-    @pytest.mark.run(order=27)
+    @pytest.mark.run(order=28)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_signin_f1(self,to_signin_page):
@@ -83,7 +83,7 @@ class TestSignIn(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     # 设备已签到
-    @pytest.mark.run(order=28)
+    @pytest.mark.run(order=29)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_signin_f2(self,to_signin_page):

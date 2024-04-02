@@ -146,9 +146,15 @@ class FastPlayPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
                 if self.wait(MobileBy.ID, 'com.lbe.security.miui:id/permission_group_title'):
                     self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                elif self.wait(MobileBy.ID, 'com.miui.securitycenter:id/event_title'):
+                    self.wait_element_is_visible(self.allow_btn_loc2, '允许').click()
+                    self.wait_element_is_visible(self.allow_btn_loc2, '允许').click()
                 else:
                     pass
                 return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error("未弹出添加桌面弹窗")
         else:
             self.get_page_screenshot()
             self.logger.error('不存在已安装快玩游戏')
@@ -174,12 +180,10 @@ class FastPlayPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv'):
             self.wait_element_is_visible(self.more_operate_loc, '更多操作').click()
             self.wait_element_is_visible(self.uninstall_btn_loc, '卸载游戏').click()
-            self.delay(0.5)
             self.wait_element_is_visible(self.confirm_add_loc, '确认').click()
-            self.delay(0.5)
+            self.delay(2)
             text = self.wait_element_is_visible(self.double_open_funtion, '获取控件文本').get_text()
             return text
-
         else:
             self.get_page_screenshot()
             self.logger.error('不存在已安装快玩游戏')

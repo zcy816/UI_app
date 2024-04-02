@@ -20,7 +20,7 @@ class TestMonthcard(BaseCase):
     name = "月卡功能"
 
     # 执行需要后台发送1张月卡1天
-    @pytest.mark.run(order=23)
+    @pytest.mark.run(order=24)
     @pytest.mark.success
     @pytest.mark.mon
     def test_rule(self, to_monthcard_page):
@@ -41,7 +41,7 @@ class TestMonthcard(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=24)
+    @pytest.mark.run(order=25)
     @pytest.mark.success
     @pytest.mark.mon
     def test_exclusive(self, to_monthcard_page):
@@ -76,7 +76,7 @@ class TestMonthcard(BaseCase):
             mp.enter_monthcard_page()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=25)
+    @pytest.mark.run(order=26)
     @pytest.mark.success
     @pytest.mark.mon
     def test_unsuited(self, to_monthcard_page):

@@ -21,7 +21,7 @@ F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
-    @pytest.mark.run(order=6)
+    @pytest.mark.run(order=7)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.parametrize('case', F_cases)
@@ -46,7 +46,7 @@ class TestCodeLogin(BaseCase):
                 pass
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=7)
+    @pytest.mark.run(order=8)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.parametrize('case', F_code_cases)
@@ -66,7 +66,7 @@ class TestCodeLogin(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=8)
+    @pytest.mark.run(order=9)
     @pytest.mark.success
     @pytest.mark.code
     def test_code_p(self, to_login_page):

@@ -80,11 +80,17 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         toast:发布成功(无法捕获)
         """
+        while True:
+            if self.wait(MobileBy.ID,"com.smwl.x7market:id/community_publish_sl"):
+                break
+            else:
+                continue
         self.wait_element_is_visible(self.create_btn_loc, '新建').click()
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
         self.wait_element_is_visible(self.draft_icon_loc, '草稿箱').click()
         self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
+        return self.get_toast_msg()
 
     def search_post(self, content):
         """
@@ -92,6 +98,11 @@ class CommunityPage(AppBasePage, BaseCase):
         :param content:
         :return:
         """
+        while True:
+            if self.wait(MobileBy.ID,"com.smwl.x7market:id/community_search_rl"):
+                break
+            else:
+                continue
         self.wait_element_is_visible(self.search_input_loc,'搜索输入框').click()
         self.wait_element_is_visible(self.search_input_loc2,'输入文本').send_keys(content)
         self.wait_element_is_visible(self.search_btn_loc,'搜索').click()
@@ -114,7 +125,7 @@ class CommunityPage(AppBasePage, BaseCase):
             except Exception as e:
                 # 3、没有找到就向上滑
                 self.swipe_by_direction('up', action=action, duration=300, distance=500)
-                self.delay(0.5)
+                self.delay(1)
                 # 再比较当前页面xml有没有变化
                 temp = self.driver.page_source
                 if page_source == temp:
@@ -139,14 +150,16 @@ class CommunityPage(AppBasePage, BaseCase):
         """
         删除帖子
         :return:
-        toast:删除成功（无法捕获）
+        toast:删除成功
         """
+        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+        self.wait_element_is_visible(self.edit_btn_loc, '编辑').click()
+        self.delay(2)
+        self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
+        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
         try:
-            self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-            self.wait_element_is_visible(self.edit_btn_loc, '编辑').click()
-            self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
-            self.delay(0.5)
-            self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+            toast = self.get_toast_msg()
+            return toast
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -160,7 +173,7 @@ class CommunityPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.comment_input_loc, '点击评论输入框').click()
         self.wait_element_is_visible(self.comment_input_loc2, '输入内容').send_keys(content)
-        self.delay(0.5)
+        self.delay(1)
         self.wait_element_is_visible(self.send_icon_loc, '发送').click()
         try:
             toast = self.get_toast_msg()

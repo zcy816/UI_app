@@ -466,13 +466,25 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
+    def clear_payment(self):
+        """
+        返回APP，清理第三方支付进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+
     def return_desktop(self):
         """
         返回手机桌面
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
 
     def return_home(self):
         """

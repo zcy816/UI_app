@@ -155,23 +155,23 @@ class LivePage(AppBasePage, BaseCase):
         self.delay(1)
         self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
 
-    def gift_fail(self):
+    def giving_gift_f(self):
         """
         送礼失败
         :return:
         toast:支付密码有误
         """
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
-                self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-            else:
-                pass
-        except Exception as e:
-            raise e
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
+            self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
+            self.delay(1)
+            self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
+            toast = self.get_toast_msg()
+            return toast
+        else:
+            pass
 
-    def gift_success(self):
+    def giving_gift_s(self):
         """
         送礼成功
         :return:
@@ -181,7 +181,10 @@ class LivePage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
                 self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123123')
+                self.delay(1)
                 self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
+                toast = self.get_toast_msg()
+                return toast
             else:
                 pass
         except Exception as e:
@@ -213,8 +216,15 @@ class LivePage(AppBasePage, BaseCase):
         toast:您已退群
         """
         self.wait_element_is_visible(self.more_btn_loc).click()
+        while True:
+            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="退出群聊"]'):
+                break
+            else:
+                continue
         self.wait_element_is_visible(self.exit_group_loc).click()
         self.wait_element_is_visible(self.confirm_exit_loc).click()
+        toast = self.get_toast_msg()
+        return toast
 
     def clear_screen(self):
         """
@@ -235,6 +245,8 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
+        toast = self.get_toast_msg()
+        return toast
 
     def play_background(self):
         """
@@ -316,7 +328,10 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.live_feedback_loc, '直播反馈').click()
+        self.delay(1)
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
+        toast = self.get_toast_msg()
+        return toast
 
     def live_feedback_s(self):
         """
@@ -325,9 +340,10 @@ class LivePage(AppBasePage, BaseCase):
         toast:感谢您的反馈
         """
         self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys("测试测试测试")
-        self.delay(0.5)
+        self.delay(2)
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
-        self.delay(0.5)
+        toast = self.get_toast_msg()
+        return toast
 
     def live_share(self):
         """
@@ -337,6 +353,7 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
-        self.delay(0.5)
+        self.delay(2)
         self.wait_element_is_visible(self.shark_link_loc, '复制链接').click()
-        self.delay(0.5)
+        toast = self.get_toast_msg()
+        return toast

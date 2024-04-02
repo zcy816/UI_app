@@ -26,6 +26,9 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 个人中心下载按钮
     center_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_download_tv')
 
+    # 云试玩清晰度按钮
+    definition_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_fl')
+
     # 云试玩下载按钮
     cloud_download_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/cloud_game_floating_download_fl')
 
@@ -72,7 +75,7 @@ class DownloadInstall(AppBasePage, BaseCase):
 
     game1 = (MobileBy.XPATH, '//android.widget.TextView[@text="古剑世界"]')
     game2 = (MobileBy.XPATH, '//android.widget.TextView[@text="屠龙破晓"]')
-    game3 = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"小鸡符文")]')
+    game3 = (MobileBy.XPATH, '//android.widget.TextView[@text="宠物猎人"]')
     game4 = (MobileBy.XPATH, '//android.widget.TextView[@text="洋葱骑士团"]')
 
     uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
@@ -91,11 +94,11 @@ class DownloadInstall(AppBasePage, BaseCase):
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('流量提醒弹窗正常')
+                self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
                 return self.get_toast_msg()
             else:
-                self.logger.info('WIFI网络，无设备弹窗')
+                self.logger.info('WIFI网络下载')
                 raise e
 
     def role_download(self):
@@ -106,10 +109,10 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.role_download_btn_loc, '点击下载').click()
         try:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('流量提醒弹窗正常')
+                self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
             else:
-                self.logger.info('WIFI网络，无设备弹窗')
+                self.logger.info('WIFI网络下载')
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -121,45 +124,44 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.center_download_btn_loc, '点击下载').click()
         try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('流量提醒弹窗正常')
+                self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                return self.get_toast_msg()
             else:
-                self.logger.info('WIFI网络，无设备弹窗')
-                raise e
+                self.logger.info('WIFI网络下载')
+        except Exception as e:
+            raise e
 
     def cloud_download(self):
         """
         云试玩下载功能
         :return:
         """
+        self.wait_element_is_visible(self.definition_btn_loc, '查看清晰度').click()
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
             toast = self.get_toast_msg()
-            self.delay(10)
-            if self.wait(MobileBy.ID,'com.smwl.x7market:id/title_tv'):
-                self.wait_element_is_visible(self.go_to_install,'前往安装').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('游戏安装弹窗异常')
+            while True:
+                if self.wait(MobileBy.ID,'com.smwl.x7market:id/title_tv'):
+                    break
+                else:
+                    continue
+            self.wait_element_is_visible(self.go_to_install, '前往安装').click()
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('流量提醒弹窗正常')
+                self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
                 toast = self.get_toast_msg()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv'):
-                    self.wait_element_is_visible(self.go_to_install, '前往安装').click()
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('游戏安装弹窗异常')
+                while True:
+                    if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv'):
+                        break
+                    else:
+                        continue
+                self.wait_element_is_visible(self.go_to_install, '前往安装').click()
                 return toast
             else:
-                self.logger.info('WIFI网络，无设备弹窗')
+                self.logger.info('WIFI网络下载')
                 raise e
 
     def game_install_redmi(self):
@@ -167,30 +169,32 @@ class DownloadInstall(AppBasePage, BaseCase):
         游戏安装（红米K20 PRO）
         :return:
         """
-        try:
+        while True:
             if self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]'):
-                self.wait_element_is_visible(self.remember_btn_loc, '记住我的选择').click()
-                self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                self.delay(10)
+                break
             else:
-                pass
+                continue
+        self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+        if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
             self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
-        except Exception as e:
+        else:
             self.get_page_screenshot()
-            raise e
+            self.logger.error("游戏安装页面异常")
 
     def install_result_redmi(self):
         """
         安装结果（红米K20 PRO）
         :return:
         """
-        if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button'):
-            text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
-            self.logger.info('安装成功')
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('安装失败')
+        while True:
+            if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button'):
+                self.logger.info('安装成功')
+                break
+            else:
+                continue
+        text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
+        self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+        return text
 
     def download_result(self):
         """
@@ -198,7 +202,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//*[@text="古剑世界"]') and self.wait(MobileBy.XPATH, '//*[@text="屠龙破晓-新征程"]') and self.wait(MobileBy.XPATH, '//*[@text="小鸡符文战争"]') and self.wait(MobileBy.XPATH, '//*[@text="洋葱骑士团"]'):
+            if self.wait(MobileBy.XPATH, '//*[@text="古剑世界"]') and self.wait(MobileBy.XPATH, '//*[@text="屠龙破晓-新征程"]') and self.wait(MobileBy.XPATH, '//*[@text="宠物猎人"]') and self.wait(MobileBy.XPATH, '//*[@text="洋葱骑士团"]'):
                 text1 = self.wait_element_is_visible(self.install_btn_loc1, '获取按钮控件文本').get_text()
                 text2 = self.wait_element_is_visible(self.install_btn_loc2, '获取按钮控件文本').get_text()
                 text3 = self.wait_element_is_visible(self.install_btn_loc3, '获取按钮控件文本').get_text()
@@ -237,7 +241,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                 action = TouchAction(self.driver)
                 action.long_press(x=x1, y=y1, duration=2000).perform()
                 # 等待一段时间以确保长按操作完成
-                self.delay(2)
+                self.delay(1)
                 if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="完成"]'):
                     break
                 else:
@@ -257,14 +261,15 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.finish_btn_loc2,'完成').click()
         else:
             self.get_page_screenshot()
+            self.wait_element_is_visible(self.finish_btn_loc2, '完成').click()
             self.logger.error('卸载的游戏不存在')
 
     def check_uninstall(self):
         """
-        判断游戏受否下载成功
+        判断游戏是否下载成功
         :return:
         """
-        if self.wait(MobileBy.XPATH, '//*[@text="古剑世界"]') or self.wait(MobileBy.XPATH, '//*[@text="屠龙破晓-新征程"]') or self.wait(MobileBy.XPATH, '//*[@text="小鸡符文战争"]') or self.wait(MobileBy.XPATH, '//*[@text="洋葱骑士团"]'):
+        if self.wait(MobileBy.XPATH, '//*[@text="古剑世界"]') or self.wait(MobileBy.XPATH, '//*[@text="屠龙破晓-新征程"]') or self.wait(MobileBy.XPATH, '//*[@text="宠物猎人"]') or self.wait(MobileBy.XPATH, '//*[@text="洋葱骑士团"]'):
             return False
         else:
             return True
