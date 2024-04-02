@@ -84,7 +84,7 @@ class TestDownloadInstall(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=58)
     @pytest.mark.down
     def test_cloud_download(self, to_cloudgame_page):
         self.logger.info('================ {} 开始测试================')
@@ -107,7 +107,7 @@ class TestDownloadInstall(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=74)
+    @pytest.mark.run(order=67)
     @pytest.mark.down
     def test_download_result(self,to_download_page):
         self.logger.info('================ {} 开始测试================')

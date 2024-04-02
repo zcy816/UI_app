@@ -61,55 +61,26 @@ class LivePage(AppBasePage, BaseCase):
     # 群聊文本
     live_in_group = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
+    # 详情页
+    detail_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl')
+
+    # 详情页文本
+    detail_content_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="详情"]')
+
+    # 返回
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+
     # 直播设置
     live_settings_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv')
 
-    # 清屏模式
-    clear_screen_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_clean_view_button"]/android.widget.LinearLayout')
-
-    # 退出清屏
-    exit_clear_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出清屏"]')
-
     # 礼物特效
-    gift_effect_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_gift_special_effect_button"]/android.widget.LinearLayout')
-
-    # 播放设置
-    play_setting_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_play_setting_button"]/android.widget.LinearLayout')
-
-    # 后台播放
-    play_background_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_play_background_setting_tv')
-
-    # 后台播放内容
-    play_background_content = (MobileBy.ID, 'com.smwl.x7market:id/live_play_background_setting_tv')
-
-    # 悬浮窗播放
-    float_window_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_play_float_setting_tv')
-
-    # 开启
-    open_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_ensure_btn')
+    gift_effect_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="礼物特效"]')
 
     # 暂不开启
     cancel_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_cancel_btn')
 
-    gift_confirm_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_gift_confirm_button"]/android.widget.LinearLayout')
-
-    # 送礼确认文本
-    gift_confirm_content = (MobileBy.ID, 'com.smwl.x7market:id/send_gift_confirm_tv')
-
-    # 清晰度
-    definition_btn_loc =(MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_switch_definition_button"]/android.widget.LinearLayout')
-
-    # 原画
-    definition_original_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_select_definition_original_tv')
-
-    # 标清
-    definition_standard_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_select_definition_standard_tv')
-
-    # 流畅
-    definition_fluent_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_select_definition_fluent_tv')
-
     # 直播反馈
-    live_feedback_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_feedback_button"]/android.widget.LinearLayout')
+    live_feedback_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="直播反馈"]')
 
     # 反馈输入框
     feedback_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_et')
@@ -118,7 +89,7 @@ class LivePage(AppBasePage, BaseCase):
     commit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_commit_tv')
 
     # 直播分享
-    share_btn_loc = (MobileBy.XPATH,'//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/live_setting_share_button"]/android.widget.LinearLayout')
+    share_btn_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="分享"]')
 
     # 复制链接
     shark_link_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv')
@@ -154,6 +125,7 @@ class LivePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.live_gift_loc, '直播送礼').click()
         self.delay(1)
         self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
+        self.delay(2)
 
     def giving_gift_f(self):
         """
@@ -233,99 +205,33 @@ class LivePage(AppBasePage, BaseCase):
         toast = self.get_toast_msg()
         return toast
 
-    def clear_screen(self):
+    def close_gift_effect(self):
         """
-        清屏模式
-        :return:
-        """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.clear_screen_loc, '清屏模式').click()
-        text = self.wait_element_is_visible(self.exit_clear_loc, '获取控件文本').get_text()
-        self.wait_element_is_visible(self.exit_clear_loc, '退出清屏').click()
-        return text
-
-    def gift_effect(self):
-        """
-        礼物特效
+        关闭礼物特效
         :return:
         toast:已关闭礼物特效
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
-        toast = self.get_toast_msg()
-        return toast
-
-    def play_background(self):
-        """
-        后台播放
-        :return:
-        """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.play_setting_loc, '播放设置').click()
-        self.wait_element_is_visible(self.play_background_loc, '关闭后台播放').click()
-        self.delay(0.5)
-        self.wait_element_is_visible(self.play_background_loc, '打开后台播放').click()
-        text = self.wait_element_is_visible(self.play_background_content, '获取控件文本').get_text()
-        return text
-
-    def floating_window(self):
-        """
-        悬浮窗播放弹窗
-        :return:
-        """
-        self.wait_element_is_visible(self.float_window_loc, '悬浮窗播放').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
-            text = self.wait_element_is_visible(self.open_btn_loc, '获取控件文本').get_text()
-            self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
-            return text
+        if self.wait(MobileBy.XPATH,'//*[@class="android.widget.Toast"]'):
+            pass
         else:
-            self.get_page_screenshot()
-            self.logger.error('不存在悬浮播放弹窗')
+            self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
 
-    def gift_confirm(self):
+    def jump_detailpage(self):
         """
-        送礼确认
+        跳转详情页
         :return:
         """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.gift_confirm_loc, '送礼确认').click()
-        self.wait_element_is_visible(self.gift_confirm_content, '关闭送礼确认').click()
-        self.delay(0.5)
-        self.wait_element_is_visible(self.gift_confirm_content, '打开送礼确认').click()
-        text = self.wait_element_is_visible(self.gift_confirm_content, '获取控件文本').get_text()
+        self.wait_element_is_visible(self.detail_icon_loc,'详情页按钮').click()
+        while True:
+            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
+                break
+            else:
+                continue
+        text = self.wait_element_is_visible(self.detail_content_loc,'获取控件文本').get_text()
+        self.wait_element_is_visible(self.back_btn_loc,'返回直播内页').click()
         return text
-
-    def live_definition(self):
-        """
-        直播清晰度
-        :return:
-        """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
-
-    def standard_definition(self):
-        """
-        清晰度_标清
-        :return:
-        toast:已切换为标清
-        """
-        self.wait_element_is_visible(self.definition_standard_loc, '标清').click()
-
-    def fluent_definition(self):
-        """
-        清晰度_流畅
-        :return:
-        toast:已切换为流畅
-        """
-        self.wait_element_is_visible(self.definition_fluent_loc, '流畅').click()
-
-    def original_definition(self):
-        """
-        清晰度_原画
-        :return:
-        toast:已切换为原画
-        """
-        self.wait_element_is_visible(self.definition_original_loc, '原画').click()
 
     def live_feedback_f(self):
         """
