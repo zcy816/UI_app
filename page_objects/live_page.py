@@ -162,14 +162,19 @@ class LivePage(AppBasePage, BaseCase):
         toast:支付密码有误
         """
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-            self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
-            self.delay(1)
-            self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-            toast = self.get_toast_msg()
-            return toast
-        else:
-            pass
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
+                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
+                self.delay(1)
+                self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
+                toast = self.get_toast_msg()
+                return toast
+            else:
+                toast = self.get_toast_msg()
+                return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def giving_gift_s(self):
         """
@@ -186,8 +191,10 @@ class LivePage(AppBasePage, BaseCase):
                 toast = self.get_toast_msg()
                 return toast
             else:
-                pass
+                toast = self.get_toast_msg()
+                return toast
         except Exception as e:
+            self.get_page_screenshot()
             raise e
 
     def live_group(self):
