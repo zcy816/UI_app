@@ -23,7 +23,7 @@ class TestFastPlay(BaseCase):
     name = "快玩功能"
 
     # 执行需要卸载快玩下载的游戏，安装64位和32位下载器
-    @pytest.mark.run(order=63)
+    @pytest.mark.run(order=62)
     @pytest.mark.fail
     @pytest.mark.play
     @pytest.mark.parametrize('data',F_data)
@@ -46,7 +46,7 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=64)
+    @pytest.mark.run(order=63)
     @pytest.mark.success
     @pytest.mark.play
     @pytest.mark.parametrize('data',S_data)
@@ -79,7 +79,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=64)
     @pytest.mark.play
     def test_firing_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
@@ -107,7 +107,7 @@ class TestFastPlay(BaseCase):
             mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=65)
     @pytest.mark.play
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')

@@ -193,6 +193,7 @@ class DownloadInstall(AppBasePage, BaseCase):
             else:
                 continue
         text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
+        self.delay(1)
         self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
         return text
 

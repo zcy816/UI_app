@@ -90,7 +90,6 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.draft_icon_loc, '草稿箱').click()
         self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
-        return self.get_toast_msg()
 
     def search_post(self, content):
         """

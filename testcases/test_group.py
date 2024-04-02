@@ -13,7 +13,7 @@ from page_objects.Group_page import GroupPage
 class TestGroup(BaseCase):
     name = "群聊页面"
 
-    @pytest.mark.run(order=36)
+    @pytest.mark.run(order=35)
     @pytest.mark.success
     @pytest.mark.IM
     def test_send_message(self, to_group_page):
@@ -35,7 +35,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=37)
+    @pytest.mark.run(order=36)
     @pytest.mark.IM
     def test_withdraw_message(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -54,7 +54,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=38)
+    @pytest.mark.run(order=37)
     @pytest.mark.fail
     @pytest.mark.IM
     def test_violation_message(self, to_group_page):
@@ -74,7 +74,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=39)
+    @pytest.mark.run(order=38)
     @pytest.mark.IM
     def test_delete_message(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -93,7 +93,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=40)
+    @pytest.mark.run(order=39)
     @pytest.mark.IM
     def test_send_emoji(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -112,7 +112,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=41)
+    @pytest.mark.run(order=40)
     @pytest.mark.IM
     def test_withdraw_emoji(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -131,7 +131,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=42)
+    @pytest.mark.run(order=41)
     @pytest.mark.IM
     def test_add_emoji(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -150,7 +150,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=43)
+    @pytest.mark.run(order=42)
     @pytest.mark.IM
     def test_delete_emoji(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -169,7 +169,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=44)
+    @pytest.mark.run(order=43)
     @pytest.mark.IM
     def test_send_picture(self, to_group_page):
         self.logger.info('================ {} 开始测试================')
@@ -188,7 +188,7 @@ class TestGroup(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=45)
+    @pytest.mark.run(order=44)
     @pytest.mark.IM
     def test_withdraw_picture(self, to_group_page):
         self.logger.info('================ {} 开始测试================')

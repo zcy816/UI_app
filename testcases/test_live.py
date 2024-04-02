@@ -14,7 +14,7 @@ from page_objects.live_page import LivePage
 class TestLive(BaseCase):
     name = "直播页面"
 
-    @pytest.mark.run(order=49)
+    @pytest.mark.run(order=48)
     @pytest.mark.live
     def test_live_speak(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
@@ -39,7 +39,7 @@ class TestLive(BaseCase):
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=50)
+    @pytest.mark.run(order=49)
     @pytest.mark.live
     @pytest.mark.fail
     def test_gift_f(self, to_live_page):
@@ -65,7 +65,7 @@ class TestLive(BaseCase):
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=51)
+    @pytest.mark.run(order=50)
     @pytest.mark.success
     @pytest.mark.live
     def test_gift_s(self, to_live_page):
@@ -91,7 +91,7 @@ class TestLive(BaseCase):
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=52)
+    @pytest.mark.run(order=51)
     @pytest.mark.live
     def test_live_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
@@ -110,17 +110,17 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=53)
+    @pytest.mark.run(order=52)
     @pytest.mark.live
     def test_exit_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、退出群聊
-        toast = lp.exit_group()
+        lp.exit_group()
         # 3、断言
         try:
-            assert toast == "您已退群"
+            assert lp.get_toast_msg() == "您已退群"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -129,7 +129,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=54)
+    @pytest.mark.run(order=53)
     @pytest.mark.fail
     @pytest.mark.live
     def test_jump_detailpage(self, to_live_page):
@@ -149,7 +149,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=55)
+    @pytest.mark.run(order=54)
     @pytest.mark.fail
     @pytest.mark.live
     def test_feedback_f(self, to_live_page):
@@ -170,7 +170,7 @@ class TestLive(BaseCase):
             lp.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=56)
+    @pytest.mark.run(order=55)
     @pytest.mark.success
     @pytest.mark.live
     def test_feedback_s(self, to_live_page):
@@ -190,7 +190,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=57)
+    @pytest.mark.run(order=56)
     @pytest.mark.live
     def test_live_share(self, to_live_page):
         self.logger.info('================ {} 开始测试================')

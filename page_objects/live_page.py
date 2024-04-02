@@ -192,7 +192,7 @@ class LivePage(AppBasePage, BaseCase):
         """
         退出群聊
         :return:
-        toast:您已退群
+        toast:您已退群(偶尔无法捕获)
         """
         self.wait_element_is_visible(self.more_btn_loc,'更多').click()
         while True:
@@ -202,8 +202,6 @@ class LivePage(AppBasePage, BaseCase):
                 continue
         self.wait_element_is_visible(self.exit_group_loc,'退出群聊').click()
         self.wait_element_is_visible(self.confirm_exit_loc,'确认退出').click()
-        toast = self.get_toast_msg()
-        return toast
 
     def close_gift_effect(self):
         """

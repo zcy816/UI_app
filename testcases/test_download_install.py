@@ -61,30 +61,7 @@ class TestDownloadInstall(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=30)
-    @pytest.mark.down
-    def test_role_download(self, to_role_details_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入角色详情页
-        di = DownloadInstall(to_role_details_page)
-        # 2、点击下载
-        di.role_download()
-        # 3、安装
-        di.game_install_redmi()
-        # 4、查看安装结果
-        text = di.install_result_redmi()
-        # 5、断言
-        try:
-            assert text == '完成'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-    @pytest.mark.run(order=58)
+    @pytest.mark.run(order=57)
     @pytest.mark.down
     def test_cloud_download(self, to_cloudgame_page):
         self.logger.info('================ {} 开始测试================')
@@ -99,6 +76,29 @@ class TestDownloadInstall(BaseCase):
         # 5、断言
         try:
             assert toast == '已添加到下载管理中' and text == '完成'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=66)
+    @pytest.mark.down
+    def test_role_download(self, to_role_details_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入角色详情页
+        di = DownloadInstall(to_role_details_page)
+        # 2、点击下载
+        di.role_download()
+        # 3、安装
+        di.game_install_redmi()
+        # 4、查看安装结果
+        text = di.install_result_redmi()
+        # 5、断言
+        try:
+            assert text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
