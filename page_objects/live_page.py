@@ -194,14 +194,14 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         toast:您已退群
         """
-        self.wait_element_is_visible(self.more_btn_loc).click()
+        self.wait_element_is_visible(self.more_btn_loc,'更多').click()
         while True:
             if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="退出群聊"]'):
                 break
             else:
                 continue
-        self.wait_element_is_visible(self.exit_group_loc).click()
-        self.wait_element_is_visible(self.confirm_exit_loc).click()
+        self.wait_element_is_visible(self.exit_group_loc,'退出群聊').click()
+        self.wait_element_is_visible(self.confirm_exit_loc,'确认退出').click()
         toast = self.get_toast_msg()
         return toast
 
