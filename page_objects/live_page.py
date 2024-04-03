@@ -175,7 +175,6 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_group_loc, '直播群聊').click()
-
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tip_tv'):
             self.wait_element_is_visible(self.join_group_loc, '加入群聊').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
@@ -185,8 +184,14 @@ class LivePage(AppBasePage, BaseCase):
             self.delay(1)
             text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
             return text
+        elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
+            self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
+            self.delay(1)
+            text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
+            return text
         else:
-            self.logger.info("已加入群聊")
+            text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
+            return text
 
     def exit_group(self):
         """
