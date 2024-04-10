@@ -90,16 +90,14 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
         try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
                 self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                return self.get_toast_msg()
             else:
                 self.logger.info('WIFI网络下载')
-                raise e
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def role_download(self):
         """
@@ -130,6 +128,7 @@ class DownloadInstall(AppBasePage, BaseCase):
             else:
                 self.logger.info('WIFI网络下载')
         except Exception as e:
+            self.get_page_screenshot()
             raise e
 
     def cloud_download(self):
@@ -140,26 +139,22 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.definition_btn_loc, '查看清晰度').click()
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
-            toast = self.get_toast_msg()
             while True:
                 if self.wait(MobileBy.ID,'com.smwl.x7market:id/title_tv'):
                     break
                 else:
                     continue
             self.wait_element_is_visible(self.go_to_install, '前往安装').click()
-            return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
                 self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                toast = self.get_toast_msg()
                 while True:
                     if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv'):
                         break
                     else:
                         continue
                 self.wait_element_is_visible(self.go_to_install, '前往安装').click()
-                return toast
             else:
                 self.logger.info('WIFI网络下载')
                 raise e

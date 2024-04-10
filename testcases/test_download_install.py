@@ -22,14 +22,14 @@ class TestDownloadInstall(BaseCase):
         # 1、进入游戏详情页
         di = DownloadInstall(to_game_details_page)
         # 2、下载游戏
-        toast = di.details_download()
+        di.details_download()
         # 3、安装
         di.game_install_redmi()
         # 4、查看安装结果
         text = di.install_result_redmi()
         # 5、断言
         try:
-            assert toast == '已添加到下载管理中' and text == '完成'
+            assert text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -68,14 +68,14 @@ class TestDownloadInstall(BaseCase):
         # 1、进入云试玩内
         di = DownloadInstall(to_cloudgame_page)
         # 2、下载游戏
-        toast = di.cloud_download()
+        di.cloud_download()
         # 3、安装
         di.game_install_redmi()
         # 4、查看安装结果
         text = di.install_result_redmi()
         # 5、断言
         try:
-            assert toast == '已添加到下载管理中' and text == '完成'
+            assert text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

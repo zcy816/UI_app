@@ -56,7 +56,7 @@ class LoginPage(AppBasePage, BaseCase):
     login_notice_pop = (MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]')
 
     # 同意按钮
-    agree_btn = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv')
+    agree_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv')
 
     def login(self, username, password):
         """
@@ -93,7 +93,8 @@ class LoginPage(AppBasePage, BaseCase):
                 self.logger.info('已勾选用户协议')
             # 判断是否出现登录弹窗
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn).click()
+                self.wait_element_is_visible(self.agree_btn_loc,"同意并登录").click()
+                self.delay(1)
                 self.logger.info('勾选用户协议并登录成功')
             else:
                 self.logger.error('没有捕获到页面上的元素')
@@ -135,7 +136,8 @@ class LoginPage(AppBasePage, BaseCase):
         try:
             # 判断是否有登录弹窗
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn).click()
+                self.wait_element_is_visible(self.agree_btn_loc,'同意并登录').click()
+                self.delay(1)
                 self.logger.info('存在登录弹窗')
             else:
                 pass
@@ -155,7 +157,7 @@ class LoginPage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
                 self.logger.info('当前在输入验证码页面')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn).click()
+                self.wait_element_is_visible(self.agree_btn_loc,'同意并登录').click()
                 self.logger.info('当前在登录弹窗页面')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv'):
                 self.wait_element_is_visible(self.get_code_btn_loc, '再次获取验证码').click()

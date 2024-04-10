@@ -41,6 +41,9 @@ class FastPlayPage(AppBasePage, BaseCase):
     # 允许
     allow_btn_loc2 = (MobileBy.ID, 'android:id/button1')
 
+    # 确定按钮
+    confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确定"]')
+
     # 取消
     cancel_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_cancel_btn')
 
@@ -55,21 +58,6 @@ class FastPlayPage(AppBasePage, BaseCase):
 
     # 后台加载
     background_loading_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="后台加载"]')
-
-    # 切换小窗
-    switch_window_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_float_window_button_switch_iv')
-
-    # 前往
-    permission_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_dialog_open_game_float_window_permission_ensure_btn')
-
-    # 系统悬浮窗权限
-    window_btn_loc = (MobileBy.ID, 'android:id/switch_widget')
-
-    # 小7手游
-    app_name_loc = (MobileBy.ID, 'com.android.settings:id/app_name')
-
-    # 返回小7手游
-    back_to_loc = (MobileBy.XPATH, '//android.widget.ImageButton[@content-desc="向上导航"]')
 
     # 更多操作
     more_operate_loc = (MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv')
@@ -110,6 +98,12 @@ class FastPlayPage(AppBasePage, BaseCase):
         toast:已添加到下载管理中，页面无法捕获元素
         """
         self.wait_element_is_visible(self.firing_btn_loc, '启动').click()
+        if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
+            self.logger.info('移动数据下载')
+            self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
+        else:
+            self.logger.info('WIFI网络下载')
+
         self.delay(10)
         if self.wait(MobileBy.ID,'com.miui.securitycenter:id/event_title'):
             self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()
