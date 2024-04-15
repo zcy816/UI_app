@@ -70,7 +70,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.visibility_of_element_located(locator)
             )
@@ -87,15 +87,6 @@ class BasePage:
             )
             return self
 
-    def wait_element_is_clickable(self, locator, action='', **kwargs):
-        """
-        等待元素可点击，未渲染
-        :param locator:
-        :param action:
-        :param kwargs:
-        :return:
-        """
-
     def wait_element_is_presence(self, locator, action='', **kwargs):
         """
         等待元素在dom树中出现
@@ -108,7 +99,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
@@ -132,7 +123,7 @@ class BasePage:
         :return:
         """
         try:
-            WebDriverWait(self.driver, 10).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, 5).until(lambda x: x.find_element(loc, vaule))
             return True
         except Exception as e:
             return False

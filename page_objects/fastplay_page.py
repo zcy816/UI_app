@@ -103,7 +103,6 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
         else:
             self.logger.info('WIFI网络下载')
-
         self.delay(10)
         if self.wait(MobileBy.ID,'com.miui.securitycenter:id/event_title'):
             self.wait_element_is_visible(self.allow_btn_loc2,'允许').click()

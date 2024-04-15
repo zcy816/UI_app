@@ -14,10 +14,10 @@ class LivePage(AppBasePage, BaseCase):
     name = '直播页面'
 
     # 直播输入框
-    live_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
+    live_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/live_bottom_tv"]')
 
     # 键盘输入框
-    live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_et')
+    live_input_loc = (MobileBy.XPATH, '//android.widget.EditText[@resource-id="com.smwl.x7market:id/live_et"]')
 
     # 发送
     send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_send_tv')
@@ -94,13 +94,13 @@ class LivePage(AppBasePage, BaseCase):
     # 复制链接
     shark_link_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv')
 
-    def live_speak(self):
+    def live_speak(self, msg):
         """
         直播发言
         :return:
         """
         self.wait_element_is_visible(self.live_btn_loc, '点击输入框').click()
-        self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys("共产党")
+        self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys(msg)
         self.wait_element_is_visible(self.send_btn_loc, '发送').click()
         self.wait_element_is_visible(self.retract_btn_loc, '收起底部键盘').click()
 
@@ -137,11 +137,16 @@ class LivePage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
                 self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
-                self.delay(1)
                 self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-                toast = self.get_toast_msg()
-                return toast
+                while True:
+                    if self.wait(MobileBy.XPATH,'//*[@class="android.widget.Toast"]'):
+                        toast = self.get_toast_msg()
+                        return toast
+                    else:
+                        continue
             else:
+                self.logger.info("未设置支付密码")
+                self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
                 toast = self.get_toast_msg()
                 return toast
         except Exception as e:
@@ -158,11 +163,16 @@ class LivePage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
                 self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123123')
-                self.delay(1)
                 self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-                toast = self.get_toast_msg()
-                return toast
+                while True:
+                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                        toast = self.get_toast_msg()
+                        return toast
+                    else:
+                        continue
             else:
+                self.logger.info("未设置支付密码")
+                self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
                 toast = self.get_toast_msg()
                 return toast
         except Exception as e:
@@ -207,6 +217,7 @@ class LivePage(AppBasePage, BaseCase):
                 continue
         self.wait_element_is_visible(self.exit_group_loc,'退出群聊').click()
         self.wait_element_is_visible(self.confirm_exit_loc,'确认退出').click()
+        return self.get_toast_msg()
 
     def close_gift_effect(self):
         """
@@ -226,15 +237,20 @@ class LivePage(AppBasePage, BaseCase):
         跳转详情页
         :return:
         """
-        self.wait_element_is_visible(self.detail_icon_loc,'详情页按钮').click()
-        while True:
-            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
-                break
-            else:
-                continue
-        text = self.wait_element_is_visible(self.detail_content_loc,'获取控件文本').get_text()
-        self.wait_element_is_visible(self.back_btn_loc,'返回直播内页').click()
-        return text
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl'):
+            self.wait_element_is_visible(self.detail_icon_loc,'详情页按钮').click()
+            while True:
+                if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
+                    break
+                else:
+                    continue
+            text = self.wait_element_is_visible(self.detail_content_loc,'获取控件文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc,'返回直播内页').click()
+            return text
+        else:
+            self.logger.info("该直播未配置详情页按钮")
+            text = '详情'
+            return text
 
     def live_feedback_f(self):
         """

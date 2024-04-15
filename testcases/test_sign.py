@@ -1,14 +1,14 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: test_sign_in.py
+# @File: test_sign.py
 # @Author:hejunrong
 # @Time : 2023/10/20 19:55
 
 import pytest
 import settings
 from common.base_case import BaseCase
-from page_objects.sign_in_page import SignInPage
+from page_objects.sign_page import SignPage
 from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
 from page_objects.Game_page import GamePage
@@ -24,15 +24,13 @@ class TestSignIn(BaseCase):
     @pytest.mark.run(order=27)
     @pytest.mark.success
     @pytest.mark.sign
-    def test_signin_p(self,to_signin_page):
+    def test_signin_p(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
-        sip = SignInPage(to_signin_page)
+        sip = SignPage(to_sign_page)
         # 2、点击签到按钮
-        sip.sign_in()
-        # 3、查看签到抽奖结果
-        toast = sip.raffle()
-        # 4、断言
+        toast = sip.click_sign()
+        # 3、断言
         try:
             assert "奖励已发放" in toast
         except AssertionError as e:
@@ -47,16 +45,15 @@ class TestSignIn(BaseCase):
     @pytest.mark.run(order=28)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_signin_f1(self,to_signin_page):
+    def test_signin_f1(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
-        sip = SignInPage(to_signin_page)
+        sip = SignPage(to_sign_page)
         # 2、再次点击签到按钮
-        sip.delay(2)
-        sip.sign_in()
+        toast = sip.click_sign()
         # 3、断言
         try:
-            assert "账号已经签到过啦" in sip.get_toast_msg()
+            assert "账号已经签到过啦" in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -64,21 +61,21 @@ class TestSignIn(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 返回首页
-            ab = AppBasePage(to_signin_page)
+            ab = AppBasePage(to_sign_page)
             ab.return_home()
             # 切换账号
-            np = NavigationPage(to_signin_page)
+            np = NavigationPage(to_sign_page)
             np.switch_navigation('我的')
-            mp = MyPage(to_signin_page)
+            mp = MyPage(to_sign_page)
             mp.enter_settings_page()
-            sp = SettingsPage(to_signin_page)
+            sp = SettingsPage(to_sign_page)
             sp.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lp = LoginPage(to_signin_page)
+            lp = LoginPage(to_sign_page)
             lp.login(**settings.TEST_USER2)
             np.switch_navigation('游戏')
-            gp = GamePage(to_signin_page)
+            gp = GamePage(to_sign_page)
             gp.enter_signin_page()
             self.logger.info('================ {} 测试结束================')
 
@@ -86,15 +83,15 @@ class TestSignIn(BaseCase):
     @pytest.mark.run(order=29)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_signin_f2(self,to_signin_page):
+    def test_signin_f2(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、切换账号进入签到页面
-        sip = SignInPage(to_signin_page)
+        sip = SignPage(to_sign_page)
         # 2、点击签到按钮
-        sip.sign_in()
+        toast = sip.click_sign()
         # 3、断言
         try:
-            assert "设备已经签到过啦" in sip.get_toast_msg()
+            assert "设备已经签到过啦" in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

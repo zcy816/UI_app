@@ -4,6 +4,7 @@
 # Author:xiaobin
 # File:conftest.py
 # Software:PyCharm
+import time
 
 import pytest
 import settings
@@ -31,6 +32,7 @@ def driver():
     with webdriver.Remote(
             settings.APPIUM_SERVER_HOST,
             desired_capabilities=settings.DESIRED_CAPS) as session:
+        time.sleep(3)
         yield session
 
 
@@ -469,7 +471,7 @@ def to_firstlaunch_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_signin_page(driver):
+def to_sign_page(driver):
     """
     首页签到页面
     :param driver:

@@ -21,7 +21,7 @@ class TestLive(BaseCase):
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、违规发言
-        lp.live_speak()
+        lp.live_speak("共产党")
         # 3、断言
         try:
             assert lp.alert_message() == True
