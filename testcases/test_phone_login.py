@@ -47,7 +47,7 @@ class TestCodeLogin(BaseCase):
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=7)
-    @pytest.mark.fail
+    @pytest.mark.fail1
     @pytest.mark.code
     @pytest.mark.parametrize('case', F_code_cases)
     def test_code_f(self, case, to_login_page):
@@ -87,3 +87,4 @@ class TestCodeLogin(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
+

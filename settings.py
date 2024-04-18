@@ -35,8 +35,9 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "platformVersion": "10",
-    "deviceName": "5596f2",
+    "platformVersion": "9",
+    # "deviceName": "5596f2",
+    "deviceName": "emulator-5554",
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.SplashActivity",
     "noReset": True,
