@@ -13,7 +13,7 @@ from page_objects.home_page import HomePage
 class TestHome(BaseCase):
     name = "个人主页"
 
-    @pytest.mark.run(order=9)
+    @pytest.mark.run(order=11)
     @pytest.mark.success
     @pytest.mark.home
     def test_personal_release(self, to_home_page):
@@ -33,7 +33,7 @@ class TestHome(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=10)
+    @pytest.mark.run(order=12)
     @pytest.mark.success
     @pytest.mark.home
     def test_personal_like(self, to_home_page):
@@ -53,7 +53,7 @@ class TestHome(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=11)
+    @pytest.mark.run(order=13)
     @pytest.mark.success
     @pytest.mark.home
     def test_personal_reply(self, to_home_page):
@@ -73,7 +73,7 @@ class TestHome(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=12)
+    @pytest.mark.run(order=14)
     @pytest.mark.success
     @pytest.mark.home
     def test_personal_played(self, to_home_page):

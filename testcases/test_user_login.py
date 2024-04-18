@@ -21,7 +21,7 @@ T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 class TestUserLogin(BaseCase):
     name = '账号密码登录'
 
-    @pytest.mark.run(order=3)
+    @pytest.mark.run(order=4)
     @pytest.mark.fail
     @pytest.mark.user
     @pytest.mark.parametrize('case', F1_cases)
@@ -41,7 +41,7 @@ class TestUserLogin(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=4)
+    @pytest.mark.run(order=5)
     @pytest.mark.success
     @pytest.mark.user
     @pytest.mark.parametrize('case', T_cases)
@@ -67,7 +67,7 @@ class TestUserLogin(BaseCase):
             mp.enter_login_page()
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=5)
+    @pytest.mark.run(order=6)
     @pytest.mark.fail
     @pytest.mark.user
     @pytest.mark.parametrize('case', F2_cases)

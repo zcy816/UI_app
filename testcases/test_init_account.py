@@ -13,7 +13,7 @@ from page_objects.init_account_page import InitAccountPage
 class TestInitAccount(BaseCase):
     name = "开局号"
 
-    @pytest.mark.run(order=29)
+    @pytest.mark.run(order=30)
     @pytest.mark.init
     def test_switch_district(self, to_initaccount_page):
         self.logger.info('================ {} 开始测试================')
@@ -32,7 +32,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=30)
+    @pytest.mark.run(order=31)
     @pytest.mark.init
     def test_switch_role(self, to_initaccount_page):
         self.logger.info('================ {} 开始测试================')
@@ -51,38 +51,17 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=31)
+    @pytest.mark.run(order=32)
     @pytest.mark.init
     def test_rule_description(self, to_initaccount_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入开局号列表
         iap = InitAccountPage(to_initaccount_page)
         # 2、查看规则说明
-        text1 = iap.rule_description()
-        text2 = "未成年用户"
+        text = iap.rule_description()
         # 3、断言
         try:
-            assert text2 in text1
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-    @pytest.mark.run(order=32)
-    @pytest.mark.init
-    def test_list_remind(self, to_initaccount_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入开局号列表
-        iap = InitAccountPage(to_initaccount_page)
-        # 2、添加上架提醒
-        text1 = iap.list_remind()
-        text2 = "新服开服时，对老区服设置的提醒将不再生效"
-        # 3、断言
-        try:
-            assert text1 == text2
+            assert text == "未成年用户无法获取开局号。  "
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -93,16 +72,34 @@ class TestInitAccount(BaseCase):
 
     @pytest.mark.run(order=33)
     @pytest.mark.init
+    def test_list_remind(self, to_initaccount_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入开局号列表
+        iap = InitAccountPage(to_initaccount_page)
+        # 2、添加上架提醒
+        text = iap.list_remind()
+        # 3、断言
+        try:
+            assert text == "新服开服时，对老区服设置的提醒将不再生效"
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=34)
+    @pytest.mark.init
     def test_delete_remind(self, to_initaccount_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入开局号列表
         iap = InitAccountPage(to_initaccount_page)
         # 2、删除上架提醒
-        text1 = iap.delete_remind()
-        text2 = "您还没有添加上架提醒"
+        text = iap.delete_remind()
         # 3、断言
         try:
-            assert text1 == text2
+            assert text == "您还没有添加上架提醒"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

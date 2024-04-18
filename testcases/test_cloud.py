@@ -17,33 +17,10 @@ F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloudonhook_fail_data
 
 
 class TestCloudPage(BaseCase):
-    name = "云试玩/云挂机"
+    name = "云挂机"
 
-    @pytest.mark.run(order=63)
-    @pytest.mark.cloud
-    def test_exit_cloudgame(self, to_cloudgame_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入云试玩
-        coh = CloudPage(to_cloudgame_page)
-        # 2、退出云试玩
-        text = coh.exit_cloudgame()
-        # 3、断言
-        try:
-            assert text == '云试玩'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            # 重启驱动
-            ab = AppBasePage(to_cloudgame_page)
-            ab.restart_app()
-            ab.delay(3)
-            self.logger.info('================ {} 测试结束================')
-
-    # 执行需要后台发放1台云挂机设备1天
-    @pytest.mark.run(order=64)
+    # 执行需要后台发放1台云挂机设备
+    @pytest.mark.run(order=58)
     @pytest.mark.fail
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',F_data)
@@ -66,7 +43,7 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=59)
     @pytest.mark.success
     @pytest.mark.cloud
     @pytest.mark.parametrize('data',S_data)
@@ -91,7 +68,7 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=60)
     @pytest.mark.cloud
     def test_firing_onhook(self,to_cloudonhook_page):
         self.logger.info('================ {} 开始测试================')
@@ -112,7 +89,7 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=61)
     @pytest.mark.cloud
     def test_exit_onhook(self,to_cloudonhook_page):
         self.logger.info('================ {} 开始测试================')

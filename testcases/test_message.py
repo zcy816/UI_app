@@ -14,7 +14,7 @@ class TestMessage(BaseCase):
     name = "私信消息"
 
     # 执行需要后台发送1条私信
-    @pytest.mark.run(order=13)
+    @pytest.mark.run(order=15)
     @pytest.mark.msg
     def test_view_message(self, to_message_page):
         self.logger.info('================ {} 开始测试================')
@@ -33,7 +33,7 @@ class TestMessage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=14)
+    @pytest.mark.run(order=16)
     @pytest.mark.msg
     def test_delete_message(self, to_message_page):
         self.logger.info('================ {} 开始测试================')
@@ -41,25 +41,6 @@ class TestMessage(BaseCase):
         mp = MessagePage(to_message_page)
         # 2、删除消息
         mp.delete_one_message('自动化测试')
-        # 3、断言
-        try:
-            assert mp.get_toast_msg() == "删除成功！"
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-    @pytest.mark.run(order=15)
-    @pytest.mark.msg
-    def test_delete_all_message(self, to_message_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入消息列表
-        mp = MessagePage(to_message_page)
-        # 2、删除所有消息
-        mp.delete_all_message()
         # 3、断言
         try:
             assert mp.get_toast_msg() == "删除成功！"

@@ -318,6 +318,8 @@ class GroupPage(AppBasePage):
             pass
         self.wait_element_is_visible(self.select_picture, '选择图片').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        toast = self.get_toast_msg()
+        return toast
 
     def delete_emoji(self):
         """
@@ -328,7 +330,9 @@ class GroupPage(AppBasePage):
         self.wait_element_is_visible(self.sort_btn_loc, '整理').click()
         self.wait_element_is_visible(self.select_emoji, '选择表情').click()
         self.wait_element_is_visible(self.delete_emoji_loc, '删除表情').click()
+        toast = self.get_toast_msg()
         self.wait_element_is_visible(self.back_btn_loc, '返回群聊聊天页').click()
+        return toast
 
     def send_picture(self):
         """

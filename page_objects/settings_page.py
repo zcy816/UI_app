@@ -31,7 +31,7 @@ class SettingsPage(AppBasePage):
     general_setting_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="通用设置"]')
 
     # 清除缓存
-    clear_cache_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="通用设置"]')
+    clear_cache_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="清除缓存"]')
 
     def logout(self):
         """

@@ -13,16 +13,16 @@ class NavigationPage(AppBasePage):
     name = '导航栏'
 
     # 游戏按钮
-    game_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="游戏"]')
+    game_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="游戏"]')
 
     # 群聊按钮
-    group_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="群聊"]')
+    group_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="群聊"]')
 
     # 回收按钮
-    recovery_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="回收"]')
+    recovery_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="回收"]')
 
     # 我的按钮
-    my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
+    my_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
 
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')

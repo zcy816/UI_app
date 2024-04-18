@@ -11,19 +11,7 @@ from page_objects.base_page import AppBasePage
 
 
 class CloudPage(AppBasePage, BaseCase):
-    name = '云挂机功能'
-
-    # 清晰度按钮
-    definition_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/cloud_game_floating_definition_fl')
-
-    # 退出按钮
-    exit_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/cloud_game_floating_exit_fl')
-
-    # 详情页云玩按钮
-    cloud_game_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="云试玩"]')
-
-    # 闲置中
-    idle_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="闲置中"]')
+    name = '云挂机'
 
     # 挂机中
     onhook_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]')
@@ -57,22 +45,6 @@ class CloudPage(AppBasePage, BaseCase):
 
     # 确认
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
-
-    def exit_cloudgame(self):
-        """
-        退出云试玩
-        :return:
-        """
-        self.wait_element_is_visible(self.definition_btn_loc,'查看清晰度').click()
-        self.wait_element_is_visible(self.exit_btn_loc,'退出云试玩').click()
-        self.delay(3)
-        if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-            self.wait_element_is_visible(self.confirm_btn_loc,'确认').click()
-            text = self.wait_element_is_visible(self.cloud_game_btn_loc,'获取控件文本').get_text()
-            return text
-        else:
-            self.get_page_screenshot()
-            self.logger.error('云试玩退出弹窗异常')
 
     def search_onhook(self, gamename):
         """

@@ -70,7 +70,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.visibility_of_element_located(locator)
             )
@@ -87,15 +87,6 @@ class BasePage:
             )
             return self
 
-    def wait_element_is_clickable(self, locator, action='', **kwargs):
-        """
-        等待元素可点击，未渲染
-        :param locator:
-        :param action:
-        :param kwargs:
-        :return:
-        """
-
     def wait_element_is_presence(self, locator, action='', **kwargs):
         """
         等待元素在dom树中出现
@@ -108,7 +99,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
@@ -132,7 +123,7 @@ class BasePage:
         :return:
         """
         try:
-            WebDriverWait(self.driver, 10).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, 5).until(lambda x: x.find_element(loc, vaule))
             return True
         except Exception as e:
             return False
@@ -455,7 +446,7 @@ class AppBasePage(BasePage):
         """
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
     def return_app(self):
@@ -463,7 +454,19 @@ class AppBasePage(BasePage):
         返回APP，不杀死进程
         :return:
         """
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def clear_payment(self):
+        """
+        返回APP，清理第三方支付进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
 
     def return_desktop(self):
@@ -471,8 +474,8 @@ class AppBasePage(BasePage):
         返回手机桌面
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
 
     def return_home(self):
         """
@@ -490,6 +493,17 @@ class AppBasePage(BasePage):
                 self.get_page_screenshot()
                 self.logger.error('返回APP首页异常')
                 raise e
+
+    def clear_fastplay(self):
+        """
+        清除快玩启动器进程
+        :return:
+        """
+        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
 
     def check_login(self):
         """

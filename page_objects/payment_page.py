@@ -80,8 +80,8 @@ class PaymentPage(AppBasePage, BaseCase):
     # 关闭银联
     close_Unionpay_loc = (MobileBy.ID, 'com.unionpay:id/iv_title_left_image')
 
-    # 微信小程序页面
-    WechatPay_content_loc = (MobileBy.XPATH, '//android.widget.Button[@content-desc="认证"]')
+    # 微信页面
+    WechatPay_content_loc = (MobileBy.ID, 'com.tencent.mm:id/iol')
 
     # 关闭微信
     close_WechatPay_loc = (MobileBy.XPATH,'//android.widget.Button[@content-desc="返回"]')
@@ -116,6 +116,9 @@ class PaymentPage(AppBasePage, BaseCase):
     # 允许按钮
     allow_btn_loc = (MobileBy.ID, 'android:id/button1')
 
+    # 返回按钮
+    back_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/imageview_title_left')
+
     def balance_rechange_alipay(self):
         """
         余额充值(支付宝)
@@ -125,7 +128,11 @@ class PaymentPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.m, '随机充值金额').click()
             self.wait_element_is_visible(self.Alipay_btn_loc, '支付宝').click()
             self.wait_element_is_visible(self.b_confirm_btn_loc, '立即充值').click()
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.ali.user.mobile.security.ui:id/profit_sms_cash_title"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -137,21 +144,24 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         余额充值(微信支付)
         :return:
-        toast:正在唤起微信支付
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.m, '随机充值金额').click()
             self.wait_element_is_visible(self.WechatPay_btn_loc, '微信支付').click()
             self.wait_element_is_visible(self.b_confirm_btn_loc, '立即充值').click()
-            toast = self.get_toast_msg()
             if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(10)
+            while True:
+                if self.wait(MobileBy.ID, 'com.tencent.mm:id/iol'):
+                    break
+                else:
+                    continue
+            text = self.wait_element_is_visible(self.WechatPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
-            return toast
+            return text
         else:
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
@@ -160,7 +170,6 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         余额充值(银联支付)
         :return:
-        toast:正在唤起银联支付
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.m, '随机充值金额').click()
@@ -171,20 +180,17 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.unionpay:id/btn_register"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.UnionPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
         else:
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
-
-    def close_unionpay(self):
-        """
-        关闭银联页面
-        :return:
-        """
-        self.wait_element_is_visible(self.close_Unionpay_loc,'关闭银联支付').click()
 
     def buycard_alipay(self):
         """
@@ -194,7 +200,11 @@ class PaymentPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.Alipay_btn_loc, '支付宝').click()
             self.wait_element_is_visible(self.m_confirm_btn_loc, '确认购买').click()
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.ali.user.mobile.security.ui:id/profit_sms_cash_title"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -215,7 +225,11 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.unionpay:id/btn_register"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.UnionPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -236,8 +250,14 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(10)
+            while True:
+                if self.wait(MobileBy.ID,'com.tencent.mm:id/iol'):
+                    break
+                else:
+                    continue
+            text = self.wait_element_is_visible(self.WechatPay_content_loc,'获取控件文本').get_text()
             self.logger.info('调起支付成功')
+            return text
         else:
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
@@ -250,7 +270,11 @@ class PaymentPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.Alipay_btn_loc, '支付宝').click()
             self.wait_element_is_visible(self.m_confirm_btn_loc, '确认购买').click()
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.ali.user.mobile.security.ui:id/profit_sms_cash_title"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -271,7 +295,11 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID,"com.unionpay:id/btn_register"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.UnionPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -292,8 +320,14 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(10)
+            while True:
+                if self.wait(MobileBy.ID, 'com.tencent.mm:id/iol'):
+                    break
+                else:
+                    continue
+            text = self.wait_element_is_visible(self.WechatPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
+            return text
         else:
             self.get_page_screenshot()
             self.logger.error('支付页面异常')
@@ -321,12 +355,15 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         交易购买(支付宝)
         :return:
-        toast:正在唤起支付宝支付
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.Alipay_btn_loc, '支付宝').click()
             self.wait_element_is_visible(self.s_confirm_btn_loc, '确认购买').click()
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.ali.user.mobile.security.ui:id/profit_sms_cash_title"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -338,7 +375,6 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         交易购买(银联在线)
         :return:
-        toast:正在唤起银联支付
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.UnionPay_btn_loc, '银联在线').click()
@@ -348,7 +384,11 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
             else:
                 pass
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.unionpay:id/btn_register"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.UnionPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -390,12 +430,21 @@ class PaymentPage(AppBasePage, BaseCase):
         """
         开局号(支付宝)
         :return:
-        toast:正在唤起支付宝支付
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.Alipay_btn_loc, '支付宝').click()
             self.wait_element_is_visible(self.s_confirm_btn_loc, '确认购买').click()
-            self.delay(5)
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                self.wait_element_is_visible(self.init_account_rule, '开局号规则').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.s_confirm_btn_loc, '确认购买').click()
+            else:
+                pass
+            while True:
+                if self.wait(MobileBy.ID, "com.ali.user.mobile.security.ui:id/profit_sms_cash_title"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
@@ -411,15 +460,49 @@ class PaymentPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
             self.wait_element_is_visible(self.UnionPay_btn_loc, '银联在线').click()
             self.wait_element_is_visible(self.s_confirm_btn_loc, '确认购买').click()
-            if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
-                self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                self.wait_element_is_visible(self.init_account_rule, '开局号规则').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.s_confirm_btn_loc, '确认购买').click()
             else:
                 pass
-            self.delay(5)
+            while True:
+                if self.wait(MobileBy.ID, "com.unionpay:id/btn_register"):
+                    break
+                else:
+                    continue
             text = self.wait_element_is_visible(self.UnionPay_content_loc, '获取控件文本').get_text()
             self.logger.info('调起支付成功')
             return text
         else:
             self.get_page_screenshot()
             self.logger.error('开局号购买异常')
+
+    def close_unionpay(self):
+        """
+        关闭银联页面
+        :return:
+        """
+        self.wait_element_is_visible(self.close_Unionpay_loc,'关闭银联支付').click()
+
+    def close_resultpage(self):
+        """
+        关闭支付结果页面
+        :return:
+        """
+        while True:
+            if self.wait(MobileBy.XPATH,'//android.view.View[@text="支付失败"]'):
+                break
+            else:
+                continue
+        self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+
+    def check_initpage(self):
+        """
+        判断是否在开局号支付页面
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="开局号详情"]'):
+            self.wait_element_is_visible(self.i_buy_btn_loc, '购买').click()
+        else:
+            pass

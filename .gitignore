@@ -1,5 +1,6 @@
 .idea
 logs
 screenshots
-*.pyc
 result
+reports
+*.pyc
