@@ -10,9 +10,11 @@ from common.base_case import BaseCase
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 
+
 class TestLogout(BaseCase):
     name = '退出功能'
 
+    @pytest.mark.run(order=3)
     @pytest.mark.fail
     def test_login_out(self, login_driver):
         # 1、进入设置页面

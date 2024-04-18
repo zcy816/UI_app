@@ -1,31 +1,31 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_community.py
 # @Author:hejunrong
 # @Time : 2023/11/6 20:11
 
-import allure
 import pytest
-import settings
 from common.base_case import BaseCase
 from page_objects.community_page import CommunityPage
+
 
 class TestCommunity(BaseCase):
     name = "玩家圈子"
 
-    @pytest.mark.community
-    def test_create(self,to_community_page):
+    @pytest.mark.run(order=45)
+    @pytest.mark.post
+    def test_create_post(self,to_community_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入社区页
         cp = CommunityPage(to_community_page)
-        # 2、新建帖子
-        cp.create_post()
-        # 3、发布帖子
-        cp.release_post()
+        # 2、发布帖子
+        cp.release_post("这个游戏好玩吗")
+        # # 3、进入帖子内页
+        cp.search_post("这个游戏好玩吗")
         # 4、断言
         try:
-            assert cp.get_toast_msg() == '发送成功'
+            assert cp.check_release("这个游戏好玩吗") == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -34,58 +34,36 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
-    @pytest.mark.community
-    def test_delete(self, to_community_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入社区页
-        cp = CommunityPage(to_community_page)
-        # 2、编辑发布的帖子
-        cp.edit_post()
-        # 3、删除
-        cp.delete_post()
-        # 4、断言
-        try:
-            assert cp.get_toast_msg() == '删除成功'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-
-    @pytest.mark.community
-    def test_like(self,to_community_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入社区页
-        cp = CommunityPage(to_community_page)
-        # 2、点赞
-        text1,text2 = cp.like_post()
-        # 3、断言
-        try:
-            assert text1 < text2
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-
-    @pytest.mark.community
-    def test_comment(self,to_community_page):
+    @pytest.mark.run(order=46)
+    @pytest.mark.post
+    def test_comment_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入社区页
         cp = CommunityPage(to_community_page)
         # 2、评论帖子
-        cp.comment_post()
-        cp.delay(3)
+        toast = cp.comment_post("应该还行吧")
         # 3、断言
         try:
-            assert cp.get_toast_msg() == '发布成功'
+            assert toast == "发布成功"
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=47)
+    @pytest.mark.post
+    def test_delete_post(self, to_community_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入社区页
+        cp = CommunityPage(to_community_page)
+        # 2、删除
+        cp.delete_post()
+        # 3、断言
+        try:
+            assert cp.get_toast_msg() == "删除成功"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

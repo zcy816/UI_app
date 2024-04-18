@@ -5,25 +5,27 @@
 # File:test_phone_login.py
 # Software:PyCharm
 
-import allure
 import pytest
-
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
+from page_objects.base_page import BasePage
+from appium.webdriver.common.mobileby import MobileBy
 
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
 F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
 
-class TestLogin_P(BaseCase):
+class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
+    @pytest.mark.run(order=7)
     @pytest.mark.fail
+    @pytest.mark.code
     @pytest.mark.parametrize('case', F_cases)
-    def test_phone_login(self, case, to_login_page):
+    def test_phone_f(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
         lp = LoginPage(to_login_page)
@@ -37,11 +39,19 @@ class TestLogin_P(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            bs = BasePage(to_login_page)
+            if bs.wait(MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]'):
+                bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
+            else:
+                pass
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
+
+    @pytest.mark.run(order=8)
     @pytest.mark.fail
+    @pytest.mark.code
     @pytest.mark.parametrize('case', F_code_cases)
-    def test_code_login(self, case, to_login_page):
+    def test_code_f(self, case, to_login_page):
         # 1、登录
         lg = LoginPage(to_login_page)
         lg.mobilephone_login(**settings.TEST_PHONE)
@@ -54,17 +64,23 @@ class TestLogin_P(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-
-
+    @pytest.mark.run(order=9)
     @pytest.mark.success
-    def test_phone_login(self, to_login_page):
-        #1、登录
+    @pytest.mark.code
+    def test_code_p(self, to_login_page):
+        # 1、登录
         lp = LoginPage(to_login_page)
-        lp.mobilephone_login(**settings.TEST_PHONE)
-        lp.code_login(lp.get_code())
-        mp = MyPage(to_login_page)
+        try:
+            lp.code_login(lp.get_code())
+        except Exception as e:
+            lp.driver.press_keycode(4)
+            lp.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv').click()
+            lp.code_login(lp.get_code())
 
+        mp = MyPage(to_login_page)
         try:
             assert mp.get_nick_name() != ' '
         except AssertionError as e:
@@ -72,10 +88,4 @@ class TestLogin_P(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
-
-
-
-
 

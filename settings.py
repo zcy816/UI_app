@@ -35,15 +35,11 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    # "platformVersion" : "11",
-    # "platformVersion": "5.1.1",
-    # "platformVersion": "10",
-    # "deviceName": "172QHFZH2222",
-    "deviceName": "5596f2",
-    # "deviceName": "emulator-5554",
-    # "deviceName": "79URX19327008558",
+    "platformVersion": "9",
+    # "deviceName": "5596f2",
+    "deviceName": "emulator-5554",
     "appPackage": "com.smwl.x7market",
-    "appActivity": "com.smwl.x7market.activity.MainActivity",
+    "appActivity": "com.smwl.x7market.activity.SplashActivity",
     "noReset": True,
     "resetKeyboard": True,
     "unieodeKeyboard": True,
@@ -52,12 +48,12 @@ DESIRED_CAPS = {
 
 # test user
 TEST_USER = {
-    'username': 'hejr0000',
+    'username': 'oft326510',
     'password': '123456'
 }
 TEST_USER2 = {
-    'username': 'hejr0001',
-    'password': '123456'
+    'username': 'we123',
+    'password': '121212'
 }
 # test phone
 TEST_PHONE = {

@@ -1,15 +1,18 @@
-# !/usr/bin/env python3.12
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_fastplay.py
 # @Author:hejunrong
 # @Time : 2023/11/9 13:57
 
-import allure
 import pytest
 import settings
 from common.base_case import BaseCase
+from page_objects.base_page import AppBasePage
 from page_objects.fastplay_page import FastPlayPage
+from page_objects.navigation_page import NavigationPage
+from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
 from common.excel_handler import ExcelHandle
 
 S_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'fastplay_success_data')
@@ -19,54 +22,19 @@ F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'fastplay_fail_data')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
 
-
-    @pytest.mark.fastplay
-    def test_switch_window_mode(self, to_fastplay_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入快玩卡片页
-        fp = FastPlayPage(to_fastplay_page)
-        # 2、查看小窗权限
-        text = fp.switch_window_mode()
-        # 3、断言
-        try:
-            assert text == '小7手游'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
+    # 执行需要卸载快玩下载的游戏，安装64位和32位下载器
+    @pytest.mark.run(order=62)
     @pytest.mark.fail
-    def test_simulator_fastgame(self,to_fastplay_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入快玩卡片页
-        fp = FastPlayPage(to_fastplay_page)
-        # 2、选择游戏
-        fp.simulator_fastgame()
-        # 3、断言
-        try:
-            assert fp.get_toast_msg() == '该设备暂不适配双开功能'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('================ {} 测试结束================')
-
-
-    @pytest.mark.fail
+    @pytest.mark.play
     @pytest.mark.parametrize('data',F_data)
-    def test_firing_uninstall_fastgame(self,data,to_fastplay_page):
+    def test_firing_unsupport(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fastplay_page)
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
-        # 3、启动未安装的不支持快玩的游戏
-        fp.firing_uninstall_unsupport()
+        # 3、安装不支持的快玩游戏
+        fp.firing_unsupport()
         # 4、断言
         try:
             assert fp.get_toast_msg() == '该游戏暂不支持双开'
@@ -78,55 +46,69 @@ class TestFastPlay(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-
+    @pytest.mark.run(order=63)
     @pytest.mark.success
+    @pytest.mark.play
     @pytest.mark.parametrize('data',S_data)
-    def test_firing_uninstall_fastgame(self,data,to_fastplay_page):
+    def test_install_fastgame(self,data,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fastplay_page)
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
-        # 3、启动未安装的支持快玩的游戏
-        fp.firing_uninstall_support()
-        # 4、关闭添加桌面弹窗
-        fp.close_add_desktop()
-        # 5、游戏内返回快玩卡片页
-        fp.back_to_fastpaly()
-        # 6、断言
+        # 3、安装并打开快玩游戏
+        text = fp.install_fastgame()
+        fp.delay(3)
+        # 4、断言
         try:
-            assert fp.get_toast_msg() == '已添加到下载管理中'
+            assert text == "是否确认将游戏添加至桌面？"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 清除快玩进程，重启驱动
+            ab = AppBasePage(to_fastplay_page)
+            ab.clear_fastplay()
+            ab.delay(3)
+            # 回到快玩卡片页
+            np = NavigationPage(to_fastplay_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_fastplay_page)
+            mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
-    @pytest.mark.fastplay
-    def test_firing_install_fastgame(self,to_fastplay_page):
+    @pytest.mark.run(order=64)
+    @pytest.mark.play
+    def test_firing_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fastplay_page)
-        # 2、启动已安装的快玩游戏
-        text = fp.firing_install()
-        # 3、游戏内返回快玩卡片页
-        fp.back_to_fastpaly()
-        # 4、断言
+        # 2、卡片页启动快玩游戏
+        text = fp.firing_fastgame()
+        # 3、断言
         try:
-            assert text == '后台加载'
+            assert text == "是否确认将游戏添加至桌面？"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 清除快玩进程，重启驱动
+            ab = AppBasePage(to_fastplay_page)
+            ab.clear_fastplay()
+            ab.delay(3)
+            # 回到快玩卡片页
+            np = NavigationPage(to_fastplay_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_fastplay_page)
+            mp.click_double_open()
             self.logger.info('================ {} 测试结束================')
 
-
-    @pytest.mark.fastplay
+    @pytest.mark.run(order=65)
+    @pytest.mark.play
     def test_uninstall_fastgame(self,to_fastplay_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入快玩卡片页
@@ -143,5 +125,3 @@ class TestFastPlay(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             self.logger.info('================ {} 测试结束================')
-
-

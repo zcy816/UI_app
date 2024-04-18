@@ -10,12 +10,18 @@ import re
 import time
 import subprocess
 from datetime import datetime
-from selenium.webdriver.remote.webelement import WebElement
+
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
+from appium.webdriver.common.mobileby import MobileBy
+
+# import pytesseract
+# from PIL import Image
+
 import settings
 from common import logger
+
 
 class BasePage:
     """
@@ -64,7 +70,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.visibility_of_element_located(locator)
             )
@@ -81,15 +87,6 @@ class BasePage:
             )
             return self
 
-    def wait_element_is_clickable(self, locator, action='', **kwargs):
-        """
-        等待元素可点击，未渲染
-        :param locator:
-        :param action:
-        :param kwargs:
-        :return:
-        """
-
     def wait_element_is_presence(self, locator, action='', **kwargs):
         """
         等待元素在dom树中出现
@@ -102,7 +99,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.5)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
@@ -126,7 +123,7 @@ class BasePage:
         :return:
         """
         try:
-            WebDriverWait(self.driver, 10).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, 5).until(lambda x: x.find_element(loc, vaule))
             return True
         except Exception as e:
             return False
@@ -164,7 +161,7 @@ class BasePage:
 
         try:
             self.element.click()
-        except  Exception as e:
+        except Exception as e:
             self.get_page_screenshot()
             self.logger.error(
                 '在{}，{}操作的时候，对{}元素点击【失败】'.format(self.name, self.action, self.locator)
@@ -178,12 +175,12 @@ class BasePage:
             self.__clear_cache()
 
     def get_element(self):
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
 
         try:
             return self.element
-        except  Exception as e:
+        except Exception as e:
             raise e
         finally:
             self.__clear_cache()
@@ -193,7 +190,7 @@ class BasePage:
         获取元素的text
         :return:
         """
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
 
         try:
@@ -237,7 +234,6 @@ class BasePage:
         finally:
             self.__clear_cache()
 
-
     def get_page_screenshot(self):
         """
         获取报错时的页面截图，命名规范 xx页面_xx操作_截图时间.png
@@ -246,7 +242,8 @@ class BasePage:
         """
         # 1、拼接错误截图的路径
         img_path = os.path.join(self.settings.ERROR_SCREENSHOT_DIR,
-                                "{}_{}_{}.png".format(self.name, self.action, datetime.now().strftime('%Y-%m-%d %H-%M-%S')))
+                                "{}_{}_{}.png".format(self.name, self.action,
+                                                      datetime.now().strftime('%Y-%m-%d %H-%M-%S')))
         if self.driver.save_screenshot(img_path):
             self.logger.info('生成错误截图：{} 【成功】'.format(img_path))
         else:
@@ -296,7 +293,7 @@ class BasePage:
         通过js点击元素
         :return:
         """
-        if self.element is  None:
+        if self.element is None:
             raise RuntimeError('不能在wait方法之前调用元素上的方法')
         try:
             self.driver.execute_script('arguments[0].click()', self.element)
@@ -313,6 +310,7 @@ class BasePage:
         finally:
             self.__clear_cache()
 
+
 class AppBasePage(BasePage):
     name = 'app base 页面'
 
@@ -323,7 +321,7 @@ class AppBasePage(BasePage):
         :return:
         """
         self.loc = ('xpath', '//*[@class="android.widget.Toast"]')
-        self.action =  action
+        self.action = action
 
         try:
             self.wait_element_is_presence(self.loc, self.action)
@@ -347,15 +345,15 @@ class AppBasePage(BasePage):
         # 获取屏幕的尺寸
         size = self.driver.get_window_size()
         self.action = action
-        start_x = size['width']//2
-        start_y = size['height']*2//3
+        start_x = size['width'] // 2
+        start_y = size['height'] * 2 // 3
         direct = direct.strip().lower()
         if direct == 'up':
             end_x = start_x
             end_y = start_y - distance
         elif direct == 'down':
             end_x = start_x
-            start_y = size['height']//2
+            start_y = size['height'] // 2
             end_y = start_y + distance
         elif direct == 'left':
             end_x = start_x - distance
@@ -369,13 +367,14 @@ class AppBasePage(BasePage):
             self.driver.swipe(start_x, start_y, end_x, end_y, duration)
         except Exception as e:
             self.get_page_screenshot()
-            self.logger.error('在{}页面，{}操作的时候，向{}滑动{}像素时失败'.format(self.name, self.action, direct, distance))
+            self.logger.error(
+                '在{}页面，{}操作的时候，向{}滑动{}像素时失败'.format(self.name, self.action, direct, distance))
             raise e
         else:
-            self.logger.info('在{}页面，{}操作的时候，向{}滑动{}像素时成功'.format(self.name, self.action, direct, distance))
+            self.logger.info(
+                '在{}页面，{}操作的时候，向{}滑动{}像素时成功'.format(self.name, self.action, direct, distance))
         finally:
             self.action = ''
-
 
     def clear_message(self):
         """
@@ -396,7 +395,6 @@ class AppBasePage(BasePage):
         except Exception as e:
             self.logger.error('通知栏清理消息异常')
             raise e
-
 
     def get_code(self):
         """
@@ -448,33 +446,123 @@ class AppBasePage(BasePage):
         """
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.MainActivity", shell=True,stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
 
+    def return_app(self):
+        """
+        返回APP，不杀死进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
 
-if __name__ == '__main__':
-    from appium import webdriver
-    from appium.webdriver.common.mobileby import MobileBy
+    def clear_payment(self):
+        """
+        返回APP，清理第三方支付进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
 
-    desird_caps = {
-        "platformName": "Android",
-        # "deviceName": "5596f2",
-        "deviceName": "79URX19327008558",
-        "appPackage": "com.smwl.x7market",
-        # "automationName": 'UIAutomator2',
-        "appActivity": "com.smwl.x7market.activity.MainActivity"
-        ,
-        # 设置两个指令之间最大超时时间
-        "newCommandTimeout": 300,
-        "unicodeKeyboard": True,
-        # 不清理缓存数据
-        'noReset': True
-        # 测试前后会卸载相关APP，必现搭配APP参数使用，否则会报错
-        # 'fullReset': True,
-        # 'app': 'D:../xx.apk'
-    }
+    def return_desktop(self):
+        """
+        返回手机桌面
+        :return:
+        """
+        self.delay(1)
+        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True,stdout=subprocess.PIPE)
 
-    driver = webdriver.Remote('http://127.0.0.1:4723/wd/hub', desird_caps)
-    ab = AppBasePage(driver)
-    ab.restart_app()
-    # a = ab.get_code()
-    # print(a)
+    def return_home(self):
+        """
+        返回APP首页
+        :return:
+        """
+        while True:
+            try:
+                subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE)
+                if self.wait(MobileBy.XPATH, '//*[@text="游戏"]') and self.wait(MobileBy.XPATH, '//*[@text="群聊"]') and self.wait(MobileBy.XPATH, '//*[@text="回收"]') and self.wait(MobileBy.XPATH, '//*[@text="我的"]'):
+                    break
+                else:
+                    continue
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('返回APP首页异常')
+                raise e
+
+    def clear_fastplay(self):
+        """
+        清除快玩启动器进程
+        :return:
+        """
+        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
+        self.delay(3)
+
+    def check_login(self):
+        """
+        校验登录状态
+        """
+        # 我的按钮
+        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
+        # 登录按钮
+        login_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
+        self.wait_element_is_visible(my_loc, '我的').click()
+        try:
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+                self.wait_element_is_visible(login_loc, '登录').click()
+                return False
+            else:
+                return True
+        except Exception as e:
+            self.logger.error('登录状态异常')
+            raise e
+
+    def check_monthcard_type(self):
+        """
+        判断用户是否开通月卡
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未开通"]'):
+            return True
+        else:
+            return False
+
+    def click_location(self, x1, y1):
+        """
+        点击指定坐标
+        :param x1:
+        :param y1:
+        :return:
+        """
+        w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
+        h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
+        x = x1 / 1080  # 绝对坐标和手机屏幕的宽比例
+        y = y1 / 2340  # 绝对坐标和手机屏幕的高比例
+        self.driver.tap([(x * w, y * h)])  # 点击相对坐标
+        self.delay(1)
+
+    # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
+    #     """
+    #     ocr 指定坐标截图识别功能
+    #     :param image_path: 指定图片路径
+    #     :param pixel_coordinates: 需要截图的坐标,已列表传入[1,2,3,4]
+    #     :param output_path: 输出存放截图的路径
+    #     :return:
+    #     """
+    #
+    #     name = self.driver.save_screenshot('./screenshots/image')
+    #
+    #     image_path = ''
+    #     image = Image.open(image_path)
+    #     cropped_image = image.crop(
+    #         (pixel_coordinates[0], pixel_coordinates[1], pixel_coordinates[2], pixel_coordinates[3]))
+    #     cropped_image.save(output_path)
+    #     cropped_text = pytesseract.image_to_string(cropped_image)
+    #     return cropped_text

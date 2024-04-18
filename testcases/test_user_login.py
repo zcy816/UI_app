@@ -5,27 +5,30 @@
 # File:test_user_login.py
 # Software:PyCharm
 
-import allure
 import pytest
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
+from page_objects.settings_page import SettingsPage
 
-F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases')
+F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
+F2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases2')
 T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
-class TestLogin_U(BaseCase):
+
+class TestUserLogin(BaseCase):
     name = '账号密码登录'
 
+    @pytest.mark.run(order=4)
     @pytest.mark.fail
-    @pytest.mark.parametrize('case', F_cases)
-    def test_login_fail(self, case, to_login_page):
+    @pytest.mark.user
+    @pytest.mark.parametrize('case', F1_cases)
+    def test_user_f1(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
         lp = LoginPage(to_login_page)
-
         lp.login(**eval(case['request_data']))
         # 2、断言
         try:
@@ -38,10 +41,11 @@ class TestLogin_U(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-
+    @pytest.mark.run(order=5)
     @pytest.mark.success
+    @pytest.mark.user
     @pytest.mark.parametrize('case', T_cases)
-    def test_login_success(self, case, to_login_page):
+    def test_user_p(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
         lp = LoginPage(to_login_page)
@@ -50,6 +54,31 @@ class TestLogin_U(BaseCase):
         # 2、断言昵称是否一致
         try:
             assert case['nick_name'] == mp.get_nick_name()
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 后置操作，退出登录，重新回到账号密码输入页面
+            mp.enter_settings_page()
+            sp = SettingsPage(to_login_page)
+            sp.logout()
+            mp.enter_login_page()
+            self.logger.info('================ {} 测试结束================'.format(self.name))
+
+    @pytest.mark.run(order=6)
+    @pytest.mark.fail
+    @pytest.mark.user
+    @pytest.mark.parametrize('case', F2_cases)
+    def test_user_f2(self, case, to_login_page):
+        self.logger.info('================ {} 开始测试================'.format(self.name))
+        # 1、登录
+        lp = LoginPage(to_login_page)
+        lp.login(**eval(case['request_data']))
+        # 2、断言
+        try:
+            assert case['error_msg'] in lp.get_toast_msg()
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
