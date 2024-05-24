@@ -18,24 +18,32 @@ class SignPage(AppBasePage, BaseCase):
     sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_tv')
 
     # 收下奖励
-    sign_reward_loc  = (MobileBy.ID, 'com.smwl.x7market:id/sign_reward_count_down_tv')
+    sign_reward_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_reward_count_down_tv')
 
-    def click_sign(self):
+    def sign_s(self):
         """
-        点击签到
+        签到成功
         :return:
         """
+        self.wait_element_is_visible(self.sign_btn_loc, '签到按钮').click()
         try:
-            self.wait_element_is_visible(self.sign_btn_loc, '签到按钮').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/sign_reward_title_tv'):
-                self.wait_element_is_visible(self.sign_reward_loc, '收下奖励').click()
-                toast = self.get_toast_msg()
-                return toast
-            else:
-                self.logger.info('账号/设备已签到')
-                self.wait_element_is_visible(self.sign_btn_loc, '签到按钮').click()
-                toast = self.get_toast_msg()
-                return toast
+            text = self.wait_element_is_visible(self.sign_reward_loc, '获取控件文本').get_text()
+            return text
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error('奖励弹窗异常')
+            raise e
+
+    def sign_f(self):
+        """
+        签到失败
+        :return:
+        """
+        self.wait_element_is_visible(self.sign_btn_loc, '签到按钮').click()
+        try:
+            toast = self.get_toast_msg()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('定位toast异常')
             raise e

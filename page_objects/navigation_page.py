@@ -42,8 +42,6 @@ class NavigationPage(AppBasePage):
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
                 self.logger.info('首次回收提醒弹窗正常')
-            else:
-                pass
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_loc, '导航到我的').click()
         else:

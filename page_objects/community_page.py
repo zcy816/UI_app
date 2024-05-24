@@ -58,9 +58,6 @@ class CommunityPage(AppBasePage, BaseCase):
     # 云信发送按钮
     send_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_iv')
 
-    # 草稿箱
-    draft_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_right')
-
     # 编辑
     edit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="编辑"]')
 
@@ -70,26 +67,23 @@ class CommunityPage(AppBasePage, BaseCase):
     # 确定
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
-    # 返回
-    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
-
     def release_post(self, content):
         """
         发布帖子
         :param content:
         :return:
-        toast:发布成功(无法捕获)
+        toast:发布成功
         """
-        while True:
-            if self.wait(MobileBy.ID,"com.smwl.x7market:id/community_publish_sl"):
-                break
-            else:
-                continue
         self.wait_element_is_visible(self.create_btn_loc, '新建').click()
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
-        self.wait_element_is_visible(self.draft_icon_loc, '草稿箱').click()
-        self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
+        try:
+            loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv" and @text="{}"]'.format(content))
+            text = self.wait_element_is_visible(loc,'获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def search_post(self, content):
         """
@@ -97,53 +91,20 @@ class CommunityPage(AppBasePage, BaseCase):
         :param content:
         :return:
         """
-        while True:
-            if self.wait(MobileBy.ID,"com.smwl.x7market:id/community_search_rl"):
-                break
+        try:
+            if self.long_wait(MobileBy.ID,"com.smwl.x7market:id/community_search_rl"):
+                self.wait_element_is_visible(self.search_input_loc, '搜索输入框').click()
+                self.wait_element_is_visible(self.search_input_loc2, '输入文本').send_keys(content)
+                self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
+                self.wait_element_is_visible(self.search_new_loc, '最新').click()
+                self.delay(3)
+                self.wait_element_is_visible(self.search_first_post, '进入内页').click()
             else:
-                continue
-        self.wait_element_is_visible(self.search_input_loc,'搜索输入框').click()
-        self.wait_element_is_visible(self.search_input_loc2,'输入文本').send_keys(content)
-        self.wait_element_is_visible(self.search_btn_loc,'搜索').click()
-        self.wait_element_is_visible(self.search_new_loc,'最新').click()
-        self.wait_element_is_visible(self.search_first_post,'进入内页').click()
-
-    def slide_post(self, content):
-        """
-        滑动进入帖子内页
-        :param content:
-        :return:
-        """
-        action = '点击已发布的帖子'
-        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(content))
-        while True:
-            # 1、先获取当前页面的xml
-            page_source = self.driver.page_source
-            try:
-                self.wait_element_is_visible(loc, action).click()
-            except Exception as e:
-                # 3、没有找到就向上滑
-                self.swipe_by_direction('up', action=action, duration=300, distance=500)
-                self.delay(1)
-                # 再比较当前页面xml有没有变化
-                temp = self.driver.page_source
-                if page_source == temp:
-                    # 滑到群聊页面底部，退出循环
-                    break
-            else:
-                # 如果找到了，退出循环
-                break
-
-    def check_release(self,content):
-        """
-        判断是否发帖成功
-        :param content:
-        :return:
-        """
-        if self.wait(MobileBy.XPATH, '//android.view.View[@text="{}"]'.format(content)):
-            return True
-        else:
-            return False
+                self.get_page_screenshot()
+                self.logger.error('定位搜索框异常')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def delete_post(self):
         """
@@ -157,10 +118,11 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
         try:
-            toast = self.get_toast_msg()
+            toast = self.get_toast_text()
             return toast
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error('toast定位失败')
             raise e
 
     def comment_post(self,content):
@@ -175,8 +137,9 @@ class CommunityPage(AppBasePage, BaseCase):
         self.delay(1)
         self.wait_element_is_visible(self.send_icon_loc, '发送').click()
         try:
-            toast = self.get_toast_msg()
+            toast = self.get_toast_text()
             return toast
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error('toast定位失败')
             raise e

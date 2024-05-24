@@ -28,6 +28,12 @@ class HomePage(AppBasePage, BaseCase):
     # 时长切换
     duration_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_center_duration_range_tv')
 
+    # 个人主页
+    personal_homepage = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
+
+    # 社区
+    community_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="社区999+"]')
+
     def personal_played(self):
         """
         玩过的
@@ -60,6 +66,21 @@ class HomePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.reply_columns_loc,'回复的').click()
         self.delay(1)
+
+    def enter_community_page(self, gamename):
+        """
+        进入社区页
+        @param gamename:
+        :return:
+        """
+        self.wait_element_is_visible(self.personal_homepage, '个人主页').click()
+        self.wait_element_is_visible(self.release_columns_loc, '发布的').click()
+        self.delay(1)
+        action = '进入[{}]游戏详情页'.format(gamename)
+        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(gamename))
+        self.scroll_to_capture_element(gamename)
+        self.wait_element_is_visible(loc, action).click()
+        self.wait_element_is_visible(self.community_loc, '进入社区').click()
 
     def check_content(self):
         """

@@ -6,7 +6,6 @@
 # Software:PyCharm
 
 import pytest
-
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
@@ -26,8 +25,8 @@ class TestOneClickLogin(BaseCase):
     def test_one_click_login(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.one_click_login()
+        lg = LoginPage(to_login_page)
+        lg.one_click_login()
         mp = MyPage(to_login_page)
         # 2、断言
         try:

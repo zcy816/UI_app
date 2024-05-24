@@ -28,11 +28,11 @@ class TestCodeLogin(BaseCase):
     def test_phone_f(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.mobilephone_login(**eval(case['request_data']))
+        lg = LoginPage(to_login_page)
+        lg.mobilephone_login(**eval(case['request_data']))
         # 2、断言
         try:
-            assert case['error_msg'] in lp.get_toast_msg()
+            assert case['error_msg'] in lg.get_toast_msg()
         except Exception as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -42,10 +42,7 @@ class TestCodeLogin(BaseCase):
             bs = BasePage(to_login_page)
             if bs.wait(MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]'):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
-            else:
-                pass
             self.logger.info('================ {} 测试结束================'.format(self.name))
-
 
     @pytest.mark.run(order=8)
     @pytest.mark.fail
@@ -72,13 +69,13 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.code
     def test_code_p(self, to_login_page):
         # 1、登录
-        lp = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page)
         try:
-            lp.code_login(lp.get_code())
+            lg.code_login(lg.get_code())
         except Exception as e:
-            lp.driver.press_keycode(4)
-            lp.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv').click()
-            lp.code_login(lp.get_code())
+            lg.driver.press_keycode(4)
+            lg.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv').click()
+            lg.code_login(lg.get_code())
 
         mp = MyPage(to_login_page)
         try:
@@ -88,4 +85,3 @@ class TestCodeLogin(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
-

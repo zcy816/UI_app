@@ -14,10 +14,10 @@ class LivePage(AppBasePage, BaseCase):
     name = '直播页面'
 
     # 直播输入框
-    live_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/live_bottom_tv"]')
+    live_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
 
     # 键盘输入框
-    live_input_loc = (MobileBy.XPATH, '//android.widget.EditText[@resource-id="com.smwl.x7market:id/live_et"]')
+    live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_et')
 
     # 发送
     send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_send_tv')
@@ -34,6 +34,9 @@ class LivePage(AppBasePage, BaseCase):
     # 赠送
     give_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/choosed_action_gift_text')
 
+    # 平台币
+    price_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/total_price_tv')
+
     # 确定
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
 
@@ -48,6 +51,7 @@ class LivePage(AppBasePage, BaseCase):
 
     # 加入群聊
     join_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tv')
+    join_group_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/live_recommend_game_no_discounts_tv')
 
     # 群聊更多
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_iv')
@@ -99,85 +103,58 @@ class LivePage(AppBasePage, BaseCase):
         直播发言
         :return:
         """
-        self.wait_element_is_visible(self.live_btn_loc, '点击输入框').click()
-        self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys(msg)
-        self.wait_element_is_visible(self.send_btn_loc, '发送').click()
-        self.wait_element_is_visible(self.retract_btn_loc, '收起底部键盘').click()
+        try:
+            if self.long_wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv'):
+                self.wait_element_is_visible(self.live_btn_loc, '点击输入框').click()
+                self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys(msg)
+                self.wait_element_is_visible(self.send_btn_loc, '发送').click()
+                self.wait_element_is_visible(self.retract_btn_loc, '收起底部键盘').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error("定位直播输入框异常")
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def alert_message(self):
         """
         判断是否发言违规
         :return:
         """
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
-                return True
-            else:
-                return False
-        except Exception as e:
-            raise e
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
+            return True
+        else:
+            while True:
+                self.swipe_by_coordinates_and_direction(300, 2000, 'up', 300,1000)
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
+                    return True
+                else:
+                    continue
 
-    def live_gift(self):
+    def live_gift(self, password):
         """
         直播送礼
+        :param password:
         :return:
+        toast: XXX赠送成功
         """
         self.wait_element_is_visible(self.live_gift_loc, '直播送礼').click()
-        self.delay(1)
         self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
-        self.delay(2)
-
-    def giving_gift_f(self):
-        """
-        送礼失败
-        :return:
-        toast:支付密码有误
-        """
-        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        self.wait_element_is_visible(self.price_btn_loc, '平台币').click()
         try:
+            toast = self.get_toast_text()
+            self.logger.info("未设置支付密码")
+            return toast
+        except Exception as e:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123456')
+                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
                 self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-                while True:
-                    if self.wait(MobileBy.XPATH,'//*[@class="android.widget.Toast"]'):
-                        toast = self.get_toast_msg()
-                        return toast
-                    else:
-                        continue
-            else:
-                self.logger.info("未设置支付密码")
-                self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
                 toast = self.get_toast_msg()
                 return toast
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
-
-    def giving_gift_s(self):
-        """
-        送礼成功
-        :return:
-        toast:XXX赠送成功
-        """
-        self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys('123123')
-                self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-                while True:
-                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                        toast = self.get_toast_msg()
-                        return toast
-                    else:
-                        continue
             else:
-                self.logger.info("未设置支付密码")
-                self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
-                toast = self.get_toast_msg()
-                return toast
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
+                self.get_page_screenshot()
+                self.logger.error("定位toast异常")
+                raise e
 
     def live_group(self):
         """
@@ -207,17 +184,23 @@ class LivePage(AppBasePage, BaseCase):
         """
         退出群聊
         :return:
-        toast:您已退群(偶尔无法捕获)
+        toast:您已退群(无法捕获)
         """
         self.wait_element_is_visible(self.more_btn_loc,'更多').click()
+        self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=300)
         while True:
-            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="退出群聊"]'):
+            self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
                 break
             else:
                 continue
-        self.wait_element_is_visible(self.exit_group_loc,'退出群聊').click()
-        self.wait_element_is_visible(self.confirm_exit_loc,'确认退出').click()
-        return self.get_toast_msg()
+        self.wait_element_is_visible(self.confirm_exit_loc, '确认退出').click()
+        try:
+            toast = self.get_toast_text()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def close_gift_effect(self):
         """
@@ -239,53 +222,61 @@ class LivePage(AppBasePage, BaseCase):
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl'):
             self.wait_element_is_visible(self.detail_icon_loc,'详情页按钮').click()
-            while True:
-                if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
-                    break
-                else:
-                    continue
-            text = self.wait_element_is_visible(self.detail_content_loc,'获取控件文本').get_text()
-            self.wait_element_is_visible(self.back_btn_loc,'返回直播内页').click()
-            return text
+            if self.long_wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
+                text = self.wait_element_is_visible(self.detail_content_loc, '获取控件文本').get_text()
+                self.wait_element_is_visible(self.back_btn_loc, '返回直播内页').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error("跳转详情页异常")
         else:
-            self.logger.info("该直播未配置详情页按钮")
-            text = '详情'
-            return text
+            self.get_page_screenshot()
+            self.logger.error("该直播未配置详情页按钮")
 
-    def live_feedback_f(self):
+    def enter_live_feedback(self):
         """
-        反馈失败
+        进入直播反馈页面
         :return:
-        toast:请输入六个字以上的问题描述。
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.live_feedback_loc, '直播反馈').click()
-        self.delay(1)
-        self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
-        toast = self.get_toast_msg()
-        return toast
 
-    def live_feedback_s(self):
+    def live_feedback(self, content):
         """
-        反馈成功
+        直播反馈
+        :param content:
         :return:
+        toast:请输入六个字以上的问题描述。
         toast:感谢您的反馈
         """
-        self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys("测试测试测试")
-        self.delay(2)
+        self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys(content)
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
-        toast = self.get_toast_msg()
-        return toast
+        try:
+            toast = self.get_toast_text()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error("定位toast异常")
+            raise e
 
-    def live_share(self):
+    def share_link(self):
         """
-        直播分享
+        分享链接
         :return:
         toast:链接已复制手机剪切板~
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
-        self.delay(2)
+        while True:
+            self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv'):
+                break
+            else:
+                continue
         self.wait_element_is_visible(self.shark_link_loc, '复制链接').click()
-        toast = self.get_toast_msg()
-        return toast
+        try:
+            toast = self.get_toast_msg()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error("定位toast异常")
+            raise e

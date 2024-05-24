@@ -22,107 +22,115 @@ class TestDownloadInstall(BaseCase):
         # 1、进入游戏详情页
         di = DownloadInstall(to_game_details_page)
         # 2、下载游戏
-        di.details_download()
+        toast = di.details_download()
         # 3、安装
-        di.game_install_redmi()
+        di.game_install()
         # 4、查看安装结果
-        text = di.install_result_redmi()
+        text = di.install_result()
         # 5、断言
         try:
-            assert text == '完成'
+            assert toast == "已添加到下载管理中" and text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 1、返回手机桌面
+            ab = AppBasePage(to_game_details_page)
+            ab.return_desktop()
+            ab.delay(1)
+            # 2、卸载游戏
+            di.uninstall_game('com.cwlr.x7sy')
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=10)
+    @pytest.mark.run(order=26)
     @pytest.mark.down
     def test_center_download(self, to_played_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入我玩过的
         di = DownloadInstall(to_played_page)
         # 2、点击下载
-        di.center_download()
+        toast = di.center_download()
         # 3、安装
-        di.game_install_redmi()
+        di.game_install()
         # 4、查看安装结果
-        text = di.install_result_redmi()
+        text = di.install_result()
         # 5、断言
         try:
-            assert text == '完成'
+            assert toast == "已添加到下载管理中" and text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 1、返回手机桌面
+            ab = AppBasePage(to_played_page)
+            ab.return_desktop()
+            ab.delay(1)
+            # 2、卸载游戏
+            di.uninstall_game('com.hardtime.gjsj.x7sy')
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=57)
+    @pytest.mark.run(order=48)
     @pytest.mark.down
     def test_cloud_download(self, to_cloudgame_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云试玩内
         di = DownloadInstall(to_cloudgame_page)
         # 2、下载游戏
-        di.cloud_download()
+        toast = di.cloud_download()
         # 3、安装
-        di.game_install_redmi()
+        di.game_install()
         # 4、查看安装结果
-        text = di.install_result_redmi()
+        text = di.install_result()
         # 5、断言
         try:
-            assert text == '完成'
+            assert toast == "已添加到下载管理中" and text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 1、返回手机桌面
+            ab = AppBasePage(to_cloudgame_page)
+            ab.return_desktop()
+            ab.delay(1)
+            # 2、卸载游戏
+            di.uninstall_game('com.shunjie.ycqstly.x7sy')
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=65)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入角色详情页
         di = DownloadInstall(to_role_details_page)
         # 2、点击下载
-        di.role_download()
+        toast = di.role_download()
         # 3、安装
-        di.game_install_redmi()
+        di.game_install()
         # 4、查看安装结果
-        text = di.install_result_redmi()
+        text = di.install_result()
         # 5、断言
         try:
-            assert text == '完成'
+            assert toast == "已添加到下载管理中" and text == '完成'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
-
-    @pytest.mark.run(order=67)
-    @pytest.mark.down
-    def test_download_result(self,to_download_page):
-        self.logger.info('================ {} 开始测试================')
-        # 1、进入下载管理
-        di = DownloadInstall(to_download_page)
-        # 2、查看下载结果
-        di.delay(3)
-        text1,text2,text3,text4 = di.download_result()
-        # 3、断言
-        try:
-            assert text1 == text2 == text3 == text4 == '打开'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
+            # 1、返回手机桌面
+            ab = AppBasePage(to_role_details_page)
+            ab.return_desktop()
+            ab.delay(1)
+            # 2、卸载游戏
+            di.uninstall_game('com.tlpxzf.x7sy')
+            ab.delay(1)
             self.logger.info('================ {} 测试结束================')

@@ -35,15 +35,17 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "platformVersion": "9",
-    # "deviceName": "5596f2",
-    "deviceName": "emulator-5554",
+    "platformVersion": "10",
+    "deviceName": "5596f2",
     "appPackage": "com.smwl.x7market",
     "appActivity": "com.smwl.x7market.activity.SplashActivity",
+    "automationName": "Uiautomator2",
     "noReset": True,
     "resetKeyboard": True,
-    "unieodeKeyboard": True,
-    "automationName": "Uiautomator2"
+    "unicodeKeyboard": True,
+    "appium:skipServerInstallation": True,
+    "appium:skipDeviceInitialization": True,
+    "appium:enableMultiWindows": True
 }
 
 # test user

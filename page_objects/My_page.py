@@ -58,8 +58,11 @@ class MyPage(AppBasePage):
     # 余额
     balance_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/balance_tv')
 
-    # 切换时长
-    duration_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/mine_duration_range_tv')
+    # 两周内
+    two_weeks_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="两周内"]')
+
+    # 总时长
+    total_duration_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="总时长"]')
 
     # 我玩过的
     played_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我玩过的"]')
@@ -81,7 +84,6 @@ class MyPage(AppBasePage):
 
     # 随机选择代金券
     voucher = [nothreshold_btn_loc, rebate_btn_loc]
-    v = random.choice(voucher)
 
     # 周卡按钮
     weekly_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/weekly_card_cl')
@@ -91,13 +93,33 @@ class MyPage(AppBasePage):
 
     # 随机选卡
     card = [weekly_btn_loc, month_btn_loc]
-    c = random.choice(card)
 
     # 购买/续费
     buycard_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/btn_buy_card')
 
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
+
+    # 购买(云挂机)
+    cloud_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_tv')
+
+    # 前往购买(云挂机)
+    go_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_sure_tv')
+
+    # 天卡
+    day_card_loc = (MobileBy.XPATH,'(//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/back_rl"])[1]')
+
+    # 周卡
+    week_card_loc = (MobileBy.XPATH,'(//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/back_rl"])[2]')
+
+    # 月卡
+    month_card_loc = (MobileBy.XPATH,'(//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/back_rl"])[3]')
+
+    # 季卡
+    season_card_loc = (MobileBy.XPATH,'(//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/back_rl"])[4]')
+
+    # 随机选卡
+    cloud_card = [day_card_loc,week_card_loc,month_card_loc,season_card_loc]
 
     def enter_login_page(self):
         """
@@ -159,9 +181,8 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.monthcard_btn_loc, '小7月卡').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        else:
-            pass
-        self.wait_element_is_visible(self.v, '代金券').click()
+        v = random.choice(self.voucher)
+        self.wait_element_is_visible(v, '代金券').click()
 
     def enter_monthcard_payment(self):
         """
@@ -171,12 +192,11 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.monthcard_btn_loc, '小7月卡').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        else:
-            pass
         if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="已开通"]'):
             self.wait_element_is_visible(self.buycard_btn_loc, '续费').click()
         else:
-            self.wait_element_is_visible(self.c, '随机选卡').click()
+            c = random.choice(self.card)
+            self.wait_element_is_visible(c, '随机选卡').click()
             self.wait_element_is_visible(self.buycard_btn_loc, '购买').click()
 
     def enter_recharge_page(self):
@@ -200,8 +220,6 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.monthcard_btn_loc, '小7月卡').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        else:
-            pass
 
     def enter_service_page(self):
         """
@@ -211,10 +229,8 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="密码登录"]'):
             self.wait_element_is_visible(self.close_login_btn_loc, '关闭登陆弹窗').click()
-        else:
-            pass
 
-    def enter_trial_award_page(self):
+    def enter_trial_page(self):
         """
         进入试玩有奖页面
         :return:
@@ -222,7 +238,7 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.award_btn_loc, '有奖任务').click()
         self.wait_element_is_visible(self.trial_award, '试玩有奖').click()
 
-    def enter_invite_award_page(self):
+    def enter_invite_page(self):
         """
         进入邀请有奖页面
         :return:
@@ -230,7 +246,7 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.award_btn_loc, '有奖任务').click()
         self.wait_element_is_visible(self.invite_award, '邀请有奖').click()
 
-    def enter_bind_award_page(self):
+    def enter_bind_page(self):
         """
         进入绑定微信有奖页面
         :return:
@@ -245,33 +261,45 @@ class MyPage(AppBasePage):
         """
         self.wait_element_is_visible(self.download_management_btn_loc, '下载管理').click()
 
-    def click_played_page(self):
+    def enter_played_page(self):
         """
-        点击我玩过的
+        进入我玩过的页面
         :return:
         """
-        self.delay(2)
-        self.wait_element_is_visible(self.duration_btn_loc,'切换时长').click()
-        self.delay(3)
         self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="总时长"]'):
+            self.wait_element_is_visible(self.total_duration_loc, '总时长').click()
+            self.delay(3)
 
-    def click_reservation_page(self):
+    def enter_reservation_page(self):
         """
-        点击预约的
+        进入预约的页面
         :return:
         """
         self.wait_element_is_visible(self.reservation_btn_loc, '预约的').click()
 
-    def click_cloud_onhook(self):
+    def enter_onhook_page(self):
         """
-        点击云挂机
+        进入云挂机卡片
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机').click()
 
-    def click_double_open(self):
+    def enter_onhook_payment(self):
         """
-        双开（快玩）
+        进入云挂机购买页面
+        :return:
+        """
+        self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机').click()
+        self.wait_element_is_visible(self.cloud_buy_loc, '购买').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_title_tv'):
+            self.wait_element_is_visible(self.go_buy_loc, '前往购买').click()
+        c = random.choice(self.cloud_card)
+        self.wait_element_is_visible(c,'随机选卡').click()
+
+    def enter_fastpaly_page(self):
+        """
+        进入快玩卡片页
         :return:
         """
         self.wait_element_is_visible(self.double_open_loc, '双开').click()

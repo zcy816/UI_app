@@ -46,7 +46,7 @@ class MessagePage(AppBasePage, BaseCase):
         message_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg))
         self.wait_element_is_visible(message_btn_loc, '查看指定消息').click()
         try:
-            if self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="系统消息"]') or self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="活动通知"]') or self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="到账提醒"]') or self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="群聊通知"]') or self.wait(MobileBy.XPATH,'//android.widget.TextView[@text="推广信息"]'):
+            if self.wait(MobileBy.XPATH,'//*[@text="系统消息"]') or self.wait(MobileBy.XPATH,'//*[@text="活动通知"]') or self.wait(MobileBy.XPATH,'//*[@text="到账提醒"]') or self.wait(MobileBy.XPATH,'//*[@text="群聊通知"]') or self.wait(MobileBy.XPATH,'//*[@text="推广信息"]'):
                 text = self.wait_element_is_visible(self.message_content_loc, '获取控件文本').get_text()
                 self.wait_element_is_visible(self.back_btn_loc, '返回').click()
                 return text
@@ -64,9 +64,11 @@ class MessagePage(AppBasePage, BaseCase):
         :return:
         toast:删除成功
         """
-        message_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg))
+        action = '选择消息：{}'.format(msg)
+        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg))
         self.wait_element_is_visible(self.delete_top_loc, '删除').click()
-        self.wait_element_is_visible(message_btn_loc, '选择指定消息').click()
+        self.scroll_to_capture_element(msg)
+        self.wait_element_is_visible(loc, action).click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
         self.delay(0.5)
 
@@ -82,5 +84,3 @@ class MessagePage(AppBasePage, BaseCase):
         self.delay(0.5)
         if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_title_tv'):
             self.wait_element_is_visible(self.comfirm_btn_loc, '确定').click()
-        else:
-            pass

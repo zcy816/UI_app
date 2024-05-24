@@ -20,14 +20,14 @@ class TestCloudPage(BaseCase):
     name = "云挂机"
 
     # 执行需要后台发放1台云挂机设备
-    @pytest.mark.run(order=58)
+    @pytest.mark.run(order=56)
     @pytest.mark.fail
     @pytest.mark.cloud
-    @pytest.mark.parametrize('data',F_data)
-    def test_firing_unsupport(self,data,to_cloudonhook_page):
+    @pytest.mark.parametrize('data', F_data)
+    def test_firing_unsupport(self, data, to_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页
-        coh = CloudPage(to_cloudonhook_page)
+        coh = CloudPage(to_onhook_page)
         # 2、搜索云挂机游戏
         coh.search_onhook(**eval(data['request_data']))
         # 3、闲置中启动不支持云挂机的游戏
@@ -43,14 +43,14 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=59)
+    @pytest.mark.run(order=57)
     @pytest.mark.success
     @pytest.mark.cloud
-    @pytest.mark.parametrize('data',S_data)
-    def test_firing_support(self,data,to_cloudonhook_page):
+    @pytest.mark.parametrize('data', S_data)
+    def test_firing_support(self, data, to_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页
-        coh = CloudPage(to_cloudonhook_page)
+        coh = CloudPage(to_onhook_page)
         # 2、搜索云挂机游戏
         coh.search_onhook(**eval(data['request_data']))
         # 3、启动未挂机的游戏
@@ -68,12 +68,12 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=60)
+    @pytest.mark.run(order=58)
     @pytest.mark.cloud
-    def test_firing_onhook(self,to_cloudonhook_page):
+    def test_firing_onhook(self, to_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页
-        coh = CloudPage(to_cloudonhook_page)
+        coh = CloudPage(to_onhook_page)
         # 2、挂机中启动云挂机游戏
         coh.firing_onhook()
         # 3、返回云挂机卡片
@@ -89,12 +89,12 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=61)
+    @pytest.mark.run(order=59)
     @pytest.mark.cloud
-    def test_exit_onhook(self,to_cloudonhook_page):
+    def test_exit_onhook(self, to_onhook_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云挂机卡片页
-        coh = CloudPage(to_cloudonhook_page)
+        coh = CloudPage(to_onhook_page)
         # 2、退出云挂机中的游戏
         coh.exit_onhook()
         # 3、断言

@@ -20,7 +20,7 @@ class GamePage(AppBasePage, BaseCase):
     reserve_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="预约"]')
 
     # 直播分栏
-    live_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="直播"]')
+    live_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="弹幕游戏"]')
 
     # 直播分栏画面
     live_frame_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/living_tv"])[1]')
@@ -35,7 +35,7 @@ class GamePage(AppBasePage, BaseCase):
     monthcard_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="小7月卡"]')
 
     # 右上角签到按钮
-    sign_in_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/under_layer_iv')
+    sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_transition_iv')
 
     # 密码登录按钮
     login_tv = (MobileBy.XPATH, '//android.widget.TextView[@text="密码登录"]')
@@ -53,7 +53,7 @@ class GamePage(AppBasePage, BaseCase):
     game_details = (MobileBy.XPATH, '//android.widget.ListView/android.widget.LinearLayout[1]')
 
     # 顶部社区导航栏
-    community_loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"社区")]')
+    community_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="社区999+"]')
 
     # 详情页云玩按钮
     cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_cloud_game_ll')
@@ -75,17 +75,38 @@ class GamePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.reserve_column_loc, '预约').click()
 
-    def click_live_column(self):
+    def enter_live_page(self, gamename):
         """
         点击直播分栏
         :return:
         """
         self.wait_element_is_visible(self.live_column_loc, '直播').click()
-        self.wait_element_is_visible(self.live_frame_loc, '点击直播画面').click()
+        action = '进入{}直播列表页'.format(gamename)
+        loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(gamename))
+        flag = True
+        self.swipe_by_direction('down', action=action, duration=800, distance=500)
+        while flag:
+            # 1、先获取当前页面的xml
+            page_source = self.driver.page_source
+            # 2、先找一下对应直播
+            try:
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(gamename)):
+                    break
+                else:
+                    # 3、没有找到就向上滑
+                    self.swipe_by_direction('up', action=action, duration=300, distance=500)
+                    self.delay(1)
+                    # 再比较当前页面xml有没有变化
+                    temp = self.driver.page_source
+                    # 表示滑到开局号游戏列表页面顶部
+                    if page_source == temp:
+                        break
+            except Exception as e:
+                self.logger.error('没有找到对应直播')
+                raise e
+        self.wait_element_is_visible(loc, action).click()
         if self.wait(MobileBy.ID,'com.smwl.x7market:id/blessingBagCountDownTopCl'):
-            self.click_location(530,300)
-        else:
-            pass
+            self.click_coordinates(530,300)
 
     def click_reserve_column(self):
         """
@@ -109,15 +130,13 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.monthcard_btn_loc, '小7月卡').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_month_game_vouchers_title'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        else:
-            pass
 
-    def enter_signin_page(self):
+    def enter_sign_page(self):
         """
         进入签到
         :return:
         """
-        self.wait_element_is_visible(self.sign_in_btn_loc, '签到').click()
+        self.wait_element_is_visible(self.sign_btn_loc, '签到').click()
 
     def enter_firstlaunch_page(self):
         """

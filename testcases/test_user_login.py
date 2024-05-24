@@ -28,11 +28,11 @@ class TestUserLogin(BaseCase):
     def test_user_f1(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.login(**eval(case['request_data']))
+        lg = LoginPage(to_login_page)
+        lg.login(**eval(case['request_data']))
         # 2、断言
         try:
-            assert case['error_msg'] in lp.get_toast_msg()
+            assert case['error_msg'] in lg.get_toast_msg()
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -48,8 +48,8 @@ class TestUserLogin(BaseCase):
     def test_user_p(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.login(**eval(case['request_data']))
+        lg = LoginPage(to_login_page)
+        lg.login(**eval(case['request_data']))
         mp = MyPage(to_login_page)
         # 2、断言昵称是否一致
         try:
@@ -74,11 +74,11 @@ class TestUserLogin(BaseCase):
     def test_user_f2(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、登录
-        lp = LoginPage(to_login_page)
-        lp.login(**eval(case['request_data']))
+        lg = LoginPage(to_login_page)
+        lg.login(**eval(case['request_data']))
         # 2、断言
         try:
-            assert case['error_msg'] in lp.get_toast_msg()
+            assert case['error_msg'] in lg.get_toast_msg()
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

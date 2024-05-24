@@ -10,11 +10,11 @@ import re
 import time
 import subprocess
 from datetime import datetime
-
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
+from appium.webdriver.common.touch_action import TouchAction
 
 # import pytesseract
 # from PIL import Image
@@ -99,7 +99,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.1)
+            poll_frequency = kwargs.get('poll_frequency', 0.05)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
@@ -124,6 +124,19 @@ class BasePage:
         """
         try:
             WebDriverWait(self.driver, 5).until(lambda x: x.find_element(loc, vaule))
+            return True
+        except Exception as e:
+            return False
+
+    def long_wait(self, loc, vaule):
+        """
+        长时间等待元素出现
+        :param loc:
+        :param vaule:
+        :return:
+        """
+        try:
+            WebDriverWait(self.driver, 60).until(lambda x: x.find_element(loc, vaule))
             return True
         except Exception as e:
             return False
@@ -192,7 +205,6 @@ class BasePage:
         """
         if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
-
         try:
             text = self.element.text
         except Exception as e:
@@ -314,24 +326,59 @@ class BasePage:
 class AppBasePage(BasePage):
     name = 'app base 页面'
 
-    def get_toast_msg(self, action=''):
+    def get_toast_text(self, timeout=5, poll_frequency=0.1):
+        """
+        从页面源码中获取所有toast消息的文本
+        :param timeout: 最大等待时间
+        :param poll_frequency: 轮询间隔
+        :return: 所有toast消息的文本列表
+        """
+        end_time = time.time() + timeout
+        all_toast_texts = []
+        while True:
+            try:
+                page_source = self.driver.page_source
+                matches = re.findall(r'class="android.widget.Toast" text="(.*?)"', page_source)
+                if matches:
+                    all_toast_texts.extend(matches)
+                    text = '\n'.join(all_toast_texts)
+                    print("\n\n===============toast文本如下：================")
+                    print(text)
+                    return text
+                else:
+                    if time.time() > end_time:
+                        print("\n\n===============页面源码如下：================")
+                        print(page_source)
+                        raise Exception('捕获toast超时：未找到toast文本')
+                    time.sleep(poll_frequency)
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('捕获toast文本失败')
+                raise e
+
+    def get_toast_msg(self, action='', timeout=3, poll_frequency=0.1):
         """
         获取toast信息
-        :param action:
-        :return:
+        :param action: 操作描述
+        :param timeout: 最大等待时间，默认3秒
+        :param poll_frequency: 轮询间隔，默认0.1秒
+        :return: toast消息的文本
         """
         self.loc = ('xpath', '//*[@class="android.widget.Toast"]')
         self.action = action
 
         try:
-            self.wait_element_is_presence(self.loc, self.action)
+            # 使用WebDriverWait进行动态等待
+            toast_element = WebDriverWait(self.driver, timeout, poll_frequency).until(
+                EC.presence_of_element_located(self.loc)
+            )
+            text = toast_element.text
+            self.logger.info(f'在{self.name}页面，{self.action}操作时，获取toast信息成功')
+            return text
         except Exception as e:
-            self.logger.error('在{}页面，{}操作时，获取toast信息失败'.format(self.name, self.action))
+            self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
             self.get_page_screenshot()
             raise e
-        else:
-            self.logger.info('在{}页面，{}操作时，获取toast信息成功'.format(self.name, self.action))
-            return self.get_text()
 
     def swipe_by_direction(self, direct='up', distance=200, duration=0, action=''):
         """
@@ -353,7 +400,6 @@ class AppBasePage(BasePage):
             end_y = start_y - distance
         elif direct == 'down':
             end_x = start_x
-            start_y = size['height'] // 2
             end_y = start_y + distance
         elif direct == 'left':
             end_x = start_x - distance
@@ -375,6 +421,43 @@ class AppBasePage(BasePage):
                 '在{}页面，{}操作的时候，向{}滑动{}像素时成功'.format(self.name, self.action, direct, distance))
         finally:
             self.action = ''
+
+    def swipe_by_coordinates_and_direction(self, start_x: int, start_y: int, direction: str, distance: int, duration: int) -> None:
+        """
+        按指定坐标和方向滑动指定距离和指定时长
+        :param start_x: 起始x坐标
+        :param start_y: 起始y坐标
+        :param direction: 滑动方向，'up'、'down'、'left'、'right'
+        :param distance: 滑动距离
+        :param duration: 滑动时长，单位毫秒
+        :return: None
+        """
+        action = TouchAction(self.driver)
+        direction = direction.strip().lower()
+
+        if direction == 'up':
+            end_x = start_x
+            end_y = start_y - distance
+        elif direction == 'down':
+            end_x = start_x
+            end_y = start_y + distance
+        elif direction == 'left':
+            end_x = start_x - distance
+            end_y = start_y
+        elif direction == 'right':
+            end_x = start_x + distance
+            end_y = start_y
+        else:
+            raise ValueError('请输入正确的方向')
+
+        try:
+            action.press(x=start_x, y=start_y).wait(ms=duration).move_to(x=end_x, y=end_y).release().perform()
+        except Exception as e:
+            self.logger.error(
+                f"从坐标 ({start_x}, {start_y}) 向 {direction} 滑动 {distance} 距离失败，错误信息：{str(e)}")
+            raise
+        else:
+            self.logger.info(f"从坐标 ({start_x}, {start_y}) 向 {direction} 滑动 {distance} 距离成功")
 
     def clear_message(self):
         """
@@ -439,6 +522,34 @@ class AppBasePage(BasePage):
         else:
             logger.error('输入的数字有误')
 
+    def scroll_to_capture_element(self, ele):
+        """
+        滑动捕获指定元素
+        :param ele:
+        :return:
+        """
+        action = '滑动捕获{}元素'.format(ele)
+        directions = ['down', 'up']  # 先向下滚动，再向上滚动
+        for direction in directions:
+            page_source = ''
+            while True:
+                try:
+                    if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(ele)):
+                        break
+                    else:
+                        # 如果页面源码没有变化，表示已经滚动到底部或顶部，跳出循环
+                        new_page_source = self.driver.page_source
+                        if new_page_source == page_source:
+                            break
+                        page_source = new_page_source
+
+                    # 没有找到就滑动
+                    self.swipe_by_direction(direction, action=action, duration=200, distance=500)
+                    self.delay(1)
+                except Exception as e:
+                    self.logger.error('在滑动和查找时发生错误: {}'.format(e))
+                    raise e
+
     def restart_app(self):
         """
         重新启动APP，还原APP
@@ -457,7 +568,7 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
         self.delay(3)
 
-    def clear_payment(self):
+    def clear_channels(self):
         """
         返回APP，清理第三方支付进程
         :return:
@@ -467,7 +578,7 @@ class AppBasePage(BasePage):
         subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
         subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
         subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
-        self.delay(3)
+        self.delay(1)
 
     def return_desktop(self):
         """
@@ -534,19 +645,21 @@ class AppBasePage(BasePage):
         else:
             return False
 
-    def click_location(self, x1, y1):
+    def click_coordinates(self, x: int, y: int) -> None:
         """
         点击指定坐标
-        :param x1:
-        :param y1:
-        :return:
+        :param x: x坐标
+        :param y: y坐标
+        :return: None
         """
-        w = self.driver.get_window_size()["width"]  # 获取当前手机屏幕宽
-        h = self.driver.get_window_size()["height"]  # 获取当前手机屏幕高
-        x = x1 / 1080  # 绝对坐标和手机屏幕的宽比例
-        y = y1 / 2340  # 绝对坐标和手机屏幕的高比例
-        self.driver.tap([(x * w, y * h)])  # 点击相对坐标
-        self.delay(1)
+        self.logger.info(f"开始点击坐标 ({x}, {y})")
+        try:
+            TouchAction(self.driver).tap(x=x, y=y).perform()
+        except Exception as e:
+            self.logger.error(f"点击坐标 ({x}, {y}) 失败，错误信息：{str(e)}")
+            raise
+        else:
+            self.logger.info(f"点击坐标 ({x}, {y}) 成功")
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
     #     """

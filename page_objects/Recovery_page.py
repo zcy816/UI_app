@@ -133,12 +133,8 @@ class RecoveryPage(AppBasePage):
             if self.get_toast_msg():
                 self.wait_element_is_visible(self.already_btn_loc, '已阅读买家须知').click()
                 self.wait_element_is_visible(self.s_buy_btn_loc, '购买').click()
-            else:
-                pass
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.wait_element_is_visible(self.continue_buy_loc, '继续购买').click()
-            else:
-                pass
             self.logger.info('跳转支付页面正常')
         else:
             self.get_page_screenshot()
@@ -154,37 +150,17 @@ class RecoveryPage(AppBasePage):
         # 根据游戏名称进入指定游戏列表页
         action = '进入{}开局号列表页'.format(gamename)
         loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(gamename))
-        flag = True
-
-        while flag:
-            # 1、先获取当前页面的xml
-            page_source = self.driver.page_source
-            # 2、先找一下对应游戏
-            try:
-                self.wait_element_is_visible(loc, action).click()
-            except Exception as e:
-                # 3、没有找到就向上滑
-                self.swipe_by_direction('up', action=action, duration=200, distance=800)
-                self.delay(1)
-                # 再比较当前页面xml有没有变化
-                temp = self.driver.page_source
-                if page_source == temp:
-                    # 表示滑到开局号游戏列表页面顶部
-                    break
-            else:
-                # 如果找到了，就退出循环
-                break
-
+        self.scroll_to_capture_element(gamename)
+        self.wait_element_is_visible(loc, action).click()
         # 关闭开局号列表页弹窗
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="开局号特殊说明"]'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.remind_toast, '去掉右上角提醒toast').click()
         else:
-            pass
-        # 关闭开局号列表toast
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-            self.wait_element_is_visible(self.remind_toast, '去掉右上角提醒toast').click()
-        else:
-            pass
+            # 关闭开局号列表toast
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(self.remind_toast, '去掉右上角提醒toast').click()
 
     def enter_initaccount_payment(self):
         """
@@ -199,8 +175,6 @@ class RecoveryPage(AppBasePage):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
                 self.wait_element_is_visible(self.continue_buy_loc, '继续购买').click()
                 self.logger.info('跳转支付页面')
-            else:
-                pass
         else:
             self.get_page_screenshot()
             self.logger.error('跳转支付页面失败')

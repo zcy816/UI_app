@@ -14,7 +14,7 @@ from page_objects.voucher_page import VoucherPage
 class TestVoucher(BaseCase):
     name = "代金券页面"
 
-    @pytest.mark.run(order=17)
+    @pytest.mark.run(order=16)
     @pytest.mark.vou
     def test_had_used(self, to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
@@ -33,7 +33,7 @@ class TestVoucher(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=18)
+    @pytest.mark.run(order=17)
     @pytest.mark.vou
     def test_had_expired(self, to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
@@ -52,7 +52,7 @@ class TestVoucher(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=19)
+    @pytest.mark.run(order=18)
     @pytest.mark.vou
     def test_not_used(self, to_vouchers_page):
         self.logger.info('================ {} 开始测试================')
@@ -74,7 +74,7 @@ class TestVoucher(BaseCase):
             ab.return_home()
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=20)
+    @pytest.mark.run(order=19)
     @pytest.mark.vou
     def test_had_used2(self, to_vouchers_page2):
         self.logger.info('================ {} 开始测试================')
@@ -93,7 +93,7 @@ class TestVoucher(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=21)
+    @pytest.mark.run(order=20)
     @pytest.mark.vou
     def test_had_expired2(self, to_vouchers_page2):
         self.logger.info('================ {} 开始测试================')
@@ -112,7 +112,7 @@ class TestVoucher(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=22)
+    @pytest.mark.run(order=21)
     @pytest.mark.vou
     def test_not_used2(self, to_vouchers_page2):
         self.logger.info('================ {} 开始测试================')
@@ -131,7 +131,7 @@ class TestVoucher(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=23)
+    @pytest.mark.run(order=22)
     @pytest.mark.vou
     def test_voucher_rule(self, to_vouchers_page):
         self.logger.info('================ {} 开始测试================')

@@ -1,32 +1,30 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: test_group.py
+# @File: test_im.py
 # @Author:hejunrong
 # @Time : 2023/11/6 20:14
 
 import pytest
 from common.base_case import BaseCase
-from page_objects.Group_page import GroupPage
+from page_objects.IM_page import IMPage
 
 
-class TestGroup(BaseCase):
+class TestIM(BaseCase):
     name = "群聊页面"
 
     @pytest.mark.run(order=35)
     @pytest.mark.success
     @pytest.mark.IM
-    def test_send_message(self, to_group_page):
+    def test_send_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
-        # 1、进入群聊列表页
-        gp = GroupPage(to_group_page)
-        # 2、进入群聊
-        gp.select_group_by_name('AUTO')
-        # 3、发送消息
-        gp.send_messages('test')
-        # 4、断言
+        # 1、进入群聊
+        im = IMPage(to_im_page)
+        # 2、发送消息
+        im.send_messages('test')
+        # 3、断言
         try:
-            assert gp.check_message() == True
+            assert im.verify_message('test') == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -37,15 +35,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=36)
     @pytest.mark.IM
-    def test_withdraw_message(self, to_group_page):
+    def test_withdraw_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、撤回消息
-        gp.withdraw_messages('test')
+        toast = im.withdraw_messages('test')
         # 3、断言
         try:
-            assert gp.check_message() == False
+            assert toast == '撤回成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -57,15 +55,15 @@ class TestGroup(BaseCase):
     @pytest.mark.run(order=37)
     @pytest.mark.fail
     @pytest.mark.IM
-    def test_violation_message(self, to_group_page):
+    def test_violation_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、发送违规消息
-        gp.send_messages('共产党')
+        im.send_messages('共产党')
         # 3、断言
         try:
-            assert gp.alert_message() == True
+            assert im.verify_alert_message() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -76,15 +74,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=38)
     @pytest.mark.IM
-    def test_delete_message(self, to_group_page):
+    def test_delete_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、删除消息
-        gp.delete_message('共产党')
+        im.delete_message('共产党')
         # 3、断言
         try:
-            assert gp.alert_message() == False
+            assert im.verify_alert_message() == False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -95,15 +93,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=39)
     @pytest.mark.IM
-    def test_send_emoji(self, to_group_page):
+    def test_send_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、发送通用表情
-        gp.send_emoji()
+        im.send_messages('[可爱]')
         # 3、断言
         try:
-            assert gp.check_emoji() == True
+            assert im.verify_message('[可爱]') == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -114,15 +112,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=40)
     @pytest.mark.IM
-    def test_withdraw_emoji(self, to_group_page):
+    def test_withdraw_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、撤回通用表情
-        gp.withdraw_emoji()
+        toast = im.withdraw_messages('[可爱]')
         # 3、断言
         try:
-            assert gp.check_emoji() == False
+            assert toast == '撤回成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -133,12 +131,12 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=41)
     @pytest.mark.IM
-    def test_add_emoji(self, to_group_page):
+    def test_add_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、添加自定义表情
-        toast = gp.add_emoji()
+        toast = im.add_emoji()
         # 3、断言
         try:
             assert toast == '成功添加1张图片到我的收藏'
@@ -152,12 +150,12 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=42)
     @pytest.mark.IM
-    def test_delete_emoji(self, to_group_page):
+    def test_delete_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、删除自定义表情
-        toast = gp.delete_emoji()
+        toast = im.delete_emoji()
         # 3、断言
         try:
             assert toast == '成功删除1个表情'
@@ -171,15 +169,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=43)
     @pytest.mark.IM
-    def test_send_picture(self, to_group_page):
+    def test_send_picture(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、发送图片
-        gp.send_picture()
+        im.send_picture()
         # 3、断言
         try:
-            assert gp.check_picture() == True
+            assert im.verify_picture() == True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -190,15 +188,15 @@ class TestGroup(BaseCase):
 
     @pytest.mark.run(order=44)
     @pytest.mark.IM
-    def test_withdraw_picture(self, to_group_page):
+    def test_withdraw_picture(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入群聊
-        gp = GroupPage(to_group_page)
+        im = IMPage(to_im_page)
         # 2、撤回图片
-        gp.withdraw_picture()
+        toast = im.withdraw_picture()
         # 3、断言
         try:
-            assert gp.check_picture() == False
+            assert toast == '撤回成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

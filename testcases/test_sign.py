@@ -24,15 +24,15 @@ class TestSignIn(BaseCase):
     @pytest.mark.run(order=27)
     @pytest.mark.success
     @pytest.mark.sign
-    def test_signin_p(self,to_sign_page):
+    def test_sign_p(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
-        sip = SignPage(to_sign_page)
-        # 2、点击签到按钮
-        toast = sip.click_sign()
+        sp = SignPage(to_sign_page)
+        # 2、签到成功
+        text = sp.sign_s()
         # 3、断言
         try:
-            assert "奖励已发放" in toast
+            assert '开心收下' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -41,16 +41,17 @@ class TestSignIn(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    # 今天已签到
+    # 账号已签到
     @pytest.mark.run(order=28)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_signin_f1(self,to_sign_page):
+    def test_sign_f1(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
-        sip = SignPage(to_sign_page)
+        sp = SignPage(to_sign_page)
         # 2、再次点击签到按钮
-        toast = sip.click_sign()
+        sp.delay(3)
+        toast = sp.sign_f()
         # 3、断言
         try:
             assert "账号已经签到过啦" in toast
@@ -68,27 +69,27 @@ class TestSignIn(BaseCase):
             np.switch_navigation('我的')
             mp = MyPage(to_sign_page)
             mp.enter_settings_page()
-            sp = SettingsPage(to_sign_page)
-            sp.logout()
+            st = SettingsPage(to_sign_page)
+            st.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lp = LoginPage(to_sign_page)
-            lp.login(**settings.TEST_USER2)
+            lg = LoginPage(to_sign_page)
+            lg.login(**settings.TEST_USER2)
             np.switch_navigation('游戏')
             gp = GamePage(to_sign_page)
-            gp.enter_signin_page()
+            gp.enter_sign_page()
             self.logger.info('================ {} 测试结束================')
 
     # 设备已签到
     @pytest.mark.run(order=29)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_signin_f2(self,to_sign_page):
+    def test_sign_f2(self,to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、切换账号进入签到页面
-        sip = SignPage(to_sign_page)
+        sp = SignPage(to_sign_page)
         # 2、点击签到按钮
-        toast = sip.click_sign()
+        toast = sp.sign_f()
         # 3、断言
         try:
             assert "设备已经签到过啦" in toast

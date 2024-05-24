@@ -14,7 +14,6 @@ if __name__ == '__main__':
     name = time.strftime('%Y%m%d')
     reportName = time.strftime('%H%M%S')
     # 生成allure的json文件
-
     os.system('pytest -vs -q --alluredir ./result/allure/{}/{}'.format(name, reportName))
     # 生成测试报告
     os.system('allure generate ./result/allure/{}/{} -o ./result/report/{}/{}'.format(
@@ -26,18 +25,3 @@ if __name__ == '__main__':
     #         '--tester=测试人',
     #         '--desc=报告描述信息',
     #         '--template=1'])
-"""
-
-if __name__ == '__main__':
-    class Test(object):
-        count = 666
-
-        def __init__(self, name):
-            self.name = name
-            print("__class__:", self.__class__)
-            print("__class__.__name__:", self.__class__.__name__)
-            print("attribute:", self.name)
-
-    Test('张三')
-
-"""
