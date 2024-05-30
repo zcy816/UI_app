@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: download_install.py
-# @Author:hejunrong
-# @Time : 2023/10/17 9:52
+# @Author: Test-hejunrong
+# @Time: 2023/10/17 9:52
 
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy

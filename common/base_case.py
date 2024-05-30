@@ -8,6 +8,7 @@
 import settings
 from common import logger
 
+
 class BaseCase:
     """
     测试用例基类

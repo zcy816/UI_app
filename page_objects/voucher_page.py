@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: voucher_page.py
-# @Author:hejunrong
-# @Time : 2023/11/2 15:44
+# @Author: Test-hejunrong
+# @Time: 2023/11/2 15:44
 
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy

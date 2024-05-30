@@ -4,7 +4,9 @@
 # Author:xiaobin
 # File:excel_handler.py
 # Software:PyCharm
+
 import openpyxl
+
 
 class ExcelHandle:
 
@@ -29,8 +31,3 @@ class ExcelHandle:
             res = dict(zip(title, li))
             cases.append(res)
         return cases
-
-if __name__ == '__main__':
-    import settings
-    F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
-    print(F1_cases)

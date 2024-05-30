@@ -1,11 +1,10 @@
 # !/usr/bin/env python3.8
-# encoding: utf-8
-# Time:2023/9/12 19:19
-# Author:xiaobin
-# File:sign_page.py
-# Software:PyCharm
+# -*- coding: utf-8 -*-
+# @Software: PyCharm
+# @File: sign_page.py
+# @Author: Test-hejunrong
+# @Time: 2023/9/12 19:19
 
-import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage

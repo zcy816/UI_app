@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_payment.py
-# @Author:hejunrong
-# @Time : 2023/11/6 20:12
+# @Author: Test-hejunrong
+# @Time: 2023/11/6 20:12
 
 import pytest
 import settings

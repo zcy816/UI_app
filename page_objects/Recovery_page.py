@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: Recovery_page.py
-# @Author:hejunrong
-# @Time : 2023/10/17 19:05
+# @Author: Test-hejunrong
+# @Time: 2023/10/17 19:05
 
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage

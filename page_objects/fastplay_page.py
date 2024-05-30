@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: fastplay_page.py
-# @Author:hejunrong
-# @Time : 2023/11/6 20:19
+# @Author: Test-hejunrong
+# @Time: 2023/11/6 20:19
 
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
@@ -29,7 +29,7 @@ class FastPlayPage(AppBasePage, BaseCase):
     start_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@text="启动"])[1]')
 
     # 不支持按钮
-    unsupport_btn_loc = (MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_quick_play_launch_tv" and @text="不支持"])[1]')
+    unsupport_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_quick_play_launch_tv" and @text="不支持"])[1]')
 
     # 添加桌面标题文本
     add_title_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv')
@@ -108,14 +108,12 @@ class FastPlayPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.start_btn_loc, '启动').click()
         try:
             toast = self.get_toast_text()
-            self.wait_element_is_visible(self.background_loading_loc, '后台加载').click()
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
                 self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
                 try:
                     toast = self.get_toast_text()
-                    self.wait_element_is_visible(self.background_loading_loc, '后台加载').click()
                     return toast
                 except Exception as e:
                     self.get_page_screenshot()

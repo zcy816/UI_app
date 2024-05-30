@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_fastplay.py
-# @Author:hejunrong
-# @Time : 2023/11/9 13:57
+# @Author: Test-hejunrong
+# @Time: 2023/11/9 13:57
 
 import pytest
 import settings

@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: payment_page.py
-# @Author:hejunrong
-# @Time : 2023/11/2 16:01
+# @Author: Test-hejunrong
+# @Time: 2023/11/2 16:01
 
 import random
 from common.base_case import BaseCase

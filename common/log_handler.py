@@ -8,9 +8,9 @@
 import logging
 from logging.handlers import TimedRotatingFileHandler
 
+
 def get_logger(name, filename, encoding='utf-8', fmt=None, when='d', interval=1, backup_count=7, debug=False):
     """
-
     :param name: 日志器的名字
     :param filename: 日志文件名（包含路径）
     :param encoding: 字符编码
@@ -50,10 +50,3 @@ def get_logger(name, filename, encoding='utf-8', fmt=None, when='d', interval=1,
     logger.addHandler(console_handler)
 
     return logger
-
-
-if __name__ == '__main__':
-    import settings
-    log = get_logger(**settings.LOG_CONFIG)
-    log.info('我是普通信息')
-    log.warning('我是警告信息')

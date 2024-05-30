@@ -69,12 +69,8 @@ class LoginPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_top_content_tv'):
             self.logger.info('弹出隐私政策弹窗')
             self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
-        while True:
-            if self.long_wait(MobileBy.XPATH, '//android.widget.TextView[@text="推荐"]'):
-                self.logger.info('APP启动成功')
-                break
-            else:
-                continue
+        else:
+            self.delay(3)
 
     def login(self, username, password):
         """

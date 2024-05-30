@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: monthcard_page.py
-# @Author:hejunrong
-# @Time : 2023/9/25
+# @Author: Test-hejunrong
+# @Time: 2023/9/25
 
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy

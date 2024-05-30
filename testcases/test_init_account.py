@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
 # @File: test_init_account.py
-# @Author:hejunrong
-# @Time : 2023/11/6 20:13
+# @Author: Test-hejunrong
+# @Time: 2023/11/6 20:13
 
 import pytest
 from common.base_case import BaseCase
