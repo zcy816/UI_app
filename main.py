@@ -16,9 +16,10 @@ if __name__ == '__main__':
     # 生成allure的json文件
     os.system('pytest -vs -q --alluredir ./result/allure/{}/{}'.format(name, reportName))
     # 生成测试报告
-    os.system('allure generate ./result/allure/{}/{} -o ./result/report/{}/{}'.format(
-        name, reportName, name, reportName
-    ))
+    os.system('allure generate ./result/allure/{}/{} -o ./result/report/{}/{}'.format(name, reportName, name, reportName))
+    # 打开测试报告
+    os.system('allure open -h 127.0.0.1 -p 8888 ./result/report/{}/{}'.format(name, reportName))
+
     # pytest.main([
     #         '--report=_reports',
     #         '--title=小7手游测试报告',
