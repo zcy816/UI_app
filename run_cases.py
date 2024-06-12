@@ -55,7 +55,7 @@ def read_json_files(name: str, report_name: str):
     return json_contents
 
 
-@app.get("/test/", tags=["APP自动化测试"], summary="测试用例接口", description="根据输入的mark_name夹具执行用例，输入为空时，默认执行所有的用例。以下是mark_name的取值：\none(一键登录)、out(退出登录)、user(账号密码登录)、code(验证码登录)、down(下载安装)、IM(群聊)、msg(消息)、home(主页)、init(开局后)、live(直播)、sign(签到)、vou(代金券)、post(玩家圈子)、mon(月卡)、cloud(云玩)、play(快玩双开)、success(正向用例)、fail(反向用例)")
+@app.get("/test/", tags=["APP自动化测试"], summary="测试用例接口", description="根据输入的mark_name夹具执行用例，输入为空时，默认执行所有的用例。以下是mark_name的取值：one(一键登录)、out(退出登录)、user(账号密码登录)、code(验证码登录)、down(下载安装)、IM(群聊)、msg(消息)、home(主页)、init(开局后)、live(直播)、sign(签到)、vou(代金券)、post(玩家圈子)、mon(月卡)、cloud(云玩)、play(快玩双开)、success(正向用例)、fail(反向用例)")
 def auto_test(mark_name: str = None):
     name = time.strftime('%Y%m%d')
     report_name = time.strftime('%H%M%S')
