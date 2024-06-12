@@ -50,7 +50,7 @@ DESIRED_CAPS = {
 
 # test user
 TEST_USER = {
-    'username': 'oft326510',
+    'username': 'amu629434',
     'password': '123456'
 }
 TEST_USER2 = {

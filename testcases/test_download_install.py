@@ -71,7 +71,7 @@ class TestDownloadInstall(BaseCase):
             ab.return_desktop()
             ab.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.hardtime.gjsj.x7sy')
+            di.uninstall_game('com.moling.x7sy')
             ab.delay(1)
             self.logger.info('================ {} 测试结束================')
 
