@@ -5,34 +5,36 @@
 # @Author: Test-hejunrong
 # @Time: 2023/11/2 14:47
 
+import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
+from page_objects.share_page import SharePage
 
 
 class CommunityPage(AppBasePage, BaseCase):
     name = '玩家圈子'
 
     # 帖子搜索
-    search_input_loc = (MobileBy.ID,'com.smwl.x7market:id/community_search_rl')
+    search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_rl')
 
     # 搜索输入框
-    search_input_loc2 = (MobileBy.ID,'com.smwl.x7market:id/community_search_et')
+    search_input_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/community_search_et')
 
     # 搜索按钮
-    search_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/community_search_tv')
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_tv')
 
     # 搜索第一条帖子
-    search_first_post = (MobileBy.XPATH,'//androidx.recyclerview.widget.RecyclerView[@resource-id="com.smwl.x7market:id/search_result_rv"]/android.widget.LinearLayout[1]')
+    search_first_post = (MobileBy.XPATH, '//androidx.recyclerview.widget.RecyclerView[@resource-id="com.smwl.x7market:id/search_result_rv"]/android.widget.LinearLayout[1]')
 
     # 搜索最新
-    search_new_loc = (MobileBy.ID,'com.smwl.x7market:id/search_result_newest_tv')
+    search_new_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_result_newest_tv')
 
     # 搜索返回
-    search_back_loc = (MobileBy.ID,'com.smwl.x7market:id/community_search_back_iv')
+    search_back_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_back_iv')
 
     # 新建帖子按钮
-    create_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/community_publish_sl')
+    create_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_publish_sl')
 
     # 评论输入框
     comment_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/myview_userReply_gameImpress_tv')
@@ -49,14 +51,23 @@ class CommunityPage(AppBasePage, BaseCase):
     # 最新发布
     new_release_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_newest_comment_order')
 
-    # 更多按钮
-    more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_operate_tv')
-
     # 云信输入框
     comment_input_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
     # 云信发送按钮
     send_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_iv')
+
+    # 点赞数
+    like_num_loc = (MobileBy.ID, 'com.smwl.x7market:id/comment_like_amount_tv')
+
+    # 更多按钮
+    more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_operate_tv')
+
+    # 分享按钮
+    share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
+
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="取消"]')
 
     # 编辑
     edit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="编辑"]')
@@ -79,7 +90,7 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
         try:
             loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv" and @text="{}"]'.format(content))
-            text = self.wait_element_is_visible(loc,'获取控件文本').get_text()
+            text = self.wait_element_is_visible(loc, '获取控件文本').get_text()
             return text
         except Exception as e:
             self.get_page_screenshot()
@@ -92,7 +103,7 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.long_wait(MobileBy.ID,"com.smwl.x7market:id/community_search_rl"):
+            if self.wait(MobileBy.ID, "com.smwl.x7market:id/community_search_rl", 10):
                 self.wait_element_is_visible(self.search_input_loc, '搜索输入框').click()
                 self.wait_element_is_visible(self.search_input_loc2, '输入文本').send_keys(content)
                 self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
@@ -102,6 +113,61 @@ class CommunityPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('定位搜索框异常')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def comment_post(self, content):
+        """
+        评论帖子
+        :param content:
+        :return:
+        toast:发布成功
+        """
+        self.wait_element_is_visible(self.comment_input_loc, '点击评论输入框').click()
+        self.wait_element_is_visible(self.comment_input_loc2, '输入内容').send_keys(content)
+        self.delay(1)
+        self.wait_element_is_visible(self.send_icon_loc, '发送').click()
+        try:
+            toast = self.get_toast_text()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('toast定位失败')
+            raise e
+
+    def like_post(self):
+        """
+        点赞帖子
+        :return:
+        """
+        try:
+            number = self.wait_element_is_visible(self.like_num_loc, '点赞数')
+            text1 = number.get_text()
+            self.wait_element_is_visible(self.like_num_loc, '点赞').click()
+            number = self.wait_element_is_visible(self.like_num_loc, '点赞数')
+            text2 = number.get_text()
+            return text1, text2
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('点赞失败')
+            raise e
+
+    def share_post(self):
+        """
+        分享帖子
+        :return:
+        """
+        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+        self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+        sp = SharePage(self.driver)
+        methods = [sp.share_wechat2, sp.share_circle2, sp.share_qq2]
+        try:
+            text = random.choice(methods)()
+            print(text)
+            self.return_app()
+            self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+            return text
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -117,25 +183,6 @@ class CommunityPage(AppBasePage, BaseCase):
         self.delay(2)
         self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        try:
-            toast = self.get_toast_text()
-            return toast
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('toast定位失败')
-            raise e
-
-    def comment_post(self,content):
-        """
-        评论帖子
-        :param content:
-        :return:
-        toast:发布成功
-        """
-        self.wait_element_is_visible(self.comment_input_loc, '点击评论输入框').click()
-        self.wait_element_is_visible(self.comment_input_loc2, '输入内容').send_keys(content)
-        self.delay(1)
-        self.wait_element_is_visible(self.send_icon_loc, '发送').click()
         try:
             toast = self.get_toast_text()
             return toast

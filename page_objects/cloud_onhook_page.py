@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: cloud_page.py
+# @File: cloud_onhook_page.py
 # @Author: Test-hejunrong
 # @Time: 2023/11/6 20:19
 
@@ -10,13 +10,13 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
 
-class CloudPage(AppBasePage, BaseCase):
+class CloudOnHookPage(AppBasePage, BaseCase):
     name = '云挂机'
 
     # 挂机中
     onhook_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]')
 
-    # 启动游戏icon
+    # 启动游戏
     start_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_device_idle_iv')
 
     # 搜索输入框
@@ -29,7 +29,7 @@ class CloudPage(AppBasePage, BaseCase):
     close_search_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_on_hook_game_search_close_iv')
 
     # 云挂机按钮
-    cloud_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_cloud_on_hook_tv"])[1]')
+    cloud_onhook_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_cloud_on_hook_tv"])[1]')
 
     # 返回
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_fl')
@@ -38,24 +38,24 @@ class CloudPage(AppBasePage, BaseCase):
     determine_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
 
     # 云挂机截图
-    onhook_frame_loc = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/item_cloud_on_hook_device_background_iv"])[1]')
+    cloud_onhook_frame = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/item_cloud_on_hook_device_background_iv"])[1]')
 
     # 退出挂机
-    exit_onhook_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_quit_ll')
+    exit_cloud_onhook_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_quit_ll')
 
     # 确认
-    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认"]')
 
-    def search_onhook(self, gamename):
+    def search_cloud_onhook(self, game_name):
         """
         搜索云挂机游戏
-        :param:gamename
+        :param:game_name
         :return:
         """
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="闲置中"]'):
                 self.wait_element_is_visible(self.start_btn_loc, "启动游戏").click()
-                self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(gamename)
+                self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
                 self.wait_element_is_visible(self.search_btn_loc, "搜索").click()
             else:
                 self.get_page_screenshot()
@@ -69,17 +69,17 @@ class CloudPage(AppBasePage, BaseCase):
         启动未挂机的游戏
         :return:
         """
-        self.wait_element_is_visible(self.cloud_btn_loc, '云挂机按钮').click()
+        self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机按钮').click()
         self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
         self.delay(5)
 
-    def firing_unsupport(self):
+    def firing_nonsupport(self):
         """
         启动不支持云挂机的游戏
         :return:
         toast:当前游戏暂时不支持云挂机
         """
-        self.wait_element_is_visible(self.cloud_btn_loc, '云挂机按钮').click()
+        self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机按钮').click()
         self.wait_element_is_visible(self.close_search_loc, '关闭搜索').click()
 
     def firing_onhook(self):
@@ -89,7 +89,7 @@ class CloudPage(AppBasePage, BaseCase):
         """
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
-                self.wait_element_is_visible(self.onhook_frame_loc, '云挂机截图').click()
+                self.wait_element_is_visible(self.cloud_onhook_frame, '云挂机截图').click()
                 self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
             else:
                 self.logger.error('无设备/设备未处于挂机中状态')
@@ -97,7 +97,7 @@ class CloudPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def back_to_onhook(self):
+    def back_to_cloud_onhook(self):
         """
         返回云挂机卡片
         :return:
@@ -115,7 +115,7 @@ class CloudPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('云挂机页面异常')
 
-    def exit_onhook(self):
+    def exit_cloud_onhook(self):
         """
         退出云挂机中的游戏
         :return:
@@ -123,7 +123,7 @@ class CloudPage(AppBasePage, BaseCase):
         """
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
-                self.wait_element_is_visible(self.exit_onhook_loc, '退出挂机').click()
+                self.wait_element_is_visible(self.cloud_onhook_frame, '退出挂机').click()
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
             else:
                 self.get_page_screenshot()

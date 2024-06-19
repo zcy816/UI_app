@@ -9,7 +9,6 @@ import pytest
 import settings
 from common.base_case import BaseCase
 from page_objects.sign_page import SignPage
-from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
 from page_objects.Game_page import GamePage
 from page_objects.My_page import MyPage
@@ -17,14 +16,14 @@ from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
 
 
-class TestSignIn(BaseCase):
+class TestSign(BaseCase):
     name = "签到功能"
 
     # 签到成功
-    @pytest.mark.run(order=27)
+    @pytest.mark.run(order=36)
     @pytest.mark.success
     @pytest.mark.sign
-    def test_sign_p(self,to_sign_page):
+    def test_sign_p(self, to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
         sp = SignPage(to_sign_page)
@@ -42,10 +41,10 @@ class TestSignIn(BaseCase):
             self.logger.info('================ {} 测试结束================')
 
     # 账号已签到
-    @pytest.mark.run(order=28)
+    @pytest.mark.run(order=37)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_sign_f1(self,to_sign_page):
+    def test_sign_f1(self, to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入签到页面
         sp = SignPage(to_sign_page)
@@ -62,8 +61,7 @@ class TestSignIn(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 返回首页
-            ab = AppBasePage(to_sign_page)
-            ab.return_home()
+            sp.return_home()
             # 切换账号
             np = NavigationPage(to_sign_page)
             np.switch_navigation('我的')
@@ -74,17 +72,17 @@ class TestSignIn(BaseCase):
             mp.delay(1)
             mp.enter_login_page()
             lg = LoginPage(to_sign_page)
-            lg.login(**settings.TEST_USER2)
+            lg.user_login(**settings.TEST_USER2)
             np.switch_navigation('游戏')
             gp = GamePage(to_sign_page)
             gp.enter_sign_page()
             self.logger.info('================ {} 测试结束================')
 
     # 设备已签到
-    @pytest.mark.run(order=29)
+    @pytest.mark.run(order=38)
     @pytest.mark.fail
     @pytest.mark.sign
-    def test_sign_f2(self,to_sign_page):
+    def test_sign_f2(self, to_sign_page):
         self.logger.info('================ {} 开始测试================')
         # 1、切换账号进入签到页面
         sp = SignPage(to_sign_page)

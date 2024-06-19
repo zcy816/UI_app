@@ -10,7 +10,8 @@ import openpyxl
 
 class ExcelHandle:
 
-    def read_data(self, filepath, sheet):
+    @staticmethod
+    def read_data(filepath, sheet):
         """
         读取Excel数据方法
         :param filepath: 读取的文件路径
@@ -31,3 +32,9 @@ class ExcelHandle:
             res = dict(zip(title, li))
             cases.append(res)
         return cases
+
+
+if __name__ == '__main__':
+    import settings
+    T1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
+    print(T1_cases)

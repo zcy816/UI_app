@@ -35,19 +35,17 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 确定按钮
     confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确定"]')
 
-    # 允许按钮（红米K20 PRO）
+    # 允许按钮（MIUI）
     allow_btn_loc = (MobileBy.ID, 'android:id/button2')
 
-    # 继续安装（红米K20 PRO）
+    # 继续安装（MIUI）
     continue_install_redmi = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
 
-    # 完成按钮（红米K20 PRO）
+    # 完成按钮（MIUI）
     finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
-    finish_btn_loc2 = (MobileBy.XPATH, '//android.widget.TextView[@text="完成"]')
 
     # 卸载按钮
     uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
-    uninstall_btn_loc2 = (MobileBy.ID, 'android:id/button1')
 
     def details_download(self):
         """
@@ -115,7 +113,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
             toast = self.get_toast_msg()
-            if self.long_wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv', 30):
                 self.wait_element_is_visible(self.go_to_install, '前往安装').click()
                 return toast
             else:
@@ -126,7 +124,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.logger.info('移动数据下载')
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
                 toast = self.get_toast_msg()
-                if self.long_wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv'):
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv', 30):
                     self.wait_element_is_visible(self.go_to_install, '前往安装').click()
                     return toast
                 else:
@@ -136,20 +134,20 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.logger.info('WIFI网络下载')
                 raise e
 
-    def game_install(self):
+    def game_install(self, time):
         """
         游戏安装（MIUI）
         :return:
         """
         try:
-            if self.long_wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]'):
+            if self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout=time):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                if self.long_wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
+                if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout=time):
                     self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
                 else:
                     self.get_page_screenshot()
                     self.logger.error("游戏安装页面异常")
-            elif self.long_wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
+            elif self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
                 self.logger.info('已默认允许小7手游安装应用')
                 self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
             else:
@@ -161,11 +159,11 @@ class DownloadInstall(AppBasePage, BaseCase):
 
     def install_result(self):
         """
-        安装结果（红米K20 PRO）
+        安装结果（MIUI）
         :return:
         """
         try:
-            if self.long_wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button'):
+            if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', 10):
                 text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                 self.logger.info('安装成功')
                 self.wait_element_is_visible(self.finish_btn_loc, '完成').click()

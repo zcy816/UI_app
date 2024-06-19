@@ -43,9 +43,6 @@ class IMPage(AppBasePage):
     # 一键获取
     request_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/request_tv')
 
-    # 仅在使用中允许
-    allow_btn_loc = (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button')
-
     # 选择图片
     select_picture = (MobileBy.XPATH, '(//android.widget.FrameLayout[@resource-id="com.smwl.x7market:id/picker_photo_grid_item_select_hotpot"])[1]')
 
@@ -85,20 +82,20 @@ class IMPage(AppBasePage):
     # 领取
     receive_gift_loc = (MobileBy.ID, 'com.smwl.x7market:id/credit_gift_look')
 
-    def enter_im_page(self, name):
+    def enter_im_page(self, group_name):
         """
         根据群聊名称进入指定群聊页面
-        :param name:
+        :param group_name:
         :return:
         """
-        self.scroll_to_capture_element(name)
-        action = '进入群聊：{}'.format(name)
-        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(name))
+        self.scroll_to_capture_element(group_name)
+        action = '进入群聊：{}'.format(group_name)
+        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(group_name))
         try:
-            self.wait_element_is_visible(loc,action).click()
+            self.wait_element_is_visible(loc, action).click()
         except Exception as e:
-            self.logger.error('未找到群聊：{}'.format(name))
-            raise Exception('未找到群聊：{}'.format(name)) from e
+            self.logger.error('未找到群聊：{}'.format(group_name))
+            raise Exception('未找到群聊：{}'.format(group_name)) from e
 
     def enter_im_detail(self):
         """
@@ -203,7 +200,7 @@ class IMPage(AppBasePage):
             self.wait_element_is_visible(self.add_emoji_loc, '添加表情').click()
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
-                self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.miui_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
             toast = self.get_toast_msg()
@@ -238,6 +235,9 @@ class IMPage(AppBasePage):
         """
         try:
             self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
+                self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
+                self.miui_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.send_picture_loc, '发送图片').click()
             self.delay(5)
@@ -313,7 +313,7 @@ class IMPage(AppBasePage):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID,'com.smwl.x7market:id/message_item_thumb_thumbnail') and self.wait(MobileBy.ID,'com.smwl.x7market:id/message_item_portrait_right'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail') and self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_portrait_right'):
                 self.logger.info('图片发送成功')
                 return True
             else:

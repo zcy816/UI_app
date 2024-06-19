@@ -35,9 +35,9 @@ class MessagePage(AppBasePage, BaseCase):
     delete_bottom_loc = (MobileBy.ID, 'com.smwl.x7market:id/act_messagecenter_delete_tv')
 
     # 确定按钮
-    comfirm_btn_loc = (MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
-    def view_message(self,msg):
+    def view_message(self, msg):
         """
         查看消息内容
         :param msg:
@@ -46,7 +46,7 @@ class MessagePage(AppBasePage, BaseCase):
         message_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg))
         self.wait_element_is_visible(message_btn_loc, '查看指定消息').click()
         try:
-            if self.wait(MobileBy.XPATH,'//*[@text="系统消息"]') or self.wait(MobileBy.XPATH,'//*[@text="活动通知"]') or self.wait(MobileBy.XPATH,'//*[@text="到账提醒"]') or self.wait(MobileBy.XPATH,'//*[@text="群聊通知"]') or self.wait(MobileBy.XPATH,'//*[@text="推广信息"]'):
+            if self.wait(MobileBy.XPATH, '//*[@text="系统消息"]') or self.wait(MobileBy.XPATH, '//*[@text="活动通知"]') or self.wait(MobileBy.XPATH, '//*[@text="到账提醒"]') or self.wait(MobileBy.XPATH, '//*[@text="群聊通知"]') or self.wait(MobileBy.XPATH, '//*[@text="推广信息"]'):
                 text = self.wait_element_is_visible(self.message_content_loc, '获取控件文本').get_text()
                 self.wait_element_is_visible(self.back_btn_loc, '返回').click()
                 return text
@@ -57,7 +57,7 @@ class MessagePage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def delete_one_message(self,msg):
+    def delete_one_message(self, msg):
         """
         删除一条消息
         :param msg:
@@ -82,5 +82,5 @@ class MessagePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.select_all_message, '全选').click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
         self.delay(0.5)
-        if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-            self.wait_element_is_visible(self.comfirm_btn_loc, '确定').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
+            self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()

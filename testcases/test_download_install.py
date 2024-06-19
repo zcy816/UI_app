@@ -7,7 +7,6 @@
 
 import pytest
 from common.base_case import BaseCase
-from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
 
 
@@ -24,7 +23,7 @@ class TestDownloadInstall(BaseCase):
         # 2、下载游戏
         toast = di.details_download()
         # 3、安装
-        di.game_install()
+        di.game_install(300)
         # 4、查看安装结果
         text = di.install_result()
         # 5、断言
@@ -37,15 +36,14 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、返回手机桌面
-            ab = AppBasePage(to_game_details_page)
-            ab.return_desktop()
-            ab.delay(1)
+            di.return_desktop()
+            di.delay(1)
             # 2、卸载游戏
             di.uninstall_game('com.cwlr.x7sy')
-            ab.delay(1)
+            di.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=26)
+    @pytest.mark.run(order=35)
     @pytest.mark.down
     def test_center_download(self, to_played_page):
         self.logger.info('================ {} 开始测试================')
@@ -54,7 +52,7 @@ class TestDownloadInstall(BaseCase):
         # 2、点击下载
         toast = di.center_download()
         # 3、安装
-        di.game_install()
+        di.game_install(300)
         # 4、查看安装结果
         text = di.install_result()
         # 5、断言
@@ -67,24 +65,23 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、返回手机桌面
-            ab = AppBasePage(to_played_page)
-            ab.return_desktop()
-            ab.delay(1)
+            di.return_desktop()
+            di.delay(1)
             # 2、卸载游戏
             di.uninstall_game('com.moling.x7sy')
-            ab.delay(1)
+            di.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=48)
+    @pytest.mark.run(order=57)
     @pytest.mark.down
-    def test_cloud_download(self, to_cloudgame_page):
+    def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('================ {} 开始测试================')
         # 1、进入云试玩内
-        di = DownloadInstall(to_cloudgame_page)
+        di = DownloadInstall(to_cloud_game_page)
         # 2、下载游戏
         toast = di.cloud_download()
         # 3、安装
-        di.game_install()
+        di.game_install(300)
         # 4、查看安装结果
         text = di.install_result()
         # 5、断言
@@ -97,15 +94,14 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、返回手机桌面
-            ab = AppBasePage(to_cloudgame_page)
-            ab.return_desktop()
-            ab.delay(1)
+            di.return_desktop()
+            di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.shunjie.ycqstly.x7sy')
-            ab.delay(1)
+            di.uninstall_game('com.st.qsjjc.x7sy')
+            di.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=80)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):
         self.logger.info('================ {} 开始测试================')
@@ -114,7 +110,7 @@ class TestDownloadInstall(BaseCase):
         # 2、点击下载
         toast = di.role_download()
         # 3、安装
-        di.game_install()
+        di.game_install(300)
         # 4、查看安装结果
         text = di.install_result()
         # 5、断言
@@ -127,10 +123,9 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、返回手机桌面
-            ab = AppBasePage(to_role_details_page)
-            ab.return_desktop()
-            ab.delay(1)
+            di.return_desktop()
+            di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.tlpxzf.x7sy')
-            ab.delay(1)
+            di.uninstall_game('com.lhtlym.x7sy')
+            di.delay(1)
             self.logger.info('================ {} 测试结束================')

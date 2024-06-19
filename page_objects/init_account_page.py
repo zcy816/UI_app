@@ -32,7 +32,7 @@ class InitAccountPage(AppBasePage, BaseCase):
     rule_description_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="规则说明"]')
 
     # 规则内容
-    rule_content_loc = (MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/arena_rule_content"])[1]')
+    rule_content_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/arena_rule_content"])[1]')
 
     # 上架提醒
     list_remind_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="上架提醒"]')
@@ -44,7 +44,7 @@ class InitAccountPage(AppBasePage, BaseCase):
     submit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/choose_role_commit_tv')
 
     # 上架提醒内容
-    remind_content_loc = (MobileBy.XPATH,'(//android.widget.TextView[@resource-id="com.smwl.x7market:id/content_tv"])[3]')
+    remind_content_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/content_tv"])[3]')
 
     # 设置
     set_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/remind_set_tv')
@@ -80,7 +80,7 @@ class InitAccountPage(AppBasePage, BaseCase):
         game_role_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(role))
         text1 = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()
         self.wait_element_is_visible(self.choose_role_sort, '下拉角色分类').click()
-        self.wait_element_is_visible(game_role_loc,action).click()
+        self.wait_element_is_visible(game_role_loc, action).click()
         self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
         self.delay(2)
         text2 = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()

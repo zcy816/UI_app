@@ -11,6 +11,7 @@ import time
 import subprocess
 from datetime import datetime
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
@@ -115,30 +116,18 @@ class BasePage:
             )
             return self
 
-    def wait(self, loc, vaule):
+    def wait(self, loc, value, timeout=5):
         """
         等待元素出现
         :param loc:
-        :param vaule:
+        :param value:
+        :param timeout: 等待的最大时间，默认为5秒
         :return:
         """
         try:
-            WebDriverWait(self.driver, 5).until(lambda x: x.find_element(loc, vaule))
+            WebDriverWait(self.driver, timeout).until(lambda x: x.find_element(loc, value))
             return True
-        except Exception as e:
-            return False
-
-    def long_wait(self, loc, vaule):
-        """
-        长时间等待元素出现
-        :param loc:
-        :param vaule:
-        :return:
-        """
-        try:
-            WebDriverWait(self.driver, 60).until(lambda x: x.find_element(loc, vaule))
-            return True
-        except Exception as e:
+        except TimeoutException:
             return False
 
     def send_keys(self, content):
@@ -167,6 +156,7 @@ class BasePage:
 
     def click(self):
         """
+        点击操作
         :return:
         """
         if self.element is None:
@@ -183,6 +173,30 @@ class BasePage:
         else:
             self.logger.info(
                 '在{}，{}操作的时候，对{}元素点击【成功】'.format(self.name, self.action, self.locator)
+            )
+        finally:
+            self.__clear_cache()
+
+    def double_click(self):
+        """
+        双击操作
+        :return:
+        """
+        if self.element is None:
+            raise RuntimeError('不能在wait前调用元素上的方法')
+
+        try:
+            touch_action = TouchAction(self.driver)
+            touch_action.tap(self.element).wait(100).tap(self.element).perform()
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error(
+                '在{}，{}操作的时候，对{}元素双击【失败】'.format(self.name, self.action, self.locator)
+            )
+            raise e
+        else:
+            self.logger.info(
+                '在{}，{}操作的时候，对{}元素双击【成功】'.format(self.name, self.action, self.locator)
             )
         finally:
             self.__clear_cache()
@@ -277,7 +291,7 @@ class BasePage:
         :param action:
         :return:
         """
-        self.aciton = action
+        self.action = action
         try:
             if handle:
                 self.driver.switch_to.window(handle)
@@ -364,13 +378,12 @@ class AppBasePage(BasePage):
         :param poll_frequency: 轮询间隔，默认0.1秒
         :return: toast消息的文本
         """
-        self.loc = ('xpath', '//*[@class="android.widget.Toast"]')
         self.action = action
-
+        loc = ('xpath', '//*[@class="android.widget.Toast"]')
         try:
             # 使用WebDriverWait进行动态等待
             toast_element = WebDriverWait(self.driver, timeout, poll_frequency).until(
-                EC.presence_of_element_located(self.loc)
+                EC.presence_of_element_located(loc)
             )
             text = toast_element.text
             self.logger.info(f'在{self.name}页面，{self.action}操作时，获取toast信息成功')
@@ -524,7 +537,7 @@ class AppBasePage(BasePage):
 
     def scroll_to_capture_element(self, ele):
         """
-        滑动捕获指定元素
+        滑动捕获指定元素，静态捕获
         :param ele:
         :return:
         """
@@ -542,13 +555,34 @@ class AppBasePage(BasePage):
                         if new_page_source == page_source:
                             break
                         page_source = new_page_source
-
                     # 没有找到就滑动
-                    self.swipe_by_direction(direction, action=action, duration=200, distance=500)
+                    self.swipe_by_direction(direction, action=action, duration=300, distance=500)
                     self.delay(1)
                 except Exception as e:
                     self.logger.error('在滑动和查找时发生错误: {}'.format(e))
                     raise e
+
+    def scroll_to_capture_element2(self, ele):
+        """
+        滑动捕获指定元素，动态捕获
+        :param ele:
+        :return:
+        """
+        action = '滑动捕获{}元素'.format(ele)
+        flag = True
+        self.swipe_by_direction('down', action=action, duration=600, distance=500)
+        while flag:
+            # 1、先找一下对应元素
+            try:
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(ele)):
+                    break
+                else:
+                    # 3、没有找到就向上滑
+                    self.swipe_by_direction('up', action=action, duration=300, distance=500)
+                    self.delay(1)
+            except Exception as e:
+                self.logger.error('没有找到对应直播')
+                raise e
 
     def restart_app(self):
         """
@@ -556,28 +590,15 @@ class AppBasePage(BasePage):
         :return:
         """
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
-        self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        self.delay(5)
 
     def return_app(self):
         """
         返回APP，不杀死进程
         :return:
         """
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
-
-    def clear_channels(self):
-        """
-        返回APP，清理第三方支付进程
-        :return:
-        """
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(1)
 
     def return_desktop(self):
@@ -585,8 +606,8 @@ class AppBasePage(BasePage):
         返回手机桌面
         :return:
         """
+        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE)
         self.delay(1)
-        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True,stdout=subprocess.PIPE)
 
     def return_home(self):
         """
@@ -605,16 +626,39 @@ class AppBasePage(BasePage):
                 self.logger.error('返回APP首页异常')
                 raise e
 
-    def clear_fastplay(self):
+    def clear_payment_process(self):
         """
-        清除快玩启动器进程
+        返回APP,清理第三方支付进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        self.delay(1)
+
+    def clear_share_process(self):
+        """
+        返回APP,清理第三方分享进程
+        :return:
+        """
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        self.delay(3)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE)
+        self.delay(1)
+
+    def clear_fast_play_process(self):
+        """
+        重置APP,清除快玩启动器进程
         :return:
         """
         subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
-        self.delay(3)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True,stdout=subprocess.PIPE)
-        self.delay(3)
+        self.delay(1)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        self.delay(5)
 
     def check_login(self):
         """
@@ -635,7 +679,7 @@ class AppBasePage(BasePage):
             self.logger.error('登录状态异常')
             raise e
 
-    def check_monthcard_type(self):
+    def check_month_card_type(self):
         """
         判断用户是否开通月卡
         :return:
@@ -660,6 +704,44 @@ class AppBasePage(BasePage):
             raise
         else:
             self.logger.info(f"点击坐标 ({x}, {y}) 成功")
+
+    def miui_allow_permission(self):
+        """
+        MIUI系统允许权限
+        :return:
+        """
+        # 允许
+        allow_btn_loc = (MobileBy.ID, 'android:id/button1')
+        # 仅在使用中允许
+        allow_btn_loc2 = (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button')
+        while True:
+            if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/permission_group_title'):
+                self.wait_element_is_visible(allow_btn_loc, '允许').click()
+                self.wait_element_is_visible(allow_btn_loc, '允许').click()
+            elif self.wait(MobileBy.ID, 'com.lbe.security.miui:id/permission_group_title'):
+                self.wait_element_is_visible(allow_btn_loc2, '仅在使用中允许').click()
+            else:
+                break
+
+    @staticmethod
+    def get_current_package():
+        """
+        获取当前页面包名
+        :return:
+        """
+        page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
+        text = page.split('/')[0].split(' ')[-1]
+        return text
+
+    @staticmethod
+    def get_current_activity():
+        """
+        获取当前页面包名
+        :return:
+        """
+        page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
+        text = page.split('/')[1].split(' ')[0].split('.')[-1]
+        return text
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
     #     """

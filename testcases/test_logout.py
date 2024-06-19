@@ -16,12 +16,12 @@ class TestLogout(BaseCase):
 
     @pytest.mark.run(order=3)
     @pytest.mark.out
-    def test_login_out(self, login_driver):
+    def test_login_out(self, to_logout_page):
         # 1、进入设置页面
-        mp = MyPage(login_driver)
+        mp = MyPage(to_logout_page)
         mp.enter_settings_page()
         # 2、退出
-        sp = SettingsPage(login_driver)
+        sp = SettingsPage(to_logout_page)
         sp.logout()
         # 3、断言
         try:

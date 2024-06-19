@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: monthcard_page.py
+# @File: month_card_page.py
 # @Author: Test-hejunrong
 # @Time: 2023/9/25
 
@@ -17,7 +17,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
 
     # 联系客服按钮
-    service_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="联系客服"]')
+    service_btn_loc = (MobileBy.XPATH, '//android.view.View[@text="联系客服"]')
 
     # 规则
     rule_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="规则"]')
@@ -31,7 +31,7 @@ class MonthCardPage(AppBasePage, BaseCase):
     # 0.1折专属券
     arrow_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/arrow_icon_iv')
 
-    def monthcard_rule(self):
+    def month_card_rule(self):
         """
         月卡规则页面
         :return:

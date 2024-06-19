@@ -13,7 +13,7 @@ class SettingsPage(AppBasePage):
     name = '设置页面'
 
     # 退出按钮
-    loginout_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]')
+    quit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]')
 
     # 确认
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
@@ -40,7 +40,7 @@ class SettingsPage(AppBasePage):
         """
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]'):
-                self.wait_element_is_visible(self.loginout_btn_loc, '退出登录').click()
+                self.wait_element_is_visible(self.quit_btn_loc, '退出登录').click()
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认退出按钮').click()
                 self.logger.info('退出登录成功')
             else:
@@ -76,11 +76,11 @@ class SettingsPage(AppBasePage):
         APP内清除缓存
         :return:
         """
-        self.wait_element_is_visible(self.general_setting_loc,'通用设置').click()
-        self.wait_element_is_visible(self.clear_cache_loc,'清除缓存').click()
+        self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
+        self.wait_element_is_visible(self.clear_cache_loc, '清除缓存').click()
         try:
-            if self.wait(MobileBy.ID,'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-                self.wait_element_is_visible(self.confirm_btn_loc,'确认').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
+                self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
             else:
                 self.get_page_screenshot()
                 self.logger.error('清除缓存失败')

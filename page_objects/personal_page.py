@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: home_page.py
+# @File: personal_page.py
 # @Author: Test-hejunrong
 # @Time: 2023/11/2 15:35
 
@@ -10,7 +10,7 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
 
-class HomePage(AppBasePage, BaseCase):
+class PersonalPage(AppBasePage, BaseCase):
     name = '个人主页'
 
     # 玩过的
@@ -39,8 +39,8 @@ class HomePage(AppBasePage, BaseCase):
         玩过的
         :return:
         """
-        self.wait_element_is_visible(self.played_columns_loc,'玩过的').click()
-        self.wait_element_is_visible(self.duration_btn_loc,'切换总时长').click()
+        self.wait_element_is_visible(self.played_columns_loc, '玩过的').click()
+        self.wait_element_is_visible(self.duration_btn_loc, '切换总时长').click()
         self.delay(1)
 
     def personal_release(self):
@@ -48,7 +48,7 @@ class HomePage(AppBasePage, BaseCase):
         发布的
         :return:
         """
-        self.wait_element_is_visible(self.release_columns_loc,'发布的').click()
+        self.wait_element_is_visible(self.release_columns_loc, '发布的').click()
         self.delay(1)
 
     def personal_like(self):
@@ -56,7 +56,7 @@ class HomePage(AppBasePage, BaseCase):
         点赞的
         :return:
         """
-        self.wait_element_is_visible(self.like_columns_loc,'点赞的').click()
+        self.wait_element_is_visible(self.like_columns_loc, '点赞的').click()
         self.delay(1)
 
     def personal_reply(self):
@@ -64,21 +64,20 @@ class HomePage(AppBasePage, BaseCase):
         回复的
         :return:
         """
-        self.wait_element_is_visible(self.reply_columns_loc,'回复的').click()
+        self.wait_element_is_visible(self.reply_columns_loc, '回复的').click()
         self.delay(1)
 
-    def enter_community_page(self, gamename):
+    def enter_community_page(self, game_name):
         """
         进入社区页
-        @param gamename:
+        @param game_name:
         :return:
         """
-        self.wait_element_is_visible(self.personal_homepage, '个人主页').click()
         self.wait_element_is_visible(self.release_columns_loc, '发布的').click()
         self.delay(1)
-        action = '进入[{}]游戏详情页'.format(gamename)
-        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(gamename))
-        self.scroll_to_capture_element(gamename)
+        action = '进入[{}]游戏详情页'.format(game_name)
+        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(game_name))
+        self.scroll_to_capture_element(game_name)
         self.wait_element_is_visible(loc, action).click()
         self.wait_element_is_visible(self.community_loc, '进入社区').click()
 
@@ -87,17 +86,17 @@ class HomePage(AppBasePage, BaseCase):
         检查第一条内容是否展示
         :return:
         """
-        if self.wait(MobileBy.XPATH,'//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/root_layout"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
+        if self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/root_layout"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
             return True
         else:
             return False
 
-    def check_palyed(self):
+    def check_played(self):
         """
         检查玩过的是否展示
         :return:
         """
-        if self.wait(MobileBy.XPATH,'//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/mine_bottom_item_cl"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
+        if self.wait(MobileBy.XPATH, '//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/mine_bottom_item_cl"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
             return True
         else:
             return False

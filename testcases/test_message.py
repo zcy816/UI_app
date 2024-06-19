@@ -18,7 +18,7 @@ class TestMessage(BaseCase):
     name = "私信消息"
 
     # 执行需要后台发送1条私信
-    @pytest.mark.run(order=14)
+    @pytest.mark.run(order=23)
     @pytest.mark.msg
     def test_view_message(self, to_message_page):
         self.logger.info('================ {} 开始测试================')
@@ -37,7 +37,7 @@ class TestMessage(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=15)
+    @pytest.mark.run(order=24)
     @pytest.mark.msg
     @pytest.mark.parametrize('data', M_data)
     def test_delete_message(self, data, to_message_page):

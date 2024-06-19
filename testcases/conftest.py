@@ -14,15 +14,15 @@ from page_objects.My_page import MyPage
 from page_objects.Game_page import GamePage
 from page_objects.Recovery_page import RecoveryPage
 from page_objects.IM_page import IMPage
-from page_objects.home_page import HomePage
+from page_objects.personal_page import PersonalPage
 from common.excel_handler import ExcelHandle
 
-live_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'live_slide_data')
-init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_slide_data')
-G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'gamedetails_search_data')
-cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloudgame_search_data')
-C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'conmunity_search_data')
-role_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'roledetails_search_data')
+live_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'live_game_data')
+init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
+G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_search_data')
+cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_game_search_data')
+C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'community_search_data')
+role_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'role_search_data')
 IM_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'im_name_data')
 
 
@@ -38,6 +38,20 @@ def driver():
         lg = LoginPage(session)
         lg.app_policy()
         yield session
+
+
+@pytest.fixture(scope='class')
+def to_home_page(driver):
+    """
+    进入首页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    np.delay(3)
+    yield driver
 
 
 @pytest.fixture(scope='class')
@@ -70,12 +84,12 @@ def to_code_page(driver):
     mp = MyPage(driver)
     mp.enter_login_page()
     lg = LoginPage(driver)
-    lg.mobilephone_login(**settings.TEST_PHONE)
+    lg.phone_login(**settings.TEST_PHONE)
     yield driver
 
 
 @pytest.fixture(scope='class')
-def login_driver(driver):
+def to_logout_page(driver):
     # 1、进入我的页面
     np = NavigationPage(driver)
     np.switch_navigation('我的')
@@ -84,9 +98,24 @@ def login_driver(driver):
     lg = LoginPage(driver)
     if a:
         mp.enter_login_page()
-        lg.login(**settings.TEST_USER)
+        lg.user_login(**settings.TEST_USER)
         lg.delay(2)
     # 2、进入登录页面
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_my_page(driver):
+    """
+    进入到我的页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入游戏下载页面
+    MyPage(driver)
     yield driver
 
 
@@ -139,7 +168,7 @@ def to_message_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_home_page(driver):
+def to_personal_page(driver):
     """
     进入个人主页
     :param driver:
@@ -150,7 +179,25 @@ def to_home_page(driver):
     np.switch_navigation('我的')
     # 2、进入个人主页
     mp = MyPage(driver)
-    mp.enter_homepage()
+    mp.enter_personal_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_community_page(driver):
+    """
+    个人中心进入游戏社区页
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入游戏社区页
+    mp = MyPage(driver)
+    mp.enter_personal_page()
+    pp = PersonalPage(driver)
+    pp.enter_community_page(**eval(C_data[0]['request_data']))
     yield driver
 
 
@@ -203,7 +250,7 @@ def to_recharge_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_monthcard_page(driver):
+def to_month_card_page(driver):
     """
     个人中心进入到月卡页面
     :param driver:
@@ -214,12 +261,12 @@ def to_monthcard_page(driver):
     np.switch_navigation('我的')
     # 2、进入月卡页面
     mp = MyPage(driver)
-    mp.enter_monthcard_page()
+    mp.enter_month_card_page()
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_monthcard_payment(driver):
+def to_month_card_payment(driver):
     """
     进入到月卡支付页面
     :param driver:
@@ -230,7 +277,23 @@ def to_monthcard_payment(driver):
     np.switch_navigation('我的')
     # 2、进入月卡支付页面
     mp = MyPage(driver)
-    mp.enter_monthcard_payment()
+    mp.enter_month_card_payment()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_invite_page(driver):
+    """
+    进入到邀请有奖页面
+    :param driver:
+    :return:
+    """
+    # 1、进入我的页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入月卡支付页面
+    mp = MyPage(driver)
+    mp.enter_invite_page()
     yield driver
 
 
@@ -251,7 +314,23 @@ def to_played_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_onhook_page(driver):
+def to_reserve_page(driver):
+    """
+    进入预约的
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、点击我玩过的
+    mp = MyPage(driver)
+    mp.enter_reserve_page()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_cloud_onhook_page(driver):
     """
     进入到云挂机卡片页
     :param driver:
@@ -262,12 +341,12 @@ def to_onhook_page(driver):
     np.switch_navigation('我的')
     # 2、进入云挂机卡片页面
     mp = MyPage(driver)
-    mp.enter_onhook_page()
+    mp.enter_cloud_onhook_page()
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_onhook_pament(driver):
+def to_cloud_onhook_payment(driver):
     """
     进入到云挂机卡片页
     :param driver:
@@ -278,12 +357,12 @@ def to_onhook_pament(driver):
     np.switch_navigation('我的')
     # 2、进入云挂机支付页面
     mp = MyPage(driver)
-    mp.enter_onhook_payment()
+    mp.enter_cloud_onhook_payment()
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_fastplay_page(driver):
+def to_fast_play_page(driver):
     """
     进入到快玩卡片页
     :param driver:
@@ -294,23 +373,41 @@ def to_fastplay_page(driver):
     np.switch_navigation('我的')
     # 2、进入快玩卡片页面
     mp = MyPage(driver)
-    mp.enter_fastpaly_page()
+    mp.enter_fast_play_page()
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_monthcard_page2(driver):
+def to_reserve_page2(driver):
     """
-    首页进入到月卡页面
+    首页预约分栏
     :param driver:
     :return:
     """
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    # 2、进入月卡页面
+    np.delay(3)
+    # 2、点击预约分栏
     gp = GamePage(driver)
-    gp.enter_monthcard_page()
+    gp.click_reserve_column()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_live_page(driver):
+    """
+    首页弹幕游戏分栏
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    np.delay(3)
+    # 2、点击直播分栏
+    gp = GamePage(driver)
+    gp.enter_live_page(**eval(live_data[0]['request_data']))
     yield driver
 
 
@@ -324,31 +421,12 @@ def to_game_details_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
+    np.delay(3)
     # 2、搜索游戏
     gp = GamePage(driver)
     gp.enter_search_page(**eval(G_data[0]['request_data']))
     # 3、进入游戏详情页
     gp.enter_details_page()
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_cloudgame_page(driver):
-    """
-    进入到云玩页面
-    :param driver:
-    :return:
-    """
-    # 1、进入首页
-    np = NavigationPage(driver)
-    np.switch_navigation('游戏')
-    # 2、搜索游戏
-    gp = GamePage(driver)
-    gp.enter_search_page(**eval(cloud_data[0]['request_data']))
-    # 3、进入游戏详情页
-    gp.enter_details_page()
-    # 4、点击云玩
-    gp.click_cloudgame()
     yield driver
 
 
@@ -362,6 +440,7 @@ def to_community_page2(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
+    np.delay(3)
     # 2、搜索游戏
     gp = GamePage(driver)
     gp.enter_search_page(**eval(C_data[0]['request_data']))
@@ -371,50 +450,42 @@ def to_community_page2(driver):
 
 
 @pytest.fixture(scope='class')
-def to_community_page(driver):
+def to_game_share_page(driver):
     """
-    进入游戏社区页
-    :param driver:
-    :return:
-    """
-    # 1、进入个人中心
-    np = NavigationPage(driver)
-    np.switch_navigation('我的')
-    # 2、进入游戏社区页
-    hp = HomePage(driver)
-    hp.enter_community_page(**eval(C_data[1]['request_data']))
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_live_page(driver):
-    """
-    首页直播分栏
+    进入游戏详情页分享
     :param driver:
     :return:
     """
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    # 2、点击直播分栏
+    np.delay(3)
+    # 2、搜索游戏
     gp = GamePage(driver)
-    gp.enter_live_page(**eval(live_data[0]['request_data']))
+    gp.enter_search_page(**eval(G_data[0]['request_data']))
+    # 3、进入游戏详情页
+    gp.enter_game_share()
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_firstlaunch_page(driver):
+def to_cloud_game_page(driver):
     """
-    点击今日首发
+    进入到云玩页面
     :param driver:
     :return:
     """
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    # 2、点击今日首发
+    np.delay(3)
+    # 2、搜索游戏
     gp = GamePage(driver)
-    gp.enter_firstlaunch_page()
+    gp.enter_search_page(**eval(cloud_data[0]['request_data']))
+    # 3、进入游戏详情页
+    gp.enter_details_page()
+    # 4、点击云玩
+    gp.click_cloud_game()
     yield driver
 
 
@@ -428,6 +499,7 @@ def to_sign_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
+    np.delay(3)
     # 2、点击签到
     gp = GamePage(driver)
     gp.enter_sign_page()
@@ -461,9 +533,27 @@ def to_role_details_page(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
+    np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_roles_details(**eval(role_data[0]['request_data']))
+    rp.enter_role_details(**eval(role_data[0]['request_data']))
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_role_share_page(driver):
+    """
+    进入角色详情页分享
+    :param driver:
+    :return:
+    """
+    # 1、进入回收页面
+    np = NavigationPage(driver)
+    np.switch_navigation('回收')
+    np.delay(2)
+    # 2、进入角色详情页
+    rp = RecoveryPage(driver)
+    rp.enter_role_share(**eval(role_data[0]['request_data']))
     yield driver
 
 
@@ -477,9 +567,10 @@ def to_role_payment(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
+    np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_roles_payment(**eval(role_data[0]['request_data']))
+    rp.enter_role_payment(**eval(role_data[0]['request_data']))
     yield driver
 
 
@@ -493,9 +584,10 @@ def to_init_page(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
+    np.delay(2)
     # 2、进入开局号列表页
     rp = RecoveryPage(driver)
-    rp.enter_initaccount_list(**eval(init_data[0]['request_data']))
+    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
     yield driver
 
 
@@ -509,8 +601,9 @@ def to_init_payment(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
+    np.delay(2)
     # 2、进入开局号详情页
     rp = RecoveryPage(driver)
-    rp.enter_initaccount_list(**eval(init_data[0]['request_data']))
-    rp.enter_initaccount_payment()
+    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
+    rp.enter_init_account_payment()
     yield driver

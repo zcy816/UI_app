@@ -2,17 +2,18 @@
 # encoding: utf-8
 # Time:2023/9/25 19:01
 # Author:xiaobin
-# File:test_phone_login.py
+# File:test_code_login.py
 # Software:PyCharm
 
 import pytest
 import settings
 from common.base_case import BaseCase
+from common.excel_handler import ExcelHandle
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
-from common.excel_handler import ExcelHandle
 from page_objects.base_page import BasePage
 from appium.webdriver.common.mobileby import MobileBy
+from selenium.common.exceptions import TimeoutException
 
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
 F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
@@ -21,16 +22,17 @@ F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
-    @pytest.mark.run(order=7)
+    @pytest.mark.run(order=10)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.parametrize('case', F_cases)
     def test_phone_f(self, case, to_login_page):
         self.logger.info('================ {} 开始测试================'.format(self.name))
-        # 1、登录
+        # 1、进入登录页面
         lg = LoginPage(to_login_page)
-        lg.mobilephone_login(**eval(case['request_data']))
-        # 2、断言
+        # 2、手机号校验
+        lg.phone_login(**eval(case['request_data']))
+        # 3、断言
         try:
             assert case['error_msg'] in lg.get_toast_msg()
         except Exception as e:
@@ -44,14 +46,15 @@ class TestCodeLogin(BaseCase):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=8)
+    @pytest.mark.run(order=11)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.parametrize('case', F_code_cases)
     def test_code_f(self, case, to_login_page):
-        # 1、登录
+        # 1、进入登录页面
         lg = LoginPage(to_login_page)
-        lg.mobilephone_login(**settings.TEST_PHONE)
+        lg.phone_login(**settings.TEST_PHONE)
+        # 2、验证码校验
         lg.code_login(**eval(case['request_data']))
         # 2、断言
         try:
@@ -64,22 +67,37 @@ class TestCodeLogin(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=9)
+    @pytest.mark.run(order=12)
     @pytest.mark.success
     @pytest.mark.code
-    def test_code_p(self, to_login_page):
-        # 1、登录
+    def test_code_login(self, to_login_page):
+        # 1、进入登录页面
         lg = LoginPage(to_login_page)
+        # 2、验证码登录
         try:
             lg.code_login(lg.get_code())
-        except Exception as e:
+        except TimeoutException:
             lg.driver.press_keycode(4)
             lg.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv').click()
             lg.code_login(lg.get_code())
-
+        # 3、断言
         mp = MyPage(to_login_page)
         try:
-            assert mp.get_nick_name() != ' '
+            assert mp.get_nick_name() == '我的天空'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+
+    @pytest.mark.run(order=13)
+    @pytest.mark.code
+    def test_code_auto(self, to_my_page):
+        # 1、进入我的页面
+        mp = MyPage(to_my_page)
+        # 2、断言
+        try:
+            assert mp.get_nick_name() == '我的天空'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

@@ -13,7 +13,7 @@ from page_objects.IM_page import IMPage
 class TestIM(BaseCase):
     name = "群聊页面"
 
-    @pytest.mark.run(order=35)
+    @pytest.mark.run(order=65)
     @pytest.mark.success
     @pytest.mark.IM
     def test_send_message(self, to_im_page):
@@ -24,7 +24,7 @@ class TestIM(BaseCase):
         im.send_messages('test')
         # 3、断言
         try:
-            assert im.verify_message('test') == True
+            assert im.verify_message('test') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -33,7 +33,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=36)
+    @pytest.mark.run(order=66)
     @pytest.mark.IM
     def test_withdraw_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -52,7 +52,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=37)
+    @pytest.mark.run(order=67)
     @pytest.mark.fail
     @pytest.mark.IM
     def test_violation_message(self, to_im_page):
@@ -63,7 +63,7 @@ class TestIM(BaseCase):
         im.send_messages('共产党')
         # 3、断言
         try:
-            assert im.verify_alert_message() == True
+            assert im.verify_alert_message() is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -72,7 +72,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=38)
+    @pytest.mark.run(order=68)
     @pytest.mark.IM
     def test_delete_message(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -82,7 +82,7 @@ class TestIM(BaseCase):
         im.delete_message('共产党')
         # 3、断言
         try:
-            assert im.verify_alert_message() == False
+            assert im.verify_alert_message() is False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -91,7 +91,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=39)
+    @pytest.mark.run(order=69)
     @pytest.mark.IM
     def test_send_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -101,7 +101,7 @@ class TestIM(BaseCase):
         im.send_messages('[可爱]')
         # 3、断言
         try:
-            assert im.verify_message('[可爱]') == True
+            assert im.verify_message('[可爱]') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -110,7 +110,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=40)
+    @pytest.mark.run(order=70)
     @pytest.mark.IM
     def test_withdraw_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -129,7 +129,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=41)
+    @pytest.mark.run(order=71)
     @pytest.mark.IM
     def test_add_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -146,9 +146,10 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            im.delay(3)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=42)
+    @pytest.mark.run(order=72)
     @pytest.mark.IM
     def test_delete_emoji(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -167,7 +168,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=43)
+    @pytest.mark.run(order=73)
     @pytest.mark.IM
     def test_send_picture(self, to_im_page):
         self.logger.info('================ {} 开始测试================')
@@ -177,7 +178,7 @@ class TestIM(BaseCase):
         im.send_picture()
         # 3、断言
         try:
-            assert im.verify_picture() == True
+            assert im.verify_picture() is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -186,7 +187,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=44)
+    @pytest.mark.run(order=74)
     @pytest.mark.IM
     def test_withdraw_picture(self, to_im_page):
         self.logger.info('================ {} 开始测试================')

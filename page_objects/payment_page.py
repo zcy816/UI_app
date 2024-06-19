@@ -6,7 +6,9 @@
 # @Time: 2023/11/2 16:01
 
 import random
+import subprocess
 from common.base_case import BaseCase
+from page_objects.download_install import DownloadInstall
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
@@ -66,19 +68,39 @@ class PaymentPage(AppBasePage, BaseCase):
     # 确认购买(月卡/云挂机/小号/开局号)
     confirm_buy_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认购买"]')
 
-    # 确认购买(小号/开局号)
-    # again_confirm_loc = (MobileBy.ID, 'com.smwl.x7market:id/total_wallet_pay_confirm_tv')
-
     # 开局号规则
     init_rule_loc = (MobileBy.ID, 'com.smwl.x7market:id/select_init_account_rule_iv')
 
     # 再次确认(开局号)
-    again_comfirm_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    again_confirm_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     # 允许按钮
     allow_btn_loc = (MobileBy.ID, 'android:id/button1')
 
-    def balance_rechange(self):
+    # 完成按钮（MIUI）
+    finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+
+    # 返回按钮
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+
+    def reassembly_wechat_plugins(self):
+        """
+        卸载重装微信支付插件
+        :return:
+        """
+        # 卸载插件
+        subprocess.Popen("adb shell pm uninstall com.smwl.x7xjoffi", shell=True, stdout=subprocess.PIPE)
+        self.wait_element_is_visible(self.WechatPay_btn_loc, '微信支付').click()
+        self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
+        self.miui_allow_permission()
+        # 插件安装
+        down = DownloadInstall(self.driver)
+        down.game_install(10)
+        text = down.install_result()
+        self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+        return text
+
+    def balance_recharge(self):
         """
         余额充值(随机渠道：银联/支付宝/微信)
         :return:
@@ -90,9 +112,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
-                if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.miui_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -111,9 +131,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.miui_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -132,9 +150,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.miui_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -156,9 +172,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
                     self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
                     self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/parentPanel'):
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                    self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+                self.miui_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()

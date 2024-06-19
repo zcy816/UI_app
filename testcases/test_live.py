@@ -7,7 +7,6 @@
 
 import pytest
 from common.base_case import BaseCase
-from page_objects.base_page import AppBasePage
 from page_objects.live_page import LivePage
 
 
@@ -15,7 +14,7 @@ class TestLive(BaseCase):
     name = "直播页面"
 
     # 执行需要在excel表格修改直播列表游戏
-    @pytest.mark.run(order=49)
+    @pytest.mark.run(order=58)
     @pytest.mark.live
     def test_live_speak(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
@@ -25,7 +24,7 @@ class TestLive(BaseCase):
         lp.live_speak("共产党")
         # 3、断言
         try:
-            assert lp.alert_message() == True
+            assert lp.alert_message() is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -35,12 +34,11 @@ class TestLive(BaseCase):
             # 关闭礼物特效
             lp.close_gift_effect()
             # 收起列表
-            ab = AppBasePage(to_live_page)
-            ab.click_coordinates(540, 1170)
-            ab.delay(1)
+            lp.click_coordinates(540, 1170)
+            lp.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=50)
+    @pytest.mark.run(order=59)
     @pytest.mark.success
     @pytest.mark.live
     def test_live_gift(self, to_live_page):
@@ -59,12 +57,11 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 收起列表
-            ab = AppBasePage(to_live_page)
-            ab.click_coordinates(540, 1170)
-            ab.delay(1)
+            lp.click_coordinates(540, 1170)
+            lp.delay(1)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=51)
+    @pytest.mark.run(order=60)
     @pytest.mark.live
     def test_live_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
@@ -83,7 +80,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=52)
+    @pytest.mark.run(order=61)
     @pytest.mark.live
     def test_exit_group(self, to_live_page):
         self.logger.info('================ {} 开始测试================')
@@ -102,7 +99,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=53)
+    @pytest.mark.run(order=62)
     @pytest.mark.fail
     @pytest.mark.live
     def test_feedback_f(self, to_live_page):
@@ -125,7 +122,7 @@ class TestLive(BaseCase):
             lp.delay(2)
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=54)
+    @pytest.mark.run(order=63)
     @pytest.mark.success
     @pytest.mark.live
     def test_feedback_s(self, to_live_page):
@@ -145,7 +142,7 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=55)
+    @pytest.mark.run(order=64)
     @pytest.mark.live
     def test_live_share(self, to_live_page):
         self.logger.info('================ {} 开始测试================')

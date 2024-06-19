@@ -35,13 +35,13 @@ class NavigationPage(AppBasePage):
         """
         if nav_name == '游戏':
             self.wait_element_is_visible(self.game_loc, '导航到游戏').click()
+            self.delay(1)
         elif nav_name == '群聊':
             self.wait_element_is_visible(self.group_loc, '导航到群聊').click()
         elif nav_name == '回收':
             self.wait_element_is_visible(self.recovery_loc, '导航到回收').click()
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-                self.logger.info('首次回收提醒弹窗正常')
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_loc, '导航到我的').click()
         else:

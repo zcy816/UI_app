@@ -13,7 +13,7 @@ from page_objects.community_page import CommunityPage
 class TestCommunity(BaseCase):
     name = "玩家圈子"
 
-    @pytest.mark.run(order=45)
+    @pytest.mark.run(order=18)
     @pytest.mark.post
     def test_create_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')
@@ -32,7 +32,7 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=46)
+    @pytest.mark.run(order=19)
     @pytest.mark.post
     def test_comment_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')
@@ -53,7 +53,45 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=47)
+    @pytest.mark.run(order=20)
+    @pytest.mark.post
+    def test_like_post(self, to_community_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入社区页
+        cp = CommunityPage(to_community_page)
+        # 2、点赞评论
+        text1, text2 = cp.like_post()
+        # 3、断言
+        try:
+            assert text1 < text2
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=21)
+    @pytest.mark.post
+    def test_share_post(self, to_community_page):
+        self.logger.info('================ {} 开始测试================')
+        # 1、进入社区页
+        cp = CommunityPage(to_community_page)
+        # 2、微信好友分享
+        text = cp.share_post()
+        # 3、断言
+        try:
+            assert text == 'com.tencent.mm' or text == 'com.tencent.mobileqq'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================ {} 测试结束================')
+
+    @pytest.mark.run(order=22)
     @pytest.mark.post
     def test_delete_post(self, to_community_page):
         self.logger.info('================ {} 开始测试================')

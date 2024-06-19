@@ -13,7 +13,7 @@ from page_objects.init_account_page import InitAccountPage
 class TestInitAccount(BaseCase):
     name = "开局号"
 
-    @pytest.mark.run(order=30)
+    @pytest.mark.run(order=75)
     @pytest.mark.init
     def test_switch_district(self, to_init_page):
         self.logger.info('================ {} 开始测试================')
@@ -32,7 +32,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=31)
+    @pytest.mark.run(order=76)
     @pytest.mark.init
     def test_switch_role(self, to_init_page):
         self.logger.info('================ {} 开始测试================')
@@ -51,7 +51,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=32)
+    @pytest.mark.run(order=77)
     @pytest.mark.init
     def test_rule_description(self, to_init_page):
         self.logger.info('================ {} 开始测试================')
@@ -70,7 +70,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=33)
+    @pytest.mark.run(order=78)
     @pytest.mark.init
     def test_list_remind(self, to_init_page):
         self.logger.info('================ {} 开始测试================')
@@ -89,7 +89,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('================ {} 测试结束================')
 
-    @pytest.mark.run(order=34)
+    @pytest.mark.run(order=79)
     @pytest.mark.init
     def test_delete_remind(self, to_init_page):
         self.logger.info('================ {} 开始测试================')

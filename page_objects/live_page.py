@@ -69,7 +69,7 @@ class LivePage(AppBasePage, BaseCase):
     detail_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl')
 
     # 详情页文本
-    detail_content_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="详情"]')
+    detail_content_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="详情"]')
 
     # 返回
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
@@ -78,13 +78,13 @@ class LivePage(AppBasePage, BaseCase):
     live_settings_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv')
 
     # 礼物特效
-    gift_effect_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="礼物特效"]')
+    gift_effect_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="礼物特效"]')
 
     # 暂不开启
     cancel_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_cancel_btn')
 
     # 直播反馈
-    live_feedback_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="直播反馈"]')
+    live_feedback_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="直播反馈"]')
 
     # 反馈输入框
     feedback_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_et')
@@ -93,7 +93,7 @@ class LivePage(AppBasePage, BaseCase):
     commit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_commit_tv')
 
     # 直播分享
-    share_btn_loc = (MobileBy.XPATH,'//android.widget.TextView[@text="分享"]')
+    share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
 
     # 复制链接
     shark_link_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv')
@@ -104,7 +104,7 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.long_wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 10):
                 self.wait_element_is_visible(self.live_btn_loc, '点击输入框').click()
                 self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys(msg)
                 self.wait_element_is_visible(self.send_btn_loc, '发送').click()
@@ -125,7 +125,7 @@ class LivePage(AppBasePage, BaseCase):
             return True
         else:
             while True:
-                self.swipe_by_coordinates_and_direction(300, 2000, 'up', 300,1000)
+                self.swipe_by_coordinates_and_direction(300, 2000, 'up', 300, 1000)
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
                     return True
                 else:
@@ -186,8 +186,8 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         toast:您已退群(无法捕获)
         """
-        self.wait_element_is_visible(self.more_btn_loc,'更多').click()
-        self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=300)
+        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+        self.scroll_to_capture_element('联系客服')
         while True:
             self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
@@ -210,19 +210,19 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
         self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
-        if self.wait(MobileBy.XPATH,'//*[@class="android.widget.Toast"]'):
+        if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
             pass
         else:
             self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
 
-    def jump_detailpage(self):
+    def jump_to_detail_page(self):
         """
         跳转详情页
         :return:
         """
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl'):
-            self.wait_element_is_visible(self.detail_icon_loc,'详情页按钮').click()
-            if self.long_wait(MobileBy.XPATH,'//android.widget.TextView[@text="详情"]'):
+            self.wait_element_is_visible(self.detail_icon_loc, '详情页按钮').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="详情"]', 30):
                 text = self.wait_element_is_visible(self.detail_content_loc, '获取控件文本').get_text()
                 self.wait_element_is_visible(self.back_btn_loc, '返回直播内页').click()
                 return text

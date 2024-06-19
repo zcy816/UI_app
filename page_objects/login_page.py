@@ -69,10 +69,8 @@ class LoginPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_top_content_tv'):
             self.logger.info('弹出隐私政策弹窗')
             self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
-        else:
-            self.delay(3)
 
-    def login(self, username, password):
+    def user_login(self, username, password):
         """
         账号密码登录
         :param username:
@@ -110,7 +108,7 @@ class LoginPage(AppBasePage, BaseCase):
                 self.logger.info('已勾选用户协议')
             # 判断是否出现登录弹窗
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn_loc,"同意并登录").click()
+                self.wait_element_is_visible(self.agree_btn_loc, "同意并登录").click()
                 self.delay(1)
                 self.logger.info('勾选用户协议并登录成功')
             else:
@@ -119,7 +117,7 @@ class LoginPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def mobilephone_login(self, phone):
+    def phone_login(self, phone):
         """
         手机号获取验证码
         :param phone:
@@ -154,7 +152,7 @@ class LoginPage(AppBasePage, BaseCase):
         try:
             # 判断是否有登录弹窗
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn_loc,'同意并登录').click()
+                self.wait_element_is_visible(self.agree_btn_loc, '同意并登录').click()
                 self.delay(1)
                 self.logger.info('存在登录弹窗')
         except Exception as e:
@@ -173,7 +171,7 @@ class LoginPage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
                 self.logger.info('当前在输入验证码页面')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
-                self.wait_element_is_visible(self.agree_btn_loc,'同意并登录').click()
+                self.wait_element_is_visible(self.agree_btn_loc, '同意并登录').click()
                 self.logger.info('当前在登录弹窗页面')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv'):
                 self.wait_element_is_visible(self.get_code_btn_loc, '再次获取验证码').click()
