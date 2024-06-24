@@ -5,6 +5,7 @@
 # @Author: Test-hejunrong
 # @Time: 2024/6/17 11:56
 
+import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
@@ -25,70 +26,36 @@ class SharePage(AppBasePage, BaseCase):
     wechat_circle_share = (MobileBy.XPATH, '//android.view.View[@text="朋友圈"]')
     wechat_circle_share2 = (MobileBy.XPATH, '//android.widget.TextView[@text="朋友圈"]')
 
+    # 随机选择分享渠道
+    share_channel = [wechat_friend_share, qq_friend_share, wechat_circle_share]
+    share_channel2 = [wechat_friend_share2, qq_friend_share2, wechat_circle_share2]
+
     # 小7群聊分享
     group_chat_share = (MobileBy.XPATH, '//android.widget.TextView[@text="小7群聊"]')
 
-    def share_wechat(self):
+    def invite_share(self):
         """
-        微信好友分享（邀请有奖）
+        邀请有奖分享（微信/QQ）
         :return:
         """
-        self.wait_element_is_visible(self.wechat_friend_share, '微信好友分享').click()
+        s = random.choice(self.share_channel)
+        self.wait_element_is_visible(s, '随机选择分享渠道').double_click()
         self.miui_allow_permission()
         text = self.get_current_package()
         return text
 
-    def share_wechat2(self):
+    def other_share(self):
         """
-        微信好友分享（游戏、帖子、小号、直播）
+        游戏、帖子、小号分享（微信/QQ）
         :return:
         """
-        self.wait_element_is_visible(self.wechat_friend_share2, '微信好友分享').click()
+        s = random.choice(self.share_channel2)
+        self.wait_element_is_visible(s, '随机选择分享渠道').click()
         self.miui_allow_permission()
         text = self.get_current_package()
         return text
 
-    def share_circle(self):
-        """
-        微信朋友圈分享（邀请有奖）
-        :return:
-        """
-        self.wait_element_is_visible(self.wechat_circle_share, '微信朋友圈分享').click()
-        self.miui_allow_permission()
-        text = self.get_current_package()
-        return text
-
-    def share_circle2(self):
-        """
-        微信朋友圈分享（游戏、帖子、小号、直播）
-        :return:
-        """
-        self.wait_element_is_visible(self.wechat_circle_share2, '微信朋友圈分享').click()
-        self.miui_allow_permission()
-        text = self.get_current_package()
-        return text
-
-    def share_qq(self):
-        """
-        QQ好友分享（邀请有奖）
-        :return:
-        """
-        self.wait_element_is_visible(self.qq_friend_share, 'QQ好友分享').click()
-        self.miui_allow_permission()
-        text = self.get_current_package()
-        return text
-
-    def share_qq2(self):
-        """
-        QQ好友分享（游戏、帖子、小号、直播）
-        :return:
-        """
-        self.wait_element_is_visible(self.qq_friend_share2, 'QQ好友分享').click()
-        self.miui_allow_permission()
-        text = self.get_current_package()
-        return text
-
-    def share_group(self):
+    def group_share(self):
         """
         小7群聊分享
         :return:

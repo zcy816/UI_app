@@ -16,7 +16,7 @@ class TestHomePage(BaseCase):
     @pytest.mark.run(order=52)
     @pytest.mark.home
     def test_welfare_page(self, to_home_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
         # 2、进入648福利页面
@@ -30,12 +30,12 @@ class TestHomePage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=53)
     @pytest.mark.home
     def test_month_card_page(self, to_home_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
         # 2、进入小7月卡页面
@@ -50,12 +50,12 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=54)
     @pytest.mark.home
     def test_first_publish_page(self, to_home_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
         # 2、进入今日首发页面
@@ -70,12 +70,12 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=55)
     @pytest.mark.home
     def test_group_or_live_page(self, to_home_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
         # 2、进入群聊/直播页面
@@ -90,4 +90,4 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))

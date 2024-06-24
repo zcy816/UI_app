@@ -11,13 +11,13 @@ from page_objects.base_page import AppBasePage
 
 
 class CloudOnHookPage(AppBasePage, BaseCase):
-    name = '云挂机'
+    name = '云挂机功能'
 
     # 挂机中
     onhook_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]')
 
     # 启动游戏
-    start_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_device_idle_iv')
+    start_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="点击此处选择游戏云挂机"]')
 
     # 搜索输入框
     search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_on_hook_game_search_content_et')
@@ -30,6 +30,9 @@ class CloudOnHookPage(AppBasePage, BaseCase):
 
     # 云挂机按钮
     cloud_onhook_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_cloud_on_hook_tv"])[1]')
+
+    # 清晰度
+    definition_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_text_tv')
 
     # 返回
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_fl')
@@ -55,8 +58,10 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="闲置中"]'):
                 self.wait_element_is_visible(self.start_btn_loc, "启动游戏").click()
+                self.delay(1)
                 self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
                 self.wait_element_is_visible(self.search_btn_loc, "搜索").click()
+                self.delay(2)
             else:
                 self.get_page_screenshot()
                 self.logger.error('无设备/设备未处于挂机中状态')
@@ -70,8 +75,9 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机按钮').click()
-        self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
+        self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
         self.delay(5)
+        self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
 
     def firing_nonsupport(self):
         """
@@ -90,6 +96,8 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
                 self.wait_element_is_visible(self.cloud_onhook_frame, '云挂机截图').click()
+                self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
+                self.delay(1)
                 self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
             else:
                 self.logger.error('无设备/设备未处于挂机中状态')
@@ -123,7 +131,7 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         """
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
-                self.wait_element_is_visible(self.cloud_onhook_frame, '退出挂机').click()
+                self.wait_element_is_visible(self.exit_cloud_onhook_loc, '退出挂机').click()
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
             else:
                 self.get_page_screenshot()

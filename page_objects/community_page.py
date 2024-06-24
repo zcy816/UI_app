@@ -161,11 +161,9 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
         self.wait_element_is_visible(self.share_btn_loc, '分享').click()
         sp = SharePage(self.driver)
-        methods = [sp.share_wechat2, sp.share_circle2, sp.share_qq2]
         try:
-            text = random.choice(methods)()
-            print(text)
-            self.return_app()
+            text = sp.other_share()
+            self.clear_share_process()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             return text
         except Exception as e:

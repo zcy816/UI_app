@@ -16,7 +16,7 @@ class TestReserve(BaseCase):
     @pytest.mark.run(order=39)
     @pytest.mark.res
     def test_game_reserve(self, to_reserve_page2):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入首页预约页面
         rp = ReservePage(to_reserve_page2)
         # 2、预约游戏
@@ -30,12 +30,12 @@ class TestReserve(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=40)
     @pytest.mark.res
     def test_cancer_reserve(self, to_reserve_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入个人中心预约页面
         rp = ReservePage(to_reserve_page)
         # 2、取消预约
@@ -49,4 +49,4 @@ class TestReserve(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))

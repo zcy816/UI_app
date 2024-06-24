@@ -342,13 +342,14 @@ def to_cloud_onhook_page(driver):
     # 2、进入云挂机卡片页面
     mp = MyPage(driver)
     mp.enter_cloud_onhook_page()
+    mp.delay(1)
     yield driver
 
 
 @pytest.fixture(scope='class')
 def to_cloud_onhook_payment(driver):
     """
-    进入到云挂机卡片页
+    进入到云挂机购买页面
     :param driver:
     :return:
     """
@@ -422,11 +423,9 @@ def to_game_details_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     np.delay(3)
-    # 2、搜索游戏
+    # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_search_page(**eval(G_data[0]['request_data']))
-    # 3、进入游戏详情页
-    gp.enter_details_page()
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
     yield driver
 
 
@@ -441,9 +440,9 @@ def to_community_page2(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     np.delay(3)
-    # 2、搜索游戏
+    # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_search_page(**eval(C_data[0]['request_data']))
+    gp.enter_details_page(**eval(C_data[0]['request_data']))
     # 4、进入游戏社区页
     gp.enter_community_page()
     yield driver
@@ -460,10 +459,10 @@ def to_game_share_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     np.delay(3)
-    # 2、搜索游戏
+    # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_search_page(**eval(G_data[0]['request_data']))
-    # 3、进入游戏详情页
+    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    # 3、进入分享界面
     gp.enter_game_share()
     yield driver
 
@@ -479,12 +478,10 @@ def to_cloud_game_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     np.delay(3)
-    # 2、搜索游戏
+    # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_search_page(**eval(cloud_data[0]['request_data']))
-    # 3、进入游戏详情页
-    gp.enter_details_page()
-    # 4、点击云玩
+    gp.enter_details_page(**eval(cloud_data[0]['request_data']))
+    # 3、点击云玩
     gp.click_cloud_game()
     yield driver
 
@@ -553,7 +550,9 @@ def to_role_share_page(driver):
     np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_role_share(**eval(role_data[0]['request_data']))
+    rp.enter_role_details(**eval(role_data[0]['request_data']))
+    # 2、进入分享界面
+    rp.enter_role_share()
     yield driver
 
 
@@ -570,7 +569,9 @@ def to_role_payment(driver):
     np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
-    rp.enter_role_payment(**eval(role_data[0]['request_data']))
+    rp.enter_role_details(**eval(role_data[0]['request_data']))
+    # 2、进入角色购买界面
+    rp.enter_role_payment()
     yield driver
 
 

@@ -95,8 +95,8 @@ class PaymentPage(AppBasePage, BaseCase):
         self.miui_allow_permission()
         # 插件安装
         down = DownloadInstall(self.driver)
-        down.game_install(10)
-        text = down.install_result()
+        down.app_install(10)
+        text = down.app_result()
         self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         return text
 
@@ -171,7 +171,8 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
                 if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
                     self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
-                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
+                    self.delay(1)
+                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').double_click()
                 self.miui_allow_permission()
                 self.delay(5)
             else:

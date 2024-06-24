@@ -24,7 +24,7 @@ class TestSign(BaseCase):
     @pytest.mark.success
     @pytest.mark.sign
     def test_sign_p(self, to_sign_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入签到页面
         sp = SignPage(to_sign_page)
         # 2、签到成功
@@ -38,14 +38,14 @@ class TestSign(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     # 账号已签到
     @pytest.mark.run(order=37)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_sign_f1(self, to_sign_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入签到页面
         sp = SignPage(to_sign_page)
         # 2、再次点击签到按钮
@@ -76,14 +76,14 @@ class TestSign(BaseCase):
             np.switch_navigation('游戏')
             gp = GamePage(to_sign_page)
             gp.enter_sign_page()
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     # 设备已签到
     @pytest.mark.run(order=38)
     @pytest.mark.fail
     @pytest.mark.sign
     def test_sign_f2(self, to_sign_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、切换账号进入签到页面
         sp = SignPage(to_sign_page)
         # 2、点击签到按钮
@@ -97,4 +97,4 @@ class TestSign(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))

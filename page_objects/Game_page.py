@@ -89,9 +89,6 @@ class GamePage(AppBasePage, BaseCase):
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
     # 游戏详情页
-    game_details = (MobileBy.XPATH, '//android.widget.ListView/android.widget.LinearLayout[1]')
-
-    # 详情页title
     details_title_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="详情"]')
 
     # 分享按钮
@@ -140,6 +137,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.live_column_loc, '直播').click()
+        self.delay(3)
         self.scroll_to_capture_element2(game_name)
         loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(game_name))
         action = '进入{}直播列表页'.format(game_name)
@@ -261,29 +259,24 @@ class GamePage(AppBasePage, BaseCase):
             self.logger.error(e)
             raise e
 
-    def enter_search_page(self, game_name):
+    def enter_details_page(self, game_name):
         """
         进入搜索内页
         :param game_name:
         :return:
         """
-        self.wait_element_is_visible(self.search_game_loc, '进入搜索内页').click()
+        self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-
-    def enter_details_page(self):
-        """
-        进入游戏详情页
-        :return:
-        """
-        self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
+        # 选择游戏
+        game = (MobileBy.XPATH, f'//android.widget.TextView[@text="{game_name}"]')
+        self.wait_element_is_visible(game, '选择游戏').click()
 
     def enter_game_share(self):
         """
         进入游戏详情页分享界面
         :return:
         """
-        self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
         self.wait_element_is_visible(self.share_btn_loc, '分享').click()
 
     def enter_community_page(self):
@@ -291,7 +284,6 @@ class GamePage(AppBasePage, BaseCase):
         进入社区页
         :return:
         """
-        self.wait_element_is_visible(self.game_details, '进入游戏详情页').click()
         self.wait_element_is_visible(self.community_loc, '进入玩家圈子').click()
 
     def click_cloud_game(self):

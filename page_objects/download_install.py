@@ -39,10 +39,16 @@ class DownloadInstall(AppBasePage, BaseCase):
     allow_btn_loc = (MobileBy.ID, 'android:id/button2')
 
     # 继续安装（MIUI）
-    continue_install_redmi = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
+    continue_install = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
 
     # 完成按钮（MIUI）
-    finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+    finish_instal = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+
+    # 安装按钮（系统）
+    install_btn_loc = (MobileBy.ID, 'android:id/button1')
+
+    # 完成按钮（系统）
+    finish_btn_loc = (MobileBy.ID, 'android:id/button2')
 
     # 卸载按钮
     uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
@@ -143,13 +149,13 @@ class DownloadInstall(AppBasePage, BaseCase):
             if self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout=time):
                 self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
                 if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout=time):
-                    self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
+                    self.wait_element_is_visible(self.continue_install, '继续安装').click()
                 else:
                     self.get_page_screenshot()
                     self.logger.error("游戏安装页面异常")
             elif self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
                 self.logger.info('已默认允许小7手游安装应用')
-                self.wait_element_is_visible(self.continue_install_redmi, '继续安装').click()
+                self.wait_element_is_visible(self.continue_install, '继续安装').click()
             else:
                 self.get_page_screenshot()
                 self.logger.error("游戏安装页面异常")
@@ -163,7 +169,40 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', 10):
+            if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', 30):
+                text = self.wait_element_is_visible(self.finish_instal, '获取控件文本').get_text()
+                self.logger.info('安装成功')
+                self.wait_element_is_visible(self.finish_instal, '完成').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error("游戏安装失败")
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def app_install(self, time):
+        """
+        游戏安装（系统）
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'android:id/alertTitle', timeout=time):
+                self.wait_element_is_visible(self.install_btn_loc, '安装').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error("游戏安装页面异常")
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def app_result(self):
+        """
+        安装结果（系统）
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', 30):
                 text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                 self.logger.info('安装成功')
                 self.wait_element_is_visible(self.finish_btn_loc, '完成').click()

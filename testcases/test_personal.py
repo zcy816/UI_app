@@ -16,7 +16,7 @@ class TestPersonal(BaseCase):
     @pytest.mark.run(order=14)
     @pytest.mark.person
     def test_personal_release(self, to_personal_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入个人主页
         pp = PersonalPage(to_personal_page)
         # 2、发布的
@@ -30,12 +30,12 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=15)
     @pytest.mark.person
     def test_personal_like(self, to_personal_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入个人主页
         pp = PersonalPage(to_personal_page)
         # 2、点赞的
@@ -49,12 +49,12 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=16)
     @pytest.mark.person
     def test_personal_reply(self, to_personal_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入个人主页
         pp = PersonalPage(to_personal_page)
         # 2、回复的
@@ -68,12 +68,12 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     @pytest.mark.run(order=17)
     @pytest.mark.person
     def test_personal_played(self, to_personal_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入个人主页
         pp = PersonalPage(to_personal_page)
         # 2、玩过的
@@ -87,4 +87,4 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))

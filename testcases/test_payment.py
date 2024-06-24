@@ -18,10 +18,10 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    @pytest.mark.run(order=90)
+    @pytest.mark.run(order=84)
     @pytest.mark.pay
     def test_reassembly_plugins(self, to_recharge_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入余额充值页面
         pm = PaymentPage(to_recharge_page)
         # 2、卸载重装微信支付插件
@@ -35,12 +35,12 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=91)
+    @pytest.mark.run(order=85)
     @pytest.mark.pay
     def test_recharge_balance(self, to_recharge_page):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入余额充值页面
         pm = PaymentPage(to_recharge_page)
         # 2、充值平台币(随机渠道)
@@ -59,12 +59,12 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=92)
+    @pytest.mark.run(order=86)
     @pytest.mark.pay
     def test_renewal_month_card(self, to_month_card_payment):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入月卡续费页面
         pm = PaymentPage(to_month_card_payment)
         # 2、续费月卡(随机渠道)
@@ -95,12 +95,12 @@ class TestPayment(BaseCase):
             lg = LoginPage(to_month_card_payment)
             lg.user_login(**settings.TEST_USER)
             mp.enter_month_card_payment()
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=93)
+    @pytest.mark.run(order=87)
     @pytest.mark.pay
     def test_purchase_month_card(self, to_month_card_payment):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入月卡购买页面
         pm = PaymentPage(to_month_card_payment)
         # 2、购买月卡(随机渠道)
@@ -119,12 +119,12 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=94)
+    @pytest.mark.run(order=88)
     @pytest.mark.pay
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入云挂机购买页面
         pm = PaymentPage(to_cloud_onhook_payment)
         # 2、购买云机(随机渠道)
@@ -143,12 +143,12 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=95)
+    @pytest.mark.run(order=89)
     @pytest.mark.pay
     def test_trade_purchase(self, to_role_payment):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入交易支付页面
         pm = PaymentPage(to_role_payment)
         # 2、购买(随机渠道)
@@ -167,13 +167,13 @@ class TestPayment(BaseCase):
             # 重置驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))
 
     # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
-    @pytest.mark.run(order=96)
+    @pytest.mark.run(order=90)
     @pytest.mark.pay
     def test_init_purchase(self, to_init_payment):
-        self.logger.info('================ {} 开始测试================')
+        self.logger.info('================ {} 开始测试================'.format(self.name))
         # 1、进入开局号支付页面
         pm = PaymentPage(to_init_payment)
         # 2、购买(随机渠道)
@@ -200,4 +200,4 @@ class TestPayment(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_init_payment)
             sp.clear_cache()
-            self.logger.info('================ {} 测试结束================')
+            self.logger.info('================ {} 测试结束================'.format(self.name))

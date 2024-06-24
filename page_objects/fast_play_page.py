@@ -112,19 +112,18 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('未弹出启动器下载弹窗')
         down = DownloadInstall(self.driver)
-        down.game_install(30)
-        text1 = down.install_result()
+        down.app_install(30)
         self.delay(2)
         # 启动快玩游戏
-        if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/permission_group_title', 300):
-            self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-            self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 30):
+        # if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/permission_group_title', 300):
+        #     self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+        #     self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 300):
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
         self.delay(1)
         self.miui_allow_permission()
-        text2 = self.get_current_package()
-        return text1, text2
+        text = self.get_current_package()
+        return text
 
     def start_popup(self):
         """

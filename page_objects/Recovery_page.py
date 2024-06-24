@@ -119,30 +119,18 @@ class RecoveryPage(AppBasePage):
         self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
         self.wait_element_is_visible(self.role_details, '进入角色详情页').click()
 
-    def enter_role_share(self, game_name):
+    def enter_role_share(self):
         """
-        进入角色详情页分享
-        :param game_name:
+        进入角色详情页分享界面
         :return:
         """
-        self.wait_element_is_visible(self.purchase_btn_loc, '购买').click()
-        self.wait_element_is_visible(self.search_game, '搜索游戏').send_keys(game_name)
-        self.wait_element_is_visible(self.search_btn_loc, '点击搜索').click()
-        self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
-        self.wait_element_is_visible(self.role_details, '进入角色详情页').click()
         self.wait_element_is_visible(self.share_btn_loc, '分享').click()
 
-    def enter_role_payment(self, game_name):
+    def enter_role_payment(self):
         """
         进入角色购买支付页
-        :param game_name:
         :return:
         """
-        self.wait_element_is_visible(self.purchase_btn_loc, '购买').click()
-        self.wait_element_is_visible(self.search_game, '搜索游戏').send_keys(game_name)
-        self.wait_element_is_visible(self.search_btn_loc, '点击搜索').click()
-        self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
-        self.wait_element_is_visible(self.role_details, '进入角色详情页').click()
         self.wait_element_is_visible(self.role_buy_btn_loc, '角色购买').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_deal_notices_title'):
             self.wait_element_is_visible(self.s_buy_btn_loc, '购买').click()

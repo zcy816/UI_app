@@ -589,15 +589,18 @@ class AppBasePage(BasePage):
         重新启动APP，还原APP
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        self.delay(2)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
-        self.delay(5)
+        self.delay(3)
 
     def return_app(self):
         """
         返回APP，不杀死进程
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(1)
 
@@ -606,6 +609,7 @@ class AppBasePage(BasePage):
         返回手机桌面
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE)
         self.delay(1)
 
@@ -631,6 +635,7 @@ class AppBasePage(BasePage):
         返回APP,清理第三方支付进程
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
         subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
@@ -643,6 +648,7 @@ class AppBasePage(BasePage):
         返回APP,清理第三方分享进程
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
         subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
@@ -654,11 +660,12 @@ class AppBasePage(BasePage):
         重置APP,清除快玩启动器进程
         :return:
         """
+        self.delay(1)
         subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
         self.delay(1)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
-        self.delay(5)
+        self.delay(3)
 
     def check_login(self):
         """

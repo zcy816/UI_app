@@ -22,9 +22,6 @@ class LivePage(AppBasePage, BaseCase):
     # 发送
     send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_send_tv')
 
-    # 违规发言icon
-    alert_message_loc = (MobileBy.ID, 'com.smwl.x7market:id/message_item_alert')
-
     # 收起底部
     retract_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_live_clean_cl')
 
@@ -46,12 +43,14 @@ class LivePage(AppBasePage, BaseCase):
     # 确认支付
     ensure_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/alertdialog_btn_ensure')
 
-    # 直播群聊
-    live_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_group_iv')
+    # 群聊icon
+    group_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_group_iv')
 
-    # 加入群聊
+    # 群聊卡片
+    group_card_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_recommend_game_no_discounts_tv')
+
+    # 加群弹窗
     join_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tv')
-    join_group_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/live_recommend_game_no_discounts_tv')
 
     # 群聊更多
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_iv')
@@ -64,6 +63,9 @@ class LivePage(AppBasePage, BaseCase):
 
     # 群聊文本
     live_in_group = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
+
+    # 关闭按钮
+    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_close_iv')
 
     # 详情页
     detail_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl')
@@ -124,12 +126,7 @@ class LivePage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
             return True
         else:
-            while True:
-                self.swipe_by_coordinates_and_direction(300, 2000, 'up', 300, 1000)
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
-                    return True
-                else:
-                    continue
+            return False
 
     def live_gift(self, password):
         """
@@ -161,45 +158,36 @@ class LivePage(AppBasePage, BaseCase):
         直播入群
         :return:
         """
-        self.wait_element_is_visible(self.live_group_loc, '直播群聊').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tip_tv'):
-            self.wait_element_is_visible(self.join_group_loc, '加入群聊').click()
+        try:
+            self.wait_element_is_visible(self.group_card_loc, '群聊卡片').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
                 self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
-            else:
-                pass
-            self.delay(1)
+                self.delay(1)
             text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
             return text
-        elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
-            self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
-            self.delay(1)
-            text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
-            return text
-        else:
-            text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
-            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error("定位群聊卡片异常")
+            raise e
 
     def exit_group(self):
         """
         退出群聊
         :return:
-        toast:您已退群(无法捕获)
         """
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        self.scroll_to_capture_element('联系客服')
-        while True:
-            self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-                break
-            else:
-                continue
-        self.wait_element_is_visible(self.confirm_exit_loc, '确认退出').click()
+        self.scroll_to_capture_element('退出群聊')
+        self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
+        self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()
+        self.delay(2)
+        self.wait_element_is_visible(self.group_icon_loc, '群聊icon').click()
         try:
-            toast = self.get_toast_text()
-            return toast
+            text = self.wait_element_is_visible(self.join_group_loc, '获取控件文本').get_text()
+            self.wait_element_is_visible(self.close_btn_loc, '关闭弹窗').click()
+            return text
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error("定位群聊文本异常")
             raise e
 
     def close_gift_effect(self):
@@ -209,11 +197,12 @@ class LivePage(AppBasePage, BaseCase):
         toast:已关闭礼物特效
         """
         self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
-        if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-            pass
-        else:
+        while True:
             self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                break
+            else:
+                continue
 
     def jump_to_detail_page(self):
         """
