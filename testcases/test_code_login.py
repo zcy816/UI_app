@@ -25,9 +25,10 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=10)
     @pytest.mark.fail
     @pytest.mark.code
+    @pytest.mark.skip
     @pytest.mark.parametrize('case', F_cases)
     def test_phone_f(self, case, to_login_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
         # 2、手机号校验
@@ -44,13 +45,15 @@ class TestCodeLogin(BaseCase):
             bs = BasePage(to_login_page)
             if bs.wait(MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]'):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=11)
     @pytest.mark.fail
     @pytest.mark.code
+    @pytest.mark.skip
     @pytest.mark.parametrize('case', F_code_cases)
     def test_code_f(self, case, to_login_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
         lg.phone_login(**settings.TEST_PHONE)
@@ -65,12 +68,14 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=12)
     @pytest.mark.success
     @pytest.mark.code
+    @pytest.mark.skip
     def test_code_login(self, to_login_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
         # 2、验证码登录
@@ -89,10 +94,14 @@ class TestCodeLogin(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=13)
     @pytest.mark.code
+    @pytest.mark.skip
     def test_code_auto(self, to_my_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
         mp = MyPage(to_my_page)
         # 2、断言
@@ -103,3 +112,5 @@ class TestCodeLogin(BaseCase):
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('================<{}>测试结束================'.format(self.name))

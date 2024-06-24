@@ -43,7 +43,7 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=46)
     @pytest.mark.success
@@ -74,7 +74,7 @@ class TestFastPlay(BaseCase):
             np.switch_navigation('我的')
             mp = MyPage(to_fast_play_page)
             mp.enter_fast_play_page()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=47)
     @pytest.mark.play
@@ -101,12 +101,12 @@ class TestFastPlay(BaseCase):
             np.switch_navigation('我的')
             mp = MyPage(to_fast_play_page)
             mp.enter_fast_play_page()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=48)
     @pytest.mark.play
     def test_uninstall_32bit(self, to_fast_play_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fast_play_page)
         # 2、卸载已安装的32位快玩游戏
@@ -120,14 +120,14 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=49)
     @pytest.mark.success
     @pytest.mark.play
     @pytest.mark.parametrize('data', S_data64)
     def test_install_64bit(self, data, to_fast_play_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fast_play_page)
         # 2、搜索快玩游戏
@@ -151,12 +151,12 @@ class TestFastPlay(BaseCase):
             np.switch_navigation('我的')
             mp = MyPage(to_fast_play_page)
             mp.enter_fast_play_page()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=50)
     @pytest.mark.play
     def test_start_64bit(self, to_fast_play_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fast_play_page)
         # 2、卡片页启动64位快玩游戏
@@ -178,12 +178,12 @@ class TestFastPlay(BaseCase):
             np.switch_navigation('我的')
             mp = MyPage(to_fast_play_page)
             mp.enter_fast_play_page()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=51)
     @pytest.mark.play
     def test_uninstall_64bit(self, to_fast_play_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
         fp = FastPlayPage(to_fast_play_page)
         # 2、卸载已安装的64位快玩游戏
@@ -197,4 +197,4 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

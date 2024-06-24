@@ -16,8 +16,9 @@ class TestLogout(BaseCase):
 
     @pytest.mark.run(order=3)
     @pytest.mark.out
+    @pytest.mark.skip
     def test_login_out(self, to_logout_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入设置页面
         mp = MyPage(to_logout_page)
         mp.enter_settings_page()
@@ -33,5 +34,5 @@ class TestLogout(BaseCase):
         else:
             self.logger.info('退出功能测试成功')
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 

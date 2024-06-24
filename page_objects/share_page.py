@@ -40,6 +40,7 @@ class SharePage(AppBasePage, BaseCase):
         """
         s = random.choice(self.share_channel)
         self.wait_element_is_visible(s, '随机选择分享渠道').double_click()
+        self.delay(1)
         self.miui_allow_permission()
         text = self.get_current_package()
         return text
@@ -51,6 +52,7 @@ class SharePage(AppBasePage, BaseCase):
         """
         s = random.choice(self.share_channel2)
         self.wait_element_is_visible(s, '随机选择分享渠道').click()
+        self.delay(1)
         self.miui_allow_permission()
         text = self.get_current_package()
         return text

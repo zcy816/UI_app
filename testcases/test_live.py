@@ -36,13 +36,13 @@ class TestLive(BaseCase):
             # 收起列表
             lp.click_coordinates(540, 540)
             lp.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=59)
     @pytest.mark.success
     @pytest.mark.live
     def test_live_gift(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、直播送礼
@@ -59,12 +59,12 @@ class TestLive(BaseCase):
             # 收起列表
             lp.click_coordinates(540, 540)
             lp.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=60)
     @pytest.mark.live
     def test_live_group(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、直播入聊
@@ -78,12 +78,12 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=61)
     @pytest.mark.live
     def test_exit_group(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、退出群聊
@@ -97,13 +97,13 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=62)
     @pytest.mark.fail
     @pytest.mark.live
     def test_feedback_f(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、直播反馈
@@ -120,13 +120,13 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             lp.delay(2)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=63)
     @pytest.mark.success
     @pytest.mark.live
     def test_feedback_s(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、直播反馈
         lp = LivePage(to_live_page)
         # 2、反馈成功
@@ -140,12 +140,12 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=64)
     @pytest.mark.live
     def test_live_share(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、直播分享链接
@@ -159,4 +159,4 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

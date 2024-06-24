@@ -24,7 +24,7 @@ class TestCloudOnHookPage(BaseCase):
     @pytest.mark.cloud
     @pytest.mark.parametrize('data', F_data)
     def test_firing_nonsupport(self, data, to_cloud_onhook_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
         cp = CloudOnHookPage(to_cloud_onhook_page)
         # 2、搜索云挂机游戏
@@ -40,14 +40,14 @@ class TestCloudOnHookPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=42)
     @pytest.mark.success
     @pytest.mark.cloud
     @pytest.mark.parametrize('data', S_data)
     def test_firing_support(self, data, to_cloud_onhook_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
         cp = CloudOnHookPage(to_cloud_onhook_page)
         # 2、搜索云挂机游戏
@@ -65,12 +65,12 @@ class TestCloudOnHookPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=43)
     @pytest.mark.cloud
     def test_firing_onhook(self, to_cloud_onhook_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
         cp = CloudOnHookPage(to_cloud_onhook_page)
         # 2、挂机中启动云挂机游戏
@@ -86,12 +86,12 @@ class TestCloudOnHookPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=44)
     @pytest.mark.cloud
     def test_exit_onhook(self, to_cloud_onhook_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
         cp = CloudOnHookPage(to_cloud_onhook_page)
         # 2、退出云挂机中的游戏
@@ -105,4 +105,4 @@ class TestCloudOnHookPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

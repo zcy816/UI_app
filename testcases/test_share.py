@@ -16,7 +16,7 @@ class TestShare(BaseCase):
     @pytest.mark.run(order=81)
     @pytest.mark.share
     def test_invite_share(self, to_invite_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入邀请有奖页面
         sp = SharePage(to_invite_page)
         # 2、随机分享
@@ -32,12 +32,12 @@ class TestShare(BaseCase):
         finally:
             # 重启驱动
             sp.restart_app()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=82)
     @pytest.mark.share
     def test_role_share(self, to_role_share_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入小号页面
         sp = SharePage(to_role_share_page)
         # 2、随机分享
@@ -53,12 +53,12 @@ class TestShare(BaseCase):
         finally:
             # 重启驱动
             sp.restart_app()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=83)
     @pytest.mark.share
     def test_game_share(self, to_game_share_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
         sp = SharePage(to_game_share_page)
         # 2、随机分享
@@ -75,4 +75,4 @@ class TestShare(BaseCase):
             # 清理第三方分享进程
             sp.clear_share_process()
             sp.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

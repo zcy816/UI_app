@@ -16,7 +16,7 @@ class TestVoucher(BaseCase):
     @pytest.mark.run(order=25)
     @pytest.mark.vou
     def test_had_used(self, to_vouchers_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入代金券页面
         vp = VoucherPage(to_vouchers_page)
         # 2、查看已使用代金券
@@ -30,12 +30,12 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=26)
     @pytest.mark.vou
     def test_had_expired(self, to_vouchers_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入代金券页面
         vp = VoucherPage(to_vouchers_page)
         # 2、查看已过期代金券
@@ -49,12 +49,12 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=27)
     @pytest.mark.vou
     def test_not_used(self, to_vouchers_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入代金券页面
         vp = VoucherPage(to_vouchers_page)
         # 2、查看待使用代金券
@@ -70,12 +70,12 @@ class TestVoucher(BaseCase):
         finally:
             # 返回首页
             vp.return_home()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=28)
     @pytest.mark.vou
     def test_had_used2(self, to_vouchers_page2):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡代金券页面
         vp = VoucherPage(to_vouchers_page2)
         # 2、查看已使用的代金券
@@ -89,12 +89,12 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=29)
     @pytest.mark.vou
     def test_had_expired2(self, to_vouchers_page2):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡代金券页面
         vp = VoucherPage(to_vouchers_page2)
         # 2、查看已过期的代金券
@@ -108,12 +108,12 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=30)
     @pytest.mark.vou
     def test_not_used2(self, to_vouchers_page2):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡代金券页面
         vp = VoucherPage(to_vouchers_page2)
         # 2、查看待使用的代金券
@@ -127,12 +127,12 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=31)
     @pytest.mark.vou
     def test_voucher_rule(self, to_vouchers_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入代金券页面
         vp = VoucherPage(to_vouchers_page)
         # 2、查看代金券规则
@@ -146,4 +146,4 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

@@ -16,7 +16,7 @@ class TestInitAccount(BaseCase):
     @pytest.mark.run(order=75)
     @pytest.mark.init
     def test_switch_district(self, to_init_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、游戏区服筛选
@@ -30,12 +30,12 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=76)
     @pytest.mark.init
     def test_switch_role(self, to_init_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、角色分类筛选
@@ -49,12 +49,12 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=77)
     @pytest.mark.init
     def test_rule_description(self, to_init_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、查看规则说明
@@ -68,12 +68,12 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=78)
     @pytest.mark.init
     def test_list_remind(self, to_init_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、添加上架提醒
@@ -87,12 +87,12 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=79)
     @pytest.mark.init
     def test_delete_remind(self, to_init_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、删除上架提醒
@@ -106,4 +106,4 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

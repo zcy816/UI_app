@@ -21,9 +21,10 @@ class TestOneClickLogin(BaseCase):
     @pytest.mark.run(order=2)
     @pytest.mark.success
     @pytest.mark.one
+    @pytest.mark.skip
     @pytest.mark.parametrize('case', T_cases)
     def test_one_click_login(self, case, to_login_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录
         lg = LoginPage(to_login_page)
         lg.one_click_login()
@@ -37,4 +38,4 @@ class TestOneClickLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

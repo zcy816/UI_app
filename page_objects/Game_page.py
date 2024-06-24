@@ -265,11 +265,12 @@ class GamePage(AppBasePage, BaseCase):
         :param game_name:
         :return:
         """
+        game = (MobileBy.XPATH, f'//android.widget.TextView[@text="{game_name}"]')
         self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
+        self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-        # 选择游戏
-        game = (MobileBy.XPATH, f'//android.widget.TextView[@text="{game_name}"]')
+        self.delay(1)
         self.wait_element_is_visible(game, '选择游戏').click()
 
     def enter_game_share(self):

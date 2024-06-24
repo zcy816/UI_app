@@ -17,7 +17,7 @@ class TestDownloadInstall(BaseCase):
     @pytest.mark.run(order=1)
     @pytest.mark.down
     def test_details_download(self, to_game_details_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
         di = DownloadInstall(to_game_details_page)
         # 2、下载游戏
@@ -39,12 +39,12 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.cwlr.x7sy')
             di.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=35)
     @pytest.mark.down
     def test_center_download(self, to_played_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我玩过的
         di = DownloadInstall(to_played_page)
         # 2、点击下载
@@ -66,12 +66,12 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.moling.x7sy')
             di.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=57)
     @pytest.mark.down
     def test_cloud_download(self, to_cloud_game_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云试玩内
         di = DownloadInstall(to_cloud_game_page)
         # 2、下载游戏
@@ -93,12 +93,12 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.st.qsjjc.x7sy')
             di.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=80)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入角色详情页
         di = DownloadInstall(to_role_details_page)
         # 2、点击下载
@@ -120,4 +120,4 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.lhtlym.x7sy')
             di.delay(1)
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

@@ -21,7 +21,7 @@ class TestMessage(BaseCase):
     @pytest.mark.run(order=23)
     @pytest.mark.msg
     def test_view_message(self, to_message_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入消息列表
         mp = MessagePage(to_message_page)
         # 2、查看消息
@@ -35,13 +35,13 @@ class TestMessage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=24)
     @pytest.mark.msg
     @pytest.mark.parametrize('data', M_data)
     def test_delete_message(self, data, to_message_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入消息列表
         mp = MessagePage(to_message_page)
         # 2、删除消息
@@ -55,4 +55,4 @@ class TestMessage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

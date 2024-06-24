@@ -23,7 +23,7 @@ class TestMonthCard(BaseCase):
     @pytest.mark.success
     @pytest.mark.mon
     def test_rule(self, to_month_card_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开月卡页面
         mp = MonthCardPage(to_month_card_page)
         mp.delay(1)
@@ -38,13 +38,13 @@ class TestMonthCard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=33)
     @pytest.mark.success
     @pytest.mark.mon
     def test_exclusive(self, to_month_card_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开月卡页面
         mp = MonthCardPage(to_month_card_page)
         # 2、查看月卡用户兑换规则
@@ -72,13 +72,13 @@ class TestMonthCard(BaseCase):
             lp = LoginPage(to_month_card_page)
             lp.user_login(**settings.TEST_USER)
             mp.enter_month_card_page()
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=34)
     @pytest.mark.success
     @pytest.mark.mon
     def test_unsuited(self, to_month_card_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开月卡页面
         mp = MonthCardPage(to_month_card_page)
         # 2、查看普通用户不适用游戏
@@ -92,4 +92,4 @@ class TestMonthCard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================ {} 测试结束================'.format(self.name))
+            self.logger.info('================<{}>测试结束================'.format(self.name))

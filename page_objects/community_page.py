@@ -159,7 +159,7 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+        self.wait_element_is_visible(self.share_btn_loc, '分享').double_click()
         sp = SharePage(self.driver)
         try:
             text = sp.other_share()
