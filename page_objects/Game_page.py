@@ -138,7 +138,7 @@ class GamePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_column_loc, '直播').click()
         self.delay(3)
-        self.scroll_to_capture_element2(game_name)
+        self.swipe_to_capture_element(game_name)
         loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(game_name))
         action = '进入{}直播列表页'.format(game_name)
         self.wait_element_is_visible(loc, action).click()

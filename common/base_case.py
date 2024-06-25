@@ -23,4 +23,4 @@ class BaseCase:
 
     @classmethod
     def teardown_class(cls):
-        cls.logger.info('=========================={}【后置】测试结束========================='.format(cls.name))
+        cls.logger.info('=========================={}【后置】测试结束=========================\n'.format(cls.name))

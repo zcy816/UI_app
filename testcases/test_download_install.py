@@ -39,7 +39,7 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.cwlr.x7sy')
             di.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=35)
     @pytest.mark.down
@@ -66,7 +66,7 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.moling.x7sy')
             di.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=57)
     @pytest.mark.down
@@ -93,7 +93,7 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.st.qsjjc.x7sy')
             di.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=80)
     @pytest.mark.down
@@ -120,4 +120,4 @@ class TestDownloadInstall(BaseCase):
             # 2、卸载游戏
             di.uninstall_game('com.lhtlym.x7sy')
             di.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

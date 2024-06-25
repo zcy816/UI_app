@@ -31,7 +31,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=66)
     @pytest.mark.IM
@@ -50,7 +50,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=67)
     @pytest.mark.fail
@@ -70,7 +70,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=68)
     @pytest.mark.IM
@@ -89,7 +89,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=69)
     @pytest.mark.IM
@@ -108,7 +108,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=70)
     @pytest.mark.IM
@@ -127,7 +127,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=71)
     @pytest.mark.IM
@@ -147,7 +147,7 @@ class TestIM(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             im.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=72)
     @pytest.mark.IM
@@ -166,7 +166,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=73)
     @pytest.mark.IM
@@ -185,7 +185,7 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=74)
     @pytest.mark.IM
@@ -204,4 +204,4 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

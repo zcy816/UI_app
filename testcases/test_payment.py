@@ -35,7 +35,7 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=85)
     @pytest.mark.pay
@@ -59,7 +59,7 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=86)
     @pytest.mark.pay
@@ -95,7 +95,7 @@ class TestPayment(BaseCase):
             lg = LoginPage(to_month_card_payment)
             lg.user_login(**settings.TEST_USER)
             mp.enter_month_card_payment()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=87)
     @pytest.mark.pay
@@ -119,7 +119,7 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=88)
     @pytest.mark.pay
@@ -143,7 +143,7 @@ class TestPayment(BaseCase):
             # 重启驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=89)
     @pytest.mark.pay
@@ -167,7 +167,7 @@ class TestPayment(BaseCase):
             # 重置驱动
             pm.restart_app()
             pm.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
     @pytest.mark.run(order=90)
@@ -200,4 +200,4 @@ class TestPayment(BaseCase):
             mp.enter_settings_page()
             sp = SettingsPage(to_init_payment)
             sp.clear_cache()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

@@ -77,7 +77,7 @@ class PersonalPage(AppBasePage, BaseCase):
         self.delay(1)
         action = '进入[{}]游戏详情页'.format(game_name)
         loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(game_name))
-        self.scroll_to_capture_element(game_name)
+        self.swipe_to_capture_element(game_name)
         self.wait_element_is_visible(loc, action).click()
         self.wait_element_is_visible(self.community_loc, '进入社区').click()
 

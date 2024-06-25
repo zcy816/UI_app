@@ -30,7 +30,7 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=26)
     @pytest.mark.vou
@@ -49,7 +49,7 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=27)
     @pytest.mark.vou
@@ -70,7 +70,7 @@ class TestVoucher(BaseCase):
         finally:
             # 返回首页
             vp.return_home()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=28)
     @pytest.mark.vou
@@ -89,7 +89,7 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=29)
     @pytest.mark.vou
@@ -108,7 +108,7 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=30)
     @pytest.mark.vou
@@ -127,7 +127,7 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=31)
     @pytest.mark.vou
@@ -146,4 +146,4 @@ class TestVoucher(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

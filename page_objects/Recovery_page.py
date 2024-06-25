@@ -152,7 +152,7 @@ class RecoveryPage(AppBasePage):
         """
         self.wait_element_is_visible(self.init_account_loc, '进入开局号页面').click()
         # 根据游戏名称进入指定游戏列表页
-        self.scroll_to_capture_element(game_name)
+        self.swipe_to_capture_element(game_name)
         action = '进入{}开局号列表页'.format(game_name)
         loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(game_name))
         self.wait_element_is_visible(loc, action).click()

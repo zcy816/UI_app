@@ -326,6 +326,7 @@ def to_reserve_page(driver):
     # 2、点击我玩过的
     mp = MyPage(driver)
     mp.enter_reserve_page()
+    mp.delay(2)
     yield driver
 
 
@@ -392,6 +393,7 @@ def to_reserve_page2(driver):
     # 2、点击预约分栏
     gp = GamePage(driver)
     gp.click_reserve_column()
+    gp.delay(2)
     yield driver
 
 
@@ -408,6 +410,7 @@ def to_live_page(driver):
     np.delay(3)
     # 2、点击直播分栏
     gp = GamePage(driver)
+    gp.delay(2)
     gp.enter_live_page(**eval(live_data[0]['request_data']))
     yield driver
 

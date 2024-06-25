@@ -30,7 +30,7 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=15)
     @pytest.mark.person
@@ -49,7 +49,7 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=16)
     @pytest.mark.person
@@ -68,7 +68,7 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=17)
     @pytest.mark.person
@@ -87,4 +87,4 @@ class TestPersonal(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

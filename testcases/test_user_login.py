@@ -41,7 +41,7 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=5)
     @pytest.mark.success
@@ -63,7 +63,7 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=6)
     @pytest.mark.user
@@ -86,7 +86,7 @@ class TestUserLogin(BaseCase):
             sp = SettingsPage(to_my_page)
             sp.logout()
             mp.enter_login_page()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=7)
     @pytest.mark.fail
@@ -107,7 +107,7 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=8)
     @pytest.mark.success
@@ -129,7 +129,7 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=9)
     @pytest.mark.user
@@ -152,4 +152,4 @@ class TestUserLogin(BaseCase):
             # sp = SettingsPage(to_my_page)
             # sp.logout()
             # mp.enter_login_page()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

@@ -17,7 +17,7 @@ class TestLive(BaseCase):
     @pytest.mark.run(order=58)
     @pytest.mark.live
     def test_live_speak(self, to_live_page):
-        self.logger.info('================ {} 开始测试================'.format(self.name))
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
         lp = LivePage(to_live_page)
         # 2、违规发言
@@ -36,7 +36,7 @@ class TestLive(BaseCase):
             # 收起列表
             lp.click_coordinates(540, 540)
             lp.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=59)
     @pytest.mark.success
@@ -59,7 +59,7 @@ class TestLive(BaseCase):
             # 收起列表
             lp.click_coordinates(540, 540)
             lp.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=60)
     @pytest.mark.live
@@ -78,7 +78,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=61)
     @pytest.mark.live
@@ -97,7 +97,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=62)
     @pytest.mark.fail
@@ -120,7 +120,7 @@ class TestLive(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             lp.delay(2)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=63)
     @pytest.mark.success
@@ -140,7 +140,7 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=64)
     @pytest.mark.live
@@ -159,4 +159,4 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

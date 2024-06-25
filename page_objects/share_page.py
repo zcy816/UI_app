@@ -63,7 +63,7 @@ class SharePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.group_chat_share, '小7群聊分享').click()
-        self.scroll_to_capture_element('AUTO')
+        self.swipe_to_capture_element('AUTO')
         self.wait_element_is_visible('//android.widget.TextView[@text="AUTO"]').click()
         text = self.get_current_package()
         return text

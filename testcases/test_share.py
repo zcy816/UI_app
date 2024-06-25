@@ -32,7 +32,7 @@ class TestShare(BaseCase):
         finally:
             # 重启驱动
             sp.restart_app()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=82)
     @pytest.mark.share
@@ -53,7 +53,7 @@ class TestShare(BaseCase):
         finally:
             # 重启驱动
             sp.restart_app()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=83)
     @pytest.mark.share
@@ -75,4 +75,4 @@ class TestShare(BaseCase):
             # 清理第三方分享进程
             sp.clear_share_process()
             sp.delay(1)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

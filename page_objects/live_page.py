@@ -118,15 +118,20 @@ class LivePage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def alert_message(self):
+    def alert_message(self, max_attempts=3):
         """
         判断是否发言违规
-        :return:
+        :param max_attempts: 最大尝试次数
+        :return: True if the alert message is present, False otherwise
         """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
-            return True
-        else:
-            return False
+        attempts = 0
+        while attempts < max_attempts:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
+                return True
+            else:
+                self.swipe_by_coordinates(380, 1750, 380, 1950, 500)
+                attempts += 1
+        raise Exception(f"尝试了{max_attempts}次后仍未找到违规消息")
 
     def live_gift(self, password):
         """
@@ -138,20 +143,16 @@ class LivePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.live_gift_loc, '直播送礼').click()
         self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
         self.wait_element_is_visible(self.price_btn_loc, '平台币').click()
+        self.delay(1)
+        self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
+        self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
         try:
-            toast = self.get_toast_text()
-            self.logger.info("未设置支付密码")
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-                self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
-                self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-                toast = self.get_toast_msg()
-                return toast
-            else:
-                self.get_page_screenshot()
-                self.logger.error("定位toast异常")
-                raise e
+            self.get_page_screenshot()
+            self.logger.error("定位toast异常")
+            raise e
 
     def live_group(self):
         """
@@ -176,7 +177,7 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        self.scroll_to_capture_element('退出群聊')
+        self.swipe_to_capture_element('退出群聊')
         self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
         self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()
         self.delay(2)
@@ -240,6 +241,7 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.feedback_input_loc, '输入内容').send_keys(content)
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
+        self.delay(0.5)
         try:
             toast = self.get_toast_text()
             return toast

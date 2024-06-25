@@ -38,7 +38,7 @@ class TestMonthCard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=33)
     @pytest.mark.success
@@ -72,7 +72,7 @@ class TestMonthCard(BaseCase):
             lp = LoginPage(to_month_card_page)
             lp.user_login(**settings.TEST_USER)
             mp.enter_month_card_page()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=34)
     @pytest.mark.success
@@ -92,4 +92,4 @@ class TestMonthCard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

@@ -34,5 +34,5 @@ class TestLogout(BaseCase):
         else:
             self.logger.info('退出功能测试成功')
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 

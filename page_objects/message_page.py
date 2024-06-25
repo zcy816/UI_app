@@ -67,7 +67,7 @@ class MessagePage(AppBasePage, BaseCase):
         action = '选择消息：{}'.format(msg)
         loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg))
         self.wait_element_is_visible(self.delete_top_loc, '删除').click()
-        self.scroll_to_capture_element(msg)
+        self.swipe_to_capture_element(msg)
         self.wait_element_is_visible(loc, action).click()
         self.wait_element_is_visible(self.delete_bottom_loc, '确认删除').click()
         self.delay(0.5)

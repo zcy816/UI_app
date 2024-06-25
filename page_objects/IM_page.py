@@ -88,7 +88,7 @@ class IMPage(AppBasePage):
         :param group_name:
         :return:
         """
-        self.scroll_to_capture_element(group_name)
+        self.swipe_to_capture_element(group_name)
         action = '进入群聊：{}'.format(group_name)
         loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(group_name))
         try:

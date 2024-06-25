@@ -30,7 +30,7 @@ class TestHomePage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=53)
     @pytest.mark.home
@@ -50,7 +50,7 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=54)
     @pytest.mark.home
@@ -70,7 +70,7 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=55)
     @pytest.mark.home
@@ -90,4 +90,4 @@ class TestHomePage(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             gp.delay(3)
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n\n================<{}>测试结束================'.format(self.name))

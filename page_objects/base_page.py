@@ -356,13 +356,11 @@ class AppBasePage(BasePage):
                 if matches:
                     all_toast_texts.extend(matches)
                     text = '\n'.join(all_toast_texts)
-                    print("\n\n===============toast文本如下：================")
-                    print(text)
+                    self.delay(1)
                     return text
                 else:
                     if time.time() > end_time:
-                        print("\n\n===============页面源码如下：================")
-                        print(page_source)
+                        self.get_page_screenshot()
                         raise Exception('捕获toast超时：未找到toast文本')
                     time.sleep(poll_frequency)
             except Exception as e:
@@ -435,42 +433,25 @@ class AppBasePage(BasePage):
         finally:
             self.action = ''
 
-    def swipe_by_coordinates_and_direction(self, start_x: int, start_y: int, direction: str, distance: int, duration: int) -> None:
+    def swipe_by_coordinates(self, start_x: int, start_y: int, end_x: int, end_y: int, duration: int) -> None:
         """
-        按指定坐标和方向滑动指定距离和指定时长
+        按指定坐标滑动
         :param start_x: 起始x坐标
         :param start_y: 起始y坐标
-        :param direction: 滑动方向，'up'、'down'、'left'、'right'
-        :param distance: 滑动距离
+        :param end_x: 结束x坐标
+        :param end_y: 结束y坐标
         :param duration: 滑动时长，单位毫秒
         :return: None
         """
         action = TouchAction(self.driver)
-        direction = direction.strip().lower()
-
-        if direction == 'up':
-            end_x = start_x
-            end_y = start_y - distance
-        elif direction == 'down':
-            end_x = start_x
-            end_y = start_y + distance
-        elif direction == 'left':
-            end_x = start_x - distance
-            end_y = start_y
-        elif direction == 'right':
-            end_x = start_x + distance
-            end_y = start_y
-        else:
-            raise ValueError('请输入正确的方向')
-
         try:
             action.press(x=start_x, y=start_y).wait(ms=duration).move_to(x=end_x, y=end_y).release().perform()
         except Exception as e:
             self.logger.error(
-                f"从坐标 ({start_x}, {start_y}) 向 {direction} 滑动 {distance} 距离失败，错误信息：{str(e)}")
+                f"从坐标 ({start_x}, {start_y}) 到坐标 ({end_x}, {end_y}) 滑动失败，错误信息：{str(e)}")
             raise
         else:
-            self.logger.info(f"从坐标 ({start_x}, {start_y}) 向 {direction} 滑动 {distance} 距离成功")
+            self.logger.info(f"从坐标 ({start_x}, {start_y}) 到坐标 ({end_x}, {end_y}) 滑动成功")
 
     def clear_message(self):
         """
@@ -535,7 +516,7 @@ class AppBasePage(BasePage):
         else:
             logger.error('输入的数字有误')
 
-    def scroll_to_capture_element(self, ele):
+    def swipe_to_capture_element2(self, ele):
         """
         滑动捕获指定元素，静态捕获
         :param ele:
@@ -562,7 +543,7 @@ class AppBasePage(BasePage):
                     self.logger.error('在滑动和查找时发生错误: {}'.format(e))
                     raise e
 
-    def scroll_to_capture_element2(self, ele):
+    def swipe_to_capture_element(self, ele):
         """
         滑动捕获指定元素，动态捕获
         :param ele:
@@ -581,7 +562,7 @@ class AppBasePage(BasePage):
                     self.swipe_by_direction('up', action=action, duration=300, distance=500)
                     self.delay(1)
             except Exception as e:
-                self.logger.error('没有找到对应直播')
+                self.logger.error('没有找到对应元素')
                 raise e
 
     def restart_app(self):

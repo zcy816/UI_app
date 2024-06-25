@@ -226,9 +226,9 @@ class DownloadInstall(AppBasePage, BaseCase):
         stderr = process.stderr
 
         if process.returncode == 0:
-            self.logger.info(f"===============成功卸载游戏：{package_name}===============")
+            self.logger.info(f"\n===============成功卸载游戏：{package_name}===============")
         else:
             self.get_page_screenshot()
-            self.logger.error(f"===============卸载游戏失败：{package_name}===============")
+            self.logger.error(f"\n===============卸载游戏失败：{package_name}===============")
             self.logger.error(stderr)
         return stdout, stderr

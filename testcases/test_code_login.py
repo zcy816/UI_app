@@ -45,7 +45,7 @@ class TestCodeLogin(BaseCase):
             bs = BasePage(to_login_page)
             if bs.wait(MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]'):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=11)
     @pytest.mark.fail
@@ -68,7 +68,7 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=12)
     @pytest.mark.success
@@ -95,7 +95,7 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=13)
     @pytest.mark.code
@@ -113,4 +113,4 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('================<{}>测试结束================'.format(self.name))
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
