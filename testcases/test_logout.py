@@ -16,7 +16,7 @@ class TestLogout(BaseCase):
 
     @pytest.mark.run(order=3)
     @pytest.mark.out
-    @pytest.mark.skip
+    @pytest.mark.skip(reason="设备无手机卡")
     def test_login_out(self, to_logout_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入设置页面
