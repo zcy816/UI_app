@@ -147,7 +147,7 @@ class LivePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
         self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
         try:
-            toast = self.get_toast_msg()
+            toast = self.get_toast_text()
             return toast
         except Exception as e:
             self.get_page_screenshot()

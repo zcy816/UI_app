@@ -17,7 +17,6 @@ from page_objects.IM_page import IMPage
 from page_objects.personal_page import PersonalPage
 from common.excel_handler import ExcelHandle
 
-live_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'live_game_data')
 init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
 G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_search_data')
 cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_game_search_data')
@@ -411,7 +410,7 @@ def to_live_page(driver):
     # 2、点击直播分栏
     gp = GamePage(driver)
     gp.delay(2)
-    gp.enter_live_page(**eval(live_data[0]['request_data']))
+    gp.enter_live_page()
     yield driver
 
 
@@ -537,6 +536,7 @@ def to_role_details_page(driver):
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
     rp.enter_role_details(**eval(role_data[0]['request_data']))
+    rp.delay(3)
     yield driver
 
 

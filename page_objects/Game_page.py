@@ -37,6 +37,9 @@ class GamePage(AppBasePage, BaseCase):
     # 直播分栏
     live_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="弹幕游戏"]')
 
+    # 直播游戏
+    live_game_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/interactive_game_name_tv"])[1]')
+
     # 648福利按钮
     welfare_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="648福利"]')
 
@@ -134,17 +137,14 @@ class GamePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.rank_column_loc, '排行').click()
 
-    def enter_live_page(self, game_name):
+    def enter_live_page(self):
         """
         点击直播分栏
         :return:
         """
         self.wait_element_is_visible(self.live_column_loc, '直播').click()
         self.delay(3)
-        self.swipe_to_capture_element(game_name)
-        loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(game_name))
-        action = '进入{}直播列表页'.format(game_name)
-        self.wait_element_is_visible(loc, action).click()
+        self.wait_element_is_visible(self.live_game_loc, '直播游戏').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
             self.click_coordinates(530, 300)
 
