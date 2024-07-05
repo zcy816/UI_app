@@ -79,7 +79,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.role_download_btn_loc, '点击下载').click()
         try:
-            toast = self.get_toast_msg()
+            toast = self.get_toast_text()
             return toast
         except Exception as e:
             if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):

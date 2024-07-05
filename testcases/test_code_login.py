@@ -25,7 +25,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=10)
     @pytest.mark.fail
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
+    # @pytest.mark.skip(reason="设备无手机卡")
     @pytest.mark.parametrize('case', F_cases)
     def test_phone_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -50,7 +50,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=11)
     @pytest.mark.fail
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
+    # @pytest.mark.skip(reason="设备无手机卡")
     @pytest.mark.parametrize('case', F_code_cases)
     def test_code_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -73,7 +73,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=12)
     @pytest.mark.success
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
+    # @pytest.mark.skip(reason="设备无手机卡")
     def test_code_login(self, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -99,7 +99,7 @@ class TestCodeLogin(BaseCase):
 
     @pytest.mark.run(order=13)
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
+    # @pytest.mark.skip(reason="设备无手机卡")
     def test_code_auto(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面

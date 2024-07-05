@@ -159,8 +159,13 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        self.wait_element_is_visible(self.share_btn_loc, '分享').click()
-        self.delay(2)
+        while True:
+            self.wait_element_is_visible(self.share_btn_loc, '分享').double_click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="朋友圈"]'):
+                break
+            else:
+                continue
+        self.delay(1)
         sp = SharePage(self.driver)
         try:
             text = sp.other_share()

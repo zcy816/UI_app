@@ -147,9 +147,9 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # # 退出登录，回到登录页面
-            # mp.enter_settings_page()
-            # sp = SettingsPage(to_my_page)
-            # sp.logout()
-            # mp.enter_login_page()
+            # 退出登录，回到登录页面
+            mp.enter_settings_page()
+            sp = SettingsPage(to_my_page)
+            sp.logout()
+            mp.enter_login_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

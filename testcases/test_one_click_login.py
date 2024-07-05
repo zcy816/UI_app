@@ -21,7 +21,7 @@ class TestOneClickLogin(BaseCase):
     @pytest.mark.run(order=2)
     @pytest.mark.success
     @pytest.mark.one
-    @pytest.mark.skip(reason="设备无手机卡")
+    # @pytest.mark.skip(reason="设备无手机卡")
     @pytest.mark.parametrize('case', T_cases)
     def test_one_click_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

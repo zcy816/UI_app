@@ -67,6 +67,9 @@ class GamePage(AppBasePage, BaseCase):
     # 进入直播/群聊
     group_or_live = (MobileBy.ID, 'com.smwl.x7market:id/joinQun')
 
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="取消"]')
+
     # 群聊输入框
     group_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
@@ -216,6 +219,8 @@ class GamePage(AppBasePage, BaseCase):
             if element == '进入群聊':
                 self.wait_element_is_visible(self.group_or_live, '进入群聊').click()
                 self.logger.info('进入群聊')
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="复制"]'):
+                    self.wait_element_is_visible(self.cancel_btn_loc, '群聊礼包').click()
                 text = self.wait_element_is_visible(self.group_input_loc, '获取控件文本').get_text()
                 return text
             elif element == '进入直播':
