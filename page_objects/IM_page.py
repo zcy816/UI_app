@@ -200,7 +200,7 @@ class IMPage(AppBasePage):
             self.wait_element_is_visible(self.add_emoji_loc, '添加表情').click()
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
             toast = self.get_toast_msg()
@@ -237,7 +237,7 @@ class IMPage(AppBasePage):
             self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.send_picture_loc, '发送图片').click()
             self.delay(5)

@@ -92,11 +92,10 @@ class PaymentPage(AppBasePage, BaseCase):
         subprocess.Popen("adb shell pm uninstall com.smwl.x7xjoffi", shell=True, stdout=subprocess.PIPE)
         self.wait_element_is_visible(self.WechatPay_btn_loc, '微信支付').click()
         self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
-        self.miui_allow_permission()
+        self.system_allow_permission()
         # 插件安装
         down = DownloadInstall(self.driver)
-        down.app_install(10)
-        text = down.app_result()
+        text = down.app_install(10)
         self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         return text
 
@@ -112,7 +111,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -131,7 +130,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -150,7 +149,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()
@@ -173,7 +172,7 @@ class PaymentPage(AppBasePage, BaseCase):
                     self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
                     self.delay(1)
                     self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').double_click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
                 self.delay(5)
             else:
                 self.get_page_screenshot()

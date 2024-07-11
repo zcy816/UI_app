@@ -5,7 +5,6 @@
 # @Author: Test-hejunrong
 # @Time: 2023/11/2 14:47
 
-import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
@@ -169,6 +168,7 @@ class CommunityPage(AppBasePage, BaseCase):
         sp = SharePage(self.driver)
         try:
             text = sp.other_share()
+            self.delay(5)
             self.clear_share_process()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             return text

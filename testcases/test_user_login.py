@@ -133,6 +133,7 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=9)
     @pytest.mark.user
+    @pytest.mark.skip(reason="设备无手机卡")
     @pytest.mark.parametrize('case', T1_cases)
     def test_user_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

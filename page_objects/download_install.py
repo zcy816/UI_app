@@ -35,23 +35,27 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 确定按钮
     confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确定"]')
 
-    # 允许按钮（MIUI）
-    allow_btn_loc = (MobileBy.ID, 'android:id/button2')
+    # 我知道了
+    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/tv_I_know')
 
-    # 继续安装（MIUI）
-    continue_install = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
+    # MIUI允许
+    miui_allow_btn = (MobileBy.XPATH, '//android.widget.Button[@text="允许"]')
+    # MIUI继续安装
+    miui_continue_install = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
+    # MIUI完成安装
+    miui_finish_install = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+    # MIUI安装按钮
+    miui_install_btn = (MobileBy.XPATH, '//android.widget.Button[@text="安装"]')
+    # MIUI/vivo完成按钮
+    finish_btn_loc = (MobileBy.XPATH, '//android.widget.Button[@text="完成"]')
 
-    # 完成按钮（MIUI）
-    finish_instal = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
+    # OPPO完成按钮
+    oppo_finish_btn = (MobileBy.ID, 'com.android.packageinstaller:id/done_button')
+    # OPPO继续安装
+    oppo_continue_install = (MobileBy.ID, 'com.oplus.appdetail:id/view_bottom_guide_continue_install_btn')
 
-    # 安装按钮（系统）
-    install_btn_loc = (MobileBy.ID, 'android:id/button1')
-
-    # 完成按钮（系统）
-    finish_btn_loc = (MobileBy.ID, 'android:id/button2')
-
-    # 卸载按钮
-    uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
+    # vivo继续安装
+    vivo_continue_install = (MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]')
 
     def details_download(self):
         """
@@ -59,18 +63,8 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
-        try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
-            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                toast = self.get_toast_msg()
-                self.logger.info('移动数据下载')
-                return toast
-            else:
-                self.logger.info('WIFI网络下载')
-                raise e
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
 
     def role_download(self):
         """
@@ -78,18 +72,8 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.role_download_btn_loc, '点击下载').click()
-        try:
-            toast = self.get_toast_text()
-            return toast
-        except Exception as e:
-            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                toast = self.get_toast_msg()
-                self.logger.info('移动数据下载')
-                return toast
-            else:
-                self.logger.info('WIFI网络下载')
-                raise e
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
 
     def center_download(self):
         """
@@ -97,18 +81,8 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.center_download_btn_loc, '点击下载').click()
-        try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
-            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                toast = self.get_toast_msg()
-                self.logger.info('移动数据下载')
-                return toast
-            else:
-                self.logger.info('WIFI网络下载')
-                raise e
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
 
     def cloud_download(self):
         """
@@ -118,44 +92,74 @@ class DownloadInstall(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.definition_btn_loc, '查看清晰度').click()
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
-            toast = self.get_toast_msg()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv', 30):
                 self.wait_element_is_visible(self.go_to_install, '前往安装').click()
-                return toast
             else:
                 self.get_page_screenshot()
                 self.logger.error('云试玩安装弹窗异常')
         except Exception as e:
-            if self.wait(MobileBy.XPATH, '//*[@text="小7温馨提示"]'):
-                self.logger.info('移动数据下载')
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认流量下载').click()
-                toast = self.get_toast_msg()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv', 30):
-                    self.wait_element_is_visible(self.go_to_install, '前往安装').click()
-                    return toast
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('云试玩安装弹窗异常')
-            else:
-                self.logger.info('WIFI网络下载')
-                raise e
+            self.get_page_screenshot()
+            raise e
 
-    def game_install(self, time):
+    def app_install(self, timeout):
         """
-        游戏安装（MIUI）
+        根据手机品牌执行不同的安装流程。
+        :param timeout: 安装等待的最大时间
+        :return: 安装结果的文本描述
+        """
+        brand = self.get_phone_brand()
+        try:
+            if brand == "xiaomi":
+                text = self.install_for_xiaomi(timeout)
+                return text
+            elif brand == "vivo":
+                text = self.install_for_vivo(timeout)
+                return text
+            elif brand == "oppo":
+                text = self.install_for_oppo(timeout)
+                return text
+            elif brand == "huawei":
+                self.logger.error('华为手机：请手动测试安装')
+                return None
+            else:
+                self.logger.error(f'不支持的手机品牌：{brand}')
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error(f"安装过程中发生异常：{e}")
+            return None
+
+    def install_for_xiaomi(self, timeout):
+        """
+        小米手机安装
+        :param timeout:
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout=time):
-                self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-                if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout=time):
-                    self.wait_element_is_visible(self.continue_install, '继续安装').click()
+            if self.wait(MobileBy.ID, 'android:id/alertTitle', timeout):
+                self.wait_element_is_visible(self.miui_install_btn, '安装').click()
+                if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
+                    text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
+                    self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+                    return text
+            elif self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout):
+                self.wait_element_is_visible(self.miui_allow_btn, '允许').click()
+                if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout):
+                    self.wait_element_is_visible(self.miui_continue_install, '继续安装').click()
+                    if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', timeout):
+                        text = self.wait_element_is_visible(self.miui_finish_install, '获取控件文本').get_text()
+                        self.wait_element_is_visible(self.miui_finish_install, '完成').click()
+                        return text
                 else:
                     self.get_page_screenshot()
                     self.logger.error("游戏安装页面异常")
-            elif self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]'):
+            elif self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout):
                 self.logger.info('已默认允许小7手游安装应用')
-                self.wait_element_is_visible(self.continue_install, '继续安装').click()
+                self.wait_element_is_visible(self.miui_continue_install, '继续安装').click()
+                if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', timeout):
+                    text = self.wait_element_is_visible(self.miui_finish_install, '获取控件文本').get_text()
+                    self.wait_element_is_visible(self.miui_finish_install, '完成').click()
+                    return text
             else:
                 self.get_page_screenshot()
                 self.logger.error("游戏安装页面异常")
@@ -163,32 +167,20 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def install_result(self):
+    def install_for_oppo(self, timeout):
         """
-        安装结果（MIUI）
+        oppo手机安装
+        :param timeout:
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', 30):
-                text = self.wait_element_is_visible(self.finish_instal, '获取控件文本').get_text()
-                self.logger.info('安装成功')
-                self.wait_element_is_visible(self.finish_instal, '完成').click()
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error("游戏安装失败")
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
-
-    def app_install(self, time):
-        """
-        游戏安装（系统）
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ID, 'android:id/alertTitle', timeout=time):
-                self.wait_element_is_visible(self.install_btn_loc, '安装').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]'):
+                self.delay(5)
+                self.wait_element_is_visible(self.oppo_continue_install, '继续安装').click()
+                if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/center_text', timeout):
+                    text = self.wait_element_is_visible(self.oppo_finish_btn, '获取控件文本').get_text()
+                    self.wait_element_is_visible(self.oppo_finish_btn, '完成').click()
+                    return text
             else:
                 self.get_page_screenshot()
                 self.logger.error("游戏安装页面异常")
@@ -196,20 +188,24 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def app_result(self):
+    def install_for_vivo(self, timeout):
         """
-        安装结果（系统）
+        vivo手机安装
+        :param self:
+        :param timeout:
         :return:
         """
+        self.system_allow_permission()
         try:
-            if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', 30):
-                text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
-                self.logger.info('安装成功')
-                self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
-                return text
+            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]', timeout):
+                self.wait_element_is_visible(self.vivo_continue_install, '继续安装').click()
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="安装完成"]', timeout):
+                    text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
+                    self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+                    return text
             else:
                 self.get_page_screenshot()
-                self.logger.error("游戏安装失败")
+                self.logger.error("游戏安装页面异常")
         except Exception as e:
             self.get_page_screenshot()
             raise e

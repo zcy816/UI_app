@@ -21,12 +21,12 @@ class TestDownloadInstall(BaseCase):
         # 1、进入游戏详情页
         di = DownloadInstall(to_game_details_page)
         # 2、下载游戏
-        toast = di.details_download()
+        di.details_download()
         # 3、安装
-        di.app_install(300)
+        text = di.app_install(300)
         # 4、断言
         try:
-            assert toast == "已添加到下载管理中"
+            assert '完成' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -48,12 +48,12 @@ class TestDownloadInstall(BaseCase):
         # 1、进入我玩过的
         di = DownloadInstall(to_played_page)
         # 2、点击下载
-        toast = di.center_download()
+        di.center_download()
         # 3、安装
-        di.app_install(300)
+        text = di.app_install(300)
         # 4、断言
         try:
-            assert toast == "已添加到下载管理中"
+            assert '完成' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -75,12 +75,12 @@ class TestDownloadInstall(BaseCase):
         # 1、进入云试玩内
         di = DownloadInstall(to_cloud_game_page)
         # 2、下载游戏
-        toast = di.cloud_download()
+        di.cloud_download()
         # 3、安装
-        di.app_install(300)
+        text = di.app_install(300)
         # 4、断言
         try:
-            assert toast == "已添加到下载管理中"
+            assert '完成' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -102,12 +102,12 @@ class TestDownloadInstall(BaseCase):
         # 1、进入角色详情页
         di = DownloadInstall(to_role_details_page)
         # 2、点击下载
-        toast = di.role_download()
+        di.role_download()
         # 3、安装
-        di.app_install(300)
+        text = di.app_install(300)
         # 4、断言
         try:
-            assert toast == "已添加到下载管理中"
+            assert '完成' in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

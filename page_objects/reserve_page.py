@@ -38,7 +38,7 @@ class ReservePage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
             self.wait_element_is_visible(self.get_permission_loc, '一键获取').click()
-            self.miui_allow_permission()
+            self.system_allow_permission()
         text = self.wait_element_is_visible(self.reserve_btn_loc, '获取控件文本').get_text()
         return text
 

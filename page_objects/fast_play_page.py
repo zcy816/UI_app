@@ -111,19 +111,30 @@ class FastPlayPage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('未弹出启动器下载弹窗')
+        # 等待下载安装完成
         down = DownloadInstall(self.driver)
-        down.app_install(30)
-        self.delay(2)
+        down.app_install(10)
+        self.delay(75)
         # 启动快玩游戏
-        # if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/permission_group_title', 300):
-        #     self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-        #     self.wait_element_is_visible(self.allow_btn_loc, '允许').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 300):
-            self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-        self.delay(1)
-        self.miui_allow_permission()
-        text = self.get_current_package()
-        return text
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+                self.delay(1)
+                self.system_allow_permission()
+                self.delay(1)
+                text = self.get_current_package()
+                return text
+            else:
+                self.system_allow_permission()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
+                    self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+                    self.system_allow_permission()
+                self.delay(1)
+                text = self.get_current_package()
+                return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def start_popup(self):
         """
@@ -134,7 +145,7 @@ class FastPlayPage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_quick_play_load_complete_title_tv', 30):
                 text = self.wait_element_is_visible(self.start_game_name, '获取控件文本').get_text()
                 self.wait_element_is_visible(self.popup_start_loc, '启动').click()
-                self.miui_allow_permission()
+                self.system_allow_permission()
                 self.delay(5)
                 return text
             else:
@@ -152,12 +163,19 @@ class FastPlayPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv'):
                 self.wait_element_is_visible(self.start_btn_loc, '启动').click()
-                if self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout/android.widget.LinearLayout/android.widget.LinearLayout'):
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 5):
                     self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                self.delay(1)
-                self.miui_allow_permission()
-                text = self.get_current_package()
-                return text
+                    self.delay(1)
+                    self.system_allow_permission()
+                    text = self.get_current_package()
+                    return text
+                else:
+                    self.system_allow_permission()
+                    if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 5):
+                        self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+                        self.delay(1)
+                    text = self.get_current_package()
+                    return text
             else:
                 self.get_page_screenshot()
                 self.logger.error('不存在已安装快玩游戏')

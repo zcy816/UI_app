@@ -36,6 +36,7 @@ def driver():
             desired_capabilities=settings.DESIRED_CAPS) as session:
         lg = LoginPage(session)
         lg.app_policy()
+        lg.system_allow_permission()
         yield session
 
 

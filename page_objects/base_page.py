@@ -116,7 +116,7 @@ class BasePage:
             )
             return self
 
-    def wait(self, loc, value, timeout=5):
+    def wait(self, loc, value, timeout=3):
         """
         等待元素出现
         :param loc:
@@ -641,16 +641,17 @@ class AppBasePage(BasePage):
         重置APP,清除快玩启动器进程
         :return:
         """
-        self.delay(1)
+        self.delay(3)
         subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
         subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
-        self.delay(1)
+        self.delay(2)
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
 
     def check_login(self):
         """
         校验登录状态
+        :return:
         """
         # 我的按钮
         my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
@@ -693,28 +694,41 @@ class AppBasePage(BasePage):
         else:
             self.logger.info(f"点击坐标 ({x}, {y}) 成功")
 
-    def miui_allow_permission(self):
+    def system_allow_permission(self):
         """
-        MIUI系统允许权限
+        系统允许权限，兼容不同品牌设备的权限弹窗处理。
         :return:
         """
-        # 允许
-        allow_btn_loc = (MobileBy.ID, 'android:id/button1')
-        # 仅在使用中允许
-        allow_btn_loc2 = (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button')
+        # 权限弹窗元素
+        permission_locators = [
+            (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_button_1', '始终允许'),
+            (MobileBy.XPATH, '//android.widget.Button[@text="允许"]', '允许'),
+            (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button', '仅在使用中允许'),
+            (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
+            (MobileBy.XPATH, '//android.widget.Button[@text="以后都允许"]', '以后都允许'),
+            (MobileBy.ID, 'com.android.systemui:id/notification_allow', '允许'),
+            (MobileBy.ID, 'com.smwl.auxiliary:id/common_btn_right', '继续'),
+            (MobileBy.ID, 'com.smwl.auxiliary64bit:id/common_btn_right', '继续')
+        ]
+        # 循环检查并点击权限弹窗元素
         while True:
-            if self.wait(MobileBy.ID, 'com.miui.securitycenter:id/permission_group_title'):
-                self.wait_element_is_visible(allow_btn_loc, '允许').click()
-                self.wait_element_is_visible(allow_btn_loc, '允许').click()
-            elif self.wait(MobileBy.ID, 'com.lbe.security.miui:id/permission_group_title'):
-                self.wait_element_is_visible(allow_btn_loc2, '仅在使用中允许').click()
-            else:
-                break
+            element_clicked = False
+            for locator in permission_locators:
+                try:
+                    if self.wait_element_is_visible(locator[:2], locator[2], timeout=2):
+                        self.click()
+                        self.logger.info(f"点击{locator[2]}按钮成功")
+                        element_clicked = True
+                        break  # 点击后跳出内层循环，重新开始检查
+                except Exception:
+                    continue  # 如果当前定位器点击失败，尝试下一个定位器
+            if not element_clicked:
+                break  # 如果页面上没有找到任何权限弹窗元素，终止循环
 
     @staticmethod
     def get_current_package():
         """
-        获取当前页面包名
+        获取当前页面package_name
         :return:
         """
         page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
@@ -724,12 +738,21 @@ class AppBasePage(BasePage):
     @staticmethod
     def get_current_activity():
         """
-        获取当前页面包名
+        获取当前页面activity_name
         :return:
         """
         page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
         text = page.split('/')[1].split(' ')[0].split('.')[-1]
         return text
+
+    @staticmethod
+    def get_phone_brand():
+        """
+        获取手机品牌
+        :return:
+        """
+        brand = subprocess.check_output('adb shell getprop ro.product.brand', shell=True).decode().strip().lower()
+        return brand
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
     #     """

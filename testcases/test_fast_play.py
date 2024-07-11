@@ -68,7 +68,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            fp.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fast_play_page)
             np.switch_navigation('我的')
@@ -95,7 +94,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            fp.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fast_play_page)
             np.switch_navigation('我的')
@@ -145,7 +143,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            fp.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fast_play_page)
             np.switch_navigation('我的')
@@ -172,7 +169,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            fp.delay(3)
             # 回到快玩卡片页
             np = NavigationPage(to_fast_play_page)
             np.switch_navigation('我的')

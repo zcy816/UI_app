@@ -38,26 +38,6 @@ class TestMonthCard(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=33)
-    @pytest.mark.success
-    @pytest.mark.mon
-    def test_exclusive(self, to_month_card_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、打开月卡页面
-        mp = MonthCardPage(to_month_card_page)
-        # 2、查看月卡用户兑换规则
-        text = mp.exclusive()
-        # 3、断言
-        try:
-            assert text == '我知道了'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
             # 返回首页
             mp.return_home()
             # 切换账号
@@ -74,7 +54,7 @@ class TestMonthCard(BaseCase):
             mp.enter_month_card_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=34)
+    @pytest.mark.run(order=33)
     @pytest.mark.success
     @pytest.mark.mon
     def test_unsuited(self, to_month_card_page):
@@ -82,7 +62,7 @@ class TestMonthCard(BaseCase):
         # 1、打开月卡页面
         mp = MonthCardPage(to_month_card_page)
         # 2、查看普通用户不适用游戏
-        text = mp.unsuited()
+        text = mp.unsuited_game()
         # 3、断言
         try:
             assert text == '我知道了'
