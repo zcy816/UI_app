@@ -121,7 +121,7 @@ class BasePage:
         等待元素出现
         :param loc:
         :param value:
-        :param timeout: 等待的最大时间，默认为5秒
+        :param timeout: 等待的最大时间，默认为3秒
         :return:
         """
         try:

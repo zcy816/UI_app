@@ -77,9 +77,6 @@ class PaymentPage(AppBasePage, BaseCase):
     # 允许按钮
     allow_btn_loc = (MobileBy.ID, 'android:id/button1')
 
-    # 完成按钮（MIUI）
-    finish_btn_loc = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
-
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
 
