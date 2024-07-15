@@ -16,6 +16,9 @@ class LoginPage(AppBasePage, BaseCase):
     # 隐私政策同意按钮
     agree_policy_loc = (MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv')
 
+    # 弹窗广告关闭按钮
+    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img')
+
     # 密码登录按钮
     password_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/password_login_tv')
 
@@ -70,6 +73,15 @@ class LoginPage(AppBasePage, BaseCase):
             self.logger.info('弹出隐私政策弹窗')
             self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
 
+    def popup_ad(self):
+        """
+        弹窗广告
+        :return:
+        """
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_show_img'):
+            self.logger.info('弹出弹窗广告')
+            self.wait_element_is_visible(self.close_btn_loc, '关闭').click()
+
     def user_login(self, username, password):
         """
         账号密码登录
@@ -78,13 +90,8 @@ class LoginPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            # 判断是否是授权登录页面
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authorized_login_tv'):
-                self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
-                    self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
             # 判断是否在一键登录页面
-            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                     self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
@@ -124,18 +131,13 @@ class LoginPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            # 判断是否是授权登录页面
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authorized_login_tv'):
-                self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
-                    self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
-            # 判断是否存在一键登录按钮
+            # 判断是否在一键登录页面
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
                 # 判断是否在验证码登录页面
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
                     self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
-                # 判断是否在验证码登录页面
+            # 判断是否在验证码登录页面
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
                 self.wait_element_is_visible(self.verification_login_btn_loc, '验证码登录按钮').click()
         except Exception as e:

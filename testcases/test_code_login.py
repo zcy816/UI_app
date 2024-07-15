@@ -11,6 +11,7 @@ from common.base_case import BaseCase
 from common.excel_handler import ExcelHandle
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
 from page_objects.base_page import BasePage
 from appium.webdriver.common.mobileby import MobileBy
 from selenium.common.exceptions import TimeoutException
@@ -22,7 +23,7 @@ F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
-    @pytest.mark.run(order=10)
+    @pytest.mark.run(order=4)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.skip(reason="设备无手机卡")
@@ -47,7 +48,7 @@ class TestCodeLogin(BaseCase):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=11)
+    @pytest.mark.run(order=5)
     @pytest.mark.fail
     @pytest.mark.code
     @pytest.mark.skip(reason="设备无手机卡")
@@ -70,7 +71,7 @@ class TestCodeLogin(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=12)
+    @pytest.mark.run(order=6)
     @pytest.mark.success
     @pytest.mark.code
     @pytest.mark.skip(reason="设备无手机卡")
@@ -95,9 +96,11 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重启驱动
+            lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=13)
+    @pytest.mark.run(order=7)
     @pytest.mark.code
     @pytest.mark.skip(reason="设备无手机卡")
     def test_code_auto(self, to_my_page):
@@ -113,4 +116,9 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 退出登录，回到登录页面
+            mp.enter_settings_page()
+            sp = SettingsPage(to_my_page)
+            sp.logout()
+            mp.enter_login_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

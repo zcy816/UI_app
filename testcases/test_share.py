@@ -20,7 +20,7 @@ class TestShare(BaseCase):
         # 1、进入邀请有奖页面
         sp = SharePage(to_invite_page)
         # 2、随机分享
-        text = sp.invite_share()
+        text = sp.share()
         # 3、断言
         try:
             assert text == 'com.tencent.mm' or text == 'com.tencent.mobileqq'
@@ -41,7 +41,7 @@ class TestShare(BaseCase):
         # 1、进入小号页面
         sp = SharePage(to_role_share_page)
         # 2、随机分享
-        text = sp.other_share()
+        text = sp.share()
         # 3、断言
         try:
             assert text == 'com.tencent.mm' or text == 'com.tencent.mobileqq'
@@ -62,7 +62,7 @@ class TestShare(BaseCase):
         # 1、进入游戏详情页
         sp = SharePage(to_game_share_page)
         # 2、随机分享
-        text = sp.other_share()
+        text = sp.share()
         # 3、断言
         try:
             assert text == 'com.tencent.mm' or text == 'com.tencent.mobileqq'

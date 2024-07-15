@@ -33,26 +33,25 @@ class SharePage(AppBasePage, BaseCase):
     # 小7群聊分享
     group_chat_share = (MobileBy.XPATH, '//android.widget.TextView[@text="小7群聊"]')
 
-    def invite_share(self):
+    def share(self):
         """
-        邀请有奖分享（微信/QQ）
+        邀请有奖、游戏、帖子、小号分享（微信/QQ）
         :return:
         """
-        s = random.choice(self.share_channel)
-        self.wait_element_is_visible(s, '随机选择分享渠道').double_click()
-        self.delay(1)
-        self.system_allow_permission()
-        text = self.get_current_package()
-        return text
-
-    def other_share(self):
-        """
-        游戏、帖子、小号分享（微信/QQ）
-        :return:
-        """
-        s = random.choice(self.share_channel2)
-        self.wait_element_is_visible(s, '随机选择分享渠道').click()
-        self.delay(1)
+        s1 = random.choice(self.share_channel)
+        s2 = random.choice(self.share_channel2)
+        try:
+            if self.wait(MobileBy.XPATH, '//android.view.View[@text="微信好友"]'):
+                self.wait_element_is_visible(s1, '随机选择分享渠道').click()
+            elif self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="微信好友"]'):
+                self.wait_element_is_visible(s2, '随机选择分享渠道').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('分享渠道未找到')
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+        self.delay(2)
         self.system_allow_permission()
         text = self.get_current_package()
         return text
