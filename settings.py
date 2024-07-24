@@ -6,7 +6,7 @@
 # Software:PyCharm
 import os
 import datetime
-import uiautomator2 as u2
+import subprocess
 
 # 项目根目录
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -33,11 +33,15 @@ ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots')
 # APP相关配置
 APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 
+# 获取设备信息
+UUID = subprocess.check_output('adb shell getprop ro.serialno', shell=True).decode().strip()
+VERSION = subprocess.check_output('adb shell getprop ro.build.version.release', shell=True).decode().strip()
+
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "appium:platformVersion": "10",
-    "appium:deviceName": "5596f2",
+    "appium:platformVersion": VERSION,
+    "appium:deviceName": UUID,
     "appium:appPackage": "com.smwl.x7market",
     "appium:appActivity": "com.smwl.x7market.activity.SplashActivity",
     "appium:automationName": "UiAutomator2",

@@ -10,8 +10,8 @@ import re
 import time
 import subprocess
 import settings
+from common import logger
 from datetime import datetime
-from common.log_handler import get_logger
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
@@ -20,8 +20,6 @@ from appium.webdriver.common.mobileby import MobileBy
 from appium.webdriver.common.touch_action import TouchAction
 # import pytesseract
 # from PIL import Image
-
-logger = get_logger(settings.LOG_CONFIG['name'], settings.LOG_CONFIG['filename'], debug=settings.LOG_CONFIG['debug'])
 
 
 class BasePage:
@@ -772,6 +770,16 @@ class AppBasePage(BasePage):
                     continue  # 如果当前定位器点击失败，尝试下一个定位器
             if not element_clicked:
                 break  # 如果页面上没有找到任何权限弹窗元素，终止循环
+
+    @staticmethod
+    def get_device_info():
+        """
+        获取设备的UUID和安卓版本
+        :return:
+        """
+        uuid = subprocess.check_output('adb shell getprop ro.serialno', shell=True).decode().strip()
+        version = subprocess.check_output('adb shell getprop ro.build.version.release', shell=True).decode().strip()
+        return uuid, version
 
     @staticmethod
     def get_current_package():
