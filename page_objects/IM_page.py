@@ -203,7 +203,7 @@ class IMPage(AppBasePage):
                 self.system_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-            toast = self.get_toast_msg()
+            toast = self.get_toast_text()
             return toast
         except Exception as e:
             self.get_page_screenshot()

@@ -43,6 +43,9 @@ class CloudOnHookPage(AppBasePage, BaseCase):
     # 云挂机截图
     cloud_onhook_frame = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/item_cloud_on_hook_device_background_iv"])[1]')
 
+    # 暂不重启
+    not_restart_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/btn_cancel')
+
     # 退出挂机
     exit_cloud_onhook_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_quit_ll')
 
@@ -61,7 +64,7 @@ class CloudOnHookPage(AppBasePage, BaseCase):
                 self.delay(1)
                 self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
                 self.wait_element_is_visible(self.search_btn_loc, "搜索").click()
-                self.delay(2)
+                self.delay(3)
             else:
                 self.get_page_screenshot()
                 self.logger.error('无设备/设备未处于挂机中状态')
@@ -77,6 +80,8 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机按钮').click()
         self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
         self.delay(5)
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 5):
+            self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
         self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
 
     def firing_nonsupport(self):
@@ -97,7 +102,8 @@ class CloudOnHookPage(AppBasePage, BaseCase):
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
                 self.wait_element_is_visible(self.cloud_onhook_frame, '云挂机截图').click()
                 self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
-                self.delay(1)
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 5):
+                    self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
                 self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
             else:
                 self.logger.error('无设备/设备未处于挂机中状态')

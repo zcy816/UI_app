@@ -6,6 +6,7 @@
 # Software:PyCharm
 import os
 import datetime
+import uiautomator2 as u2
 
 # 项目根目录
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -35,12 +36,12 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "appium:platformVersion": "12",
-    "appium:deviceName": "ca16ac7d",
+    "appium:platformVersion": "10",
+    "appium:deviceName": "5596f2",
     "appium:appPackage": "com.smwl.x7market",
     "appium:appActivity": "com.smwl.x7market.activity.SplashActivity",
-    "appium:automationName": "Uiautomator2",
-    "appium:newCommandTimeout": "60000",
+    "appium:automationName": "UiAutomator2",
+    "appium:newCommandTimeout": 300,
     "appium:noReset": True,
     "appium:resetKeyboard": True,
     "appium:unicodeKeyboard": True,

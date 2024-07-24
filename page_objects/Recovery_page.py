@@ -39,6 +39,9 @@ class RecoveryPage(AppBasePage):
     # 角色详情页
     role_details = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe"])[1]')
 
+    # 角色详情页滑动文本
+    role_swipe_text = (MobileBy.ID, 'com.smwl.x7market:id/ll_next_hint')
+
     # 分享按钮
     share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
 
@@ -57,11 +60,14 @@ class RecoveryPage(AppBasePage):
     # 开局号详情页
     init_account_details = (MobileBy.XPATH, '(//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/root_cl"])[1]')
 
-    # 游戏区服
-    game_district = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[1]')
+    # 选择游戏区服
+    choose_game_district = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[1]')
 
-    # 指定区服
-    designate_district = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"Q247")]')
+    # 选择角色分类
+    choose_role_sort = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[2]')
+
+    # 完成
+    finish_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/classify_list_finish_tv')
 
     # 购买(开局号)
     i_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_buy')
@@ -69,8 +75,11 @@ class RecoveryPage(AppBasePage):
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
 
-    # 右上角提醒toast
-    remind_toast = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
+    # 更多
+    more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_detail_more_iv')
+
+    # 上架提醒
+    list_remind_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="上架提醒"]')
 
     def enter_purchase_page(self):
         """
@@ -116,15 +125,22 @@ class RecoveryPage(AppBasePage):
         self.wait_element_is_visible(self.purchase_btn_loc, '购买').click()
         self.wait_element_is_visible(self.search_game, '搜索游戏').send_keys(game_name)
         self.wait_element_is_visible(self.search_btn_loc, '点击搜索').click()
+        self.delay(3)
         self.wait_element_is_visible(self.role_list, '进入角色信息列表').click()
         self.wait_element_is_visible(self.role_details, '进入角色详情页').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/ll_next_hint', 2):
+            self.wait_element_is_visible(self.role_swipe_text, '点击悬停文本').click()
 
     def enter_role_share(self):
         """
         进入角色详情页分享界面
         :return:
         """
-        self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+        while True:
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="分享"]'):
+                self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+            else:
+                break
 
     def enter_role_payment(self):
         """
@@ -159,20 +175,47 @@ class RecoveryPage(AppBasePage):
         # 关闭开局号列表页弹窗
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="开局号特殊说明"]'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-                self.wait_element_is_visible(self.remind_toast, '去掉右上角提醒toast').click()
+            self.click_remind_text()
         else:
-            # 关闭开局号列表toast
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-                self.wait_element_is_visible(self.remind_toast, '去掉右上角提醒toast').click()
+            # 关闭开局号列表提醒文本
+            self.click_remind_text()
+
+    def enter_init_account_remind(self):
+        """
+        进入开局号上架提醒页面
+        :return:
+        """
+        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+        self.wait_element_is_visible(self.list_remind_loc, '上架提醒').click()
+
+    def select_district_and_role(self, district, role):
+        """
+        筛选开局号区服和角色
+        :param district: 区服
+        :param role: 角色
+        :return:
+        """
+        district_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(district))
+        role_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(role))
+        self.wait_element_is_visible(self.choose_game_district, '选择区服').click()
+        self.wait_element_is_visible(district_loc, '选择指定区服').click()
+        self.wait_element_is_visible(self.choose_role_sort, '选择角色分类').click()
+        self.wait_element_is_visible(role_loc, '选择指定角色').click()
+        self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+        self.delay(2)
+
+    def enter_init_account_details(self):
+        """
+        进入开局号详情页
+        :return:
+        """
+        self.wait_element_is_visible(self.init_account_details, '进入开局号详情页').click()
 
     def enter_init_account_payment(self):
         """
         进入开局号支付页
         :return:
         """
-        self.wait_element_is_visible(self.game_district, '下拉选择区服').click()
-        self.wait_element_is_visible(self.designate_district, '选择指定区服').click()
         self.wait_element_is_visible(self.init_account_details, '进入开局号详情页').click()
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="开局号详情"]'):
             self.wait_element_is_visible(self.i_buy_btn_loc, '购买').click()

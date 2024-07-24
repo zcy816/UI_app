@@ -13,7 +13,7 @@ from page_objects.download_install import DownloadInstall
 class TestDownloadInstall(BaseCase):
     name = "下载安装"
 
-    # 执行需要关掉 MIUI优化
+    # 小米设备执行需要关掉 MIUI优化，鸿蒙设备暂不支持
     @pytest.mark.run(order=1)
     @pytest.mark.down
     def test_details_download(self, to_game_details_page):
@@ -95,7 +95,7 @@ class TestDownloadInstall(BaseCase):
             di.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=92)
     @pytest.mark.down
     def test_role_download(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

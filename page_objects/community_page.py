@@ -88,7 +88,7 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
         try:
-            loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv" and @text="{}"]'.format(content))
+            loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv" and @text="{}"])[1]'.format(content))
             text = self.wait_element_is_visible(loc, '获取控件文本').get_text()
             return text
         except Exception as e:
@@ -106,6 +106,7 @@ class CommunityPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.search_input_loc, '搜索输入框').click()
                 self.wait_element_is_visible(self.search_input_loc2, '输入文本').send_keys(content)
                 self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
+                self.delay(3)
                 self.wait_element_is_visible(self.search_new_loc, '最新').click()
                 self.delay(3)
                 self.wait_element_is_visible(self.search_first_post, '进入内页').click()
@@ -167,7 +168,7 @@ class CommunityPage(AppBasePage, BaseCase):
                 continue
         sp = SharePage(self.driver)
         try:
-            text = sp.other_share()
+            text = sp.share()
             self.delay(5)
             self.clear_share_process()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()

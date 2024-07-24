@@ -9,19 +9,55 @@ import os
 import re
 import time
 import subprocess
+import settings
+import uiautomator2 as u2
 from datetime import datetime
+from common.log_handler import get_logger
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from appium.webdriver.webdriver import WebDriver
 from appium.webdriver.common.mobileby import MobileBy
 from appium.webdriver.common.touch_action import TouchAction
-
 # import pytesseract
 # from PIL import Image
 
-import settings
-from common import logger
+logger = get_logger(settings.LOG_CONFIG['name'], settings.LOG_CONFIG['filename'], debug=settings.LOG_CONFIG['debug'])
+
+
+# class Uiautomator2Helper:
+#     def __init__(self, device_id):
+#         self.device = u2.connect(device_id)
+#
+#     def click_by_text(self, text):
+#         """
+#         通过文本点击元素
+#         :param text:
+#         :return:
+#         """
+#         self.device(text=text).click()
+#
+#     def click_by_id(self, id):
+#         """
+#         通过id点击元素
+#         :param id:
+#         :return:
+#         """
+#         self.device(resourceId=id).click()
+#
+#     def click_by_xpath(self, xpath):
+#         """
+#         通过xpath点击元素
+#         :param xpath: 元素的xpath
+#         """
+#         self.device.xpath(xpath).click()
+#
+#     def click_by_contain_text(self, text):
+#         """
+#         通过包含文本的方式点击元素
+#         :param text: 包含的文本
+#         """
+#         self.device(textContains=text).click()
 
 
 class BasePage:
@@ -76,16 +112,40 @@ class BasePage:
                 EC.visibility_of_element_located(locator)
             )
         except Exception as e:
+            # 失败保存当前截图
+            self.get_page_screenshot()
             # 记录日志
             self.logger.error(
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, self.action, self.locator)
             )
-            # 失败保存当前截图
             raise e
         else:
             self.logger.info(
                 '在{}，{}操作的时候，等待{}元素可见【成功】'.format(self.name, action, locator)
             )
+            return self
+
+    def wait_element_is_visible_without_log(self, locator, action='', **kwargs):
+        """
+        等待元素可见,渲染出来，不记录截图和日志
+        :param locator: 定位信息 tuple(by, exp)
+        :param action: 操作说明 str
+        :param kwargs: timeout, poll_frequency
+        :return:
+        """
+        self.locator = locator
+        self.action = action
+        try:
+            timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
+            self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
+                EC.visibility_of_element_located(locator)
+            )
+        except Exception as e:
+            # 失败不保存当前截图
+            # 不记录日志
+            raise e
+        else:
             return self
 
     def wait_element_is_presence(self, locator, action='', **kwargs):
@@ -104,11 +164,12 @@ class BasePage:
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
+            # 失败保存当前截图
+            self.get_page_screenshot()
             # 记录日志
             self.logger.error(
                 '在{}，{}操作的时候，等待{}元素可见【失败】'.format(self.name, action, locator)
             )
-            # 失败保存当前截图
             raise e
         else:
             self.logger.info(
@@ -514,7 +575,7 @@ class AppBasePage(BasePage):
         elif num == 9:
             self.driver.press_keycode(16)
         else:
-            logger.error('输入的数字有误')
+            self.logger.error('输入的数字有误')
 
     def swipe_to_capture_element2(self, ele):
         """
@@ -611,6 +672,14 @@ class AppBasePage(BasePage):
                 self.logger.error('返回APP首页异常')
                 raise e
 
+    def return_once(self):
+        """
+        返回一次
+        :return:
+        """
+        subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE)
+        self.delay(1)
+
     def clear_payment_process(self):
         """
         返回APP,清理第三方支付进程
@@ -694,11 +763,26 @@ class AppBasePage(BasePage):
         else:
             self.logger.info(f"点击坐标 ({x}, {y}) 成功")
 
+    def click_remind_text(self):
+        """
+        点击提醒文本
+        :return:
+        """
+        remind_text = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
+        while True:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                self.wait_element_is_visible(remind_text, '提醒文本').click()
+                break
+            else:
+                self.logger.info('没有提醒文本')
+                break
+
     def system_allow_permission(self):
         """
         系统允许权限，兼容不同品牌设备的权限弹窗处理。
         :return:
         """
+        self.delay(1)
         # 权限弹窗元素
         permission_locators = [
             (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_button_1', '始终允许'),
@@ -715,7 +799,7 @@ class AppBasePage(BasePage):
             element_clicked = False
             for locator in permission_locators:
                 try:
-                    if self.wait_element_is_visible(locator[:2], locator[2], timeout=2):
+                    if self.wait_element_is_visible_without_log(locator[:2], locator[2], timeout=1):
                         self.click()
                         self.logger.info(f"点击{locator[2]}按钮成功")
                         element_clicked = True
@@ -754,6 +838,15 @@ class AppBasePage(BasePage):
         brand = subprocess.check_output('adb shell getprop ro.product.brand', shell=True).decode().strip().lower()
         return brand
 
+    @staticmethod
+    def get_sim_state():
+        """
+        获取sim卡状态
+        :return:
+        """
+        sim = subprocess.check_output('adb shell getprop gsm.sim.state', shell=True).decode().strip().lower().split(',')[0]
+        return sim
+
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):
     #     """
     #     ocr 指定坐标截图识别功能
@@ -772,3 +865,9 @@ class AppBasePage(BasePage):
     #     cropped_image.save(output_path)
     #     cropped_text = pytesseract.image_to_string(cropped_image)
     #     return cropped_text
+
+
+if __name__ == '__main__':
+    d = settings.u2_device
+    d.app_start('com.smwl.x7market')
+    d(text='我的').click()

@@ -9,8 +9,6 @@ import pytest
 import settings
 from common.base_case import BaseCase
 from page_objects.fast_play_page import FastPlayPage
-from page_objects.navigation_page import NavigationPage
-from page_objects.My_page import MyPage
 from common.excel_handler import ExcelHandle
 
 S_data64 = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'play_64bit_data')
@@ -21,7 +19,7 @@ F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'play_fail_data')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
 
-    # 执行需要卸载快玩下载的游戏，安装或更新最新的64位下载器
+    # 执行需要卸载快玩页面的游戏
     @pytest.mark.run(order=45)
     @pytest.mark.fail
     @pytest.mark.play
@@ -56,7 +54,7 @@ class TestFastPlay(BaseCase):
         # 2、搜索快玩游戏
         fp.search_fastgame(**eval(data['request_data']))
         # 3、安装32位快玩游戏
-        text = fp.install_initiator('auxiliary')
+        text = fp.install_initiator('auxiliary',90)
         # 4、断言
         try:
             assert text != 'com.smwl.x7market'
@@ -68,11 +66,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            # 回到快玩卡片页
-            np = NavigationPage(to_fast_play_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_fast_play_page)
-            mp.enter_fast_play_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=47)
@@ -94,11 +87,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            # 回到快玩卡片页
-            np = NavigationPage(to_fast_play_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_fast_play_page)
-            mp.enter_fast_play_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=48)
@@ -143,11 +131,6 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            # 回到快玩卡片页
-            np = NavigationPage(to_fast_play_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_fast_play_page)
-            mp.enter_fast_play_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=50)
@@ -169,14 +152,9 @@ class TestFastPlay(BaseCase):
         finally:
             # 清除快玩进程，重启驱动
             fp.clear_fast_play_process()
-            # 回到快玩卡片页
-            np = NavigationPage(to_fast_play_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_fast_play_page)
-            mp.enter_fast_play_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=51)
+    @pytest.mark.runf(order=51)
     @pytest.mark.play
     def test_uninstall_64bit(self, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

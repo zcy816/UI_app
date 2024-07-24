@@ -31,12 +31,6 @@ class LoginPage(AppBasePage, BaseCase):
     # 登录按钮
     submit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv')
 
-    # 隐私政策勾选按钮
-    privacy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_iv')
-
-    # 隐私政策提示按钮
-    privacy_hint_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
-
     # 验证码登录按钮
     verification_login_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv')
 
@@ -46,7 +40,7 @@ class LoginPage(AppBasePage, BaseCase):
     # 获取验证码按钮
     get_code_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_ensure_tv')
 
-    # 验证码输入框1
+    # 验证码输入框
     input_code_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1')
 
     # 一键登录

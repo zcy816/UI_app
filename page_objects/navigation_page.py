@@ -13,16 +13,16 @@ class NavigationPage(AppBasePage):
     name = '导航栏'
 
     # 游戏按钮
-    game_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="游戏"]')
+    game_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="游戏"]')
 
     # 群聊按钮
-    group_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="群聊"]')
+    im_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="群聊"]')
 
     # 回收按钮
-    recovery_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="回收"]')
+    recovery_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="回收"]')
 
     # 我的按钮
-    my_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
+    my_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
 
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
@@ -34,15 +34,16 @@ class NavigationPage(AppBasePage):
         :return:
         """
         if nav_name == '游戏':
-            self.wait_element_is_visible(self.game_loc, '导航到游戏').click()
-            self.delay(1)
+            self.wait_element_is_visible(self.game_btn_loc, '导航到游戏').click()
+            self.click_remind_text()
         elif nav_name == '群聊':
-            self.wait_element_is_visible(self.group_loc, '导航到群聊').click()
+            self.wait_element_is_visible(self.im_btn_loc, '导航到群聊').click()
+            self.click_remind_text()
         elif nav_name == '回收':
-            self.wait_element_is_visible(self.recovery_loc, '导航到回收').click()
+            self.wait_element_is_visible(self.recovery_btn_loc, '导航到回收').click()
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
         elif nav_name == '我的':
-            self.wait_element_is_visible(self.my_loc, '导航到我的').click()
+            self.wait_element_is_visible(self.my_btn_loc, '导航到我的').click()
         else:
             raise ValueError('没有这个菜单')

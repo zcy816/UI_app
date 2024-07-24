@@ -34,11 +34,11 @@ class GamePage(AppBasePage, BaseCase):
     # 排行文本
     rank_text_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_rank_list_sort_way_tv')
 
-    # 直播分栏
+    # 弹幕游戏分栏
     live_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="弹幕游戏"]')
 
-    # 直播游戏
-    live_game_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/interactive_game_name_tv"])[1]')
+    # 主播头像
+    anchor_head_loc = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/interactive_game_host_lottie_view"])[1]')
 
     # 648福利按钮
     welfare_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="648福利"]')
@@ -76,6 +76,9 @@ class GamePage(AppBasePage, BaseCase):
     # 群聊输入框
     group_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
+    # 弹幕发送
+    barrage_send_loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"加入")]')
+
     # 直播输入框
     live_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
 
@@ -105,6 +108,9 @@ class GamePage(AppBasePage, BaseCase):
 
     # 详情页云玩按钮
     cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_cloud_game_ll')
+
+    # 开局号
+    init_account_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="开局号"]')
 
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
@@ -137,16 +143,27 @@ class GamePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.rank_column_loc, '排行').click()
 
-    def enter_live_page(self):
+    def enter_live_column(self):
         """
         点击直播分栏
         :return:
         """
-        self.wait_element_is_visible(self.live_column_loc, '直播').click()
-        self.delay(3)
-        self.wait_element_is_visible(self.live_game_loc, '直播游戏').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
-            self.click_coordinates(530, 300)
+        self.wait_element_is_visible(self.live_column_loc, '弹幕游戏').click()
+
+    def enter_live_page(self):
+        """
+        进入直播
+        :return:
+        """
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="进入直播间"]'):
+            self.wait_element_is_visible(self.anchor_head_loc, '主播头像').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/convenient_speech_ll'):
+                self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
+                self.return_once()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有找到直播间')
 
     def enter_sign_page(self):
         """
@@ -154,6 +171,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.sign_btn_loc, '签到').click()
+        self.delay(3)
 
     def enter_welfare_page(self):
         """
@@ -248,7 +266,7 @@ class GamePage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.live_screen_loc, '点击直播画面').click()
                 self.logger.info('直播精选')
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
-                    self.click_coordinates(530, 300)
+                    self.return_once()
                 text = self.wait_element_is_visible(self.live_btn_loc, '获取控件文本').get_text()
                 return text
             elif element == '直播预告':
@@ -264,9 +282,21 @@ class GamePage(AppBasePage, BaseCase):
             self.logger.error(e)
             raise e
 
+    def enter_search_page(self, game_name):
+        """
+        进入搜索页
+        :param game_name:
+        :return:
+        """
+        self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
+        self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
+        self.delay(1)
+        self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
+        self.delay(2)
+
     def enter_details_page(self, game_name):
         """
-        进入搜索内页
+        进入游戏详情页
         :param game_name:
         :return:
         """
@@ -275,7 +305,7 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-        self.delay(1)
+        self.delay(2)
         self.wait_element_is_visible(game, '选择游戏').click()
 
     def enter_game_share(self):
@@ -298,3 +328,13 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.cloud_game_btn_loc, '点击云玩').click()
+
+    def click_init_account(self):
+        """
+        点击开局号
+        :return:
+        """
+        self.wait_element_is_visible(self.init_account_loc, '点击开局号').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_title_tv'):
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            self.click_remind_text()

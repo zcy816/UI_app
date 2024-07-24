@@ -7,17 +7,30 @@
 
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
+from page_objects.Game_page import GamePage
 from page_objects.base_page import AppBasePage
 
 
 class LivePage(AppBasePage, BaseCase):
     name = '直播页面'
 
+    # 弹幕游戏名称
+    live_game_name = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/interactive_game_name_tv"])[1]')
+
+    # 弹幕游戏icon
+    live_game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/game_icon_iv"])[1]')
+
+    # 底部弹幕按钮
+    barrage_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_barrage_ll')
+
+    # 弹幕发送
+    barrage_send_loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"加入")]')
+
     # 直播输入框
-    live_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
+    live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
 
     # 键盘输入框
-    live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_et')
+    keyboard_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_et')
 
     # 发送
     send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_send_tv')
@@ -52,6 +65,9 @@ class LivePage(AppBasePage, BaseCase):
     # 加群弹窗
     join_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tv')
 
+    # 群聊直播
+    group_live_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bg_iv')
+
     # 群聊更多
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_iv')
 
@@ -61,20 +77,20 @@ class LivePage(AppBasePage, BaseCase):
     # 确定退出
     confirm_exit_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
-    # 群聊文本
-    live_in_group = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
+    # 群聊输入框
+    group_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
-    # 关闭按钮
-    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_close_iv')
+    # 玩法规则
+    live_rule_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_rule_entrance_desc_tv')
 
-    # 详情页
-    detail_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl')
+    # 规则弹窗
+    rule_title_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="玩法规则"]')
 
-    # 详情页文本
-    detail_content_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="详情"]')
+    # 观众人数
+    audience_num_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_audiences_num_tv')
 
-    # 返回
-    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+    # 活跃排行
+    active_rank_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="活跃排行"]')
 
     # 直播设置
     live_settings_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv')
@@ -100,15 +116,51 @@ class LivePage(AppBasePage, BaseCase):
     # 复制链接
     shark_link_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv')
 
+    def search_live(self):
+        """
+        搜索弹幕游戏
+        :return:
+        """
+        try:
+            game_name = self.wait_element_is_visible(self.live_game_name, '获取弹幕游戏名称').get_text()
+            gp = GamePage(self.driver)
+            gp.enter_search_page(game_name)
+            self.wait_element_is_visible(self.live_game_icon, '弹幕游戏icon').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/convenient_speech_ll'):
+                self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
+                self.return_once()
+            text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error(e)
+            raise e
+
+    def barrage_speak(self):
+        """
+        弹幕发言
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.barrage_btn_loc, '点击弹幕按钮').click()
+            self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
+            text = self.wait_element_is_visible(self.barrage_send_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error(e)
+            raise e
+
     def live_speak(self, msg):
         """
         直播发言
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 10):
-                self.wait_element_is_visible(self.live_btn_loc, '点击输入框').click()
-                self.wait_element_is_visible(self.live_input_loc, '直播发言').send_keys(msg)
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv'):
+                self.wait_element_is_visible(self.live_input_loc, '直播输入框').click()
+                self.wait_element_is_visible(self.keyboard_input_loc, '键盘输入框').send_keys(msg)
                 self.wait_element_is_visible(self.send_btn_loc, '发送').click()
                 self.wait_element_is_visible(self.retract_btn_loc, '收起底部键盘').click()
             else:
@@ -154,9 +206,9 @@ class LivePage(AppBasePage, BaseCase):
             self.logger.error("定位toast异常")
             raise e
 
-    def live_group(self):
+    def join_group(self):
         """
-        直播入群
+        加入群聊
         :return:
         """
         try:
@@ -164,11 +216,25 @@ class LivePage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
                 self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
                 self.delay(1)
-            text = self.wait_element_is_visible(self.live_in_group, '获取控件文本').get_text()
+            text = self.wait_element_is_visible(self.group_input_loc, '获取控件文本').get_text()
             return text
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error("定位群聊卡片异常")
+            raise e
+
+    def enter_live(self):
+        """
+        群聊进入直播
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.group_live_loc,'群聊直播').click()
+            self.delay(1)
+            text = self.wait_element_is_visible(self.live_input_loc,'获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
             raise e
 
     def exit_group(self):
@@ -176,19 +242,20 @@ class LivePage(AppBasePage, BaseCase):
         退出群聊
         :return:
         """
-        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        self.swipe_to_capture_element('退出群聊')
-        self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
-        self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()
-        self.delay(2)
-        self.wait_element_is_visible(self.group_icon_loc, '群聊icon').click()
         try:
-            text = self.wait_element_is_visible(self.join_group_loc, '获取控件文本').get_text()
-            self.wait_element_is_visible(self.close_btn_loc, '关闭弹窗').click()
+            self.wait_element_is_visible(self.group_icon_loc, '群聊icon').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
+                self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
+                self.delay(1)
+            self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+            self.swipe_to_capture_element('退出群聊')
+            self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
+            self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()
+            self.delay(2)
+            text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
             return text
         except Exception as e:
             self.get_page_screenshot()
-            self.logger.error("定位群聊文本异常")
             raise e
 
     def close_gift_effect(self):
@@ -205,23 +272,31 @@ class LivePage(AppBasePage, BaseCase):
             else:
                 continue
 
-    def jump_to_detail_page(self):
+    def live_rule(self):
         """
-        跳转详情页
+        直播规则
         :return:
         """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_game_cl'):
-            self.wait_element_is_visible(self.detail_icon_loc, '详情页按钮').click()
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="详情"]', 30):
-                text = self.wait_element_is_visible(self.detail_content_loc, '获取控件文本').get_text()
-                self.wait_element_is_visible(self.back_btn_loc, '返回直播内页').click()
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error("跳转详情页异常")
-        else:
+        try:
+            self.wait_element_is_visible(self.live_rule_loc, '玩法规则').click()
+            text = self.wait_element_is_visible(self.rule_title_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
             self.get_page_screenshot()
-            self.logger.error("该直播未配置详情页按钮")
+            raise
+
+    def live_audience(self):
+        """
+        直播观众列表
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.audience_num_loc, '观众列表').click()
+            text = self.wait_element_is_visible(self.active_rank_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def enter_live_feedback(self):
         """

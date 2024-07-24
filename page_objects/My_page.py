@@ -19,7 +19,7 @@ class MyPage(AppBasePage):
     # 进入设置页面的按钮
     settings_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/set_ll')
 
-    # nickname 定位
+    # 登录名称
     nick_name_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_name_tv')
 
     # 小7月卡按钮
@@ -194,6 +194,7 @@ class MyPage(AppBasePage):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="已开通"]'):
             self.wait_element_is_visible(self.buy_or_renew, '续费').click()
+            self.swipe_by_direction('up', action='向上滑动', duration=500, distance=300)
         else:
             c = random.choice(self.card)
             self.wait_element_is_visible(c, '随机选卡').click()

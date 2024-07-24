@@ -61,7 +61,7 @@ class FastPlayPage(AppBasePage, BaseCase):
     more_operate_loc = (MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv')
 
     # 卸载
-    uninstall_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="卸载"]')
+    uninstall_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/unload_ll')
 
     # 确认添加/卸载/清除
     confirm_add_loc = (MobileBy.ID, 'com.smwl.x7market:id/sure_tv')
@@ -97,9 +97,11 @@ class FastPlayPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.close_search_loc, '关闭搜索').click()
         return toast
 
-    def install_initiator(self, bit):
+    def install_initiator(self, bit, timeout=30):
         """
         安装快玩启动器
+        :param bit: 32/64
+        :param timeout: 等待时间
         :return:
         """
         # 卸载快玩启动器
@@ -114,12 +116,11 @@ class FastPlayPage(AppBasePage, BaseCase):
         # 等待下载安装完成
         down = DownloadInstall(self.driver)
         down.app_install(10)
-        self.delay(75)
+        self.delay(timeout)
         # 启动快玩游戏
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                self.delay(1)
                 self.system_allow_permission()
                 self.delay(1)
                 text = self.get_current_package()
@@ -189,16 +190,16 @@ class FastPlayPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv'):
-                self.wait_element_is_visible(self.more_operate_loc, '更多操作').click()
-                self.wait_element_is_visible(self.uninstall_btn_loc, '卸载游戏').click()
-                self.wait_element_is_visible(self.confirm_add_loc, '确认').click()
-                self.delay(2)
-                text = self.wait_element_is_visible(self.double_open_title, '获取控件文本').get_text()
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error('不存在已安装快玩游戏')
+            while True:
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_double_opening_tv'):
+                    break
+                else:
+                    self.wait_element_is_visible(self.more_operate_loc, '更多操作').click()
+                    self.wait_element_is_visible(self.uninstall_btn_loc, '卸载游戏').click()
+                    self.wait_element_is_visible(self.confirm_add_loc, '确认').click()
+                    self.delay(3)
+            text = self.wait_element_is_visible(self.double_open_title, '获取控件文本').get_text()
+            return text
         except Exception as e:
             self.get_page_screenshot()
             raise e

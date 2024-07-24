@@ -6,14 +6,19 @@
 # @Time: 2023/11/6 20:14
 
 import pytest
+import settings
 from common.base_case import BaseCase
 from page_objects.IM_page import IMPage
+from page_objects.navigation_page import NavigationPage
+from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
+from page_objects.login_page import LoginPage
 
 
 class TestIM(BaseCase):
     name = "群聊页面"
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=66)
     @pytest.mark.success
     @pytest.mark.IM
     def test_send_message(self, to_im_page):
@@ -33,7 +38,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=67)
     @pytest.mark.IM
     def test_withdraw_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -52,7 +57,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=68)
     @pytest.mark.fail
     @pytest.mark.IM
     def test_violation_message(self, to_im_page):
@@ -72,7 +77,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=68)
+    @pytest.mark.run(order=69)
     @pytest.mark.IM
     def test_delete_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -91,7 +96,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=69)
+    @pytest.mark.run(order=70)
     @pytest.mark.IM
     def test_send_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -110,7 +115,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=70)
+    @pytest.mark.run(order=71)
     @pytest.mark.IM
     def test_withdraw_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -129,7 +134,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=71)
+    @pytest.mark.run(order=72)
     @pytest.mark.IM
     def test_add_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -149,7 +154,7 @@ class TestIM(BaseCase):
             im.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=72)
+    @pytest.mark.run(order=73)
     @pytest.mark.IM
     def test_delete_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -168,7 +173,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=73)
+    @pytest.mark.run(order=74)
     @pytest.mark.IM
     def test_send_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -187,7 +192,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=74)
+    @pytest.mark.run(order=75)
     @pytest.mark.IM
     def test_withdraw_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -204,4 +209,18 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重启驱动
+            im.restart_app()
+            im.delay(3)
+            # 切换账号
+            np = NavigationPage(to_im_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_im_page)
+            mp.enter_settings_page()
+            sp = SettingsPage(to_im_page)
+            sp.logout()
+            mp.delay(1)
+            mp.enter_login_page()
+            lg = LoginPage(to_im_page)
+            lg.user_login(**settings.TEST_USER)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

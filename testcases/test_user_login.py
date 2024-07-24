@@ -15,8 +15,8 @@ from common.excel_handler import ExcelHandle
 
 F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
 F2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases2')
-T1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
-T2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
+P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
+U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
 
 class TestUserLogin(BaseCase):
@@ -46,7 +46,7 @@ class TestUserLogin(BaseCase):
     @pytest.mark.run(order=9)
     @pytest.mark.success
     @pytest.mark.user
-    @pytest.mark.parametrize('case', T1_cases)
+    @pytest.mark.parametrize('case', P_cases)
     def test_phone_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -63,11 +63,13 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重启驱动
+            lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=10)
     @pytest.mark.user
-    @pytest.mark.parametrize('case', T1_cases)
+    @pytest.mark.parametrize('case', P_cases)
     def test_phone_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
@@ -112,7 +114,7 @@ class TestUserLogin(BaseCase):
     @pytest.mark.run(order=12)
     @pytest.mark.success
     @pytest.mark.user
-    @pytest.mark.parametrize('case', T2_cases)
+    @pytest.mark.parametrize('case', U_cases)
     def test_user_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录
@@ -129,13 +131,11 @@ class TestUserLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
-            lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=13)
     @pytest.mark.user
-    @pytest.mark.parametrize('case', T1_cases)
+    @pytest.mark.parametrize('case', U_cases)
     def test_user_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面

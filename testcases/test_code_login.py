@@ -13,11 +13,13 @@ from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 from page_objects.base_page import BasePage
+from page_objects.base_page import AppBasePage
 from appium.webdriver.common.mobileby import MobileBy
 from selenium.common.exceptions import TimeoutException
 
+T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
-F_code_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
+C_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
 
 class TestCodeLogin(BaseCase):
@@ -26,7 +28,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=4)
     @pytest.mark.fail
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
+    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', F_cases)
     def test_phone_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -51,8 +53,8 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=5)
     @pytest.mark.fail
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
-    @pytest.mark.parametrize('case', F_code_cases)
+    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
+    @pytest.mark.parametrize('case', C_cases)
     def test_code_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -74,8 +76,9 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=6)
     @pytest.mark.success
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
-    def test_code_login(self, to_login_page):
+    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
+    @pytest.mark.parametrize('case', T_cases)
+    def test_code_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
@@ -89,7 +92,7 @@ class TestCodeLogin(BaseCase):
         # 3、断言
         mp = MyPage(to_login_page)
         try:
-            assert mp.get_nick_name() == '我的天空'
+            assert case['nick_name'] == mp.get_nick_name()
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -102,14 +105,15 @@ class TestCodeLogin(BaseCase):
 
     @pytest.mark.run(order=7)
     @pytest.mark.code
-    @pytest.mark.skip(reason="设备无手机卡")
-    def test_code_auto(self, to_my_page):
+    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
+    @pytest.mark.parametrize('case', T_cases)
+    def test_code_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
         mp = MyPage(to_my_page)
         # 2、断言
         try:
-            assert mp.get_nick_name() == '我的天空'
+            assert case['nick_name'] == mp.get_nick_name()
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

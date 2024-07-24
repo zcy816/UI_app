@@ -6,14 +6,19 @@
 # @Time: 2024/6/17 16:40
 
 import pytest
+import settings
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
+from page_objects.navigation_page import NavigationPage
+from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
+from page_objects.login_page import LoginPage
 
 
 class TestShare(BaseCase):
     name = "分享功能"
 
-    @pytest.mark.run(order=81)
+    @pytest.mark.run(order=93)
     @pytest.mark.share
     def test_invite_share(self, to_invite_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -34,7 +39,7 @@ class TestShare(BaseCase):
             sp.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=94)
     @pytest.mark.share
     def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -55,7 +60,7 @@ class TestShare(BaseCase):
             sp.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=95)
     @pytest.mark.share
     def test_game_share(self, to_game_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -75,4 +80,19 @@ class TestShare(BaseCase):
             # 清理第三方分享进程
             sp.clear_share_process()
             sp.delay(1)
+            # 重启驱动
+            sp.restart_app()
+            sp.delay(3)
+            # 切换账号
+            np = NavigationPage(to_game_share_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_game_share_page)
+            mp.enter_settings_page()
+            sp = SettingsPage(to_game_share_page)
+            sp.logout()
+            mp.delay(1)
+            mp.enter_login_page()
+            lg = LoginPage(to_game_share_page)
+            lg.user_login(**settings.TEST_USER2)
+            mp.enter_month_card_payment()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

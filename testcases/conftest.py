@@ -36,6 +36,7 @@ def driver():
             desired_capabilities=settings.DESIRED_CAPS) as session:
         lg = LoginPage(session)
         lg.app_policy()
+        lg.popup_ad()
         lg.system_allow_permission()
         yield session
 
@@ -104,7 +105,7 @@ def to_logout_page(driver):
     yield driver
 
 
-@pytest.fixture(scope='class')
+@pytest.fixture(scope='function')
 def to_my_page(driver):
     """
     进入到我的页面
@@ -114,8 +115,6 @@ def to_my_page(driver):
     # 1、进入我的页面
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    # 2、进入游戏下载页面
-    MyPage(driver)
     yield driver
 
 
@@ -363,7 +362,7 @@ def to_cloud_onhook_payment(driver):
     yield driver
 
 
-@pytest.fixture(scope='class')
+@pytest.fixture(scope='function')
 def to_fast_play_page(driver):
     """
     进入到快玩卡片页
@@ -398,9 +397,9 @@ def to_reserve_page2(driver):
 
 
 @pytest.fixture(scope='class')
-def to_live_page(driver):
+def to_live_column(driver):
     """
-    首页弹幕游戏分栏
+    进入弹幕游戏分栏
     :param driver:
     :return:
     """
@@ -408,10 +407,31 @@ def to_live_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     np.delay(3)
-    # 2、点击直播分栏
+    # 2、点击弹幕游戏分栏
     gp = GamePage(driver)
-    gp.delay(2)
+    gp.enter_live_column()
+    gp.delay(1)
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_live_page(driver):
+    """
+    首页进入弹幕游戏
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    np.delay(3)
+    # 2、点击弹幕游戏分栏
+    gp = GamePage(driver)
+    gp.enter_live_column()
+    gp.delay(1)
+    # 3、进入弹幕游戏
     gp.enter_live_page()
+    gp.delay(2)
     yield driver
 
 
@@ -582,7 +602,27 @@ def to_role_payment(driver):
 @pytest.fixture(scope='class')
 def to_init_page(driver):
     """
-    进入开局号列表页
+    游戏详情页进入开局号列表页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    np.delay(3)
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(init_data[0]['request_data']))
+    # 3、进入开局号列表页
+    gp.click_init_account()
+    gp.delay(1)
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_init_details(driver):
+    """
+    进入开局号详情页
     :param driver:
     :return:
     """
@@ -593,6 +633,29 @@ def to_init_page(driver):
     # 2、进入开局号列表页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list(**eval(init_data[0]['request_data']))
+    # 3、进入开局号详情页
+    rp.select_district_and_role('Q247', '龙姬')
+    rp.enter_init_account_details()
+    yield driver
+
+
+@pytest.fixture(scope='class')
+def to_init_remind_page(driver):
+    """
+    进入开局号上架提醒页面
+    :param driver:
+    :return:
+    """
+    # 1、进入回收页面
+    np = NavigationPage(driver)
+    np.switch_navigation('回收')
+    np.delay(2)
+    # 2、进入开局号列表页
+    rp = RecoveryPage(driver)
+    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
+    # 3、进入开局号上架提醒页面
+    rp.select_district_and_role('Q247', '龙姬')
+    rp.enter_init_account_remind()
     yield driver
 
 
@@ -610,5 +673,6 @@ def to_init_payment(driver):
     # 2、进入开局号详情页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list(**eval(init_data[0]['request_data']))
+    rp.select_district_and_role('Q247', '龙姬')
     rp.enter_init_account_payment()
     yield driver

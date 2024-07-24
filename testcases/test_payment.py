@@ -18,7 +18,7 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=96)
     @pytest.mark.pay
     def test_reassembly_plugins(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -37,7 +37,7 @@ class TestPayment(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=97)
     @pytest.mark.pay
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -61,7 +61,7 @@ class TestPayment(BaseCase):
             pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=98)
     @pytest.mark.pay
     def test_renewal_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -97,7 +97,7 @@ class TestPayment(BaseCase):
             mp.enter_month_card_payment()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=87)
+    @pytest.mark.run(order=99)
     @pytest.mark.pay
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -121,7 +121,7 @@ class TestPayment(BaseCase):
             pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=88)
+    @pytest.mark.run(order=100)
     @pytest.mark.pay
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -145,7 +145,7 @@ class TestPayment(BaseCase):
             pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=89)
+    @pytest.mark.run(order=101)
     @pytest.mark.pay
     def test_trade_purchase(self, to_role_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -170,7 +170,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
-    @pytest.mark.run(order=90)
+    @pytest.mark.run(order=102)
     @pytest.mark.pay
     def test_init_purchase(self, to_init_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

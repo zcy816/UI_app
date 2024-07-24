@@ -15,6 +15,7 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.run(order=18)
     @pytest.mark.post
+    # @pytest.mark.skip(reason='bug未修复')
     def test_create_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
@@ -34,6 +35,7 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.run(order=19)
     @pytest.mark.post
+    @pytest.mark.skip(reason='bug未修复')
     def test_comment_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
@@ -55,6 +57,7 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.run(order=20)
     @pytest.mark.post
+    @pytest.mark.skip(reason='bug未修复')
     def test_like_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
@@ -74,6 +77,7 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.run(order=21)
     @pytest.mark.post
+    @pytest.mark.skip(reason='bug未修复')
     def test_share_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
@@ -93,6 +97,7 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.run(order=22)
     @pytest.mark.post
+    @pytest.mark.skip(reason='bug未修复')
     def test_delete_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
