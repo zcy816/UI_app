@@ -10,7 +10,6 @@ import re
 import time
 import subprocess
 import settings
-import uiautomator2 as u2
 from datetime import datetime
 from common.log_handler import get_logger
 from selenium.webdriver.support.ui import WebDriverWait
@@ -23,41 +22,6 @@ from appium.webdriver.common.touch_action import TouchAction
 # from PIL import Image
 
 logger = get_logger(settings.LOG_CONFIG['name'], settings.LOG_CONFIG['filename'], debug=settings.LOG_CONFIG['debug'])
-
-
-# class Uiautomator2Helper:
-#     def __init__(self, device_id):
-#         self.device = u2.connect(device_id)
-#
-#     def click_by_text(self, text):
-#         """
-#         通过文本点击元素
-#         :param text:
-#         :return:
-#         """
-#         self.device(text=text).click()
-#
-#     def click_by_id(self, id):
-#         """
-#         通过id点击元素
-#         :param id:
-#         :return:
-#         """
-#         self.device(resourceId=id).click()
-#
-#     def click_by_xpath(self, xpath):
-#         """
-#         通过xpath点击元素
-#         :param xpath: 元素的xpath
-#         """
-#         self.device.xpath(xpath).click()
-#
-#     def click_by_contain_text(self, text):
-#         """
-#         通过包含文本的方式点击元素
-#         :param text: 包含的文本
-#         """
-#         self.device(textContains=text).click()
 
 
 class BasePage:
@@ -865,9 +829,3 @@ class AppBasePage(BasePage):
     #     cropped_image.save(output_path)
     #     cropped_text = pytesseract.image_to_string(cropped_image)
     #     return cropped_text
-
-
-if __name__ == '__main__':
-    d = settings.u2_device
-    d.app_start('com.smwl.x7market')
-    d(text='我的').click()
