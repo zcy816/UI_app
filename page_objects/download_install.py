@@ -118,9 +118,6 @@ class DownloadInstall(AppBasePage, BaseCase):
             elif brand == "oppo":
                 text = self.install_for_oppo(timeout)
                 return text
-            elif brand == "huawei":
-                self.logger.error('华为手机：请手动测试安装')
-                return None
             else:
                 self.logger.error(f'不支持的手机品牌：{brand}')
                 return None

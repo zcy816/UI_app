@@ -7,6 +7,7 @@
 
 import pytest
 from common.base_case import BaseCase
+from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
 
 
@@ -16,6 +17,7 @@ class TestDownloadInstall(BaseCase):
     # 小米设备执行需要关掉 MIUI优化，鸿蒙设备暂不支持
     @pytest.mark.run(order=1)
     @pytest.mark.down
+    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
@@ -43,6 +45,7 @@ class TestDownloadInstall(BaseCase):
 
     @pytest.mark.run(order=35)
     @pytest.mark.down
+    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我玩过的
@@ -70,6 +73,7 @@ class TestDownloadInstall(BaseCase):
 
     @pytest.mark.run(order=57)
     @pytest.mark.down
+    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云试玩内
@@ -97,6 +101,7 @@ class TestDownloadInstall(BaseCase):
 
     @pytest.mark.run(order=92)
     @pytest.mark.down
+    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
     def test_role_download(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入角色详情页

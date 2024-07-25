@@ -72,7 +72,7 @@ class LoginPage(AppBasePage, BaseCase):
         弹窗广告
         :return:
         """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_show_img'):
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img'):
             self.logger.info('弹出弹窗广告')
             self.wait_element_is_visible(self.close_btn_loc, '关闭').click()
 

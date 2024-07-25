@@ -19,7 +19,7 @@ F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'play_fail_data')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
 
-    # 执行需要卸载快玩页面的游戏
+    # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
     @pytest.mark.run(order=45)
     @pytest.mark.fail
     @pytest.mark.play

@@ -104,19 +104,24 @@ class FastPlayPage(AppBasePage, BaseCase):
         :param timeout: 等待时间
         :return:
         """
-        # 卸载快玩启动器
-        subprocess.Popen(f"adb shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
-        self.wait_element_is_visible(self.start_btn_loc, '启动').click()
-        # 下载快玩启动器
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="温馨提示"]'):
-            self.wait_element_is_visible(self.download_btn_loc, '下载启动器').click()
+        brand = self.get_phone_brand()
+        if brand == 'huawei':
+            self.logger.info('鸿蒙系统脚本不支持安装功能')
+            self.wait_element_is_visible(self.start_btn_loc, '启动').click()
         else:
-            self.get_page_screenshot()
-            self.logger.error('未弹出启动器下载弹窗')
-        # 等待下载安装完成
-        down = DownloadInstall(self.driver)
-        down.app_install(10)
-        self.delay(timeout)
+            # 卸载快玩启动器
+            subprocess.Popen(f"adb shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
+            self.wait_element_is_visible(self.start_btn_loc, '启动').click()
+            # 下载快玩启动器
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="温馨提示"]'):
+                self.wait_element_is_visible(self.download_btn_loc, '下载启动器').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('未弹出启动器下载弹窗')
+            # 等待下载安装完成
+            down = DownloadInstall(self.driver)
+            down.app_install(10)
+            self.delay(timeout)
         # 启动快玩游戏
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):

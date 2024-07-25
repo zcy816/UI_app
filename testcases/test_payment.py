@@ -8,6 +8,7 @@
 import pytest
 import settings
 from common.base_case import BaseCase
+from page_objects.base_page import AppBasePage
 from page_objects.navigation_page import NavigationPage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
@@ -18,8 +19,10 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
+    # 执行需要设备安装支付渠道：微信、支付宝、云闪付
     @pytest.mark.run(order=96)
     @pytest.mark.pay
+    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
     def test_reassembly_plugins(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入余额充值页面
