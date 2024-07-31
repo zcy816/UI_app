@@ -6,6 +6,7 @@
 # @Time: 2023/11/6 20:14
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.message_page import MessagePage
@@ -14,12 +15,14 @@ from common.excel_handler import ExcelHandle
 M_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'select_message_data')
 
 
+@pytest.mark.msg
+@allure.feature('私信消息')
 class TestMessage(BaseCase):
     name = "私信消息"
 
     # 执行需要后台发送1条私信
     @pytest.mark.run(order=23)
-    @pytest.mark.msg
+    @allure.title('查看消息')
     def test_view_message(self, to_message_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入消息列表
@@ -38,8 +41,8 @@ class TestMessage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=24)
-    @pytest.mark.msg
     @pytest.mark.parametrize('data', M_data)
+    @allure.title('删除消息')
     def test_delete_message(self, data, to_message_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入消息列表

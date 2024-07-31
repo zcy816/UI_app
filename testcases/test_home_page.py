@@ -6,15 +6,18 @@
 # @Time: 2024/6/19 10:24
 
 import pytest
+import allure
 from common.base_case import BaseCase
 from page_objects.Game_page import GamePage
 
 
+@pytest.mark.home
+@allure.feature('APP首页功能')
 class TestHomePage(BaseCase):
-    name = "APP首页"
+    name = "APP首页功能"
 
     @pytest.mark.run(order=52)
-    @pytest.mark.home
+    @allure.title('648福利')
     def test_welfare_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
@@ -33,7 +36,7 @@ class TestHomePage(BaseCase):
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=53)
-    @pytest.mark.home
+    @allure.title('小7月卡')
     def test_month_card_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
@@ -53,7 +56,7 @@ class TestHomePage(BaseCase):
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=54)
-    @pytest.mark.home
+    @allure.title('今日首发')
     def test_first_publish_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
@@ -73,7 +76,7 @@ class TestHomePage(BaseCase):
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=55)
-    @pytest.mark.home
+    @allure.title('群聊/直播')
     def test_group_or_live_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页

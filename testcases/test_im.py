@@ -6,6 +6,7 @@
 # @Time: 2023/11/6 20:14
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.IM_page import IMPage
@@ -15,12 +16,13 @@ from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
 
 
+@pytest.mark.IM
+@allure.feature('群聊功能')
 class TestIM(BaseCase):
-    name = "群聊页面"
+    name = "群聊功能"
 
     @pytest.mark.run(order=66)
-    @pytest.mark.success
-    @pytest.mark.IM
+    @allure.title('发送消息')
     def test_send_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -39,7 +41,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=67)
-    @pytest.mark.IM
+    @allure.title('撤回消息')
     def test_withdraw_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -59,7 +61,7 @@ class TestIM(BaseCase):
 
     @pytest.mark.run(order=68)
     @pytest.mark.fail
-    @pytest.mark.IM
+    @allure.title('发送违规消息')
     def test_violation_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -78,7 +80,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=69)
-    @pytest.mark.IM
+    @allure.title('删除违规消息')
     def test_delete_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -97,7 +99,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=70)
-    @pytest.mark.IM
+    @allure.title('发送通用表情')
     def test_send_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -116,7 +118,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=71)
-    @pytest.mark.IM
+    @allure.title('撤回表情')
     def test_withdraw_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -135,7 +137,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=72)
-    @pytest.mark.IM
+    @allure.title('添加自定义表情')
     def test_add_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -155,7 +157,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=73)
-    @pytest.mark.IM
+    @allure.title('删除自定义表情')
     def test_delete_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -174,7 +176,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=74)
-    @pytest.mark.IM
+    @allure.title('发送图片')
     def test_send_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
@@ -193,7 +195,7 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=75)
-    @pytest.mark.IM
+    @allure.title('撤回图片')
     def test_withdraw_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊

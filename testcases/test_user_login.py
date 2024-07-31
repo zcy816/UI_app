@@ -6,6 +6,7 @@
 # Software:PyCharm
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.login_page import LoginPage
@@ -19,13 +20,16 @@ P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases'
 U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
 
+@pytest.mark.user
+@allure.feature('账号密码登录')
 class TestUserLogin(BaseCase):
     name = '账号密码登录'
 
     @pytest.mark.run(order=8)
     @pytest.mark.fail
-    @pytest.mark.user
     @pytest.mark.parametrize('case', F1_cases)
+    @allure.title('账号密码登录失败')
+    @allure.description('输入错误的账号密码，尝试登录')
     def test_user_f1(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -45,8 +49,9 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=9)
     @pytest.mark.success
-    @pytest.mark.user
     @pytest.mark.parametrize('case', P_cases)
+    @allure.title('手机号密码登录成功')
+    @allure.description('输入正确的手机号密码，登录')
     def test_phone_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -68,8 +73,9 @@ class TestUserLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=10)
-    @pytest.mark.user
     @pytest.mark.parametrize('case', P_cases)
+    @allure.title('自动登录')
+    @allure.description('手机号密码登录成功后，重新打开APP自动登录')
     def test_phone_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
@@ -92,8 +98,9 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=11)
     @pytest.mark.fail
-    @pytest.mark.user
     @pytest.mark.parametrize('case', F2_cases)
+    @allure.title('账号密码登录失败')
+    @allure.description('输入错误的账号密码，尝试登录')
     def test_user_f2(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -113,8 +120,9 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=12)
     @pytest.mark.success
-    @pytest.mark.user
     @pytest.mark.parametrize('case', U_cases)
+    @allure.title('账号密码登录成功')
+    @allure.description('输入正确的账号密码，登录')
     def test_user_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录
@@ -134,8 +142,9 @@ class TestUserLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=13)
-    @pytest.mark.user
     @pytest.mark.parametrize('case', U_cases)
+    @allure.title('自动登录')
+    @allure.description('账户密码登录成功后，重新打开APP自动登录')
     def test_user_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面

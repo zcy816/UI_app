@@ -6,6 +6,7 @@
 # @Time: 2023/11/9 13:57
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.fast_play_page import FastPlayPage
@@ -16,14 +17,16 @@ S_data32 = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'play_32bit_data')
 F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'play_fail_data')
 
 
+@pytest.mark.play
+@allure.feature('快玩功能')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
     @pytest.mark.run(order=45)
     @pytest.mark.fail
-    @pytest.mark.play
     @pytest.mark.parametrize('data', F_data)
+    @allure.title('启动不支持的快玩游戏')
     def test_start_nonsupport(self, data, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -44,9 +47,8 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=46)
-    @pytest.mark.success
-    @pytest.mark.play
     @pytest.mark.parametrize('data', S_data32)
+    @allure.title('安装32位快玩游戏')
     def test_install_32bit(self, data, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -69,7 +71,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=47)
-    @pytest.mark.play
+    @allure.title('启动32位快玩游戏')
     def test_start_32bit(self, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -90,7 +92,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=48)
-    @pytest.mark.play
+    @allure.title('卸载32位快玩游戏')
     def test_uninstall_32bit(self, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -109,9 +111,8 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=49)
-    @pytest.mark.success
-    @pytest.mark.play
     @pytest.mark.parametrize('data', S_data64)
+    @allure.title('安装64位快玩游戏')
     def test_install_64bit(self, data, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -134,7 +135,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=50)
-    @pytest.mark.play
+    @allure.title('启动64位快玩游戏')
     def test_start_64bit(self, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页
@@ -155,7 +156,7 @@ class TestFastPlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.runf(order=51)
-    @pytest.mark.play
+    @allure.title('卸载64位快玩游戏')
     def test_uninstall_64bit(self, to_fast_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入快玩卡片页

@@ -6,6 +6,7 @@
 # Software:PyCharm
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from common.excel_handler import ExcelHandle
@@ -22,14 +23,17 @@ F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
 C_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
 
+@pytest.mark.code
+@pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
+@allure.feature('手机验证码登录')
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
     @pytest.mark.run(order=4)
     @pytest.mark.fail
-    @pytest.mark.code
-    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', F_cases)
+    @allure.title('手机号校验失败')
+    @allure.description("输入异常的手机号码，尝试发送验证码")
     def test_phone_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -52,9 +56,9 @@ class TestCodeLogin(BaseCase):
 
     @pytest.mark.run(order=5)
     @pytest.mark.fail
-    @pytest.mark.code
-    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', C_cases)
+    @allure.title('验证码登录失败')
+    @allure.description("输入异常的验证码，尝试登录")
     def test_code_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -75,9 +79,8 @@ class TestCodeLogin(BaseCase):
 
     @pytest.mark.run(order=6)
     @pytest.mark.success
-    @pytest.mark.code
-    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', T_cases)
+    @allure.title('验证码登录成功')
     def test_code_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -104,9 +107,9 @@ class TestCodeLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=7)
-    @pytest.mark.code
-    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', T_cases)
+    @allure.title('自动登录成功')
+    @allure.description("验证码登录后，重新打开APP自动登录")
     def test_code_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面

@@ -6,6 +6,7 @@
 # @Time: 2023/9/26 10:14
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.navigation_page import NavigationPage
@@ -15,13 +16,13 @@ from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
 
 
+@pytest.mark.mon
 class TestMonthCard(BaseCase):
     name = "月卡功能"
 
     # 执行需要后台发送1张月卡1天
     @pytest.mark.run(order=32)
-    @pytest.mark.success
-    @pytest.mark.mon
+    @allure.title('查看月卡规则')
     def test_rule(self, to_month_card_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开月卡页面
@@ -55,8 +56,8 @@ class TestMonthCard(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=33)
-    @pytest.mark.success
-    @pytest.mark.mon
+    @allure.title('查看月卡详情')
+    @allure.description('切换账号，查看普通用户月卡页面')
     def test_unsuited(self, to_month_card_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开月卡页面

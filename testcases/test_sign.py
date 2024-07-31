@@ -6,6 +6,7 @@
 # @Time: 2023/10/20 19:55
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.sign_page import SignPage
@@ -16,13 +17,15 @@ from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
 
 
+@pytest.mark.sign
+@allure.feature('签到功能')
 class TestSign(BaseCase):
     name = "签到功能"
 
     # 签到成功
     @pytest.mark.run(order=36)
     @pytest.mark.success
-    @pytest.mark.sign
+    @allure.title('签到成功')
     def test_sign_p(self, to_sign_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入签到页面
@@ -40,10 +43,9 @@ class TestSign(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    # 账号已签到
     @pytest.mark.run(order=37)
     @pytest.mark.fail
-    @pytest.mark.sign
+    @allure.title('账号已签到')
     def test_sign_f1(self, to_sign_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入签到页面
@@ -78,10 +80,9 @@ class TestSign(BaseCase):
             gp.enter_sign_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    # 设备已签到
     @pytest.mark.run(order=38)
     @pytest.mark.fail
-    @pytest.mark.sign
+    @allure.title('设备已签到')
     def test_sign_f2(self, to_sign_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、切换账号进入签到页面

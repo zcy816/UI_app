@@ -248,6 +248,7 @@ class LivePage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
                 self.delay(1)
             self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+            self.click_remind_text()
             self.swipe_to_capture_element('退出群聊')
             self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
             self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()

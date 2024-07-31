@@ -313,7 +313,11 @@ class GamePage(AppBasePage, BaseCase):
         进入游戏详情页分享界面
         :return:
         """
-        self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_right_iv',5):
+            self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有找到分享按钮')
 
     def enter_community_page(self):
         """

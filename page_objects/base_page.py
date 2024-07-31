@@ -594,8 +594,7 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(1)
-        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
-        self.delay(2)
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
 
@@ -605,7 +604,7 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def return_desktop(self):
@@ -614,7 +613,7 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(1)
-        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def return_home(self):
@@ -624,7 +623,7 @@ class AppBasePage(BasePage):
         """
         while True:
             try:
-                subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE)
+                subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
                 if self.wait(MobileBy.XPATH, '//*[@text="游戏"]') and self.wait(MobileBy.XPATH, '//*[@text="群聊"]') and self.wait(MobileBy.XPATH, '//*[@text="回收"]') and self.wait(MobileBy.XPATH, '//*[@text="我的"]'):
                     break
                 else:
@@ -639,7 +638,7 @@ class AppBasePage(BasePage):
         返回一次
         :return:
         """
-        subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_payment_process(self):
@@ -648,11 +647,11 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_share_process(self):
@@ -661,10 +660,10 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen("adb shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_fast_play_process(self):
@@ -673,10 +672,10 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE)
-        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(2)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
 
     def check_login(self):
@@ -772,13 +771,29 @@ class AppBasePage(BasePage):
                 break  # 如果页面上没有找到任何权限弹窗元素，终止循环
 
     @staticmethod
+    def get_device_id():
+        try:
+            # 获取连接的设备列表
+            devices_output = subprocess.check_output('adb devices', shell=True).decode().strip()
+            devices = [line.split()[0] for line in devices_output.splitlines() if 'device' in line and 'List' not in line]
+            if not devices:
+                raise Exception("没有找到连接的设备")
+            # 假设只有一个设备连接，获取第一个设备的ID
+            device_id = devices[0]
+            return device_id
+        except Exception as e:
+            print(f"获取设备信息失败: {e}")
+            return None, None
+
+    @staticmethod
     def get_device_info():
         """
         获取设备的UUID和安卓版本
         :return:
         """
-        uuid = subprocess.check_output('adb shell getprop ro.serialno', shell=True).decode().strip()
-        version = subprocess.check_output('adb shell getprop ro.build.version.release', shell=True).decode().strip()
+        device_id = AppBasePage.get_device_id()
+        uuid = subprocess.check_output(f'adb -s {device_id} shell getprop ro.serialno', shell=True).decode().strip()
+        version = subprocess.check_output(f'adb -s {device_id} shell getprop ro.build.version.release', shell=True).decode().strip()
         return uuid, version
 
     @staticmethod
@@ -787,7 +802,8 @@ class AppBasePage(BasePage):
         获取当前页面package_name
         :return:
         """
-        page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
+        device_id = AppBasePage.get_device_id()
+        page = subprocess.check_output(f'adb -s {device_id} shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
         text = page.split('/')[0].split(' ')[-1]
         return text
 
@@ -797,7 +813,8 @@ class AppBasePage(BasePage):
         获取当前页面activity_name
         :return:
         """
-        page = subprocess.check_output('adb shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
+        device_id = AppBasePage.get_device_id()
+        page = subprocess.check_output(f'adb -s {device_id} shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
         text = page.split('/')[1].split(' ')[0].split('.')[-1]
         return text
 
@@ -807,7 +824,8 @@ class AppBasePage(BasePage):
         获取手机品牌
         :return:
         """
-        brand = subprocess.check_output('adb shell getprop ro.product.brand', shell=True).decode().strip().lower()
+        device_id = AppBasePage.get_device_id()
+        brand = subprocess.check_output(f'adb -s {device_id} shell getprop ro.product.brand', shell=True).decode().strip().lower()
         return brand
 
     @staticmethod
@@ -816,7 +834,8 @@ class AppBasePage(BasePage):
         获取sim卡状态
         :return:
         """
-        sim = subprocess.check_output('adb shell getprop gsm.sim.state', shell=True).decode().strip().lower().split(',')[0]
+        device_id = AppBasePage.get_device_id()
+        sim = subprocess.check_output(f'adb -s {device_id} shell getprop gsm.sim.state', shell=True).decode().strip().lower().split(',')[0]
         return sim
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):

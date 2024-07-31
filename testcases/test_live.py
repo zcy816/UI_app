@@ -6,20 +6,23 @@
 # @Time: 2023/11/6 20:14
 
 import pytest
+import allure
 from common.base_case import BaseCase
 from page_objects.live_page import LivePage
 
 
+@pytest.mark.live
+@allure.feature('弹幕游戏页面')
 class TestLive(BaseCase):
     name = "弹幕游戏页面"
 
     @pytest.mark.run(order=58)
-    @pytest.mark.live
+    @allure.title('搜索弹幕游戏')
     def test_live_search(self, to_live_column):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏分栏
         lp = LivePage(to_live_column)
-        # 2、违规发言
+        # 2、搜索弹幕游戏
         text = lp.search_live()
         # 3、断言
         try:
@@ -40,7 +43,8 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=59)
-    @pytest.mark.live
+    @pytest.mark.fail
+    @allure.title('违规发言')
     def test_live_speak(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -59,8 +63,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=60)
-    @pytest.mark.success
-    @pytest.mark.live
+    @allure.title('直播送礼')
     def test_live_gift(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -82,7 +85,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=61)
-    @pytest.mark.live
+    @allure.title('加入群聊')
     def test_join_group(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -101,7 +104,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=62)
-    @pytest.mark.live
+    @allure.title('群聊进入直播')
     def test_group_live(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -120,7 +123,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=63)
-    @pytest.mark.live
+    @allure.title('退出群聊')
     def test_exit_group(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -139,7 +142,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=64)
-    @pytest.mark.live
+    @allure.title('查看直播规则')
     def test_live_rule(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏
@@ -161,8 +164,7 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=65)
-    @pytest.mark.success
-    @pytest.mark.live
+    @allure.title('查看直播观众列表')
     def test_live_audience(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入弹幕游戏

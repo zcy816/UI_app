@@ -6,7 +6,6 @@
 # Software:PyCharm
 import os
 import datetime
-import subprocess
 
 # 项目根目录
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -34,8 +33,8 @@ ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots')
 APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 
 # 获取设备信息
-UUID = subprocess.check_output('adb shell getprop ro.serialno', shell=True).decode().strip()
-VERSION = subprocess.check_output('adb shell getprop ro.build.version.release', shell=True).decode().strip()
+from page_objects.base_page import AppBasePage
+UUID, VERSION = AppBasePage.get_device_info()
 
 # desired caps
 DESIRED_CAPS = {

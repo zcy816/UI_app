@@ -6,6 +6,7 @@
 # @Time: 2023/11/9 19:42
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.cloud_onhook_page import CloudOnHookPage
@@ -15,14 +16,16 @@ S_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_onhook_success_
 F_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_onhook_fail_data')
 
 
+@pytest.mark.cloud
+@allure.feature('云挂机功能')
 class TestCloudOnHookPage(BaseCase):
-    name = "云挂机"
+    name = "云挂机功能"
 
     # 执行需要后台发放1台云挂机设备
     @pytest.mark.run(order=41)
     @pytest.mark.fail
-    @pytest.mark.cloud
     @pytest.mark.parametrize('data', F_data)
+    @allure.title('启动不支持云挂机的游戏')
     def test_firing_nonsupport(self, data, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
@@ -44,8 +47,8 @@ class TestCloudOnHookPage(BaseCase):
 
     @pytest.mark.run(order=42)
     @pytest.mark.success
-    @pytest.mark.cloud
     @pytest.mark.parametrize('data', S_data)
+    @allure.title('启动未挂机的游戏')
     def test_firing_support(self, data, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
@@ -68,7 +71,7 @@ class TestCloudOnHookPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=43)
-    @pytest.mark.cloud
+    @allure.title('启动挂机中的游戏')
     def test_firing_onhook(self, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
@@ -89,7 +92,7 @@ class TestCloudOnHookPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=44)
-    @pytest.mark.cloud
+    @allure.title('退出云挂机中的游戏')
     def test_exit_onhook(self, to_cloud_onhook_page):
         self.logger.info('================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页

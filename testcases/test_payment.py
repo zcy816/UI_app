@@ -6,6 +6,7 @@
 # @Time: 2023/11/6 20:12
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
@@ -16,13 +17,15 @@ from page_objects.login_page import LoginPage
 from page_objects.payment_page import PaymentPage
 
 
+@pytest.mark.pay
+@pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+@allure.feature('支付功能')
 class TestPayment(BaseCase):
     name = "支付功能"
 
     # 执行需要设备安装支付渠道：微信、支付宝、云闪付
     @pytest.mark.run(order=96)
-    @pytest.mark.pay
-    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+    @allure.title('卸载重装支付插件')
     def test_reassembly_plugins(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入余额充值页面
@@ -41,7 +44,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=97)
-    @pytest.mark.pay
+    @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入余额充值页面
@@ -65,7 +68,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=98)
-    @pytest.mark.pay
+    @allure.title('月卡续费')
     def test_renewal_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡续费页面
@@ -101,7 +104,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=99)
-    @pytest.mark.pay
+    @allure.title('月卡购买')
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡购买页面
@@ -125,7 +128,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=100)
-    @pytest.mark.pay
+    @allure.title('云挂机购买')
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机购买页面
@@ -149,7 +152,7 @@ class TestPayment(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=101)
-    @pytest.mark.pay
+    @allure.title('交易购买')
     def test_trade_purchase(self, to_role_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入交易支付页面
@@ -174,7 +177,7 @@ class TestPayment(BaseCase):
 
     # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
     @pytest.mark.run(order=102)
-    @pytest.mark.pay
+    @allure.title('开局号购买')
     def test_init_purchase(self, to_init_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号支付页面

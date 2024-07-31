@@ -6,6 +6,7 @@
 # Software:PyCharm
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
@@ -16,14 +17,15 @@ from common.excel_handler import ExcelHandle
 T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'one_click_login')
 
 
+@pytest.mark.one
+@pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
+@allure.feature('一键登录功能')
 class TestOneClickLogin(BaseCase):
-    name = '一键登录'
+    name = '一键登录功能'
 
     @pytest.mark.run(order=2)
-    @pytest.mark.success
-    @pytest.mark.one
-    @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
     @pytest.mark.parametrize('case', T_cases)
+    @allure.title('一键登录功能')
     def test_one_click_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录

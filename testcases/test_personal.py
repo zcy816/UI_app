@@ -6,15 +6,18 @@
 # @Time: 2023/11/6 20:14
 
 import pytest
+import allure
 from common.base_case import BaseCase
 from page_objects.personal_page import PersonalPage
 
 
+@pytest.mark.person
+@allure.feature('个人主页')
 class TestPersonal(BaseCase):
     name = "个人主页"
 
     @pytest.mark.run(order=14)
-    @pytest.mark.person
+    @allure.title('发布的')
     def test_personal_release(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
@@ -33,7 +36,7 @@ class TestPersonal(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=15)
-    @pytest.mark.person
+    @allure.title('点赞的')
     def test_personal_like(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
@@ -52,7 +55,7 @@ class TestPersonal(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=16)
-    @pytest.mark.person
+    @allure.title('回复的')
     def test_personal_reply(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
@@ -71,7 +74,7 @@ class TestPersonal(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=17)
-    @pytest.mark.person
+    @allure.title('玩过的')
     def test_personal_played(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页

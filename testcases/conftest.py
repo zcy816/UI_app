@@ -6,6 +6,7 @@
 # Software:PyCharm
 
 import pytest
+import allure
 import settings
 from appium import webdriver
 from page_objects.navigation_page import NavigationPage
@@ -39,6 +40,20 @@ def driver():
         lg.popup_ad()
         lg.system_allow_permission()
         yield session
+
+
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    # 执行所有其他钩子以获取 Report对象
+    outcome = yield
+    rep = outcome.get_result()
+    if rep.when == "call" and rep.failed:
+        # 获取 driver fixture
+        driver = item.funcargs.get('driver')
+        if driver:
+            # 捕获并附加截图
+            screenshot = driver.get_screenshot_as_png()
+            allure.attach(screenshot, name="异常截图", attachment_type=allure.attachment_type.PNG)
 
 
 @pytest.fixture(scope='class')

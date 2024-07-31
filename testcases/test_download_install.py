@@ -6,18 +6,21 @@
 # @Time: 2023/10/18 9:28
 
 import pytest
+import allure
 from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
 
 
+@pytest.mark.down
+@pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+@allure.feature('下载安装')
 class TestDownloadInstall(BaseCase):
     name = "下载安装"
 
     # 小米设备执行需要关掉 MIUI优化，鸿蒙设备暂不支持
     @pytest.mark.run(order=1)
-    @pytest.mark.down
-    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+    @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
@@ -44,8 +47,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=35)
-    @pytest.mark.down
-    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+    @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我玩过的
@@ -72,8 +74,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=57)
-    @pytest.mark.down
-    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+    @allure.title('云试玩下载')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云试玩内
@@ -100,8 +101,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=92)
-    @pytest.mark.down
-    @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
+    @allure.title('角色详情页下载')
     def test_role_download(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入角色详情页

@@ -6,6 +6,7 @@
 # @Time: 2024/6/17 16:40
 
 import pytest
+import allure
 import settings
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
@@ -15,11 +16,13 @@ from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
 
 
+@pytest.mark.share
+@allure.feature('分享功能')
 class TestShare(BaseCase):
     name = "分享功能"
 
     @pytest.mark.run(order=93)
-    @pytest.mark.share
+    @allure.title('邀请有奖分享')
     def test_invite_share(self, to_invite_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入邀请有奖页面
@@ -40,7 +43,7 @@ class TestShare(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=94)
-    @pytest.mark.share
+    @allure.title('小号分享')
     def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入小号页面
@@ -61,7 +64,7 @@ class TestShare(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=95)
-    @pytest.mark.share
+    @allure.title('游戏分享')
     def test_game_share(self, to_game_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
