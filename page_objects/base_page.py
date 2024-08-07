@@ -786,15 +786,24 @@ class AppBasePage(BasePage):
             return None, None
 
     @staticmethod
-    def get_device_info():
+    def get_uuid():
         """
-        获取设备的UUID和安卓版本
+        获取设备的UUID
         :return:
         """
         device_id = AppBasePage.get_device_id()
         uuid = subprocess.check_output(f'adb -s {device_id} shell getprop ro.serialno', shell=True).decode().strip()
+        return uuid
+
+    @staticmethod
+    def get_version():
+        """
+        获取设备的安卓版本
+        :return:
+        """
+        device_id = AppBasePage.get_device_id()
         version = subprocess.check_output(f'adb -s {device_id} shell getprop ro.build.version.release', shell=True).decode().strip()
-        return uuid, version
+        return version
 
     @staticmethod
     def get_current_package():

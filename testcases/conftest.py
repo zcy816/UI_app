@@ -37,8 +37,9 @@ def driver():
             desired_capabilities=settings.DESIRED_CAPS) as session:
         lg = LoginPage(session)
         lg.app_policy()
-        lg.popup_ad()
         lg.system_allow_permission()
+        lg.popup_ad()
+        lg.click_remind_text()
         yield session
 
 

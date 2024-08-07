@@ -63,7 +63,7 @@ class LoginPage(AppBasePage, BaseCase):
         隐私政策
         :return:
         """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_top_content_tv'):
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv'):
             self.logger.info('弹出隐私政策弹窗')
             self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
 

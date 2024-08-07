@@ -171,6 +171,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         try:
+            self.system_allow_permission()
             if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]'):
                 self.delay(5)
                 self.wait_element_is_visible(self.oppo_continue_install, '继续安装').click()

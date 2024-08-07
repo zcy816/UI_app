@@ -9,7 +9,8 @@ import datetime
 
 # 项目根目录
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
+# app安装包目录
+APK_DIR = os.path.join(BASE_DIR, 'apk')
 # 测试数据路径
 TEST_DATA_FILE = os.path.join(BASE_DIR, 'test_data', 'cases.xlsx')
 # 测试用例路径
@@ -34,13 +35,14 @@ APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
 
 # 获取设备信息
 from page_objects.base_page import AppBasePage
-UUID, VERSION = AppBasePage.get_device_info()
+device_id = AppBasePage.get_device_id()
+version = AppBasePage.get_version()
 
 # desired caps
 DESIRED_CAPS = {
     "platformName": "Android",
-    "appium:platformVersion": VERSION,
-    "appium:deviceName": UUID,
+    "appium:platformVersion": version,
+    "appium:deviceName": device_id,
     "appium:appPackage": "com.smwl.x7market",
     "appium:appActivity": "com.smwl.x7market.activity.SplashActivity",
     "appium:automationName": "UiAutomator2",
