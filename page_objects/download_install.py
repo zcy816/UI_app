@@ -109,7 +109,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         brand = self.get_phone_brand()
         try:
-            if brand == "xiaomi":
+            if brand == "xiaomi" or "redmi":
                 text = self.install_for_xiaomi(timeout)
                 return text
             elif brand == "vivo":
@@ -133,12 +133,14 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'android:id/alertTitle', timeout):
+            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="安装"]', timeout):
                 self.wait_element_is_visible(self.miui_install_btn, '安装').click()
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
                     return text
+                else:
+                    return None
             elif self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout):
                 self.wait_element_is_visible(self.miui_allow_btn, '允许').click()
                 if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout):

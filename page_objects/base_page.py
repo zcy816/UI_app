@@ -746,14 +746,12 @@ class AppBasePage(BasePage):
         self.delay(1)
         # 权限弹窗元素
         permission_locators = [
-            (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_button_1', '始终允许'),
             (MobileBy.XPATH, '//android.widget.Button[@text="允许"]', '允许'),
-            (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button', '仅在使用中允许'),
-            (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
+            (MobileBy.XPATH, '//android.widget.Button[@text="仅在使用中允许"]', '仅在使用中允许'),
             (MobileBy.XPATH, '//android.widget.Button[@text="以后都允许"]', '以后都允许'),
-            (MobileBy.ID, 'com.android.systemui:id/notification_allow', '允许'),
-            (MobileBy.ID, 'com.smwl.auxiliary:id/common_btn_right', '继续'),
-            (MobileBy.ID, 'com.smwl.auxiliary64bit:id/common_btn_right', '继续')
+            (MobileBy.XPATH, '//android.widget.Button[@text="始终允许"]', '始终允许'),
+            (MobileBy.XPATH, '//android.widget.Button[@text="继续"]', '继续'),
+            (MobileBy.XPATH, '//android.widget.Button[@text="确定"]', '确定')
         ]
         # 循环检查并点击权限弹窗元素
         while True:

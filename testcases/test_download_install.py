@@ -42,7 +42,7 @@ class TestDownloadInstall(BaseCase):
             di.return_desktop()
             di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.cwlr.x7sy')
+            di.uninstall_game('com.fyd.x7sy')
             di.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 

@@ -124,20 +124,13 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.delay(timeout)
         # 启动快玩游戏
         try:
+            self.system_allow_permission()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                self.system_allow_permission()
-                self.delay(1)
-                text = self.get_current_package()
-                return text
-            else:
-                self.system_allow_permission()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
-                    self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                    self.system_allow_permission()
-                self.delay(1)
-                text = self.get_current_package()
-                return text
+            self.system_allow_permission()
+            self.delay(1)
+            text = self.get_current_package()
+            return text
         except Exception as e:
             self.get_page_screenshot()
             raise e

@@ -93,7 +93,7 @@ class PaymentPage(AppBasePage, BaseCase):
         # 插件安装
         down = DownloadInstall(self.driver)
         text = down.app_install(10)
-        self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+        self.driver.press_keycode(4)
         return text
 
     def balance_recharge(self):
