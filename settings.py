@@ -17,9 +17,18 @@ TEST_DATA_FILE = os.path.join(BASE_DIR, 'test_data', 'cases.xlsx')
 TESTCASE_DIR = os.path.join(BASE_DIR, 'testcases')
 
 # 日志配置
+LOG_DATE = datetime.datetime.now().strftime("%Y-%m-%d")
+LOG_TIME = datetime.datetime.now().strftime("%H-%M-%S")
+
+# 日志目录
+LOG_DIR = os.path.join(BASE_DIR, 'logs', LOG_DATE)
+LOG_FILE = os.path.join(LOG_DIR, f"{LOG_TIME}.log")
+# 确保日志目录存在
+os.makedirs(LOG_DIR, exist_ok=True)
+
 LOG_CONFIG = {
     'name': 'UI 自动化',
-    'filename': os.path.join(BASE_DIR, 'logs', '{}.log'.format(datetime.datetime.now().strftime("%Y-%m-%d"))),
+    'filename': LOG_FILE,
     'encoding': 'utf-8',
     'debug': True
 }
@@ -28,7 +37,9 @@ LOG_CONFIG = {
 DEFAULT_TIMEOUT = 3
 
 # 错误截图目录
-ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots')
+ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots', LOG_DATE)
+# 确保截图目录存在
+os.makedirs(ERROR_SCREENSHOT_DIR, exist_ok=True)
 
 # APP相关配置
 APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'

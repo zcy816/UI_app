@@ -1,3 +1,8 @@
 .idea
+logs
+appium_logs
+result/allure/*
+result/report/*
+screenshots
 reports
 *.pyc

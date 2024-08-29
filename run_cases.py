@@ -146,8 +146,8 @@ def execute_cases(mark_name):
     """
     start_time = int(time.time())
     # 测试报告路径
-    name = time.strftime('%Y%m%d')
-    report_name = time.strftime('%H%M%S')
+    name = time.strftime('%Y-%m-%d')
+    report_name = time.strftime('%H-%M-%S')
     # 执行pytest测试
     tr = TestResult()
     tr.execute_pytest(name, report_name, mark_name)

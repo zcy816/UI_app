@@ -12,8 +12,8 @@ import allure
 
 if __name__ == '__main__':
     # 时间戳为文件夹命名
-    name = time.strftime('%Y%m%d')
-    reportName = time.strftime('%H%M%S')
+    name = time.strftime('%Y-%m-%d')
+    reportName = time.strftime('%H-%M-%S')
     # 执行测试并生成allure的json文件
     os.system('pytest -vs --durations=0 --alluredir ./result/allure/{}/{}'.format(name, reportName))
     # 生成测试报告

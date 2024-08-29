@@ -286,17 +286,21 @@ class BasePage:
     def get_page_screenshot(self):
         """
         获取报错时的页面截图，命名规范 xx页面_xx操作_截图时间.png
-        :param self:
         :return:
         """
-        # 1、拼接错误截图的路径
-        img_path = os.path.join(self.settings.ERROR_SCREENSHOT_DIR,
-                                "{}_{}_{}.png".format(self.name, self.action,
-                                                      datetime.now().strftime('%Y-%m-%d %H-%M-%S')))
-        if self.driver.save_screenshot(img_path):
-            self.logger.info('生成错误截图：{} 【成功】'.format(img_path))
-        else:
-            self.logger.info('生成错误截图：{} 【失败】'.format(img_path))
+        # 拼接错误截图的路径
+        img_dir = self.settings.ERROR_SCREENSHOT_DIR
+        img_name = f"{self.name}_{self.action}_{datetime.now().strftime('%H-%M-%S')}.png"
+        img_path = os.path.join(img_dir, img_name)
+        try:
+            if self.driver.save_screenshot(img_path):
+                self.logger.info(f'生成错误截图：{img_path} 【成功】')
+            else:
+                self.logger.error(f'生成错误截图：{img_path} 【失败】')
+        except Exception as e:
+            self.logger.error(f'生成错误截图时发生异常：{e}')
+        finally:
+            self.__clear_cache()
 
     def __clear_cache(self):
         """
