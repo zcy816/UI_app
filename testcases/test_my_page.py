@@ -251,4 +251,6 @@ class TestMyPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 返回APP首页
+            pp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
