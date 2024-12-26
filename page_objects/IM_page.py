@@ -129,7 +129,7 @@ class IMPage(AppBasePage):
         try:
             self.wait_element_is_visible(self.im_input_loc, '群聊输入框').send_keys(msg)
             self.wait_element_is_visible(self.send_btn_loc, '发送消息').click()
-            self.delay(1)
+            self.delay(3)
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('定位群聊输入框异常')

@@ -7,13 +7,8 @@
 
 import pytest
 import allure
-import settings
 from common.base_case import BaseCase
 from page_objects.IM_page import IMPage
-from page_objects.navigation_page import NavigationPage
-from page_objects.My_page import MyPage
-from page_objects.settings_page import SettingsPage
-from page_objects.login_page import LoginPage
 
 
 @pytest.mark.IM
@@ -21,7 +16,7 @@ from page_objects.login_page import LoginPage
 class TestIM(BaseCase):
     name = "群聊功能"
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=12)
     @allure.title('发送消息')
     def test_send_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -40,7 +35,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=13)
     @allure.title('撤回消息')
     def test_withdraw_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -59,7 +54,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=68)
+    @pytest.mark.run(order=14)
     @pytest.mark.fail
     @allure.title('发送违规消息')
     def test_violation_message(self, to_im_page):
@@ -79,7 +74,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=69)
+    @pytest.mark.run(order=15)
     @allure.title('删除违规消息')
     def test_delete_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -98,7 +93,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=70)
+    @pytest.mark.run(order=16)
     @allure.title('发送通用表情')
     def test_send_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -117,7 +112,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=71)
+    @pytest.mark.run(order=17)
     @allure.title('撤回表情')
     def test_withdraw_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -136,7 +131,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=72)
+    @pytest.mark.run(order=18)
     @allure.title('添加自定义表情')
     def test_add_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -156,7 +151,7 @@ class TestIM(BaseCase):
             im.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=73)
+    @pytest.mark.run(order=19)
     @allure.title('删除自定义表情')
     def test_delete_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -175,7 +170,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=74)
+    @pytest.mark.run(order=20)
     @allure.title('发送图片')
     def test_send_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -194,7 +189,7 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=75)
+    @pytest.mark.run(order=21)
     @allure.title('撤回图片')
     def test_withdraw_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -211,18 +206,6 @@ class TestIM(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
-            im.restart_app()
-            im.delay(3)
-            # 切换账号
-            np = NavigationPage(to_im_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_im_page)
-            mp.enter_settings_page()
-            sp = SettingsPage(to_im_page)
-            sp.logout()
-            mp.delay(1)
-            mp.enter_login_page()
-            lg = LoginPage(to_im_page)
-            lg.user_login(**settings.TEST_USER)
+            # 返回APP首页
+            im.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

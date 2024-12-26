@@ -597,9 +597,9 @@ class AppBasePage(BasePage):
         重新启动APP，还原APP
         :return:
         """
-        self.delay(1)
-        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         self.delay(3)
 
     def return_app(self):
@@ -607,8 +607,8 @@ class AppBasePage(BasePage):
         返回APP，不杀死进程
         :return:
         """
-        self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def return_desktop(self):
@@ -616,8 +616,8 @@ class AppBasePage(BasePage):
         返回手机桌面
         :return:
         """
-        self.delay(1)
-        subprocess.Popen("adb shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell input keyevent KEYCODE_HOME", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def return_home(self):
@@ -625,9 +625,10 @@ class AppBasePage(BasePage):
         返回APP首页
         :return:
         """
+        device_id = self.get_device_id()
         while True:
             try:
-                subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
+                subprocess.Popen(f"adb -s {device_id} shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
                 if self.wait(MobileBy.XPATH, '//*[@text="游戏"]') and self.wait(MobileBy.XPATH, '//*[@text="群聊"]') and self.wait(MobileBy.XPATH, '//*[@text="回收"]') and self.wait(MobileBy.XPATH, '//*[@text="我的"]'):
                     break
                 else:
@@ -642,7 +643,8 @@ class AppBasePage(BasePage):
         返回一次
         :return:
         """
-        subprocess.Popen("adb shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_payment_process(self):
@@ -650,12 +652,12 @@ class AppBasePage(BasePage):
         返回APP,清理第三方支付进程
         :return:
         """
-        self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen("adb shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_share_process(self):
@@ -663,11 +665,11 @@ class AppBasePage(BasePage):
         返回APP,清理第三方分享进程
         :return:
         """
-        self.delay(1)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen("adb shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(1)
 
     def clear_fast_play_process(self):
@@ -676,10 +678,11 @@ class AppBasePage(BasePage):
         :return:
         """
         self.delay(3)
-        subprocess.Popen("adb shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen("adb shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(2)
-        subprocess.Popen("adb shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
+        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
         self.delay(3)
 
     def check_login(self):
@@ -750,10 +753,8 @@ class AppBasePage(BasePage):
         self.delay(1)
         # 权限弹窗元素
         permission_locators = [
-            (MobileBy.XPATH, '//android.widget.Button[@text="允许"]', '允许'),
-            (MobileBy.XPATH, '//android.widget.Button[@text="仅在使用中允许"]', '仅在使用中允许'),
-            (MobileBy.XPATH, '//android.widget.Button[@text="以后都允许"]', '以后都允许'),
-            (MobileBy.XPATH, '//android.widget.Button[@text="始终允许"]', '始终允许'),
+            (MobileBy.XPATH, '(//android.widget.Button[contains(@text,"允许")])[1]', '允许'),
+            (MobileBy.XPATH, '(//android.widget.TextView[contains(@text,"允许")])[1]', '允许'),
             (MobileBy.XPATH, '//android.widget.Button[@text="继续"]', '继续'),
             (MobileBy.XPATH, '//android.widget.Button[@text="确定"]', '确定')
         ]
@@ -780,7 +781,7 @@ class AppBasePage(BasePage):
             devices = [line.split()[0] for line in devices_output.splitlines() if 'device' in line and 'List' not in line]
             if not devices:
                 raise Exception("没有找到连接的设备")
-            # 假设只有一个设备连接，获取第一个设备的ID
+            # 获取第一个设备的ID
             device_id = devices[0]
             return device_id
         except Exception as e:

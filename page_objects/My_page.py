@@ -16,17 +16,23 @@ class MyPage(AppBasePage):
     # 进入登录页面的按钮
     login_page_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]')
 
-    # 进入设置页面的按钮
-    settings_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/set_ll')
+    # 设置抽屉页按钮
+    settings_drawer_loc = (MobileBy.ID, 'com.smwl.x7market:id/set_iv')
+
+    # 设置按钮
+    settings_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/x7_setting_center_item_title_tv" and @text="设置"]')
 
     # 登录名称
     nick_name_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_name_tv')
 
-    # 小7月卡按钮
-    month_card_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="小7月卡"]')
+    # 小7月卡icon
+    month_card_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_vip_iv')
 
     # 联系客服按钮
-    service_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="联系客服"]')
+    service_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_mine_service_tv')
+
+    # 输入文本
+    input_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/editTextMessage')
 
     # 有奖任务按钮
     award_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="有奖任务"]')
@@ -47,16 +53,31 @@ class MyPage(AppBasePage):
     download_management_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/download_iv')
 
     # 消息
-    message_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="消息"]')
+    message_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_message_iv')
+
+    # 勾选消息
+    select_message_loc = (MobileBy.XPATH, '(//android.widget.CheckBox[@resource-id="com.smwl.x7market:id/item_messagecenter_delete_cb"])[1]')
+
+    # 删除按钮
+    delete_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="删除"]')
 
     # 个人主页
-    personal_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
+    personal_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_mine_home_page_tv')
 
     # 代金券
-    voucher_btn_loc = (MobileBy.ID, "com.smwl.x7market:id/vouchers_tv")
+    voucher_btn_loc = (MobileBy.ID, "com.smwl.x7market:id/voucher_to_be_used_tv")
+
+    # 待使用
+    not_used_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="待使用"]')
+
+    # 已使用
+    used_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="已使用"]')
+
+    # 已过期
+    expired_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="已过期"]')
 
     # 余额
-    balance_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/balance_tv')
+    balance_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_balance')
 
     # 两周内
     two_weeks_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="两周内"]')
@@ -67,11 +88,35 @@ class MyPage(AppBasePage):
     # 我玩过的
     played_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我玩过的"]')
 
+    # 下载/打开按钮
+    download_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_download_helper_tv"])[1]')
+
     # 预约的
     reserve_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="预约的"]')
 
+    # 去预约
+    go_reserve_loc = (MobileBy.ID, 'com.smwl.x7market:id/common_no_data_to_next_tv')
+
+    # 预约按钮
+    first_reserve_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/subscribe_tv"])[1]')
+
+    # 确定按钮
+    confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确定"]')
+
+    # 一键获取
+    get_permission_loc = (MobileBy.ID, 'com.smwl.x7market:id/request_tv')
+
+    # 我的
+    mine_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
+
+    # 未上线
+    not_online_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_bottom_right_des_tv"])[1]')
+
+    # 取消预约
+    cancel_reserve_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_cancel_iv')
+
     # 云挂机
-    cloud_onhook_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="云挂机"]')
+    cloud_onhook_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_clould_onhook_tv"])[1]')
 
     # 双开
     double_open_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="双开"]')
@@ -100,8 +145,11 @@ class MyPage(AppBasePage):
     # 我知道了
     know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
 
-    # 购买(云挂机)
+    # 无设备购买(云挂机)
     cloud_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_tv')
+
+    # 有设备续费(云挂机)
+    cloud_renew_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="续费"]')
 
     # 前往购买(云挂机)
     go_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_sure_tv')
@@ -126,7 +174,7 @@ class MyPage(AppBasePage):
         进入登录页面
         :return:
         """
-        self.wait_element_is_visible(self.login_page_loc, '进入登录页面').click()
+        self.wait_element_is_visible(self.login_page_loc, '点击未登录').click()
 
     def is_login(self):
         """
@@ -138,12 +186,22 @@ class MyPage(AppBasePage):
         else:
             return False
 
+    def enter_settings_drawer(self):
+        """
+        进入设置抽屉
+        :return:
+        """
+        self.wait_element_is_visible(self.settings_drawer_loc, '进入设置抽屉').click()
+
     def enter_settings_page(self):
         """
         进入设置页面
         :return:
         """
+        self.wait_element_is_visible(self.settings_drawer_loc, '进入设置抽屉').click()
+        text = self.wait_element_is_visible(self.settings_btn_loc, '设置').get_text()
         self.wait_element_is_visible(self.settings_btn_loc, '进入设置页面').click()
+        return text
 
     def get_nick_name(self):
         """
@@ -165,13 +223,32 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.message_btn_loc, '消息').click()
+        self.delay(1)
+        text = self.wait_element_is_visible(self.delete_btn_loc, '删除').get_text()
+        return text
 
-    def enter_vouchers_page(self):
+    def delete_message(self):
+        """
+        删除消息
+        :return:
+        """
+        self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
+        self.wait_element_is_visible(self.select_message_loc, '勾选消息').click()
+        self.wait_element_is_visible(self.delete_btn_loc, '确认删除').click()
+        self.delay(0.5)
+        toast = self.get_toast_msg()
+        return toast
+
+    def enter_voucher_page(self):
         """
         进入代金券页面
         :return:
         """
         self.wait_element_is_visible(self.voucher_btn_loc, '代金券').click()
+        text1 = self.wait_element_is_visible(self.not_used_loc, '待使用').get_text()
+        text2 = self.wait_element_is_visible(self.used_btn_loc, '已使用').get_text()
+        text3 = self.wait_element_is_visible(self.expired_btn_loc, '已过期').get_text()
+        return text1, text2, text3
 
     def enter_vouchers_page2(self):
         """
@@ -197,8 +274,7 @@ class MyPage(AppBasePage):
             self.delay(2)
             self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=500)
         else:
-            c = random.choice(self.card)
-            self.wait_element_is_visible(c, '随机选卡').click()
+            self.wait_element_is_visible(self.month_btn_loc, '月卡').click()
             self.wait_element_is_visible(self.buy_or_renew, '购买').click()
 
     def enter_recharge_page(self):
@@ -208,7 +284,7 @@ class MyPage(AppBasePage):
         """
         self.wait_element_is_visible(self.balance_btn_loc, '余额').click()
         self.delay(3)
-        if self.wait(MobileBy.ID, "com.smwl.x7market:id/pay_way_choose_title"):
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
             self.logger.info('充值页面正常')
         else:
             self.get_page_screenshot()
@@ -228,9 +304,21 @@ class MyPage(AppBasePage):
         进入联系客服页面
         :return:
         """
-        self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="密码登录"]'):
-            self.wait_element_is_visible(self.close_login_btn_loc, '关闭登陆弹窗').click()
+        try:
+            self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
+            text = self.wait_element_is_visible(self.input_btn_loc, '获取控件文本').get_text()
+            self.return_once()
+            # 去除悬浮球
+            while True:
+                if self.wait(MobileBy.XPATH, '/hierarchy/android.widget.RelativeLayout/android.widget.RelativeLayout/android.widget.FrameLayout'):
+                    self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
+                    self.return_once()
+                else:
+                    break
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def enter_trial_page(self):
         """
@@ -270,16 +358,44 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="两周内"]'):
-            self.wait_element_is_visible(self.two_weeks_loc, '两周内').click()
-            self.delay(3)
+        try:
+            text = self.wait_element_is_visible(self.download_btn_loc, '下载/打开').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
-    def enter_reserve_page(self):
+    def reserve_game(self):
         """
-        进入预约的页面
+        预约游戏
         :return:
         """
         self.wait_element_is_visible(self.reserve_btn_loc, '预约的').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_to_next_tv'):
+            self.wait_element_is_visible(self.go_reserve_loc, '去预约').click()
+            self.wait_element_is_visible(self.first_reserve_btn_loc, '预约').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="日历提醒"]'):
+                self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
+                self.wait_element_is_visible(self.get_permission_loc, '一键获取').click()
+                self.system_allow_permission()
+            self.wait_element_is_visible(self.mine_btn_loc, '我的').click()
+            self.wait_element_is_visible(self.reserve_btn_loc, '预约的').click()
+        else:
+            self.logger.info('存在预约游戏')
+        text = self.wait_element_is_visible(self.not_online_loc, '未上线').get_text()
+        return text
+
+    def cancel_reserve(self):
+        """
+        取消预约
+        :return:
+        """
+        self.wait_element_is_visible(self.cancel_reserve_loc, '取消预约').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv'):
+            self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        text = self.wait_element_is_visible(self.go_reserve_loc, '去预约').get_text()
+        return text
 
     def enter_cloud_onhook_page(self):
         """
@@ -294,11 +410,17 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机').click()
-        self.wait_element_is_visible(self.cloud_buy_loc, '购买').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_title_tv'):
-            self.wait_element_is_visible(self.go_buy_loc, '前往购买').click()
-        c = random.choice(self.cloud_card)
-        self.wait_element_is_visible(c, '随机选卡').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_tv'):
+            self.wait_element_is_visible(self.cloud_buy_loc, '购买设备').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_title_tv'):
+                self.wait_element_is_visible(self.go_buy_loc, '前往购买').click()
+                self.wait_element_is_visible(self.season_card_loc, '季卡').click()
+        elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_ll'):
+            self.wait_element_is_visible(self.cloud_renew_loc, '续费').click()
+            self.wait_element_is_visible(self.season_card_loc, '季卡').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.info('云挂机支付页面异常')
 
     def enter_fast_play_page(self):
         """

@@ -28,6 +28,9 @@ class PersonalPage(AppBasePage, BaseCase):
     # 时长切换
     duration_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_center_duration_range_tv')
 
+    # 下载/打开按钮
+    download_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_download_helper_tv"])[1]')
+
     # 个人主页
     personal_homepage = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
 
@@ -41,7 +44,9 @@ class PersonalPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.played_columns_loc, '玩过的').click()
         self.wait_element_is_visible(self.duration_btn_loc, '切换总时长').click()
-        self.delay(1)
+        self.delay(3)
+        text = self.wait_element_is_visible(self.download_btn_loc, '下载').get_text()
+        return text
 
     def personal_release(self):
         """
@@ -70,7 +75,7 @@ class PersonalPage(AppBasePage, BaseCase):
     def enter_community_page(self, game_name):
         """
         进入社区页
-        @param game_name:
+        :param game_name:
         :return:
         """
         self.wait_element_is_visible(self.release_columns_loc, '发布的').click()
@@ -83,20 +88,10 @@ class PersonalPage(AppBasePage, BaseCase):
 
     def check_content(self):
         """
-        检查第一条内容是否展示
+        检查内容是否展示
         :return:
         """
         if self.wait(MobileBy.XPATH, '//android.widget.RelativeLayout[@resource-id="com.smwl.x7market:id/root_layout"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
-            return True
-        else:
-            return False
-
-    def check_played(self):
-        """
-        检查玩过的是否展示
-        :return:
-        """
-        if self.wait(MobileBy.XPATH, '//android.view.ViewGroup[@resource-id="com.smwl.x7market:id/mine_bottom_item_cl"]') or self.wait(MobileBy.ID, 'com.smwl.x7market:id/common_no_data_bg_iv'):
             return True
         else:
             return False

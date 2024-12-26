@@ -12,11 +12,12 @@ from page_objects.init_account_page import InitAccountPage
 
 
 @pytest.mark.init
+@pytest.mark.skip(reason="交易重构影响开局号相关功能")
 @allure.feature('开局号相关')
 class TestInitAccount(BaseCase):
     name = "开局号相关"
 
-    @pytest.mark.run(order=76)
+    @pytest.mark.run(order=72)
     @allure.title('查看开局号默认区服和角色')
     def test_view_default(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -37,7 +38,7 @@ class TestInitAccount(BaseCase):
             iap.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=77)
+    @pytest.mark.run(order=73)
     @allure.title('群聊公告跳转开局号')
     def test_notice_to_init(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -56,7 +57,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=78)
+    @pytest.mark.run(order=74)
     @allure.title('区服筛选')
     def test_select_district(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -75,7 +76,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=79)
+    @pytest.mark.run(order=75)
     @pytest.mark.success
     @allure.title('角色筛选成功')
     def test_role_finish(self, to_init_page):
@@ -97,7 +98,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=76)
     @pytest.mark.fail
     @allure.title('角色筛选失败')
     @allure.description("筛选不可选的角色")
@@ -120,7 +121,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=81)
+    @pytest.mark.run(order=77)
     @pytest.mark.fail
     @allure.title('角色重置失败')
     @allure.description("点击弹窗外的区域")
@@ -143,7 +144,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=78)
     @pytest.mark.success
     @allure.title('角色重置成功')
     def test_role_reset(self, to_init_page):
@@ -167,7 +168,7 @@ class TestInitAccount(BaseCase):
             iap.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=79)
     @allure.title('添加上架提醒')
     def test_list_remind(self, to_init_remind_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -186,7 +187,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=80)
     @pytest.mark.fail
     @allure.title('修改上架提醒失败')
     @allure.description("关闭修改页面")
@@ -209,7 +210,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=81)
     @pytest.mark.success
     @allure.title('修改上架提醒成功')
     def test_modify_remind_finish(self, to_init_remind_page):
@@ -231,7 +232,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=82)
     @allure.title('删除上架提醒')
     def test_delete_remind(self, to_init_remind_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -250,7 +251,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=87)
+    @pytest.mark.run(order=83)
     @allure.title('查看规则说明')
     def test_init_rule(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -269,7 +270,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=88)
+    @pytest.mark.run(order=84)
     @allure.title('查看开局号详情内容')
     def test_view_init_details(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -290,7 +291,7 @@ class TestInitAccount(BaseCase):
             iap.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=89)
+    @pytest.mark.run(order=85)
     @allure.title('查看开局号规则')
     def test_view_payment_rule(self, to_init_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -309,7 +310,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=90)
+    @pytest.mark.run(order=86)
     @pytest.mark.fail
     @allure.title('查看未支付订单')
     def test_init_not_payment(self, to_init_payment):
@@ -329,7 +330,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=91)
+    @pytest.mark.run(order=87)
     @pytest.mark.fail
     @allure.title('未完成支付提醒弹窗')
     def test_init_payment_remind(self, to_init_details):

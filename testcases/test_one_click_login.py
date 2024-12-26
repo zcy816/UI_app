@@ -12,6 +12,7 @@ from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
 from common.excel_handler import ExcelHandle
 
 T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'one_click_login')
@@ -23,12 +24,12 @@ T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'one_click_login')
 class TestOneClickLogin(BaseCase):
     name = '一键登录功能'
 
-    @pytest.mark.run(order=2)
+    @pytest.mark.run(order=1)
     @pytest.mark.parametrize('case', T_cases)
     @allure.title('一键登录功能')
     def test_one_click_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、登录
+        # 1、一键登录
         lg = LoginPage(to_login_page)
         lg.one_click_login()
         mp = MyPage(to_login_page)
@@ -41,4 +42,8 @@ class TestOneClickLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 退出登录
+            mp.enter_settings_drawer()
+            sp = SettingsPage(to_login_page)
+            sp.logout()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

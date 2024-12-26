@@ -29,7 +29,7 @@ C_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
-    @pytest.mark.run(order=4)
+    @pytest.mark.run(order=2)
     @pytest.mark.fail
     @pytest.mark.parametrize('case', F_cases)
     @allure.title('手机号校验失败')
@@ -54,7 +54,7 @@ class TestCodeLogin(BaseCase):
                 bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=5)
+    @pytest.mark.run(order=3)
     @pytest.mark.fail
     @pytest.mark.parametrize('case', C_cases)
     @allure.title('验证码登录失败')
@@ -77,7 +77,7 @@ class TestCodeLogin(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=6)
+    @pytest.mark.run(order=4)
     @pytest.mark.success
     @pytest.mark.parametrize('case', T_cases)
     @allure.title('验证码登录成功')
@@ -106,9 +106,9 @@ class TestCodeLogin(BaseCase):
             lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=7)
+    @pytest.mark.run(order=5)
     @pytest.mark.parametrize('case', T_cases)
-    @allure.title('自动登录成功')
+    @allure.title('验证码自动登录')
     @allure.description("验证码登录后，重新打开APP自动登录")
     def test_code_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -124,7 +124,7 @@ class TestCodeLogin(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 退出登录，回到登录页面
-            mp.enter_settings_page()
+            mp.enter_settings_drawer()
             sp = SettingsPage(to_my_page)
             sp.logout()
             mp.enter_login_page()

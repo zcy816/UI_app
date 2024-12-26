@@ -15,7 +15,10 @@ class SettingsPage(AppBasePage):
     # 退出按钮
     quit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]')
 
-    # 确认
+    # 确定按钮
+    sure_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
+
+    # 确认按钮
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     # 安全与绑定
@@ -41,10 +44,13 @@ class SettingsPage(AppBasePage):
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]'):
                 self.wait_element_is_visible(self.quit_btn_loc, '退出登录').click()
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认退出按钮').click()
+                self.wait_element_is_visible(self.sure_btn_loc, '确定按钮').click()
                 self.logger.info('退出登录成功')
-            else:
+            elif self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
                 self.logger.info('当前处于未登录状态')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('当前不在登录页面')
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -79,7 +85,7 @@ class SettingsPage(AppBasePage):
         self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
         self.wait_element_is_visible(self.clear_cache_loc, '清除缓存').click()
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
                 self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
             else:
                 self.get_page_screenshot()

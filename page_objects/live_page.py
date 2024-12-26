@@ -5,6 +5,7 @@
 # @Author: Test-hejunrong
 # @Time: 2023/10/30 14:59
 
+import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.Game_page import GamePage
@@ -18,7 +19,13 @@ class LivePage(AppBasePage, BaseCase):
     live_game_name = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/interactive_game_name_tv"])[1]')
 
     # 弹幕游戏icon
-    live_game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/game_icon_iv"])[1]')
+    live_game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/interactive_game_icon"])[1]')
+
+    # 首页搜索游戏框
+    search_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
+
+    # 首页搜索按钮
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
     # 底部弹幕按钮
     barrage_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_barrage_ll')
@@ -47,9 +54,6 @@ class LivePage(AppBasePage, BaseCase):
     # 平台币
     price_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/total_price_tv')
 
-    # 确定
-    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
-
     # 支付密码
     password_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_message')
 
@@ -74,8 +78,8 @@ class LivePage(AppBasePage, BaseCase):
     # 退出群聊
     exit_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/team_member_teamState_btn')
 
-    # 确定退出
-    confirm_exit_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    # 确定
+    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
     # 群聊输入框
     group_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
@@ -113,8 +117,14 @@ class LivePage(AppBasePage, BaseCase):
     # 直播分享
     share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
 
-    # 复制链接
-    shark_link_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv')
+    # 微信分享
+    wechat_share = (MobileBy.XPATH, '//android.widget.TextView[@text="微信"]')
+
+    # QQ分享
+    qq_share = (MobileBy.XPATH, '//android.widget.TextView[@text="QQ"]')
+
+    # 直播分享渠道
+    share_channel = [wechat_share, qq_share]
 
     def search_live(self):
         """
@@ -122,9 +132,11 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            game_name = self.wait_element_is_visible(self.live_game_name, '获取弹幕游戏名称').get_text()
-            gp = GamePage(self.driver)
-            gp.enter_search_page(game_name)
+            live_game = self.wait_element_is_visible(self.live_game_name, '获取弹幕游戏名称').get_text()
+            self.wait_element_is_visible(self.search_game_loc, '首页搜索游戏框').click()
+            self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(live_game)
+            self.delay(1)
+            self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
             self.wait_element_is_visible(self.live_game_icon, '弹幕游戏icon').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/convenient_speech_ll'):
                 self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
@@ -251,7 +263,7 @@ class LivePage(AppBasePage, BaseCase):
             self.click_remind_text()
             self.swipe_to_capture_element('退出群聊')
             self.wait_element_is_visible(self.exit_group_loc, '退出群聊').click()
-            self.wait_element_is_visible(self.confirm_exit_loc, '确认').click()
+            self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
             self.delay(2)
             text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
             return text
@@ -265,7 +277,7 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         toast:已关闭礼物特效
         """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
+        self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
         while True:
             self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
             if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
@@ -304,7 +316,7 @@ class LivePage(AppBasePage, BaseCase):
         进入直播反馈页面
         :return:
         """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
+        self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
         self.wait_element_is_visible(self.live_feedback_loc, '直播反馈').click()
 
     def live_feedback(self, content):
@@ -326,24 +338,31 @@ class LivePage(AppBasePage, BaseCase):
             self.logger.error("定位toast异常")
             raise e
 
-    def share_link(self):
+    def live_share(self):
         """
-        分享链接
+        直播分享
         :return:
-        toast:链接已复制手机剪切板~
         """
-        self.wait_element_is_visible(self.live_settings_loc, '直播更多').click()
-        while True:
-            self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv'):
-                break
-            else:
-                continue
-        self.wait_element_is_visible(self.shark_link_loc, '复制链接').click()
-        try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv', 5):
+            self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
+            while True:
+                self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv'):
+                    break
+                else:
+                    continue
+            try:
+                s = random.choice(self.share_channel)
+                self.wait_element_is_visible(s, '分享').click()
+                self.delay(2)
+                self.system_allow_permission()
+                text = self.get_current_package()
+                return text
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error("定位分享渠道异常")
+                raise e
+        else:
             self.get_page_screenshot()
-            self.logger.error("定位toast异常")
-            raise e
+            self.logger.error("定位直播设置异常")
+            raise Exception("定位直播设置异常")

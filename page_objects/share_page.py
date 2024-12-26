@@ -33,7 +33,7 @@ class SharePage(AppBasePage, BaseCase):
     # 小7群聊分享
     group_chat_share = (MobileBy.XPATH, '//android.widget.TextView[@text="小7群聊"]')
 
-    def share(self):
+    def channel_share(self):
         """
         邀请有奖、游戏、帖子、小号分享（微信/QQ）
         :return:

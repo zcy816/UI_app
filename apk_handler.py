@@ -103,8 +103,9 @@ class ApkHandler:
         检查设备上是否安装了指定的包名
         :return: 是否安装
         """
+        device_id = AppBasePage.get_device_id()
         package_name = settings.DESIRED_CAPS.get("appium:appPackage")
-        command = f"adb shell pm list packages {package_name}"
+        command = f"adb -s {device_id} shell pm list packages {package_name}"
         try:
             result = subprocess.run(command, capture_output=True, text=True, shell=True, check=True)
             return package_name in result.stdout

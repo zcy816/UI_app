@@ -44,10 +44,10 @@ class LoginPage(AppBasePage, BaseCase):
     input_code_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1')
 
     # 一键登录
-    one_click_login_loc = (MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view')
+    one_click_login_loc = (MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]')
 
     # 一键登录同意按钮
-    one_click_login_agree_btn = (MobileBy.ID, 'com.smwl.x7market:id/authsdk_checkbox_view')
+    one_click_login_agree_btn = (MobileBy.ID, 'com.smwl.x7market:id/yd_cb_privacy')
 
     # 更多登录方式
     more_login_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="更多登录方式"]')
@@ -85,7 +85,7 @@ class LoginPage(AppBasePage, BaseCase):
         """
         try:
             # 判断是否在一键登录页面
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
+            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                     self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
@@ -126,7 +126,7 @@ class LoginPage(AppBasePage, BaseCase):
         """
         try:
             # 判断是否在一键登录页面
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/authsdk_login_view'):
+            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
                 # 判断是否在验证码登录页面
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):

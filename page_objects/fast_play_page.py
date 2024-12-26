@@ -15,26 +15,12 @@ from page_objects.download_install import DownloadInstall
 class FastPlayPage(AppBasePage, BaseCase):
     name = '快玩功能'
 
-    # 选择游戏
-    select_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_select_game_tv')
+    # 我的按钮
+    my_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
 
-    # 搜索输入框
-    search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/quick_play_game_search_content_et')
-
-    # 搜索按钮
-    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/quick_play_game_search_tv')
-
-    # 关闭搜索
-    close_search_loc = (MobileBy.ID, 'com.smwl.x7market:id/quick_play_game_search_close_iv')
-
-    # 启动按钮
-    start_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@text="启动"])[1]')
-
-    # 不支持按钮
-    nonsupport_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_quick_play_launch_tv" and @text="不支持"])[1]')
-
-    # 添加桌面标题文本
-    add_title_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv')
+    # 双开按钮
+    start_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_quick_play_tv"])[1]')
+    start_btn_loc2 = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_quick_play_tv"])[2]')
 
     # 确定按钮
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
@@ -51,15 +37,6 @@ class FastPlayPage(AppBasePage, BaseCase):
     # 关闭启动弹窗
     close_start_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_quick_play_load_complete_close_iv')
 
-    # 暂停加载/继续加载
-    loading_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_quick_play_launch_state_tip_tv')
-
-    # 后台加载
-    background_loading_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_quick_play_launch_background_load_ll')
-
-    # 更多操作
-    more_operate_loc = (MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv')
-
     # 卸载
     uninstall_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/unload_ll')
 
@@ -69,33 +46,20 @@ class FastPlayPage(AppBasePage, BaseCase):
     # 双开功能文本
     double_open_title = (MobileBy.ID, 'com.smwl.x7market:id/x7_double_opening_tv')
 
-    # 下载按钮
-    download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/quick_play_download_bar')
+    # 安装按钮
+    install_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/quick_play_download_bar')
 
-    # 允许
-    allow_btn_loc = (MobileBy.ID, 'android:id/button1')
+    # 下载列表
+    download_list_loc = (MobileBy.ID, 'com.smwl.x7market:id/download_iv')
 
-    def search_fastgame(self, game_name):
-        """
-        搜索快玩游戏
-        :param game_name:
-        :return:
-        """
-        self.wait_element_is_visible(self.select_game_loc, "选择游戏").click()
-        self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
-        self.wait_element_is_visible(self.search_btn_loc, "搜索").click()
-        self.delay(3)
+    # 更多按钮
+    more_btn_loc = (MobileBy.XPATH, '(//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/more_operation_ll"])[1]')
 
-    def start_nonsupport(self):
-        """
-        启动不支持的快玩游戏
-        :return:
-        toast:该游戏暂不支持双开
-        """
-        self.wait_element_is_visible(self.nonsupport_btn_loc, '不支持').click()
-        toast = self.get_toast_msg()
-        self.wait_element_is_visible(self.close_search_loc, '关闭搜索').click()
-        return toast
+    # 取消下载
+    cancel_download_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="取消下载"]')
+
+    # 确认取消
+    confirm_cancel_loc = (MobileBy.ID, 'com.smwl.x7market:id/sure_tv')
 
     def install_initiator(self, bit, timeout=30):
         """
@@ -106,15 +70,28 @@ class FastPlayPage(AppBasePage, BaseCase):
         """
         brand = self.get_phone_brand()
         if brand == 'huawei':
-            self.logger.info('鸿蒙系统脚本不支持安装功能')
-            self.wait_element_is_visible(self.start_btn_loc, '启动').click()
+            self.logger.info('鸿蒙系统脚本不支持下载安装启动器')
+            if bit == 'auxiliary64bit':
+                self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
+            elif bit == 'auxiliary':
+                self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('传参错误')
         else:
             # 卸载快玩启动器
-            subprocess.Popen(f"adb shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
-            self.wait_element_is_visible(self.start_btn_loc, '启动').click()
+            device_id = self.get_device_id()
+            subprocess.Popen(f"adb -s {device_id} shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
+            if bit == 'auxiliary64bit':
+                self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
+            elif bit == 'auxiliary':
+                self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('传参错误')
             # 下载快玩启动器
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="温馨提示"]'):
-                self.wait_element_is_visible(self.download_btn_loc, '下载启动器').click()
+                self.wait_element_is_visible(self.install_btn_loc, '安装启动器').click()
             else:
                 self.get_page_screenshot()
                 self.logger.error('未弹出启动器下载弹窗')
@@ -154,9 +131,24 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
+    def close_popup(self):
+        """
+        关闭快玩启动弹窗
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_quick_play_load_complete_title_tv'):
+                self.wait_element_is_visible(self.close_start_loc, '关闭启动弹窗').click()
+            self.wait_element_is_visible(self.my_btn_loc, '我的').click()
+            self.delay(1)
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+
     def start_card(self):
         """
-        卡片页启动快玩游戏
+        启动快玩游戏
         :return:
         """
         try:
@@ -184,20 +176,14 @@ class FastPlayPage(AppBasePage, BaseCase):
 
     def uninstall_fastgame(self):
         """
-        卸载已安装的快玩游戏
+        卸载已下载的快玩游戏
         :return:
         """
-        try:
-            while True:
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_double_opening_tv'):
-                    break
-                else:
-                    self.wait_element_is_visible(self.more_operate_loc, '更多操作').click()
-                    self.wait_element_is_visible(self.uninstall_btn_loc, '卸载游戏').click()
-                    self.wait_element_is_visible(self.confirm_add_loc, '确认').click()
-                    self.delay(3)
-            text = self.wait_element_is_visible(self.double_open_title, '获取控件文本').get_text()
-            return text
-        except Exception as e:
+        self.wait_element_is_visible(self.download_list_loc, '下载列表').click()
+        self.wait_element_is_visible(self.more_btn_loc, '更多操作').click()
+        self.wait_element_is_visible(self.cancel_download_loc, '取消下载').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/sure_tv'):
+            self.wait_element_is_visible(self.confirm_cancel_loc, '确认取消').click()
+        else:
             self.get_page_screenshot()
-            raise e
+            self.logger.error('未弹出取消下载弹窗')

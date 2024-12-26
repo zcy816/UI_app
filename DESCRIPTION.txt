@@ -15,14 +15,10 @@
     # My_page.py    APP我的页面中的一些通用方法
     # login_page.py     封装的登录模块相关的操作方法
     # personal_page.py      封装的个人主页模块相关的操作方法
-    # reserve_page.py      封装的预约模块相关的操作方法
-    # message_page.py      封装的私信模块相关的操作方法
-    # voucher_page.py      封装的代金券模块相关的操作方法
-    # month_card_page.py      封装的月卡模块相关的操作方法
     # sign_in_page.py      封装的签到模块相关的操作方法
     # init_account_page.py      封装的开局号模块相关的操作方法
-    # community_page.py      封装的玩家圈子模块相关的操作方法
-    # Group_page.py      封装的群聊模块相关的操作方法
+    # community_page.py      封装的社区模块相关的操作方法
+    # IM_page.py      封装的群聊模块相关的操作方法
     # share_page.py      封装的分享模块相关的操作方法
     # live_page.py      封装的直播模块相关的操作方法
     # cloud_onhook_page.py      封装的云玩模块相关的操作方法

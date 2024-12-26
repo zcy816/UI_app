@@ -16,26 +16,29 @@ from page_objects.base_page import AppBasePage
 class PaymentPage(AppBasePage, BaseCase):
     name = '支付功能'
 
-    # 5元
-    five_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_5')
-
     # 10元
-    ten_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_10')
+    ten_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="10"]')
 
     # 50元
-    fifty_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_50')
+    fifty_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="50"]')
 
     # 100元
-    one_hundred_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_100')
+    one_hundred_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="100"]')
 
     # 500元
-    five_hundred_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_500')
+    five_hundred_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="500"]')
 
     # 1000元
-    one_thousand_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/pay_activity_tv_1000')
+    one_thousand_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="1,000"]')
+
+    # 2000元
+    two_thousand_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="2,000"]')
 
     # 随机选择金额
-    money = [five_btn_loc, ten_btn_loc, fifty_btn_loc, one_hundred_btn_loc, five_hundred_btn_loc, one_thousand_btn_loc]
+    money = [ten_btn_loc, fifty_btn_loc, one_hundred_btn_loc, five_hundred_btn_loc, one_thousand_btn_loc, two_thousand_btn_loc]
+
+    # 支付方式
+    pay_way_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]')
 
     # 支付宝
     Alipay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="支付宝"]')
@@ -62,8 +65,8 @@ class PaymentPage(AppBasePage, BaseCase):
     channel = [Alipay_btn_loc, UnionPay_btn_loc, WechatPay_btn_loc]
     channel2 = [Alipay_btn_loc, UnionPay_btn_loc]
 
-    # 立即充值(余额)
-    recharge_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_pay_tv')
+    # 确认支付
+    confirm_pay_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认支付"]')
 
     # 确认购买(月卡/云挂机/小号/开局号)
     confirm_buy_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认购买"]')
@@ -86,9 +89,13 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         # 卸载插件
-        subprocess.Popen("adb shell pm uninstall com.smwl.x7xjoffi", shell=True, stdout=subprocess.PIPE)
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell pm uninstall com.smwl.x7xjoffi", shell=True, stdout=subprocess.PIPE)
+        self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
         self.wait_element_is_visible(self.WechatPay_btn_loc, '微信支付').click()
-        self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
+        m = random.choice(self.money)
+        self.wait_element_is_visible(m, '随机充值金额').click()
+        self.wait_element_is_visible(self.confirm_pay_loc, '确认支付').click()
         self.system_allow_permission()
         # 插件安装
         down = DownloadInstall(self.driver)
@@ -102,12 +109,13 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
-                m = random.choice(self.money)
-                self.wait_element_is_visible(m, '随机充值金额').click()
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
-                self.wait_element_is_visible(self.recharge_btn_loc, '立即充值').click()
+                m = random.choice(self.money)
+                self.wait_element_is_visible(m, '随机充值金额').click()
+                self.wait_element_is_visible(self.confirm_pay_loc, '确认支付').click()
                 self.system_allow_permission()
                 self.delay(5)
             else:
@@ -123,7 +131,8 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
@@ -142,7 +151,8 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
@@ -161,7 +171,8 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/pay_way_choose_title'):
+            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
                 self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()

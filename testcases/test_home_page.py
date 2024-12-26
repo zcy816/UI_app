@@ -16,52 +16,34 @@ from page_objects.Game_page import GamePage
 class TestHomePage(BaseCase):
     name = "APP首页功能"
 
-    @pytest.mark.run(order=52)
-    @allure.title('648福利')
-    def test_welfare_page(self, to_home_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入首页
-        gp = GamePage(to_home_page)
-        # 2、进入648福利页面
-        text = gp.enter_welfare_page()
-        # 3、断言
-        try:
-            assert text == '我的领取'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=53)
-    @allure.title('小7月卡')
+    @pytest.mark.run(order=22)
+    @allure.title('月卡引导')
     def test_month_card_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
-        # 2、进入小7月卡页面
-        text = gp.enter_month_card_page()
+        # 2、查看月卡引导页
+        text = gp.enter_guide_page()
         # 3、断言
         try:
-            assert text == '规则'
+            assert text == '月卡'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            gp.delay(3)
+            # 返回APP首页
+            gp.return_home()
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=54)
+    @pytest.mark.run(order=23)
     @allure.title('今日首发')
     def test_first_publish_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
-        # 2、进入今日首发页面
+        # 2、查看今日首发游戏
         text = gp.enter_first_publish_page()
         # 3、断言
         try:
@@ -72,25 +54,27 @@ class TestHomePage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            gp.delay(3)
+            # 返回APP首页
+            gp.return_home()
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=55)
-    @allure.title('群聊/直播')
-    def test_group_or_live_page(self, to_home_page):
+    @pytest.mark.run(order=24)
+    @allure.title('首页搜索')
+    def test_first_publish_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
         gp = GamePage(to_home_page)
-        # 2、进入群聊/直播页面
-        text = gp.enter_group_or_live()
+        # 2、搜索游戏
+        text = gp.enter_search_page('三国')
         # 3、断言
         try:
-            assert '说点什么' in text
+            assert "三国" in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            gp.delay(3)
+            # 返回APP首页
+            gp.return_home()
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))

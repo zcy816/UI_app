@@ -12,7 +12,7 @@ from page_objects.share_page import SharePage
 
 
 class CommunityPage(AppBasePage, BaseCase):
-    name = '玩家圈子'
+    name = '社区功能'
 
     # 帖子搜索
     search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_rl')
@@ -34,6 +34,9 @@ class CommunityPage(AppBasePage, BaseCase):
 
     # 新建帖子按钮
     create_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_publish_sl')
+
+    # 发布内容
+    first_content_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv"])[1]')
 
     # 评论输入框
     comment_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/myview_userReply_gameImpress_tv')
@@ -82,14 +85,13 @@ class CommunityPage(AppBasePage, BaseCase):
         发布帖子
         :param content:
         :return:
-        toast:发布成功
         """
         self.wait_element_is_visible(self.create_btn_loc, '新建').click()
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
+        self.delay(1)
         try:
-            loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv" and @text="{}"])[1]'.format(content))
-            text = self.wait_element_is_visible(loc, '获取控件文本').get_text()
+            text = self.wait_element_is_visible(self.first_content_loc, '发布内容').get_text()
             return text
         except Exception as e:
             self.get_page_screenshot()
@@ -168,7 +170,7 @@ class CommunityPage(AppBasePage, BaseCase):
                 continue
         sp = SharePage(self.driver)
         try:
-            text = sp.share()
+            text = sp.channel_share()
             self.delay(5)
             self.clear_share_process()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()

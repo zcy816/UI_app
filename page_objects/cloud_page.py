@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
 # @Software: PyCharm
-# @File: cloud_onhook_page.py
+# @File: cloud_page.py
 # @Author: Test-hejunrong
 # @Time: 2023/11/6 20:19
 
@@ -10,11 +10,23 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
 
-class CloudOnHookPage(AppBasePage, BaseCase):
-    name = '云挂机功能'
+class CloudPage(AppBasePage, BaseCase):
+    name = '云玩功能'
+
+    # 云试玩
+    cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
 
     # 挂机中
     onhook_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]')
+
+    # 云试玩悬浮球
+    cloud_floating_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_floating_hide_view')
+
+    # 退出云玩
+    exit_cloud_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_text_tv')
+
+    # 退出按钮
+    exit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
     # 启动游戏
     start_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="点击此处选择游戏云挂机"]')
@@ -38,7 +50,7 @@ class CloudOnHookPage(AppBasePage, BaseCase):
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_exit_fl')
 
     # 确定
-    determine_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
+    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
 
     # 云挂机截图
     cloud_onhook_frame = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/item_cloud_on_hook_device_background_iv"])[1]')
@@ -49,8 +61,35 @@ class CloudOnHookPage(AppBasePage, BaseCase):
     # 退出挂机
     exit_cloud_onhook_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_quit_ll')
 
-    # 确认
-    confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认"]')
+    def enter_cloud_game(self):
+        """
+        进入云试玩
+        :return:
+        """
+        self.wait_element_is_visible(self.cloud_game_loc, '云试玩').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_text_tv'):
+            self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
+            text = self.wait_element_is_visible(self.exit_cloud_loc, '退出').get_text()
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('云试玩异常')
+
+    def exit_cloud_game(self):
+        """
+        退出云试玩
+        :return:
+        """
+        self.wait_element_is_visible(self.exit_cloud_loc, '退出').click()
+        self.wait_element_is_visible(self.exit_btn_loc, '确认').click()
+        self.delay(1)
+        try:
+            text = self.wait_element_is_visible(self.cloud_game_loc, '云试玩').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('退出云试玩异常')
+            raise e
 
     def search_cloud_onhook(self, game_name):
         """
@@ -78,11 +117,11 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机按钮').click()
-        self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
-        self.delay(5)
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 5):
-            self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
         self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 3):
+            self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
+        text = self.wait_element_is_visible(self.confirm_btn_loc, '确定').get_text()
+        return text
 
     def firing_nonsupport(self):
         """
@@ -101,10 +140,9 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
                 self.wait_element_is_visible(self.cloud_onhook_frame, '云挂机截图').click()
-                self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 5):
-                    self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
                 self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 3):
+                    self.wait_element_is_visible(self.not_restart_btn_loc, '暂不重启').click()
             else:
                 self.logger.error('无设备/设备未处于挂机中状态')
         except Exception as e:
@@ -117,17 +155,17 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         :return:
         """
         if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="返回APP"]'):
-            self.wait_element_is_visible(self.determine_btn_loc, '确定').click()
+            self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
             self.delay(1)
-            text = self.wait_element_is_visible(self.onhook_btn_loc, ' 获取控件文本').get_text()
+            text = self.wait_element_is_visible(self.onhook_btn_loc, '挂机中').get_text()
             return text
         elif self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
             self.logger.info('返回APP弹窗已开启不再提醒弹出')
-            text = self.wait_element_is_visible(self.onhook_btn_loc, '获取控件文本').get_text()
+            text = self.wait_element_is_visible(self.onhook_btn_loc, '挂机中').get_text()
             return text
         else:
             self.get_page_screenshot()
-            self.logger.error('云挂机页面异常')
+            self.logger.error('云挂机返回异常')
 
     def exit_cloud_onhook(self):
         """
@@ -138,7 +176,7 @@ class CloudOnHookPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
                 self.wait_element_is_visible(self.exit_cloud_onhook_loc, '退出挂机').click()
-                self.wait_element_is_visible(self.confirm_btn_loc, '确认').click()
+                self.wait_element_is_visible(self.exit_btn_loc, '确认').click()
             else:
                 self.get_page_screenshot()
                 self.logger.error('无设备/设备未处于挂机中状态')

@@ -15,13 +15,13 @@ class DownloadInstall(AppBasePage, BaseCase):
     name = '下载安装'
 
     # 详情页下载按钮
-    details_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_tv')
+    details_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_progress')
 
     # 角色详情页下载按钮
     role_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_download_state_tv')
 
     # 个人中心下载按钮
-    center_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/mine_download_tv')
+    center_download_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_download_helper_tv"])[1]')
 
     # 云试玩清晰度按钮
     definition_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_fl')
@@ -128,7 +128,7 @@ class DownloadInstall(AppBasePage, BaseCase):
 
     def install_for_xiaomi(self, timeout):
         """
-        小米手机安装
+        小米手机安装：关闭MIUI优化
         :param timeout:
         :return:
         """
@@ -141,24 +141,6 @@ class DownloadInstall(AppBasePage, BaseCase):
                     return text
                 else:
                     return None
-            elif self.wait(MobileBy.XPATH, '//*[@text="是否允许「小7手游」安装应用？"]', timeout):
-                self.wait_element_is_visible(self.miui_allow_btn, '允许').click()
-                if self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout):
-                    self.wait_element_is_visible(self.miui_continue_install, '继续安装').click()
-                    if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', timeout):
-                        text = self.wait_element_is_visible(self.miui_finish_install, '获取控件文本').get_text()
-                        self.wait_element_is_visible(self.miui_finish_install, '完成').click()
-                        return text
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error("游戏安装页面异常")
-            elif self.wait(MobileBy.XPATH, '//*[contains(@text,"继续")]', timeout):
-                self.logger.info('已默认允许小7手游安装应用')
-                self.wait_element_is_visible(self.miui_continue_install, '继续安装').click()
-                if self.wait(MobileBy.ID, 'com.miui.packageinstaller:id/start_button', timeout):
-                    text = self.wait_element_is_visible(self.miui_finish_install, '获取控件文本').get_text()
-                    self.wait_element_is_visible(self.miui_finish_install, '完成').click()
-                    return text
             else:
                 self.get_page_screenshot()
                 self.logger.error("游戏安装页面异常")
