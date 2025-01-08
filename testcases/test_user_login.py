@@ -17,7 +17,6 @@ from common.excel_handler import ExcelHandle
 
 F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
 F2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases2')
-P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
 U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
 
@@ -50,7 +49,7 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=7)
     @pytest.mark.success
-    @pytest.mark.parametrize('case', P_cases)
+    @pytest.mark.parametrize('case', U_cases[1:2], ids=[str(U_cases[1])])
     @allure.title('手机号密码登录成功')
     @allure.description('输入正确的手机号密码，登录')
     def test_phone_login(self, case, to_login_page):
@@ -74,7 +73,7 @@ class TestUserLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=8)
-    @pytest.mark.parametrize('case', P_cases)
+    @pytest.mark.parametrize('case', U_cases[1:2], ids=[str(U_cases[1])])
     @allure.title('手机号密码自动登录')
     @allure.description('手机号密码登录成功后，重新打开APP自动登录')
     def test_phone_auto(self, case, to_my_page):
@@ -121,7 +120,7 @@ class TestUserLogin(BaseCase):
 
     @pytest.mark.run(order=10)
     @pytest.mark.success
-    @pytest.mark.parametrize('case', U_cases)
+    @pytest.mark.parametrize('case', U_cases[:1], ids=[str(U_cases[0])])
     @allure.title('账号密码登录成功')
     @allure.description('输入正确的账号密码，登录')
     def test_user_login(self, case, to_login_page):
@@ -145,7 +144,7 @@ class TestUserLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=11)
-    @pytest.mark.parametrize('case', U_cases)
+    @pytest.mark.parametrize('case', U_cases[:1], ids=[str(U_cases[0])])
     @allure.title('账号密码自动登录')
     @allure.description('账户密码登录成功后，重新打开APP自动登录')
     def test_user_auto(self, case, to_my_page):
