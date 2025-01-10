@@ -82,20 +82,24 @@ class IMPage(AppBasePage):
     # 领取
     receive_gift_loc = (MobileBy.ID, 'com.smwl.x7market:id/credit_gift_look')
 
-    def enter_im_page(self, group_name):
+    def enter_im_page(self, name):
         """
         根据群聊名称进入指定群聊页面
-        :param group_name:
+        :param name:
         :return:
         """
-        self.swipe_to_capture_element(group_name)
-        action = '进入群聊：{}'.format(group_name)
-        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(group_name))
-        try:
-            self.wait_element_is_visible(loc, action).click()
-        except Exception as e:
-            self.logger.error('未找到群聊：{}'.format(group_name))
-            raise Exception('未找到群聊：{}'.format(group_name)) from e
+        self.swipe_to_capture_element2(name)
+        action = f'进入群聊：{name}'
+        loc = (MobileBy.XPATH, f'//android.widget.TextView[@text="{name}"]')
+        if self.wait(MobileBy.XPATH, f'//android.widget.TextView[@text="{name}"]'):
+            try:
+                self.wait_element_is_visible(loc, action).click()
+            except Exception as e:
+                self.logger.error('未找到群聊：{}'.format(name))
+                raise Exception('未找到群聊：{}'.format(name)) from e
+        else:
+            self.get_page_screenshot()
+            self.logger.error('未找到群')
 
     def enter_im_detail(self):
         """
@@ -141,26 +145,26 @@ class IMPage(AppBasePage):
         :param msg: 被撤回的消息内容
         :return:
         """
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             try:
                 # 被撤回的消息/通用表情
                 el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(msg)))
                 TouchAction(self.driver).long_press(el).perform()
                 # 等待撤回按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    break
-                else:
-                    continue
+                    self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
+                    toast = self.get_toast_msg()
+                    self.logger.info('消息/通用表情撤回成功')
+                    self.delay(2)
+                    return toast
             except Exception as e:
                 self.get_page_screenshot()
                 self.logger.error('定位群聊输入框异常')
-                raise e
-
-        self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
-        toast = self.get_toast_msg()
-        self.logger.info('消息/通用表情撤回成功')
-        self.delay(2)
-        return toast
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def delete_message(self, msg):
         """
@@ -168,24 +172,25 @@ class IMPage(AppBasePage):
         :param msg: 被删除的消息内容
         :return:
         """
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             try:
                 # 被删除的消息
                 el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(msg)))
                 TouchAction(self.driver).long_press(el).perform()
                 # 等待删除按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    break
-                else:
-                    continue
+                    self.wait_element_is_visible(self.delete_btn_loc, '删除按钮').click()
+                    self.logger.info('违规消息删除成功')
+                    self.delay(1)
+                    return
             except Exception as e:
                 self.get_page_screenshot()
                 self.logger.error('定位群聊输入框异常')
-                raise e
-
-        self.wait_element_is_visible(self.delete_btn_loc, '删除按钮').click()
-        self.logger.info('违规消息删除成功')
-        self.delay(1)
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def add_emoji(self):
         """
@@ -251,26 +256,26 @@ class IMPage(AppBasePage):
         撤回图片
         :return:
         """
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             try:
                 # 被撤回的图片
                 el = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
                 TouchAction(self.driver).long_press(el).perform()
                 # 等待撤回按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    break
-                else:
-                    continue
+                    self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
+                    toast = self.get_toast_msg()
+                    self.logger.info('图片撤回成功')
+                    self.delay(1)
+                    return toast
             except Exception as e:
                 self.get_page_screenshot()
                 self.logger.error('定位群聊输入框异常')
-                raise e
-
-        self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
-        toast = self.get_toast_msg()
-        self.logger.info('图片撤回成功')
-        self.delay(1)
-        return toast
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def verify_message(self, msg):
         """

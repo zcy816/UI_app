@@ -107,12 +107,13 @@ class LoginPage(AppBasePage, BaseCase):
             # 判断是否存在toast提示，如果有toast，则认为已经勾选用户协议
             if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
                 self.logger.info('已勾选用户协议')
-            # 判断是否出现登录弹窗
+            # 判断是否出现登录须知
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
                 self.wait_element_is_visible(self.agree_btn_loc, "同意并登录").click()
                 self.delay(1)
                 self.logger.info('勾选用户协议并登录成功')
             else:
+                self.get_page_screenshot()
                 self.logger.error('没有捕获到页面上的元素')
         except Exception as e:
             self.get_page_screenshot()

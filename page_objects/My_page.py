@@ -308,17 +308,31 @@ class MyPage(AppBasePage):
             self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
             text = self.wait_element_is_visible(self.input_btn_loc, '获取控件文本').get_text()
             self.return_once()
-            # 去除悬浮球
-            while True:
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def close_service_float(self):
+        """
+        关闭联系客服悬浮球
+        :return:
+        """
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
+            try:
                 if self.wait(MobileBy.XPATH, '/hierarchy/android.widget.RelativeLayout/android.widget.RelativeLayout/android.widget.FrameLayout'):
                     self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
                     self.return_once()
                 else:
                     break
-            return text
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('关闭联系客服悬浮球失败')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def enter_trial_page(self):
         """

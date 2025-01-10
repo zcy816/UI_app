@@ -160,18 +160,28 @@ class CommunityPage(AppBasePage, BaseCase):
         分享帖子
         :return:
         """
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-        while True:
-            self.wait_element_is_visible(self.share_btn_loc, '分享').click()
-            self.delay(2)
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="朋友圈"]'):
-                break
-            else:
-                continue
+        while attempts < max_attempts:
+            try:
+                self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+                self.delay(2)
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="朋友圈"]'):
+                    break
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('分享帖子失败')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
         sp = SharePage(self.driver)
         try:
             text = sp.channel_share()
             self.delay(5)
+            # 返回APP
+            self.return_app()
+            # 清除第三方分享进程
             self.clear_share_process()
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             return text

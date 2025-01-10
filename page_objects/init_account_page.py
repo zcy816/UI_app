@@ -400,8 +400,10 @@ class InitAccountPage(AppBasePage, BaseCase):
         try:
             pm = PaymentPage(self.driver)
             pm.init_purchase()
+            # 清除第三方支付进程
             self.clear_payment_process()
             self.delay(1)
+            # 重启APP
             self.restart_app()
             self.wait_element_is_visible(self.recovery_loc, '导航到回收').click()
             self.wait_element_is_visible(self.record_btn_loc, '进入购买记录页面').click()

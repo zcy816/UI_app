@@ -56,13 +56,14 @@ class SharePage(AppBasePage, BaseCase):
         text = self.get_current_package()
         return text
 
-    def group_share(self):
+    def group_share(self, name):
         """
         小7群聊分享
+        :param name:群聊名称
         :return:
         """
         self.wait_element_is_visible(self.group_chat_share, '小7群聊分享').click()
-        self.swipe_to_capture_element('AUTO')
-        self.wait_element_is_visible('//android.widget.TextView[@text="AUTO"]').click()
+        self.swipe_to_capture_element(name)
+        self.wait_element_is_visible(f'//android.widget.TextView[@text="{name}"]').click()
         text = self.get_current_package()
         return text

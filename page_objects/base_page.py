@@ -122,7 +122,7 @@ class BasePage:
         self.action = action
         try:
             timeout = kwargs.get('timeout', self.settings.DEFAULT_TIMEOUT)
-            poll_frequency = kwargs.get('poll_frequency', 0.05)
+            poll_frequency = kwargs.get('poll_frequency', 0.1)
             self.element = WebDriverWait(self.driver, timeout, poll_frequency).until(
                 EC.presence_of_element_located(locator))
         except Exception as e:
@@ -184,7 +184,6 @@ class BasePage:
         """
         if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
-
         try:
             self.element.click()
         except Exception as e:
@@ -207,7 +206,6 @@ class BasePage:
         """
         if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
-
         try:
             touch_action = TouchAction(self.driver)
             touch_action.tap(self.element).wait(100).tap(self.element).perform()
@@ -227,7 +225,6 @@ class BasePage:
     def get_element(self):
         if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
-
         try:
             return self.element
         except Exception as e:
@@ -266,7 +263,6 @@ class BasePage:
         """
         if self.element is None:
             raise RuntimeError('不能在wait前调用元素上的方法')
-
         try:
             attr = self.element.get_attribute(name)
         except Exception as e:
@@ -543,7 +539,7 @@ class AppBasePage(BasePage):
         else:
             self.logger.error('输入的数字有误')
 
-    def swipe_to_capture_element2(self, ele):
+    def swipe_to_capture_element(self, ele):
         """
         滑动捕获指定元素，静态捕获
         :param ele:
@@ -551,9 +547,11 @@ class AppBasePage(BasePage):
         """
         action = '滑动捕获{}元素'.format(ele)
         directions = ['down', 'up']  # 先向下滚动，再向上滚动
+        max_attempts = 10  # 最大尝试次数
+        attempts = 0
         for direction in directions:
             page_source = ''
-            while True:
+            while attempts < max_attempts:
                 try:
                     if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(ele)):
                         break
@@ -563,26 +561,27 @@ class AppBasePage(BasePage):
                         if new_page_source == page_source:
                             break
                         page_source = new_page_source
-                    # 没有找到就滑动
-                    self.swipe_by_direction(direction, action=action, duration=300, distance=500)
-                    self.delay(1)
+                        # 没有找到就滑动
+                        self.swipe_by_direction(direction, action=action, duration=300, distance=500)
+                        self.delay(1)
+                        attempts += 1
                 except Exception as e:
-                    self.logger.error('在滑动和查找时发生错误: {}'.format(e))
+                    self.logger.error(f'在滑动和查找时发生错误: {e}')
                     raise e
 
-    def swipe_to_capture_element(self, ele):
+    def swipe_to_capture_element2(self, ele):
         """
         滑动捕获指定元素，动态捕获
         :param ele:
         :return:
         """
-        action = '滑动捕获{}元素'.format(ele)
+        action = f'滑动捕获{ele}元素'
         flag = True
         self.swipe_by_direction('down', action=action, duration=600, distance=500)
         while flag:
             # 1、先找一下对应元素
             try:
-                if self.wait(MobileBy.XPATH, '//android.widget.TextView[contains(@text,"{}")]'.format(ele)):
+                if self.wait(MobileBy.XPATH, f'//android.widget.TextView[contains(@text,"{ele}")]'):
                     break
                 else:
                     # 3、没有找到就向上滑
@@ -600,7 +599,8 @@ class AppBasePage(BasePage):
         device_id = self.get_device_id()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
-        self.delay(3)
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tab_icon_iv',10):
+            self.logger.info('重启APP成功')
 
     def return_app(self):
         """
@@ -609,7 +609,7 @@ class AppBasePage(BasePage):
         """
         device_id = self.get_device_id()
         subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(1)
+        self.delay(2)
 
     def return_desktop(self):
         """
@@ -626,17 +626,21 @@ class AppBasePage(BasePage):
         :return:
         """
         device_id = self.get_device_id()
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             try:
-                subprocess.Popen(f"adb -s {device_id} shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
-                if self.wait(MobileBy.XPATH, '//*[@text="游戏"]') and self.wait(MobileBy.XPATH, '//*[@text="群聊"]') and self.wait(MobileBy.XPATH, '//*[@text="回收"]') and self.wait(MobileBy.XPATH, '//*[@text="我的"]'):
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tab_icon_iv'):
                     break
                 else:
-                    continue
+                    subprocess.Popen(f"adb -s {device_id} shell input keyevent KEYCODE_BACK", shell=True, stdout=subprocess.PIPE).wait()
+                    attempts += 1
             except Exception as e:
                 self.get_page_screenshot()
                 self.logger.error('返回APP首页异常')
-                raise e
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def return_once(self):
         """
@@ -649,71 +653,31 @@ class AppBasePage(BasePage):
 
     def clear_payment_process(self):
         """
-        返回APP,清理第三方支付进程
+        返回APP,清除第三方支付进程
         :return:
         """
         device_id = self.get_device_id()
-        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(3)
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.unionpay", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.eg.android.AlipayGphone", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(1)
 
     def clear_share_process(self):
         """
-        返回APP,清理第三方分享进程
+        清除第三方分享进程
         :return:
         """
         device_id = self.get_device_id()
-        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(3)
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mm", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.tencent.mobileqq", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(1)
 
-    def clear_fast_play_process(self):
+    def clear_fastplay_process(self):
         """
-        重置APP,清除快玩启动器进程
+        清除快玩启动器进程
         :return:
         """
-        self.delay(3)
         device_id = self.get_device_id()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE).wait()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(2)
-        subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE).wait()
-        self.delay(3)
-
-    def check_login(self):
-        """
-        校验登录状态
-        :return:
-        """
-        # 我的按钮
-        my_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我的"]')
-        # 登录按钮
-        login_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_login_arrow_iv')
-        self.wait_element_is_visible(my_loc, '我的').click()
-        try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
-                self.wait_element_is_visible(login_loc, '登录').click()
-                return False
-            else:
-                return True
-        except Exception as e:
-            self.logger.error('登录状态异常')
-            raise e
-
-    def check_month_card_type(self):
-        """
-        判断用户是否开通月卡
-        :return:
-        """
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未开通"]'):
-            return True
-        else:
-            return False
 
     def click_coordinates(self, x: int, y: int) -> None:
         """
@@ -737,20 +701,26 @@ class AppBasePage(BasePage):
         :return:
         """
         remind_text = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
-        while True:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
-                self.wait_element_is_visible(remind_text, '提醒文本').click()
-                break
-            else:
-                self.logger.info('没有提醒文本')
-                break
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
+            try:
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                    self.wait_element_is_visible(remind_text, '提醒文本').click()
+                    break
+                else:
+                    attempts += 1
+            except Exception as e:
+                self.logger.error('没有提醒文本')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def system_allow_permission(self):
         """
         系统允许权限，兼容不同品牌设备的权限弹窗处理。
         :return:
         """
-        self.delay(1)
         # 权限弹窗元素
         permission_locators = [
             (MobileBy.XPATH, '(//android.widget.Button[contains(@text,"允许")])[1]', '允许'),
@@ -758,8 +728,10 @@ class AppBasePage(BasePage):
             (MobileBy.XPATH, '//android.widget.Button[@text="继续"]', '继续'),
             (MobileBy.XPATH, '//android.widget.Button[@text="确定"]', '确定')
         ]
-        # 循环检查并点击权限弹窗元素
-        while True:
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+        # 检查并点击权限弹窗元素
+        while attempts < max_attempts:
             element_clicked = False
             for locator in permission_locators:
                 try:
@@ -771,7 +743,9 @@ class AppBasePage(BasePage):
                 except Exception:
                     continue  # 如果当前定位器点击失败，尝试下一个定位器
             if not element_clicked:
-                break  # 如果页面上没有找到任何权限弹窗元素，终止循环
+                attempts += 1
+            if attempts >= max_attempts:
+                break  # 如果达到最大尝试次数，终止循环
 
     @staticmethod
     def get_device_id():

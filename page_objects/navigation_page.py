@@ -41,7 +41,6 @@ class NavigationPage(AppBasePage):
             self.click_remind_text()
         elif nav_name == '回收':
             self.wait_element_is_visible(self.recovery_btn_loc, '导航到回收').click()
-            self.delay(1)
             if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
         elif nav_name == '我的':

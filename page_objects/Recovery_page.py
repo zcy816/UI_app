@@ -136,11 +136,21 @@ class RecoveryPage(AppBasePage):
         进入角色详情页分享界面
         :return:
         """
-        while True:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="分享"]'):
-                self.wait_element_is_visible(self.share_btn_loc, '分享').click()
-            else:
-                break
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
+            try:
+                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="分享"]'):
+                    self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+                    break
+                else:
+                    attempts += 1
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('进入角色详情页分享界面失败')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def enter_role_payment(self):
         """

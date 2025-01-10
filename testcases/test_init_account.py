@@ -287,7 +287,7 @@ class TestInitAccount(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             iap.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 

@@ -11,7 +11,6 @@ import settings
 from common.base_case import BaseCase
 from page_objects.sign_page import SignPage
 from page_objects.navigation_page import NavigationPage
-from page_objects.Game_page import GamePage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 from page_objects.login_page import LoginPage
@@ -26,12 +25,12 @@ class TestSign(BaseCase):
     @pytest.mark.run(order=25)
     @pytest.mark.success
     @allure.title('签到成功')
-    def test_sign_p(self, to_home_page):
+    def test_sign_s(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入签到页面
+        # 1、进入首页
         sp = SignPage(to_home_page)
-        # 2、签到成功
-        text = sp.sign_s()
+        # 2、点击首页签到
+        text = sp.sign_in()
         # 3、断言
         try:
             assert '签到成功' in text
@@ -48,15 +47,15 @@ class TestSign(BaseCase):
     @pytest.mark.run(order=26)
     @pytest.mark.fail
     @allure.title('账号已签到')
-    def test_sign_f1(self, to_sign_page):
+    def test_sign_f1(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入签到页面
-        sp = SignPage(to_sign_page)
+        sp = SignPage(to_home_page)
         # 2、再次点击签到按钮
-        toast = sp.sign_f()
+        text = sp.sign_in()
         # 3、断言
         try:
-            assert "账号已经签到过啦" in toast
+            assert "账号已经签到过啦" in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -66,31 +65,32 @@ class TestSign(BaseCase):
             # 返回首页
             sp.return_home()
             # 切换账号
-            np = NavigationPage(to_sign_page)
+            np = NavigationPage(to_home_page)
             np.switch_navigation('我的')
-            mp = MyPage(to_sign_page)
+            mp = MyPage(to_home_page)
             mp.enter_settings_drawer()
-            st = SettingsPage(to_sign_page)
+            st = SettingsPage(to_home_page)
             st.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lg = LoginPage(to_sign_page)
+            lg = LoginPage(to_home_page)
             lg.user_login(**settings.TEST_USER2)
+            lg.delay(1)
             np.switch_navigation('游戏')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=27)
     @pytest.mark.fail
     @allure.title('设备已签到')
-    def test_sign_f2(self, to_sign_page):
+    def test_sign_f2(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、切换账号进入签到页面
-        sp = SignPage(to_sign_page)
+        sp = SignPage(to_home_page)
         # 2、点击签到按钮
-        toast = sp.sign_f2()
+        text = sp.sign_in()
         # 3、断言
         try:
-            assert "设备已经签到过啦" in toast
+            assert "设备已经签到过啦" in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -100,14 +100,16 @@ class TestSign(BaseCase):
             # 返回首页
             sp.return_home()
             # 切换账号
-            np = NavigationPage(to_sign_page)
+            np = NavigationPage(to_home_page)
             np.switch_navigation('我的')
-            mp = MyPage(to_sign_page)
+            mp = MyPage(to_home_page)
             mp.enter_settings_drawer()
-            st = SettingsPage(to_sign_page)
+            st = SettingsPage(to_home_page)
             st.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lg = LoginPage(to_sign_page)
+            lg = LoginPage(to_home_page)
             lg.user_login(**settings.TEST_USER)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+

@@ -80,8 +80,8 @@ class PersonalPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.release_columns_loc, '发布的').click()
         self.delay(1)
-        action = '进入[{}]游戏详情页'.format(game_name)
-        loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(game_name))
+        action = f'进入[{game_name}]游戏详情页'
+        loc = (MobileBy.XPATH, f'//android.widget.TextView[@text="{game_name}"]')
         self.swipe_to_capture_element(game_name)
         self.wait_element_is_visible(loc, action).click()
         self.wait_element_is_visible(self.community_loc, '进入社区').click()

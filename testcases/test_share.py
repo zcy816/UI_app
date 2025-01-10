@@ -35,7 +35,7 @@ class TestShare(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             sp.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
@@ -56,9 +56,8 @@ class TestShare(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             sp.restart_app()
-            sp.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=52)
@@ -78,10 +77,8 @@ class TestShare(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 重启APP
+            lp.restart_app()
             # 清理第三方分享进程
             lp.clear_share_process()
-            lp.delay(1)
-            # 重启驱动
-            lp.restart_app()
-            lp.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

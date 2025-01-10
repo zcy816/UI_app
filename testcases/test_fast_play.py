@@ -36,8 +36,10 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 清除快玩进程，重启驱动
-            fp.clear_fast_play_process()
+            # 清除快玩进程
+            fp.clear_fastplay_process()
+            # 重启APP
+            fp.restart_app()
             # 进入我的页面
             fp.close_popup()
             # 卸载已安装的32位快玩游戏
@@ -63,8 +65,10 @@ class TestFastPlay(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 清除快玩进程，重启驱动
-            fp.clear_fast_play_process()
+            # 清除快玩进程
+            fp.clear_fastplay_process()
+            # 重启APP
+            fp.restart_app()
             # 进入我的页面
             fp.close_popup()
             # 卸载已安装的64位快玩游戏

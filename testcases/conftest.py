@@ -24,7 +24,6 @@ G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_search_data')
 cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_game_search_data')
 C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'community_search_data')
 role_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'role_search_data')
-IM_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'im_name_data')
 
 
 @pytest.fixture(scope='class')
@@ -68,7 +67,6 @@ def to_home_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     yield driver
 
 
@@ -199,7 +197,6 @@ def to_community_page(driver):
     # 1、进入个人中心
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    np.delay(2)
     # 2、 进入个人主页
     mp = MyPage(driver)
     mp.enter_personal_page()
@@ -364,11 +361,10 @@ def to_reserve_page2(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入预约分栏
     gp = GamePage(driver)
     gp.enter_reserve_list()
-    gp.delay(2)
+    gp.delay(1)
     yield driver
 
 
@@ -382,7 +378,6 @@ def to_live_list(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入直播分栏
     gp = GamePage(driver)
     gp.enter_live_list()
@@ -400,7 +395,6 @@ def to_live_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入直播间
     gp = GamePage(driver)
     gp.enter_live_page()
@@ -418,7 +412,6 @@ def to_game_details_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入游戏详情页
     gp = GamePage(driver)
     gp.enter_details_page(**eval(G_data[0]['request_data']))
@@ -435,7 +428,6 @@ def to_community_page2(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入游戏详情页
     gp = GamePage(driver)
     gp.enter_details_page(**eval(C_data[0]['request_data']))
@@ -454,7 +446,6 @@ def to_game_share_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入游戏详情页
     gp = GamePage(driver)
     gp.enter_details_page(**eval(G_data[0]['request_data']))
@@ -473,7 +464,6 @@ def to_cloud_game_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入游戏详情页
     gp = GamePage(driver)
     gp.enter_details_page(**eval(cloud_data[0]['request_data']))
@@ -492,7 +482,6 @@ def to_sign_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、点击签到
     gp = GamePage(driver)
     gp.enter_sign_page()
@@ -511,8 +500,8 @@ def to_im_page(driver):
     np.switch_navigation('群聊')
     # 2、进入指定群聊
     im = IMPage(driver)
-    im.enter_im_page(**eval(IM_data[0]['request_data']))
-    im.delay(3)
+    im.enter_im_page('AUTO')
+    im.delay(2)
     yield driver
 
 
@@ -526,11 +515,10 @@ def to_role_details_page(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
     rp.enter_role_details(**eval(role_data[0]['request_data']))
-    rp.delay(3)
+    rp.delay(1)
     yield driver
 
 
@@ -544,7 +532,6 @@ def to_role_share_page(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
     rp.enter_role_details(**eval(role_data[0]['request_data']))
@@ -563,7 +550,6 @@ def to_role_payment(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入角色详情页
     rp = RecoveryPage(driver)
     rp.enter_role_details(**eval(role_data[0]['request_data']))
@@ -582,7 +568,6 @@ def to_init_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    np.delay(3)
     # 2、进入游戏详情页
     gp = GamePage(driver)
     gp.enter_details_page(**eval(init_data[0]['request_data']))
@@ -602,7 +587,6 @@ def to_init_details(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入开局号列表页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list(**eval(init_data[0]['request_data']))
@@ -622,7 +606,6 @@ def to_init_remind_page(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入开局号列表页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list(**eval(init_data[0]['request_data']))
@@ -642,7 +625,6 @@ def to_init_payment(driver):
     # 1、进入回收页面
     np = NavigationPage(driver)
     np.switch_navigation('回收')
-    np.delay(2)
     # 2、进入开局号详情页
     rp = RecoveryPage(driver)
     rp.enter_init_account_list(**eval(init_data[0]['request_data']))

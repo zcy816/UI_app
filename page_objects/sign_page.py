@@ -22,51 +22,30 @@ class SignPage(AppBasePage, BaseCase):
     # 签到成功
     sign_success_loc = (MobileBy.ID, 'com.smwl.x7market:id/home_sign_normal_reward_sign_success_tv')
 
-    def sign_s(self):
+    def sign_in(self):
         """
-        签到成功
+        签到
         :return:
         """
         self.wait_element_is_visible(self.sign_btn_loc, '点击首页签到按钮').click()
         try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/home_sign_normal_reward_sign_success_tv'):
+            # 签到失败
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                text = self.get_toast_msg()
+                return text
+            # 签到成功
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/home_sign_normal_reward_sign_success_tv'):
                 text = self.wait_element_is_visible(self.sign_success_loc, '获取控件文本').get_text()
                 self.wait_element_is_visible(self.sign_success_loc, "关闭蒙版").click()
                 return text
+            # 签到失败
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/sign_in_tv'):
-                text = self.wait_element_is_visible(self.sign_btn_loc2, '已签到').get_text()
+                self.wait_element_is_visible(self.sign_btn_loc2, '点击签到内页按钮').click()
+                text = self.get_toast_msg()
                 return text
             else:
                 self.get_page_screenshot()
                 self.logger.error('签到页面异常')
         except Exception as e:
             self.get_page_screenshot()
-            raise e
-
-    def sign_f(self):
-        """
-        签到失败：二次签到
-        :return:
-        """
-        self.wait_element_is_visible(self.sign_btn_loc2, "点击签到内页按钮").click()
-        try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('定位toast异常')
-            raise e
-
-    def sign_f2(self):
-        """
-        签到失败：切换账号签到
-        :return:
-        """
-        self.wait_element_is_visible(self.sign_btn_loc, '点击首页签到按钮').click()
-        try:
-            toast = self.get_toast_msg()
-            return toast
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('定位toast异常')
             raise e

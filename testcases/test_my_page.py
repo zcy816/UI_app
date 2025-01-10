@@ -34,8 +34,8 @@ class TestMyPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 返回首页
-            mp.return_home()
+            # 关闭联系客服悬浮球
+            mp.close_service_float()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=29)

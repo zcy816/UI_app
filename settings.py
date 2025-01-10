@@ -69,11 +69,11 @@ DESIRED_CAPS = {
 # test user
 TEST_USER = {
     'username': 'we123',
-    'password': '121212'
+    'password': '12121212'
 }
 TEST_USER2 = {
     'username': 'amu629434',
-    'password': '123456'
+    'password': '12345678'
 }
 # test phone
 TEST_PHONE = {

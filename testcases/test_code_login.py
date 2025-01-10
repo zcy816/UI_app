@@ -34,7 +34,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.parametrize('case', F_cases)
     @allure.title('手机号校验失败')
     @allure.description("输入异常的手机号码，尝试发送验证码")
-    def test_phone_f(self, case, to_login_page):
+    def test_phone_login_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
@@ -57,9 +57,9 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=3)
     @pytest.mark.fail
     @pytest.mark.parametrize('case', C_cases)
-    @allure.title('验证码登录失败')
+    @allure.title('验证码校验失败')
     @allure.description("输入异常的验证码，尝试登录")
-    def test_code_f(self, case, to_login_page):
+    def test_code_login_f(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
@@ -80,8 +80,8 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.run(order=4)
     @pytest.mark.success
     @pytest.mark.parametrize('case', T_cases[1:2], ids=[str(T_cases[1])])
-    @allure.title('验证码登录成功')
-    def test_code_login(self, case, to_login_page):
+    @allure.title('验证码校验成功')
+    def test_code_login_s(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
@@ -102,7 +102,7 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
@@ -110,7 +110,7 @@ class TestCodeLogin(BaseCase):
     @pytest.mark.parametrize('case', T_cases[1:2], ids=[str(T_cases[1])])
     @allure.title('验证码自动登录')
     @allure.description("验证码登录后，重新打开APP自动登录")
-    def test_code_auto(self, case, to_my_page):
+    def test_code_login_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
         mp = MyPage(to_my_page)

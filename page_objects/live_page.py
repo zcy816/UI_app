@@ -182,12 +182,12 @@ class LivePage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def alert_message(self, max_attempts=3):
+    def alert_message(self):
         """
         判断是否发言违规
-        :param max_attempts: 最大尝试次数
-        :return: True if the alert message is present, False otherwise
+        :return:
         """
+        max_attempts = 3    # 最大尝试次数
         attempts = 0
         while attempts < max_attempts:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
@@ -277,13 +277,20 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         toast:已关闭礼物特效
         """
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
         self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
-        while True:
-            self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
-            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                break
-            else:
-                continue
+        while attempts < max_attempts:
+            try:
+                self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
+                if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                    break
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('关闭礼物特效失败')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
 
     def live_rule(self):
         """
@@ -343,14 +350,23 @@ class LivePage(AppBasePage, BaseCase):
         直播分享
         :return:
         """
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv', 5):
             self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
-            while True:
-                self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv'):
-                    break
-                else:
-                    continue
+            while attempts < max_attempts:
+                try:
+                    self.wait_element_is_visible(self.share_btn_loc, '直播分享').click()
+                    if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_share_link_tv'):
+                        break
+                    else:
+                        continue
+                except Exception as e:
+                    self.get_page_screenshot()
+                    self.logger.error('直播分享失败')
+                    attempts += 1
+                    if attempts >= max_attempts:
+                        raise e
             try:
                 s = random.choice(self.share_channel)
                 self.wait_element_is_visible(s, '分享').click()

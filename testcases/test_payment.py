@@ -58,9 +58,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             pm.restart_app()
-            pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=63)
@@ -82,9 +81,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启驱动
+            # 重启APP
             pm.restart_app()
-            pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=64)
@@ -106,6 +104,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 返回APP
+            pm.return_app()
             # 清除第三方支付进程
             pm.clear_payment_process()
             pm.delay(1)
@@ -131,9 +131,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重置驱动
+            # 重启APP
             pm.restart_app()
-            pm.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
@@ -157,6 +156,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 返回APP
+            pm.return_app()
             # 清除第三方支付进程
             pm.clear_payment_process()
             pm.delay(1)
