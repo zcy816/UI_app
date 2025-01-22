@@ -64,7 +64,7 @@ class ManageAppiumServer:
                 # appium日志配置
                 base_dir = os.path.dirname(os.path.abspath(__file__))
                 appium_logs_dir = os.path.join(base_dir, 'appium_logs')
-                log_dir = os.path.join(appium_logs_dir, f".\\{port}\\{datetime.datetime.now().strftime('%Y-%m-%d')}")
+                log_dir = os.path.join(appium_logs_dir, f"{port}", datetime.datetime.now().strftime('%Y-%m-%d'))
                 log_file = os.path.join(log_dir, f"{datetime.datetime.now().strftime('%H-%M-%S')}.log")
 
                 # 确保日志目录存在

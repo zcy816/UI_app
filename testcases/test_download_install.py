@@ -52,6 +52,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=70)
+    @pytest.mark.skip(reason='玩过的游戏列表不可控')
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
