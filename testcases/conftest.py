@@ -13,7 +13,7 @@ from page_objects.navigation_page import NavigationPage
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from page_objects.Game_page import GamePage
-from page_objects.Recovery_page import RecoveryPage
+from page_objects.Trade_page import TradePage
 from page_objects.IM_page import IMPage
 from page_objects.personal_page import PersonalPage
 from page_objects.settings_page import SettingsPage
@@ -369,23 +369,6 @@ def to_reserve_page2(driver):
 
 
 @pytest.fixture(scope='class')
-def to_live_list(driver):
-    """
-    进入直播列表
-    :param driver:
-    :return:
-    """
-    # 1、进入首页
-    np = NavigationPage(driver)
-    np.switch_navigation('游戏')
-    # 2、进入直播分栏
-    gp = GamePage(driver)
-    gp.enter_live_list()
-    gp.delay(1)
-    yield driver
-
-
-@pytest.fixture(scope='class')
 def to_live_page(driver):
     """
     首页进入直播
@@ -506,62 +489,62 @@ def to_im_page(driver):
 
 
 @pytest.fixture(scope='class')
+def to_trade_page(driver):
+    """
+    进入交易页面
+    :param driver:
+    :return:
+    """
+    # 1、进入交易页面
+    np = NavigationPage(driver)
+    np.switch_navigation('交易')
+    # 2、搜索指定游戏
+    tp = TradePage(driver)
+    tp.search_role(**eval(role_data[0]['request_data']))
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_role_details_page(driver):
     """
     进入角色详情页
     :param driver:
     :return:
     """
-    # 1、进入回收页面
+    # 1、进入交易页面
     np = NavigationPage(driver)
-    np.switch_navigation('回收')
+    np.switch_navigation('交易')
     # 2、进入角色详情页
-    rp = RecoveryPage(driver)
-    rp.enter_role_details(**eval(role_data[0]['request_data']))
-    rp.delay(1)
+    tp = TradePage(driver)
+    tp.search_role(**eval(role_data[0]['request_data']))
+    tp.enter_role_details()
+    tp.delay(1)
     yield driver
 
 
 @pytest.fixture(scope='class')
 def to_role_share_page(driver):
     """
-    进入角色详情页分享
+    进入角色分享页面
     :param driver:
     :return:
     """
-    # 1、进入回收页面
+    # 1、进入交易页面
     np = NavigationPage(driver)
-    np.switch_navigation('回收')
+    np.switch_navigation('交易')
     # 2、进入角色详情页
-    rp = RecoveryPage(driver)
-    rp.enter_role_details(**eval(role_data[0]['request_data']))
+    tp = TradePage(driver)
+    tp.search_role(**eval(role_data[0]['request_data']))
+    tp.enter_role_details()
     # 2、进入分享界面
-    rp.enter_role_share()
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_role_payment(driver):
-    """
-    进入角色购买页
-    :param driver:
-    :return:
-    """
-    # 1、进入回收页面
-    np = NavigationPage(driver)
-    np.switch_navigation('回收')
-    # 2、进入角色详情页
-    rp = RecoveryPage(driver)
-    rp.enter_role_details(**eval(role_data[0]['request_data']))
-    # 2、进入角色购买界面
-    rp.enter_role_payment()
+    tp.share_role()
     yield driver
 
 
 @pytest.fixture(scope='class')
 def to_init_page(driver):
     """
-    游戏详情页进入开局号列表页
+    进入开局号列表页
     :param driver:
     :return:
     """
@@ -572,62 +555,25 @@ def to_init_page(driver):
     gp = GamePage(driver)
     gp.enter_details_page(**eval(init_data[0]['request_data']))
     # 3、进入开局号列表页
-    gp.click_init_account()
+    gp.enter_init_account()
     gp.delay(1)
     yield driver
 
 
 @pytest.fixture(scope='class')
-def to_init_details(driver):
+def to_free_play_page(driver):
     """
-    进入开局号详情页
+    进入放心玩页面
     :param driver:
     :return:
     """
-    # 1、进入回收页面
+    # 1、进入首页
     np = NavigationPage(driver)
-    np.switch_navigation('回收')
-    # 2、进入开局号列表页
-    rp = RecoveryPage(driver)
-    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
-    # 3、进入开局号详情页
-    rp.select_district_and_role('Q247', '龙姬')
-    rp.enter_init_account_details()
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_init_remind_page(driver):
-    """
-    进入开局号上架提醒页面
-    :param driver:
-    :return:
-    """
-    # 1、进入回收页面
-    np = NavigationPage(driver)
-    np.switch_navigation('回收')
-    # 2、进入开局号列表页
-    rp = RecoveryPage(driver)
-    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
-    # 3、进入开局号上架提醒页面
-    rp.select_district_and_role('Q247', '龙姬')
-    rp.enter_init_account_remind()
-    yield driver
-
-
-@pytest.fixture(scope='class')
-def to_init_payment(driver):
-    """
-    进入开局号支付页
-    :param driver:
-    :return:
-    """
-    # 1、进入回收页面
-    np = NavigationPage(driver)
-    np.switch_navigation('回收')
-    # 2、进入开局号详情页
-    rp = RecoveryPage(driver)
-    rp.enter_init_account_list(**eval(init_data[0]['request_data']))
-    rp.select_district_and_role('Q247', '龙姬')
-    rp.enter_init_account_payment()
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(init_data[0]['request_data']))
+    # 3、进入放心玩页面
+    gp.enter_free_to_play()
+    gp.delay(1)
     yield driver

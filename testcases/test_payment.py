@@ -19,7 +19,7 @@ class TestPayment(BaseCase):
     name = "支付功能"
 
     # 执行需要设备安装支付渠道：微信、支付宝、云闪付
-    @pytest.mark.run(order=61)
+    @pytest.mark.run(order=65)
     @pytest.mark.skip(reason='支付渠道已安装')
     @allure.title('卸载重装支付插件')
     def test_reassembly_plugins(self, to_recharge_page):
@@ -39,7 +39,7 @@ class TestPayment(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=62)
+    @pytest.mark.run(order=66)
     @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -62,7 +62,7 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=63)
+    @pytest.mark.run(order=67)
     @allure.title('月卡购买')
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -85,7 +85,7 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=64)
+    @pytest.mark.run(order=68)
     @allure.title('云挂机续费')
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -98,58 +98,6 @@ class TestPayment(BaseCase):
         # 4、断言
         try:
             assert text == '新用户注册' or text == '待支付订单' or '登录' in text
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            # 返回APP
-            pm.return_app()
-            # 清除第三方支付进程
-            pm.clear_payment_process()
-            pm.delay(1)
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=65)
-    @pytest.mark.skip(reason='交易重构')
-    @allure.title('交易购买')
-    def test_trade_purchase(self, to_role_payment):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入交易支付页面
-        pm = PaymentPage(to_role_payment)
-        # 2、购买(随机渠道)
-        pm.trade_purchase()
-        # 3、跳转支付渠道
-        text = pm.payment_channels()
-        # 4、断言
-        try:
-            assert text == '新用户注册' or text == '待支付订单'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            # 重启APP
-            pm.restart_app()
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    # 需要在指定的游戏购买过免费的开局号,该条用例为二次购买
-    @pytest.mark.run(order=66)
-    @pytest.mark.skip(reason='交易重构')
-    @allure.title('开局号购买')
-    def test_init_purchase(self, to_init_payment):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入开局号支付页面
-        pm = PaymentPage(to_init_payment)
-        # 2、购买(随机渠道)
-        pm.init_purchase()
-        # 3、跳转支付渠道
-        text = pm.payment_channels()
-        # 4、断言
-        try:
-            assert text == '新用户注册' or text == '待支付订单'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

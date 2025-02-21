@@ -17,6 +17,7 @@
     # personal_page.py      封装的个人主页模块相关的操作方法
     # sign_in_page.py      封装的签到模块相关的操作方法
     # init_account_page.py      封装的开局号模块相关的操作方法
+    # free_play_page.py      封装的放心玩模块相关的操作方法
     # community_page.py      封装的社区模块相关的操作方法
     # IM_page.py      封装的群聊模块相关的操作方法
     # share_page.py      封装的分享模块相关的操作方法
@@ -24,6 +25,7 @@
     # cloud_onhook_page.py      封装的云玩模块相关的操作方法
     # fast_play_page.py      封装的快玩模块相关的操作方法
     # download_install.py      封装的下载安装模块相关的操作方法
+    # trade_page.py      封装的交易模块相关的操作方法
     # payment_page.py      封装的支付模块相关的操作方法
 
 # result -- 测试报告存放目录，运行用例之后会自动生成
@@ -37,7 +39,11 @@
     # conftest.py   pytest模块的夹具，用于共享配置、自定义fixture(夹具)、支持定义全局配置参数
     # test_login.py     test_ 测试用例固定开头名称，测试登录模块的用例
 
-# main.py   程序运行的入口
 # pytest.ini    用于定义配置pytest 装饰器，执行用例的时候可以指定执行特定被标记的用例如： pytest -m success -s -q --alluredir... 只运行标记为success的用例
 # requirements.txt   当前项目需要依赖的库
 # settings.py   项目通用的配置抽离（方便管理），如：测试数据路径、测试用例路径、日志配置、全局默认等待时间、错误截图目录、appium相关配置、driver配置
+
+# main.py   程序本地运行测试用例
+# manage_server.py  用于启动appium服务
+# appium_logs  appium服务日志存放目录
+# run_cases.py  用于启动fastapi服务，运行测试用例

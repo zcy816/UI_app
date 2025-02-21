@@ -541,19 +541,19 @@ class AppBasePage(BasePage):
 
     def swipe_to_capture_element(self, ele):
         """
-        滑动捕获指定元素，静态捕获
+        滑动捕获指定元素，静态页面
         :param ele:
         :return:
         """
         action = '滑动捕获{}元素'.format(ele)
         directions = ['down', 'up']  # 先向下滚动，再向上滚动
-        max_attempts = 10  # 最大尝试次数
+        max_attempts = 5  # 最大尝试次数
         attempts = 0
         for direction in directions:
             page_source = ''
             while attempts < max_attempts:
                 try:
-                    if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(ele)):
+                    if self.wait(MobileBy.XPATH, f'(//android.widget.TextView[@text="{ele}"])[1]'):
                         break
                     else:
                         # 如果页面源码没有变化，表示已经滚动到底部或顶部，跳出循环
@@ -571,22 +571,24 @@ class AppBasePage(BasePage):
 
     def swipe_to_capture_element2(self, ele):
         """
-        滑动捕获指定元素，动态捕获
+        滑动捕获指定元素，动态页面
         :param ele:
         :return:
         """
         action = f'滑动捕获{ele}元素'
-        flag = True
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
         self.swipe_by_direction('down', action=action, duration=600, distance=500)
-        while flag:
-            # 1、先找一下对应元素
+        while attempts < max_attempts:
+            # 先找一下对应元素
             try:
-                if self.wait(MobileBy.XPATH, f'//android.widget.TextView[contains(@text,"{ele}")]'):
+                if self.wait(MobileBy.XPATH, f'(//android.widget.TextView[@text="{ele}"])[1]'):
                     break
                 else:
-                    # 3、没有找到就向上滑
+                    # 没有找到就向上滑
                     self.swipe_by_direction('up', action=action, duration=300, distance=500)
                     self.delay(1)
+                    attempts += 1
             except Exception as e:
                 self.logger.error('没有找到对应元素')
                 raise e

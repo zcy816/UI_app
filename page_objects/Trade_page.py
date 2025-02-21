@@ -1,0 +1,403 @@
+# !/usr/bin/env python3.8
+# -*- coding: utf-8 -*-
+# @Software: PyCharm
+# @File: Trade_page.py
+# @Author: Test-hejunrong
+# @Time: 2023/10/17 19:05
+
+from appium.webdriver.common.mobileby import MobileBy
+from page_objects.base_page import AppBasePage
+
+
+class TradePage(AppBasePage):
+    name = '交易系统'
+
+    # 购买页面
+    buy_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买")')
+
+    # 出售页面
+    sell_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("出售")')
+
+    # 收藏页面
+    collection_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("收藏")')
+
+    # 记录页面
+    record_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("记录")')
+
+    # 记录-购买
+    record_buy_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买").instance(1)')
+
+    # 记录-出售
+    record_sell_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("出售").instance(1)')
+
+    # 记录-求购
+    record_ask_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("求购")')
+
+    # 搜索icon
+    search_icon = (MobileBy.ID, 'com.smwl.x7market:id/upper_layer_iv')
+
+    # 搜索游戏框
+    search_game = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
+
+    # 搜索按钮
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
+
+    # 搜索结果
+    search_result = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_choice_sellgame_gamename_tv_top"])[1]')
+
+    # 规则按钮
+    rule_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_rule_iv')
+
+    # 热点问题
+    hot_question_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="热点问题"]')
+
+    # 返回按钮
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
+    back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+
+    # 成交记录
+    transaction_record_loc = (MobileBy.ID, 'com.smwl.x7market:id/record_of_transaction_tv')
+
+    # 游戏充值金额
+    recharge_amount_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/game_price_before_discount"])[1]')
+
+    # 筛选按钮
+    filter_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_option_select_tv')
+
+    # 最低价格
+    minimum_price_loc = (MobileBy.ID, 'com.smwl.x7market:id/filter_price_range_minimum_price_et')
+
+    # 确认筛选
+    confirm_filter_loc = (MobileBy.ID, 'com.smwl.x7market:id/detail_filter_confirm_tv')
+
+    # 求购角色
+    ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/footer_adapter_ask_buy_tv')
+
+    # 发起求购
+    start_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_ask_buy_confirm_btn_tv')
+
+    # 求购成功/撤销成功
+    ask_title_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv')
+
+    # 我知道了
+    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
+
+    # 求购中
+    asking_text_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_myDeal_askBuy_askBuyState_tv')
+
+    # 更多
+    more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_myDeal_askBuy_more_iv')
+    more_btn_loc2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_mydeal_shoucang_more_iv").instance(0)')
+
+    # 撤销
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("撤销")')
+    cancel_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/collection_remarks_cancel_tv')
+
+    # 取消求购
+    cancel_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/footer_adapter_ask_buy_tv')
+
+    # 选择角色
+    select_role = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe"])[1]')
+
+    # 收藏/取消收藏按钮
+    collection_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_collect_iv')
+
+    # 收藏加载文本
+    collection_text_loc = (MobileBy.ID, 'com.smwl.x7market:id/xlistview_footer_hint_textview')
+
+    # 取消收藏
+    cancel_collection_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消收藏")')
+
+    # 分享按钮
+    share_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_share_iv')
+
+    # 立即购买
+    buy_role_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_bottom_state_tv')
+
+    # 已阅读,确认购买
+    confirm_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_buyer_notice_confirm_buy_tv')
+
+    # 待支付
+    no_pay_text = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("待支付")')
+
+    # 存在未支付订单,继续购买
+    continue_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+
+    # 确认购买
+    confirm_buy_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/consume_pay_confirm_pay_tv')
+
+    def enter_buy_page(self):
+        """
+        进入购买页面
+        :return:
+        """
+        self.wait_element_is_visible(self.buy_column_loc, '进入购买页面').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def enter_sell_page(self):
+        """
+        进入出售页面
+        :return:
+        """
+        self.wait_element_is_visible(self.sell_column_loc, '进入出售页面').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def enter_collection_page(self):
+        """
+        进入收藏页面
+        :return:
+        """
+        self.wait_element_is_visible(self.collection_column_loc, '进入收藏页面').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def view_buy_record(self):
+        """
+        查看记录-购买
+        :return:
+        """
+        self.wait_element_is_visible(self.record_column_loc, '进入记录页面').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def view_sell_record(self):
+        """
+        查看记录-出售
+        :return:
+        """
+        self.wait_element_is_visible(self.record_column_loc, '进入记录页面').click()
+        self.wait_element_is_visible(self.record_sell_loc, '记录-出售').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def view_ask_record(self):
+        """
+        查看记录-求购
+        :return:
+        """
+        self.wait_element_is_visible(self.record_column_loc, '进入记录页面').click()
+        self.wait_element_is_visible(self.record_ask_loc, '记录-求购').click()
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)
+
+    def check_record(self):
+        """
+        检测记录是否正常展示
+        :return:
+        """
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/root_cl') or self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().className("android.widget.ImageView").instance(1)'):
+            self.logger.info('记录正常展示')
+            return True
+        else:
+            self.get_page_screenshot()
+            self.logger.error('记录展示异常')
+            return False
+
+    def search_role(self, game_name):
+        """
+        搜索角色列表
+        :param game_name:
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.search_icon, '搜索icon').click()
+            self.wait_element_is_visible(self.search_game, '搜索框').send_keys(game_name)
+            self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
+            self.delay(1)
+            self.wait_element_is_visible(self.search_result, '搜索结果').click()
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('搜索游戏角色异常')
+            raise e
+
+    def view_role_rule(self):
+        """
+        查看角色转移须知
+        :return:
+        """
+        self.wait_element_is_visible(self.rule_btn_loc, '查看规则').click()
+        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="热点问题"]'):
+            text = self.wait_element_is_visible(self.hot_question_loc, '获取控件文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('查看交易规则异常')
+
+    def view_transaction_records(self):
+        """
+        查看成交记录
+        :return:
+        """
+        self.wait_element_is_visible(self.transaction_record_loc, '成交记录').click()
+        if self.wait(MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/description_info_tv"])[1]'):
+            text = self.wait_element_is_visible(self.recharge_amount_loc, '获取控件文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('查看成交记录异常')
+
+    def account_filter(self):
+        """
+        小号筛选
+        :return:
+        """
+        self.wait_element_is_visible(self.filter_btn_loc, '进入筛选页面').click()
+        self.delay(0.5)
+        self.wait_element_is_visible(self.minimum_price_loc, '输入最低价格').send_keys(300)
+        self.wait_element_is_visible(self.confirm_filter_loc, '确认筛选').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_option_select_count_tv'):
+            self.logger.info('小号筛选正常')
+            return True
+        else:
+            self.get_page_screenshot()
+            self.logger.error('小号筛选异常')
+            return False
+
+    def start_ask_buy(self):
+        """
+        求购角色
+        :return:
+        """
+        self.swipe_to_capture_element2('求购角色')
+        self.wait_element_is_visible(self.ask_buy_loc, '求购角色').click()
+        self.wait_element_is_visible(self.start_ask_buy_loc, '发起求购').click()
+        self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+        self.view_ask_record()
+        try:
+            text = self.wait_element_is_visible(self.asking_text_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('求购角色异常')
+
+    def cancel_ask_buy(self):
+        """
+        取消求购
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.more_btn_loc, '更多').click()
+            self.wait_element_is_visible(self.cancel_btn_loc, '撤销').click()
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('取消求购异常')
+            raise e
+
+    def enter_role_details(self):
+        """
+        进入角色详情页
+        :return:
+        """
+        self.wait_element_is_visible(self.select_role, '进入角色详情页').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/include'):
+            self.logger.info('进入角色详情页正常')
+            return True
+        else:
+            self.get_page_screenshot()
+            self.logger.error('进入角色详情页异常')
+            return False
+
+    def collect_role(self):
+        """
+        收藏角色
+        :return:
+        """
+        self.wait_element_is_visible(self.collection_btn_loc, '收藏').click()
+        try:
+            self.wait_element_is_visible(self.cancel_btn_loc2, '取消').click()
+            self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+            self.enter_collection_page()
+            text = self.wait_element_is_visible(self.collection_text_loc, '获取控件文本').get_text()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('进入角色详情页异常')
+            raise e
+
+    def cancel_collect_role(self):
+        """
+        取消收藏角色
+        :return:
+        """
+        while True:
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_mydeal_shoucang_more_iv").instance(0)'):
+                try:
+                    self.wait_element_is_visible(self.more_btn_loc2, '更多').click()
+                    self.wait_element_is_visible(self.cancel_collection_loc, '取消收藏').click()
+                except Exception as e:
+                    self.get_page_screenshot()
+                    self.logger.error('取消收藏角色异常')
+                    raise e
+            else:
+                break
+
+    def share_role(self):
+        """
+        分享角色
+        :return:
+        """
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
+            try:
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_share_iv'):
+                    self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+                    break
+                else:
+                    attempts += 1
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error('进入角色详情页分享界面失败')
+                attempts += 1
+                if attempts >= max_attempts:
+                    raise e
+
+    def buy_role(self):
+        """
+        购买角色
+        :return:
+        """
+        self.wait_element_is_visible(self.buy_role_btn_loc, '立即购买').click()
+        try:
+            # 购买须知
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_buyer_notice_title_tv'):
+                self.delay(5)
+                self.wait_element_is_visible(self.confirm_buy_btn_loc, '已阅读,确认购买').click()
+            # 存在待支付订单
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
+                text = self.wait_element_is_visible(self.continue_buy_btn_loc, '获取控件文本').get_text()
+                self.wait_element_is_visible(self.continue_buy_btn_loc, '继续购买').click()
+                self.logger.info('存在未支付订单')
+            else:
+                text = '首次购买'
+            # 游戏须知
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv'):
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            return text
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('购买角色异常')
+            raise e
+
+    def view_payment_order(self):
+        """
+        查看待支付订单
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/not_pay_order_icon_tv'):
+                self.view_buy_record()
+                text = self.wait_element_is_visible(self.no_pay_text, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('订单状态异常')
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('查看待支付订单异常')
+            raise e

@@ -12,7 +12,7 @@ from page_objects.My_page import MyPage
 from page_objects.personal_page import PersonalPage
 
 
-@pytest.mark.mypage
+@pytest.mark.mine
 @allure.feature('我的页面')
 class TestMyPage(BaseCase):
     name = "我的页面"
@@ -251,6 +251,4 @@ class TestMyPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 返回APP首页
-            pp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

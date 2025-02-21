@@ -18,10 +18,10 @@ class TestLive(BaseCase):
 
     @pytest.mark.run(order=53)
     @allure.title('搜索直播')
-    def test_live_search(self, to_live_list):
+    def test_live_search(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入直播分栏
-        lp = LivePage(to_live_list)
+        # 1、进入直播
+        lp = LivePage(to_home_page)
         # 2、搜索直播
         text = lp.search_live()
         # 3、断言
@@ -142,28 +142,6 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=59)
-    @allure.title('查看直播规则')
-    def test_live_rule(self, to_live_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入直播
-        lp = LivePage(to_live_page)
-        # 2、查看直播规则
-        text = lp.live_rule()
-        # 3、断言
-        try:
-            assert text == '玩法规则'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            # 收起列表
-            lp.return_once()
-            lp.delay(1)
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=60)
     @allure.title('查看直播观众列表')
     def test_live_audience(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -180,6 +158,4 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 返回APP首页
-            lp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

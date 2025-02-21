@@ -13,19 +13,28 @@ class NavigationPage(AppBasePage):
     name = '导航栏'
 
     # 游戏按钮
-    game_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="游戏"]')
+    game_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("游戏")')
+
+    # 首页分栏
+    home_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("首页")')
 
     # 群聊按钮
-    im_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="群聊"]')
+    im_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("群聊")')
 
-    # 回收按钮
-    recovery_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="回收"]')
+    # 交易按钮
+    trade_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("交易")')
+
+    # 购买分栏
+    buy_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买")')
 
     # 我的按钮
-    my_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
+    my_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我的")')
+
+    # 我玩过的分栏
+    played_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我玩过的")')
 
     # 我知道了
-    know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
+    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
     def switch_navigation(self, nav_name):
         """
@@ -35,15 +44,19 @@ class NavigationPage(AppBasePage):
         """
         if nav_name == '游戏':
             self.wait_element_is_visible(self.game_btn_loc, '导航到游戏').click()
-            self.click_remind_text()
+            self.wait_element_is_visible(self.home_tab_loc, '首页分栏')
         elif nav_name == '群聊':
             self.wait_element_is_visible(self.im_btn_loc, '导航到群聊').click()
             self.click_remind_text()
-        elif nav_name == '回收':
-            self.wait_element_is_visible(self.recovery_btn_loc, '导航到回收').click()
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7温馨提示"]'):
+        elif nav_name == '交易':
+            self.wait_element_is_visible(self.trade_btn_loc, '导航到交易').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            self.wait_element_is_visible(self.buy_tab_loc, '购买分栏').click()
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_btn_loc, '导航到我的').click()
+            self.wait_element_is_visible(self.played_tab_loc, '我玩过的分栏').click()
         else:
             raise ValueError('没有这个菜单')
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
+        self.delay(1)

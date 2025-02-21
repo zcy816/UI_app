@@ -15,23 +15,17 @@ from page_objects.base_page import AppBasePage
 class LivePage(AppBasePage, BaseCase):
     name = '直播页面'
 
-    # 弹幕游戏名称
-    live_game_name = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/interactive_game_name_tv"])[1]')
+    # 今日首发游戏名称
+    game_name = (MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv')
 
-    # 弹幕游戏icon
-    live_game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/interactive_game_icon"])[1]')
+    # 今日首发游戏icon
+    game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/icon_iv"])[1]')
 
     # 首页搜索游戏框
     search_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
 
     # 首页搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
-
-    # 底部弹幕按钮
-    barrage_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_barrage_ll')
-
-    # 弹幕发送
-    barrage_send_loc = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"加入")]')
 
     # 直播输入框
     live_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv')
@@ -51,22 +45,16 @@ class LivePage(AppBasePage, BaseCase):
     # 赠送
     give_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/choosed_action_gift_text')
 
-    # 平台币
-    price_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/total_price_tv')
-
     # 支付密码
     password_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_message')
 
     # 确认支付
     ensure_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/alertdialog_btn_ensure')
 
-    # 群聊icon
+    # 底部群聊icon
     group_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_group_iv')
 
-    # 群聊卡片
-    group_card_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_recommend_game_no_discounts_tv')
-
-    # 加群弹窗
+    # 加入粉丝群
     join_group_loc = (MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tv')
 
     # 群聊直播
@@ -80,6 +68,7 @@ class LivePage(AppBasePage, BaseCase):
 
     # 确定
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
+    confirm_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
 
     # 群聊输入框
     group_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
@@ -128,40 +117,21 @@ class LivePage(AppBasePage, BaseCase):
 
     def search_live(self):
         """
-        搜索弹幕游戏
+        搜索今日首发游戏
         :return:
         """
         try:
-            live_game = self.wait_element_is_visible(self.live_game_name, '获取弹幕游戏名称').get_text()
+            live_game = self.wait_element_is_visible(self.game_name, '获取今日首发游戏名称').get_text()
             self.wait_element_is_visible(self.search_game_loc, '首页搜索游戏框').click()
             self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(live_game)
             self.delay(1)
             self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-            self.wait_element_is_visible(self.live_game_icon, '弹幕游戏icon').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/convenient_speech_ll'):
-                self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
-            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/blessingBagCountDownTopCl'):
-                self.return_once()
+            self.wait_element_is_visible(self.game_icon, '今日首发游戏icon').click()
             text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
             return text
         except Exception as e:
             self.get_page_screenshot()
-            self.logger.error(e)
-            raise e
-
-    def barrage_speak(self):
-        """
-        弹幕发言
-        :return:
-        """
-        try:
-            self.wait_element_is_visible(self.barrage_btn_loc, '点击弹幕按钮').click()
-            self.wait_element_is_visible(self.barrage_send_loc, '弹幕发言').click()
-            text = self.wait_element_is_visible(self.barrage_send_loc, '获取控件文本').get_text()
-            return text
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error(e)
+            self.logger.error('今日首发游戏没有直播')
             raise e
 
     def live_speak(self, msg):
@@ -206,7 +176,7 @@ class LivePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.live_gift_loc, '直播送礼').click()
         self.wait_element_is_visible(self.give_btn_loc, '赠送').click()
-        self.wait_element_is_visible(self.price_btn_loc, '平台币').click()
+        self.wait_element_is_visible(self.confirm_btn_loc2, '确定').click()
         self.delay(1)
         self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
         self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
@@ -224,12 +194,17 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            self.wait_element_is_visible(self.group_card_loc, '群聊卡片').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
-                self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
-                self.delay(1)
-            text = self.wait_element_is_visible(self.group_input_loc, '获取控件文本').get_text()
-            return text
+            self.wait_element_is_visible(self.group_icon_loc, '底部群聊icon').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/fan_group_join_tv'):
+                self.wait_element_is_visible(self.join_group_loc, '加入粉丝群').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
+                    self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
+                    self.delay(1)
+                text = self.wait_element_is_visible(self.group_input_loc, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error("定位加入粉丝群异常")
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error("定位群聊卡片异常")
@@ -255,7 +230,7 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            self.wait_element_is_visible(self.group_icon_loc, '群聊icon').click()
+            self.wait_element_is_visible(self.group_icon_loc, '底部群聊icon').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_title_tv'):
                 self.wait_element_is_visible(self.cancel_btn_loc, '暂不开启').click()
                 self.delay(1)

@@ -68,7 +68,7 @@ class PaymentPage(AppBasePage, BaseCase):
     # 确认支付
     confirm_pay_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认支付"]')
 
-    # 确认购买(月卡/云挂机/小号/开局号)
+    # 确认购买(月卡/云挂机/交易/开局号)
     confirm_buy_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认购买"]')
 
     # 开局号规则

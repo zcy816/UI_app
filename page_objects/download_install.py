@@ -17,9 +17,6 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 详情页下载按钮
     details_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_progress')
 
-    # 角色详情页下载按钮
-    role_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_download_state_tv')
-
     # 个人中心下载按钮
     center_download_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_download_helper_tv"])[1]')
 
@@ -38,19 +35,15 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/tv_I_know')
 
-    # MIUI允许
-    miui_allow_btn = (MobileBy.XPATH, '//android.widget.Button[@text="允许"]')
-    # MIUI继续安装
-    miui_continue_install = (MobileBy.XPATH, '//android.widget.TextView[contains(@text,"继续")]')
-    # MIUI完成安装
-    miui_finish_install = (MobileBy.ID, 'com.miui.packageinstaller:id/start_button')
     # MIUI安装按钮
     miui_install_btn = (MobileBy.XPATH, '//android.widget.Button[@text="安装"]')
+
     # MIUI/vivo完成按钮
     finish_btn_loc = (MobileBy.XPATH, '//android.widget.Button[@text="完成"]')
 
     # OPPO完成按钮
     oppo_finish_btn = (MobileBy.ID, 'com.android.packageinstaller:id/done_button')
+
     # OPPO继续安装
     oppo_continue_install = (MobileBy.ID, 'com.oplus.appdetail:id/view_bottom_guide_continue_install_btn')
 
@@ -63,15 +56,6 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
-            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-
-    def role_download(self):
-        """
-        角色详情页下载功能
-        :return:
-        """
-        self.wait_element_is_visible(self.role_download_btn_loc, '点击下载').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
 

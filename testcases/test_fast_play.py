@@ -18,7 +18,7 @@ class TestFastPlay(BaseCase):
     name = "快玩功能"
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=60)
     @pytest.mark.skip(reason='游戏下载时间不可控，手工测试')
     @allure.title('启动32位快玩游戏')
     def test_install_32bit(self, to_my_page):
@@ -48,7 +48,7 @@ class TestFastPlay(BaseCase):
             fp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=68)
+    @pytest.mark.run(order=61)
     @allure.title('启动64位快玩游戏')
     def test_install_64bit(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

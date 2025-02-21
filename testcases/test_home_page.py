@@ -75,6 +75,4 @@ class TestHomePage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 返回APP首页
-            gp.return_home()
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))

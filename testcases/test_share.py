@@ -18,8 +18,7 @@ class TestShare(BaseCase):
     name = "分享功能"
 
     @pytest.mark.run(order=50)
-    @pytest.mark.skip(reason='交易重构')
-    @allure.title('小号分享')
+    @allure.title('角色分享')
     def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入小号页面
