@@ -10,6 +10,7 @@ import allure
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
 from page_objects.live_page import LivePage
+from page_objects.base_page import AppBasePage
 
 
 @pytest.mark.share
@@ -60,6 +61,7 @@ class TestShare(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=52)
+    @pytest.mark.skipif(AppBasePage.check_live_time() is False, reason='不在直播时间段，暂不测试')
     @allure.title('直播分享')
     def test_live_share(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
