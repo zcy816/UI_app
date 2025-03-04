@@ -23,9 +23,6 @@ class CommunityPage(AppBasePage, BaseCase):
     # 搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_tv')
 
-    # 搜索第一条帖子
-    search_first_post = (MobileBy.XPATH, '//androidx.recyclerview.widget.RecyclerView[@resource-id="com.smwl.x7market:id/search_result_rv"]/android.widget.LinearLayout[1]')
-
     # 搜索最新
     search_new_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_result_newest_tv')
 
@@ -36,7 +33,7 @@ class CommunityPage(AppBasePage, BaseCase):
     create_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_publish_sl')
 
     # 发布内容
-    first_content_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/comment_summary_tv"])[1]')
+    first_content_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/comment_summary_tv").instance(0)')
 
     # 评论输入框
     comment_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/myview_userReply_gameImpress_tv')
@@ -66,13 +63,13 @@ class CommunityPage(AppBasePage, BaseCase):
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_operate_tv')
 
     # 分享按钮
-    share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
+    share_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("分享")')
 
     # 取消按钮
-    cancel_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="取消"]')
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')
 
     # 编辑
-    edit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="编辑"]')
+    edit_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("编辑")')
 
     # 删除
     delete_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_edit_send_comment_delete_iv')
@@ -89,7 +86,7 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.create_btn_loc, '新建').click()
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
-        self.delay(1)
+        self.delay(2)
         try:
             text = self.wait_element_is_visible(self.first_content_loc, '发布内容').get_text()
             return text
@@ -110,8 +107,12 @@ class CommunityPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
                 self.delay(3)
                 self.wait_element_is_visible(self.search_new_loc, '最新').click()
-                self.delay(3)
-                self.wait_element_is_visible(self.search_first_post, '进入内页').click()
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)'):
+                    search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)')
+                    self.wait_element_is_visible(search_result, '进入内页').click()
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('搜索结果异常,无法进入内页')
             else:
                 self.get_page_screenshot()
                 self.logger.error('定位搜索框异常')
@@ -128,10 +129,11 @@ class CommunityPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.comment_input_loc, '点击评论输入框').click()
         self.wait_element_is_visible(self.comment_input_loc2, '输入内容').send_keys(content)
-        self.delay(1)
+        self.delay(0.5)
         self.wait_element_is_visible(self.send_icon_loc, '发送').click()
+        self.delay(0.5)
         try:
-            toast = self.get_toast_text()
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
             self.get_page_screenshot()
@@ -167,7 +169,7 @@ class CommunityPage(AppBasePage, BaseCase):
             try:
                 self.wait_element_is_visible(self.share_btn_loc, '分享').click()
                 self.delay(2)
-                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="朋友圈"]'):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("朋友圈")'):
                     break
             except Exception as e:
                 self.get_page_screenshot()
@@ -200,8 +202,9 @@ class CommunityPage(AppBasePage, BaseCase):
         self.delay(2)
         self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
         self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+        self.delay(0.5)
         try:
-            toast = self.get_toast_text()
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
             self.get_page_screenshot()

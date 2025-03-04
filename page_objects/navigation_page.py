@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/8/15 16:27
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:navigation_page.py
 # Software:PyCharm
 
@@ -25,7 +25,7 @@ class NavigationPage(AppBasePage):
     trade_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("交易")')
 
     # 购买分栏
-    buy_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买")')
+    buy_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买").instance(0)')
 
     # 我的按钮
     my_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我的")')

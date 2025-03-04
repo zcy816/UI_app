@@ -18,8 +18,11 @@ class LivePage(AppBasePage, BaseCase):
     # 今日首发游戏名称
     game_name = (MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv')
 
-    # 今日首发游戏icon
-    game_icon = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/icon_iv"])[1]')
+    # 直播中icon
+    live_icon = (MobileBy.ID, 'com.smwl.x7market:id/living_entrance_ll')
+
+    # 预告时间icon
+    live_time_icon = (MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_ll')
 
     # 首页搜索游戏框
     search_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
@@ -42,7 +45,7 @@ class LivePage(AppBasePage, BaseCase):
     # 直播礼物
     live_gift_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bottom_gift_iv')
 
-    # 赠送
+    # 赠送/连击
     give_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/choosed_action_gift_text')
 
     # 支付密码
@@ -59,6 +62,9 @@ class LivePage(AppBasePage, BaseCase):
 
     # 群聊直播
     group_live_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_bg_iv')
+
+    # 群聊直播预告
+    group_live_time = (MobileBy.ID, 'com.smwl.x7market:id/live_entrance_tv')
 
     # 群聊更多
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_iv')
@@ -77,25 +83,25 @@ class LivePage(AppBasePage, BaseCase):
     live_rule_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_rule_entrance_desc_tv')
 
     # 规则弹窗
-    rule_title_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="玩法规则"]')
+    rule_title_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("玩法规则")')
 
     # 观众人数
     audience_num_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_audiences_num_tv')
 
     # 活跃排行
-    active_rank_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="活跃排行"]')
+    active_rank_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("活跃排行")')
 
     # 直播设置
     live_settings_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_game_live_setting_iv')
 
     # 礼物特效
-    gift_effect_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="礼物特效"]')
+    gift_effect_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("礼物特效")')
 
     # 暂不开启
     cancel_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_open_overlay_permission_cancel_btn')
 
     # 直播反馈
-    live_feedback_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="直播反馈"]')
+    live_feedback_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("直播反馈")')
 
     # 反馈输入框
     feedback_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_et')
@@ -104,34 +110,43 @@ class LivePage(AppBasePage, BaseCase):
     commit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/live_feedback_commit_tv')
 
     # 直播分享
-    share_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="分享"]')
+    share_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("分享")')
 
     # 微信分享
-    wechat_share = (MobileBy.XPATH, '//android.widget.TextView[@text="微信"]')
+    wechat_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信")')
 
     # QQ分享
-    qq_share = (MobileBy.XPATH, '//android.widget.TextView[@text="QQ"]')
+    qq_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("QQ")')
 
     # 直播分享渠道
     share_channel = [wechat_share, qq_share]
 
     def search_live(self):
         """
-        搜索今日首发游戏
+        搜索直播
         :return:
         """
         try:
-            live_game = self.wait_element_is_visible(self.game_name, '获取今日首发游戏名称').get_text()
+            live_game = self.wait_element_is_visible(self.game_name, '获取首发游戏名称').get_text()
             self.wait_element_is_visible(self.search_game_loc, '首页搜索游戏框').click()
             self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(live_game)
             self.delay(1)
             self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-            self.wait_element_is_visible(self.game_icon, '今日首发游戏icon').click()
-            text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
-            return text
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/living_entrance_ll'):
+                self.logger.info('首发游戏正在直播')
+                self.wait_element_is_visible(self.live_icon, '直播中icon').click()
+                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+                return text
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv'):
+                self.logger.info('主播离开一下')
+                self.wait_element_is_visible(self.live_time_icon, '预告时间icon').click()
+                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('首发游戏没有直播')
         except Exception as e:
             self.get_page_screenshot()
-            self.logger.error('今日首发游戏没有直播')
             raise e
 
     def live_speak(self, msg):
@@ -157,13 +172,13 @@ class LivePage(AppBasePage, BaseCase):
         判断是否发言违规
         :return:
         """
-        max_attempts = 3    # 最大尝试次数
+        max_attempts = 5    # 最大尝试次数
         attempts = 0
         while attempts < max_attempts:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
                 return True
             else:
-                self.swipe_by_coordinates(380, 1750, 380, 1950, 500)
+                self.swipe_by_coordinates(360, 1400, 360, 1900, 1000)
                 attempts += 1
         raise Exception(f"尝试了{max_attempts}次后仍未找到违规消息")
 
@@ -180,9 +195,10 @@ class LivePage(AppBasePage, BaseCase):
         self.delay(1)
         self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
         self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
+        self.delay(1)
         try:
-            toast = self.get_toast_text()
-            return toast
+            text = self.wait_element_is_visible(self.give_btn_loc, '获取控件文本').get_text()
+            return text
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error("定位toast异常")
@@ -216,10 +232,19 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            self.wait_element_is_visible(self.group_live_loc,'群聊直播').click()
-            self.delay(1)
-            text = self.wait_element_is_visible(self.live_input_loc,'获取控件文本').get_text()
-            return text
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bg_iv'):
+                self.wait_element_is_visible(self.group_live_loc,'群聊直播').click()
+                self.delay(1)
+                text = self.wait_element_is_visible(self.live_input_loc,'获取控件文本').get_text()
+                return text
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_entrance_tv'):
+                self.wait_element_is_visible(self.group_live_time, '群聊直播预告').click()
+                self.delay(1)
+                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error("定位群聊直播异常")
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -313,7 +338,7 @@ class LivePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.commit_btn_loc, '提交').click()
         self.delay(0.5)
         try:
-            toast = self.get_toast_text()
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
             self.get_page_screenshot()

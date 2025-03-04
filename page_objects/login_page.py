@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/8/17 10:52
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:login_page.py
 # Software:PyCharm
 
@@ -44,16 +44,16 @@ class LoginPage(AppBasePage, BaseCase):
     input_code_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1')
 
     # 一键登录
-    one_click_login_loc = (MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]')
+    one_click_login_loc = (MobileBy.ID, 'com.smwl.x7market:id/yd_btn_oauth')
 
     # 一键登录同意按钮
     one_click_login_agree_btn = (MobileBy.ID, 'com.smwl.x7market:id/yd_cb_privacy')
 
     # 更多登录方式
-    more_login_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="更多登录方式"]')
+    more_login_loc = (MobileBy.ID, 'com.smwl.x7market:id/ali_auth_switch_tv')
 
     # 登录须知弹窗
-    login_notice_pop = (MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]')
+    login_notice_pop = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("登录须知")')
 
     # 同意按钮
     agree_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv')
@@ -85,11 +85,12 @@ class LoginPage(AppBasePage, BaseCase):
         """
         try:
             # 判断是否在一键登录页面
-            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("一键登录")'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
+                # 判断是否在账号登录页面
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                     self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
-            # 判断是否在验证码登录页面
+            # 判断是否在账号登录页面
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/password_login_tv'):
                 self.wait_element_is_visible(self.password_btn_loc, '密码登录按钮').click()
             else:
@@ -127,7 +128,7 @@ class LoginPage(AppBasePage, BaseCase):
         """
         try:
             # 判断是否在一键登录页面
-            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="一键登录"]'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/yd_btn_oauth'):
                 self.wait_element_is_visible(self.more_login_loc, '更多登录方式').click()
                 # 判断是否在验证码登录页面
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/verification_login_tv'):
@@ -148,10 +149,10 @@ class LoginPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.get_code_btn_loc, '获取验证码').click()
         try:
             # 判断是否有登录弹窗
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("登录需知")'):
                 self.wait_element_is_visible(self.agree_btn_loc, '同意并登录').click()
                 self.delay(1)
-                self.logger.info('存在登录弹窗')
+                self.logger.info('存在登录须知弹窗')
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -162,8 +163,6 @@ class LoginPage(AppBasePage, BaseCase):
         :param code:
         :return:
         """
-        # 获取验证码登录
-        # code = LoginPage.get_code(self)
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_verification_tv1'):
                 self.logger.info('当前在输入验证码页面')

@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/8/15 16:10
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:conftest.py
 # Software:PyCharm
 
@@ -287,22 +287,6 @@ def to_month_card_payment(driver):
 
 
 @pytest.fixture(scope='class')
-def to_invite_page(driver):
-    """
-    进入到邀请有奖页面
-    :param driver:
-    :return:
-    """
-    # 1、进入我的页面
-    np = NavigationPage(driver)
-    np.switch_navigation('我的')
-    # 2、进入邀请有奖页面
-    mp = MyPage(driver)
-    mp.enter_invite_page()
-    yield driver
-
-
-@pytest.fixture(scope='class')
 def to_played_page(driver):
     """
     进入我玩过的
@@ -371,7 +355,7 @@ def to_reserve_page2(driver):
 @pytest.fixture(scope='class')
 def to_live_page(driver):
     """
-    首页进入直播
+    详情页进入直播
     :param driver:
     :return:
     """

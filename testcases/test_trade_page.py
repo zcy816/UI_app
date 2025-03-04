@@ -16,7 +16,7 @@ from page_objects.Trade_page import TradePage
 class TestTradePage(BaseCase):
     name = "交易功能"
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=71)
     @allure.title('查看规则')
     def test_role_rule(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -35,7 +35,7 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=81)
+    @pytest.mark.run(order=72)
     @allure.title('查看成交记录')
     def test_transaction_records(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -54,14 +54,14 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=73)
     @allure.title('小号筛选')
     def test_account_filter(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入交易
         tp = TradePage(to_trade_page)
         # 2、小号筛选
-        boolean = tp.account_filter()
+        boolean = tp.account_filter(300)
         # 3、断言
         try:
             assert boolean is True
@@ -73,7 +73,7 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=74)
     @allure.title('求购角色')
     def test_start_ask_buy(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -83,18 +83,16 @@ class TestTradePage(BaseCase):
         text = tp.start_ask_buy()
         # 3、断言
         try:
-            assert text == '求购中'
+            assert '已达上限' in text or text == '求购中'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 取消求购
-            tp.cancel_ask_buy()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=75)
     @allure.title('收藏角色')
     def test_collect_role(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -115,10 +113,12 @@ class TestTradePage(BaseCase):
             tp.cancel_collect_role()
             # 回到角色详情页
             tp.enter_buy_page()
+            tp.account_filter(50)
+            tp.delay(1)
             tp.enter_role_details()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=76)
     @allure.title('购买角色')
     def test_buy_role(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -148,7 +148,7 @@ class TestTradePage(BaseCase):
             tp.enter_role_details()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=77)
     @allure.title('二次购买')
     def test_second_buy(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

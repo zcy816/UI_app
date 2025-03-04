@@ -16,11 +16,11 @@ class FastPlayPage(AppBasePage, BaseCase):
     name = '快玩功能'
 
     # 我的按钮
-    my_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/tab_name_tv" and @text="我的"]')
+    my_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我的")')
 
     # 双开按钮
-    start_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_quick_play_tv"])[1]')
-    start_btn_loc2 = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_quick_play_tv"])[2]')
+    start_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_quick_play_tv").instance(0)')
+    start_btn_loc2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_quick_play_tv").instance(1)')
 
     # 确定按钮
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
@@ -53,10 +53,10 @@ class FastPlayPage(AppBasePage, BaseCase):
     download_list_loc = (MobileBy.ID, 'com.smwl.x7market:id/download_iv')
 
     # 更多按钮
-    more_btn_loc = (MobileBy.XPATH, '(//android.widget.LinearLayout[@resource-id="com.smwl.x7market:id/more_operation_ll"])[1]')
+    more_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/more_operation_ll").instance(0)')
 
     # 取消下载
-    cancel_download_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="取消下载"]')
+    cancel_download_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消下载")')
 
     # 确认取消
     confirm_cancel_loc = (MobileBy.ID, 'com.smwl.x7market:id/sure_tv')
@@ -90,7 +90,7 @@ class FastPlayPage(AppBasePage, BaseCase):
                 self.get_page_screenshot()
                 self.logger.error('传参错误')
             # 下载快玩启动器
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="温馨提示"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("温馨提示")', timeout):
                 self.wait_element_is_visible(self.install_btn_loc, '安装启动器').click()
             else:
                 self.get_page_screenshot()
@@ -98,7 +98,7 @@ class FastPlayPage(AppBasePage, BaseCase):
             # 等待下载安装完成
             down = DownloadInstall(self.driver)
             down.app_install(10)
-            self.delay(timeout)
+            self.delay(30)
         # 启动快玩游戏
         try:
             self.system_allow_permission()

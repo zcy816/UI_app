@@ -19,7 +19,7 @@ class TestPayment(BaseCase):
     name = "支付功能"
 
     # 执行需要设备安装支付渠道：微信、支付宝、云闪付
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=78)
     @pytest.mark.skip(reason='支付渠道已安装')
     @allure.title('卸载重装支付插件')
     def test_reassembly_plugins(self, to_recharge_page):
@@ -39,7 +39,7 @@ class TestPayment(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=79)
     @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -62,7 +62,7 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=80)
     @allure.title('月卡购买')
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -85,7 +85,7 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=68)
+    @pytest.mark.run(order=81)
     @allure.title('云挂机续费')
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

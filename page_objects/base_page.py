@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/8/6 17:17
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:base_page.py
 # Software:PyCharm
 
@@ -281,12 +281,12 @@ class BasePage:
 
     def get_page_screenshot(self):
         """
-        获取报错时的页面截图，命名规范 xx页面_xx操作_截图时间.png
+        获取报错时的页面截图，命名规范：截图时间_xx页面_xx操作.png
         :return:
         """
         # 拼接错误截图的路径
         img_dir = self.settings.ERROR_SCREENSHOT_DIR
-        img_name = f"{self.name}_{self.action}_{datetime.now().strftime('%H-%M-%S')}.png"
+        img_name = f"{datetime.now().strftime('%H-%M-%S')}_{self.name}_{self.action}.png"
         img_path = os.path.join(img_dir, img_name)
         try:
             if self.driver.save_screenshot(img_path):
@@ -379,7 +379,7 @@ class AppBasePage(BasePage):
                 if matches:
                     all_toast_texts.extend(matches)
                     text = '\n'.join(all_toast_texts)
-                    self.delay(1)
+                    self.logger.info(f'捕获到toast文本：{text}')
                     return text
                 else:
                     if time.time() > end_time:
@@ -391,28 +391,34 @@ class AppBasePage(BasePage):
                 self.logger.error('捕获toast文本失败')
                 raise e
 
-    def get_toast_msg(self, action='', timeout=3, poll_frequency=0.1):
+    def get_toast_msg(self, action='', timeout=3, poll_frequency=0.1, retries=2):
         """
         获取toast信息
         :param action: 操作描述
         :param timeout: 最大等待时间，默认3秒
         :param poll_frequency: 轮询间隔，默认0.1秒
+        :param retries: 重试次数，默认2次
         :return: toast消息的文本
         """
         self.action = action
         loc = ('xpath', '//*[@class="android.widget.Toast"]')
-        try:
-            # 使用WebDriverWait进行动态等待
-            toast_element = WebDriverWait(self.driver, timeout, poll_frequency).until(
-                EC.presence_of_element_located(loc)
-            )
-            text = toast_element.text
-            self.logger.info(f'在{self.name}页面，{self.action}操作时，获取toast信息成功')
-            return text
-        except Exception as e:
-            self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
-            self.get_page_screenshot()
-            raise e
+        attempt = 0
+        while attempt < retries:
+            try:
+                # 使用WebDriverWait进行动态等待
+                toast_element = WebDriverWait(self.driver, timeout, poll_frequency).until(
+                    EC.presence_of_element_located(loc)
+                )
+                text = toast_element.text
+                self.logger.info(f'在{self.name}页面，{self.action}操作时，获取toast信息成功，toast文本：{text}')
+                return text
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
+                attempt += 1
+                if attempt == retries:
+                    self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
+                    raise e
 
     def swipe_by_direction(self, direct='up', distance=200, duration=0, action=''):
         """
@@ -504,7 +510,7 @@ class AppBasePage(BasePage):
         # 打开通知栏
         self.driver.open_notifications()
         self.delay(15)
-        dx = self.driver.find_element(MobileBy.XPATH, '//*[contains(@text, "验证码用于登录")]')
+        dx = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("验证码用于登录")')
         code = ', '.join(re.findall(r'\d{6}', dx.text))
         self.logger.info("---- 获取到的验证码是{} ----".format(code))
         self.driver.press_keycode(4)
@@ -541,37 +547,7 @@ class AppBasePage(BasePage):
 
     def swipe_to_capture_element(self, ele):
         """
-        滑动捕获指定元素，静态页面
-        :param ele:
-        :return:
-        """
-        action = '滑动捕获{}元素'.format(ele)
-        directions = ['down', 'up']  # 先向下滚动，再向上滚动
-        max_attempts = 5  # 最大尝试次数
-        attempts = 0
-        for direction in directions:
-            page_source = ''
-            while attempts < max_attempts:
-                try:
-                    if self.wait(MobileBy.XPATH, f'(//android.widget.TextView[@text="{ele}"])[1]'):
-                        break
-                    else:
-                        # 如果页面源码没有变化，表示已经滚动到底部或顶部，跳出循环
-                        new_page_source = self.driver.page_source
-                        if new_page_source == page_source:
-                            break
-                        page_source = new_page_source
-                        # 没有找到就滑动
-                        self.swipe_by_direction(direction, action=action, duration=300, distance=500)
-                        self.delay(1)
-                        attempts += 1
-                except Exception as e:
-                    self.logger.error(f'在滑动和查找时发生错误: {e}')
-                    raise e
-
-    def swipe_to_capture_element2(self, ele):
-        """
-        滑动捕获指定元素，动态页面
+        滑动捕获指定元素
         :param ele:
         :return:
         """
@@ -582,7 +558,7 @@ class AppBasePage(BasePage):
         while attempts < max_attempts:
             # 先找一下对应元素
             try:
-                if self.wait(MobileBy.XPATH, f'(//android.widget.TextView[@text="{ele}"])[1]'):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{ele}").instance(0)'):
                     break
                 else:
                     # 没有找到就向上滑
@@ -725,10 +701,9 @@ class AppBasePage(BasePage):
         """
         # 权限弹窗元素
         permission_locators = [
-            (MobileBy.XPATH, '(//android.widget.Button[contains(@text,"允许")])[1]', '允许'),
-            (MobileBy.XPATH, '(//android.widget.TextView[contains(@text,"允许")])[1]', '允许'),
-            (MobileBy.XPATH, '//android.widget.Button[@text="继续"]', '继续'),
-            (MobileBy.XPATH, '//android.widget.Button[@text="确定"]', '确定')
+            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
+            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续") ', '继续'),
+            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")', '确定')
         ]
         max_attempts = 3  # 最大尝试次数
         attempts = 0
@@ -748,6 +723,32 @@ class AppBasePage(BasePage):
                 attempts += 1
             if attempts >= max_attempts:
                 break  # 如果达到最大尝试次数，终止循环
+
+    @staticmethod
+    def check_live_time():
+        # 获取当前时间戳
+        current_time = time.time()
+        # 转换为北京时间
+        beijing_time = time.gmtime(current_time + 8 * 3600)
+        # 获取小时和分钟
+        hour = beijing_time.tm_hour
+        minute = beijing_time.tm_min
+
+        # 定义直播时间范围
+        morning_start_hour, morning_start_minute = 9, 30
+        morning_end_hour, morning_end_minute = 12, 30
+        afternoon_start_hour, afternoon_start_minute = 15, 0
+        afternoon_end_hour, afternoon_end_minute = 17, 30
+
+        # 检查当前时间是否在直播时间范围内
+        if ((hour > morning_start_hour or (hour == morning_start_hour and minute >= morning_start_minute)) and
+            (hour < morning_end_hour or (hour == morning_end_hour and minute <= morning_end_minute))) or \
+                ((hour > afternoon_start_hour or (
+                        hour == afternoon_start_hour and minute >= afternoon_start_minute)) and
+                 (hour < afternoon_end_hour or (hour == afternoon_end_hour and minute <= afternoon_end_minute))):
+            return True
+        else:
+            return False
 
     @staticmethod
     def get_device_id():

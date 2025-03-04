@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/9/13 10:23
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:Game_page.py
 # Software:PyCharm
 
@@ -14,23 +14,23 @@ from page_objects.init_account_page import InitAccountPage
 class GamePage(AppBasePage, BaseCase):
     name = 'APP首页'
 
-    # 推荐分栏
-    recommend_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="推荐"]')
+    # 首页分栏
+    home_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("首页")')
 
     # 新游分栏
-    new_game_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="新游"]')
+    new_game_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("新游")')
 
     # 预约分栏
-    reserve_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="预约"]')
+    reserve_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("预约")')
 
     # 排行分栏
-    rank_column_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="排行"]')
+    rank_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("排行")')
 
     # 小7月卡icon
     month_card_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_homepage_month_card_vip_iv')
 
     # 月卡文本
-    month_card_text = (MobileBy.XPATH, '//android.widget.TextView[@text="月卡"]')
+    month_card_text = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("月卡")')
 
     # 签到按钮
     sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_transition_iv')
@@ -39,7 +39,10 @@ class GamePage(AppBasePage, BaseCase):
     first_publish_loc = (MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv')
 
     # 进入直播间
-    enter_live_btn = (MobileBy.XPATH, '//android.widget.TextView[@text="进入直播间"]')
+    enter_live_btn = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("进入直播间")')
+
+    # 直播预告时间
+    live_time_icon = (MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv')
 
     # 搜索游戏框
     search_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
@@ -47,17 +50,14 @@ class GamePage(AppBasePage, BaseCase):
     # 搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
-    # 搜索游戏
-    first_search_game = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/gameName_tv"])[1]')
-
     # 游戏详情页
-    details_title_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="详情"]')
+    details_title_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")')
 
     # 分享按钮
     share_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_right_iv')
 
     # 顶部社区导航栏
-    community_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="社区999+"]')
+    community_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("社区999+")')
 
     # 详情页云试玩按钮
     cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
@@ -66,17 +66,17 @@ class GamePage(AppBasePage, BaseCase):
     init_account_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_title_tv')
 
     # 我知道了
-    know_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="我知道了"]')
+    know_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我知道了")')
 
     # 放心玩
     free_to_play = (MobileBy.ID, 'com.smwl.x7market:id/free_to_play_title_tv')
 
-    def enter_recommend_list(self):
+    def enter_home_list(self):
         """
-        进入推荐列表
+        进入首页分栏
         :return:
         """
-        self.wait_element_is_visible(self.recommend_column_loc, '推荐').click()
+        self.wait_element_is_visible(self.home_column_loc, '首页').click()
 
     def enter_new_game_list(self):
         """
@@ -141,12 +141,20 @@ class GamePage(AppBasePage, BaseCase):
         进入直播间
         :return:
         """
-        self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="直播"]'):
-            self.wait_element_is_visible(self.enter_live_btn, '进入直播间').click()
-        else:
+        try:
+            self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("直播")'):
+                self.logger.info('首发游戏正在直播')
+                self.wait_element_is_visible(self.enter_live_btn, '进入直播间').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv'):
+                self.logger.info('主播离开一下')
+                self.wait_element_is_visible(self.live_time_icon, '点击直播预告时间').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('首发游戏没有进行直播')
+        except Exception as e:
             self.get_page_screenshot()
-            self.logger.error('首发游戏没有进行直播')
+            raise e
 
     def enter_search_page(self, game_name):
         """
@@ -158,9 +166,13 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-        self.delay(2)
-        text = self.wait_element_is_visible(self.first_search_game, '获取控件文本').get_text()
-        return text
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")'):
+            search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")')
+            text = self.wait_element_is_visible(search_result, '获取控件文本').get_text()
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有搜索出对应游戏')
 
     def enter_details_page(self, game_name):
         """
@@ -168,7 +180,7 @@ class GamePage(AppBasePage, BaseCase):
         :param game_name:
         :return:
         """
-        game = (MobileBy.XPATH, f'//android.widget.TextView[@text="{game_name}"]')
+        game = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
         self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.delay(1)
@@ -210,9 +222,16 @@ class GamePage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_title_tv'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             self.click_remind_text()
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
         iap = InitAccountPage(self.driver)
-        iap.select_district('极速82服')
-        self.delay(1)
+        while attempts < max_attempts:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/init_account_empty_list_desc'):
+                num = int(iap.get_district())
+                iap.select_district(f'极速{num - 2}服')
+                attempts += 1
+            else:
+                break
 
     def enter_free_to_play(self):
         """

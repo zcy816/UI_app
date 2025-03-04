@@ -4,6 +4,7 @@
 # @File: Trade_page.py
 # @Author: Test-hejunrong
 # @Time: 2023/10/17 19:05
+from re import search
 
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
@@ -13,10 +14,10 @@ class TradePage(AppBasePage):
     name = '交易系统'
 
     # 购买页面
-    buy_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买")')
+    buy_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买").instance(0)')
 
     # 出售页面
-    sell_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("出售")')
+    sell_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("出售").instance(0)')
 
     # 收藏页面
     collection_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("收藏")')
@@ -42,14 +43,11 @@ class TradePage(AppBasePage):
     # 搜索按钮
     search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
-    # 搜索结果
-    search_result = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_choice_sellgame_gamename_tv_top"])[1]')
-
     # 规则按钮
     rule_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_rule_iv')
 
     # 热点问题
-    hot_question_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="热点问题"]')
+    hot_question_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")')
 
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
@@ -59,7 +57,7 @@ class TradePage(AppBasePage):
     transaction_record_loc = (MobileBy.ID, 'com.smwl.x7market:id/record_of_transaction_tv')
 
     # 游戏充值金额
-    recharge_amount_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/game_price_before_discount"])[1]')
+    recharge_amount_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("游戏充值：").instance(0)')
 
     # 筛选按钮
     filter_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_option_select_tv')
@@ -76,9 +74,6 @@ class TradePage(AppBasePage):
     # 发起求购
     start_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_ask_buy_confirm_btn_tv')
 
-    # 求购成功/撤销成功
-    ask_title_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv')
-
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
@@ -91,13 +86,12 @@ class TradePage(AppBasePage):
 
     # 撤销
     cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("撤销")')
+
+    # 取消
     cancel_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/collection_remarks_cancel_tv')
 
-    # 取消求购
-    cancel_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/footer_adapter_ask_buy_tv')
-
     # 选择角色
-    select_role = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe"])[1]')
+    select_role = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe").instance(0)')
 
     # 收藏/取消收藏按钮
     collection_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_collect_iv')
@@ -112,10 +106,10 @@ class TradePage(AppBasePage):
     share_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_share_iv')
 
     # 立即购买
-    buy_role_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_bottom_state_tv')
+    buy_now_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_bottom_state_tv')
 
     # 已阅读,确认购买
-    confirm_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_buyer_notice_confirm_buy_tv')
+    confirm_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_buyer_notice_confirm_buy_tv')
 
     # 待支付
     no_pay_text = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("待支付")')
@@ -124,7 +118,7 @@ class TradePage(AppBasePage):
     continue_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     # 确认购买
-    confirm_buy_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/consume_pay_confirm_pay_tv')
+    confirm_buy_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/consume_pay_confirm_pay_tv')
 
     def enter_buy_page(self):
         """
@@ -206,7 +200,8 @@ class TradePage(AppBasePage):
             self.wait_element_is_visible(self.search_game, '搜索框').send_keys(game_name)
             self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
             self.delay(1)
-            self.wait_element_is_visible(self.search_result, '搜索结果').click()
+            search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
+            self.wait_element_is_visible(search_result, '搜索结果').click()
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('搜索游戏角色异常')
@@ -218,7 +213,7 @@ class TradePage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.rule_btn_loc, '查看规则').click()
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="热点问题"]'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")'):
             text = self.wait_element_is_visible(self.hot_question_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc, '返回').click()
             return text
@@ -232,7 +227,7 @@ class TradePage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.transaction_record_loc, '成交记录').click()
-        if self.wait(MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/description_info_tv"])[1]'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/transaction_game_icon_iv").instance(0)'):
             text = self.wait_element_is_visible(self.recharge_amount_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
             return text
@@ -240,14 +235,15 @@ class TradePage(AppBasePage):
             self.get_page_screenshot()
             self.logger.error('查看成交记录异常')
 
-    def account_filter(self):
+    def account_filter(self, price):
         """
         小号筛选
+        :param price:
         :return:
         """
         self.wait_element_is_visible(self.filter_btn_loc, '进入筛选页面').click()
         self.delay(0.5)
-        self.wait_element_is_visible(self.minimum_price_loc, '输入最低价格').send_keys(300)
+        self.wait_element_is_visible(self.minimum_price_loc, '输入最低价格').send_keys(price)
         self.wait_element_is_visible(self.confirm_filter_loc, '确认筛选').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_option_select_count_tv'):
             self.logger.info('小号筛选正常')
@@ -262,17 +258,20 @@ class TradePage(AppBasePage):
         求购角色
         :return:
         """
-        self.swipe_to_capture_element2('求购角色')
+        self.swipe_to_capture_element('求购角色')
         self.wait_element_is_visible(self.ask_buy_loc, '求购角色').click()
-        self.wait_element_is_visible(self.start_ask_buy_loc, '发起求购').click()
-        self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        self.view_ask_record()
         try:
-            text = self.wait_element_is_visible(self.asking_text_loc, '获取控件文本').get_text()
+            text = self.get_toast_msg()
             return text
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('求购角色异常')
+        except Exception:
+            self.wait_element_is_visible(self.start_ask_buy_loc, '发起求购').click()
+            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            self.view_ask_record()
+            text = self.wait_element_is_visible(self.asking_text_loc, '获取控件文本').get_text()
+            # 取消求购
+            self.cancel_ask_buy()
+            self.enter_buy_page()
+            return text
 
     def cancel_ask_buy(self):
         """
@@ -296,11 +295,9 @@ class TradePage(AppBasePage):
         self.wait_element_is_visible(self.select_role, '进入角色详情页').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/include'):
             self.logger.info('进入角色详情页正常')
-            return True
         else:
             self.get_page_screenshot()
             self.logger.error('进入角色详情页异常')
-            return False
 
     def collect_role(self):
         """
@@ -362,12 +359,12 @@ class TradePage(AppBasePage):
         购买角色
         :return:
         """
-        self.wait_element_is_visible(self.buy_role_btn_loc, '立即购买').click()
+        self.wait_element_is_visible(self.buy_now_loc, '立即购买').click()
         try:
-            # 购买须知
+            # 买家须知
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_buyer_notice_title_tv'):
-                self.delay(5)
-                self.wait_element_is_visible(self.confirm_buy_btn_loc, '已阅读,确认购买').click()
+                self.delay(6)
+                self.wait_element_is_visible(self.confirm_buy_loc, '已阅读,确认购买').click()
             # 存在待支付订单
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
                 text = self.wait_element_is_visible(self.continue_buy_btn_loc, '获取控件文本').get_text()
@@ -390,6 +387,7 @@ class TradePage(AppBasePage):
         :return:
         """
         try:
+            self.enter_buy_page()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/not_pay_order_icon_tv'):
                 self.view_buy_record()
                 text = self.wait_element_is_visible(self.no_pay_text, '获取控件文本').get_text()

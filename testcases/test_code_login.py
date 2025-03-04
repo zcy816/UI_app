@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/9/25 19:01
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:test_code_login.py
 # Software:PyCharm
 
@@ -13,7 +13,6 @@ from common.excel_handler import ExcelHandle
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
-from page_objects.base_page import BasePage
 from page_objects.base_page import AppBasePage
 from appium.webdriver.common.mobileby import MobileBy
 from selenium.common.exceptions import TimeoutException
@@ -49,9 +48,8 @@ class TestCodeLogin(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            bs = BasePage(to_login_page)
-            if bs.wait(MobileBy.XPATH, '//android.widget.TextView[@text="登录需知"]'):
-                bs.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
+            if lg.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("登录需知")'):
+                lg.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=3)

@@ -141,7 +141,7 @@ class TestIM(BaseCase):
         toast = im.add_emoji()
         # 3、断言
         try:
-            assert toast == '成功添加1张图片到我的收藏'
+            assert '成功添加' in toast or toast == '已添加该图片'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

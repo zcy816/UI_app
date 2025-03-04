@@ -18,11 +18,11 @@ class TestShare(BaseCase):
     name = "分享功能"
 
     @pytest.mark.run(order=50)
-    @allure.title('角色分享')
-    def test_role_share(self, to_role_share_page):
+    @allure.title('游戏分享')
+    def test_game_share(self, to_game_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入小号页面
-        sp = SharePage(to_role_share_page)
+        # 1、进入游戏详情页
+        sp = SharePage(to_game_share_page)
         # 2、随机分享
         text = sp.channel_share()
         # 3、断言
@@ -39,11 +39,11 @@ class TestShare(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=51)
-    @allure.title('游戏分享')
-    def test_game_share(self, to_game_share_page):
+    @allure.title('角色分享')
+    def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入游戏详情页
-        sp = SharePage(to_game_share_page)
+        # 1、进入小号页面
+        sp = SharePage(to_role_share_page)
         # 2、随机分享
         text = sp.channel_share()
         # 3、断言

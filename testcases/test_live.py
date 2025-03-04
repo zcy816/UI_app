@@ -9,9 +9,10 @@ import pytest
 import allure
 from common.base_case import BaseCase
 from page_objects.live_page import LivePage
-
+from page_objects.base_page import AppBasePage
 
 @pytest.mark.live
+@pytest.mark.skipif(AppBasePage.check_live_time() is False, reason='不在直播时间段，暂不测试')
 @allure.feature('直播页面')
 class TestLive(BaseCase):
     name = "直播页面"
@@ -72,7 +73,7 @@ class TestLive(BaseCase):
         toast = lp.live_gift('123123')
         # 3、断言
         try:
-            assert '赠送成功' in toast
+            assert '连击' in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

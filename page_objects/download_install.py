@@ -15,10 +15,11 @@ class DownloadInstall(AppBasePage, BaseCase):
     name = '下载安装'
 
     # 详情页下载按钮
-    details_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_progress')
+    details_download_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_progressBar')
+    details_download_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_progress')
 
     # 个人中心下载按钮
-    center_download_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/mine_download_helper_tv"])[1]')
+    center_download_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("下载").instance(0)')
 
     # 云试玩清晰度按钮
     definition_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_fl')
@@ -30,16 +31,16 @@ class DownloadInstall(AppBasePage, BaseCase):
     go_to_install = (MobileBy.ID, 'com.smwl.x7market:id/go_to_install_tv')
 
     # 确定按钮
-    confirm_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确定"]')
+    confirm_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")')
 
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/tv_I_know')
 
     # MIUI安装按钮
-    miui_install_btn = (MobileBy.XPATH, '//android.widget.Button[@text="安装"]')
+    miui_install_btn = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")')
 
     # MIUI/vivo完成按钮
-    finish_btn_loc = (MobileBy.XPATH, '//android.widget.Button[@text="完成"]')
+    finish_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("完成")')
 
     # OPPO完成按钮
     oppo_finish_btn = (MobileBy.ID, 'com.android.packageinstaller:id/done_button')
@@ -48,16 +49,23 @@ class DownloadInstall(AppBasePage, BaseCase):
     oppo_continue_install = (MobileBy.ID, 'com.oplus.appdetail:id/view_bottom_guide_continue_install_btn')
 
     # vivo继续安装
-    vivo_continue_install = (MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]')
+    vivo_continue_install = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")')
 
     def details_download(self):
         """
         游戏详情页下载功能
         :return:
         """
-        self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
-            self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_progressBar'):
+                self.wait_element_is_visible(self.details_download_btn_loc, '点击下载').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_progress'):
+                self.wait_element_is_visible(self.details_download_btn_loc2, '点击下载').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+        except Exception:
+            self.get_page_screenshot()
+            self.logger.info('游戏详情页下载异常')
 
     def center_download(self):
         """
@@ -117,7 +125,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="安装"]', timeout):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")', timeout):
                 self.wait_element_is_visible(self.miui_install_btn, '安装').click()
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
@@ -140,7 +148,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         try:
             self.system_allow_permission()
-            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
                 self.delay(5)
                 self.wait_element_is_visible(self.oppo_continue_install, '继续安装').click()
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/center_text', timeout):
@@ -163,9 +171,9 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         self.system_allow_permission()
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.Button[@text="继续安装"]', timeout):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
                 self.wait_element_is_visible(self.vivo_continue_install, '继续安装').click()
-                if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="安装完成"]', timeout):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装完成")', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
                     return text

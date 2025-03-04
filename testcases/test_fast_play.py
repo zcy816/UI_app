@@ -14,17 +14,17 @@ from page_objects.navigation_page import NavigationPage
 
 @pytest.mark.play
 @allure.feature('快玩功能')
+@pytest.mark.skip(reason='玩过的游戏列表不可控')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
-    @pytest.mark.run(order=60)
-    @pytest.mark.skip(reason='游戏下载时间不可控，手工测试')
+    @pytest.mark.run(order=82)
     @allure.title('启动32位快玩游戏')
-    def test_install_32bit(self, to_my_page):
+    def test_install_32bit(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人中心
-        fp = FastPlayPage(to_my_page)
+        fp = FastPlayPage(to_played_page)
         # 2、安装32位快玩启动器，并安装32位快玩游戏
         text = fp.install_initiator('auxiliary',300)
         # 3、断言
@@ -48,12 +48,12 @@ class TestFastPlay(BaseCase):
             fp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=61)
+    @pytest.mark.run(order=83)
     @allure.title('启动64位快玩游戏')
-    def test_install_64bit(self, to_my_page):
+    def test_install_64bit(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人中心
-        fp = FastPlayPage(to_my_page)
+        fp = FastPlayPage(to_played_page)
         # 2、安装64位快玩启动器，并安装64位快玩游戏
         text = fp.install_initiator('auxiliary64bit')
         # 3、断言

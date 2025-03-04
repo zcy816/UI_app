@@ -23,16 +23,13 @@ class InitAccountPage(AppBasePage, BaseCase):
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_sign_rule_cancel_tv')
 
     # 选择游戏区服
-    choose_game_district = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[1]')
+    choose_game_district = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/select_tv").instance(0)')
 
     # 底部游戏区服
-    game_district_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/init_account_area_tv"])[1]')
+    game_district_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/init_account_area_tv").instance(0)')
 
     # 选择角色分类
-    choose_role_sort = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/select_tv"])[2]')
-
-    # 底部角色标题
-    role_title_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/init_account_roles_tv"])[1]')
+    choose_role_sort = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/select_tv").instance(1)')
 
     # 重置按钮
     reset_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/classify_list_reset_tv')
@@ -49,26 +46,28 @@ class InitAccountPage(AppBasePage, BaseCase):
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_detail_more_iv')
 
     # 规则说明
-    rule_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="规则说明"]')
-    rule_payment_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_rule_tv')
+    rule_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_rule_explain_ll')
 
     # 规则内容
-    rule_content_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/arena_rule_content"])[1]')
+    rule_content_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/arena_rule_content").instance(0)')
 
     # 上架提醒
-    list_remind_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="上架提醒"]')
+    list_remind_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_shelf_remind_ll')
 
     # 添加提醒
     add_remind_loc = (MobileBy.ID, 'com.smwl.x7market:id/add_reminder_button_ll')
 
-    # 区服名称
-    district_name_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/server_name_tv"])[1]')
+    # 上架提醒区服名称
+    remind_district_name = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/server_name_tv").instance(0)')
 
-    # 角色名称
-    role_name_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/configs_show_name_tv"])[1]')
+    # 上架提醒角色名称
+    remind_role_name = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/configs_show_name_tv").instance(0)')
+
+    # 目标区服
+    target_district_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("目标区服：").instance(0)')
 
     # 设置
-    set_btn_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/remind_set_tv"])[1]')
+    set_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/remind_set_tv").instance(0)')
 
     # 区服修改
     district_modify_loc = (MobileBy.ID, 'com.smwl.x7market:id/modify_shelf_remind_modify_server_tv')
@@ -100,9 +99,6 @@ class InitAccountPage(AppBasePage, BaseCase):
     # 支付密码输入框
     password_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_message')
 
-    # 确认按钮
-    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/alertdialog_btn_ensure')
-
     # 交易成功
     trade_success_text = (MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_message')
     trade_success_text2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("交易成功").instance(0)')
@@ -114,7 +110,7 @@ class InitAccountPage(AppBasePage, BaseCase):
     no_pay_text = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("待支付").instance(0)')
 
     # 存在未支付订单,继续购买
-    continue_buy_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    continue_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     def notice_to_init(self):
         """
@@ -162,17 +158,17 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            district_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(district))
-            role_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(role))
             self.wait_element_is_visible(self.add_remind_loc, '添加提醒').click()
             self.delay(1)
+            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{district}")')
             self.wait_element_is_visible(district_loc, '选择区服').click()
             self.delay(1)
+            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{role}")')
             self.wait_element_is_visible(role_loc, '选择角色').click()
             self.delay(1)
             self.wait_element_is_visible(self.submit_btn_loc, '提交').click()
-            text1 = self.wait_element_is_visible(self.district_name_loc, '获取控件文本1').get_text()
-            text2 = self.wait_element_is_visible(self.role_name_loc, '获取控件文本2').get_text()
+            text1 = self.wait_element_is_visible(self.remind_district_name, '获取控件文本1').get_text()
+            text2 = self.wait_element_is_visible(self.remind_role_name, '获取控件文本2').get_text()
             return text1, text2
         except Exception as e:
             self.get_page_screenshot()
@@ -186,19 +182,21 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            district_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(district))
-            role_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(role))
             self.wait_element_is_visible(self.set_btn_loc, '设置').click()
             self.wait_element_is_visible(self.district_modify_loc, '修改区服').click()
+            self.delay(1)
+            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{district}")')
             self.wait_element_is_visible(district_loc, '选择区服').click()
+            self.delay(1)
             self.wait_element_is_visible(self.role_modify_loc, '修改角色').click()
             self.wait_element_is_visible(self.reset_btn_loc2, '重置角色').click()
+            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{role}")')
             self.wait_element_is_visible(role_loc, '选择角色').click()
             self.wait_element_is_visible(self.submit_btn_loc, '提交').click()
             self.wait_element_is_visible(self.finish_modify_loc, '完成').click()
             self.delay(1)
-            text1 = self.wait_element_is_visible(self.district_name_loc, '获取控件文本1').get_text()
-            text2 = self.wait_element_is_visible(self.role_name_loc, '获取控件文本2').get_text()
+            text1 = self.wait_element_is_visible(self.remind_district_name, '获取控件文本1').get_text()
+            text2 = self.wait_element_is_visible(self.remind_role_name, '获取控件文本2').get_text()
             return text1, text2
         except Exception as e:
             self.get_page_screenshot()
@@ -210,13 +208,35 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         while True:
-            if self.wait(MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/remind_set_tv"])[1]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/remind_set_tv").instance(0)'):
                 self.wait_element_is_visible(self.set_btn_loc, '设置').click()
                 self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
                 self.delay(1)
             else:
                 self.wait_element_is_visible(self.back_btn_loc, '返回开局号列表').click()
                 break
+
+    def get_district(self):
+        """
+        获取区服
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("目标区服：")'):
+                text = self.wait_element_is_visible(self.target_district_loc, '获取控件文本').get_text()
+                num = ''.join(filter(str.isdigit, text))
+                self.logger.info(f'最新区服为：{num}服')
+                return num
+            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("区服：")'):
+                text = self.wait_element_is_visible(self.choose_game_district, '下拉游戏区服').get_text()
+                num = ''.join(filter(str.isdigit, text))
+                self.logger.info(f'最新区服为：{num}服')
+                return num
+
+
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('获取新区服失败')
 
     def select_district(self, district):
         """
@@ -225,14 +245,15 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            action = '选择游戏区服：{}'.format(district)
-            game_district = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(district))
             self.wait_element_is_visible(self.choose_game_district, '下拉游戏区服').click()
+            action = f'选择游戏区服：{district}'
+            game_district = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{district}")')
             self.wait_element_is_visible(game_district, action).click()
             self.delay(2)
-            text1 = self.wait_element_is_visible(self.choose_game_district, '获取控件文本1').get_text()
-            text2 = self.wait_element_is_visible(self.game_district_loc, '获取控件文本2').get_text()
-            return text1, text2
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/init_account_area_tv").instance(0)'):
+                text1 = self.wait_element_is_visible(self.choose_game_district, '获取控件文本1').get_text()
+                text2 = self.wait_element_is_visible(self.game_district_loc, '获取控件文本2').get_text()
+                return text1, text2
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('区服筛选失败')
@@ -245,12 +266,11 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            action = '选择角色：{}'.format(role)
-            game_role_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(role))
             self.wait_element_is_visible(self.choose_role_sort, '下拉角色分类').click()
-            self.delay(0.5)
+            action = f'选择角色：{role}'
+            game_role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{role}")')
             self.wait_element_is_visible(game_role_loc, action).click()
-            self.delay(0.5)
+            self.delay(1)
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('角色筛选失败')
@@ -278,7 +298,7 @@ class InitAccountPage(AppBasePage, BaseCase):
         toast:暂时没有同时满足这些分类的小号哦
         """
         try:
-            toast = self.get_toast_text()
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
             self.logger.error('未获取到toast')
@@ -311,7 +331,7 @@ class InitAccountPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            self.swipe_to_capture_element2(price)
+            self.swipe_to_capture_element(price)
             init_account = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{price}").instance(0)')
             self.wait_element_is_visible(init_account, '进入开局号详情页').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/init_account_first_deal_tag'):
@@ -354,8 +374,8 @@ class InitAccountPage(AppBasePage, BaseCase):
         try:
             # 存在待支付订单
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-                text = self.wait_element_is_visible(self.continue_buy_btn_loc, '获取控件文本').get_text()
-                self.wait_element_is_visible(self.continue_buy_btn_loc, '继续购买').click()
+                text = self.wait_element_is_visible(self.continue_buy_loc, '获取控件文本').get_text()
+                self.wait_element_is_visible(self.continue_buy_loc, '继续购买').click()
                 self.logger.info('存在未支付订单')
             else:
                 text = '首次购买'
@@ -391,7 +411,7 @@ class InitAccountPage(AppBasePage, BaseCase):
         try:
             self.wait_element_is_visible(self.buy_now_loc, '立即购买').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv'):
-                text = self.wait_element_is_visible(self.continue_buy_btn_loc, '获取控件文本').get_text()
+                text = self.wait_element_is_visible(self.continue_buy_loc, '获取控件文本').get_text()
                 return text
             else:
                 self.get_page_screenshot()

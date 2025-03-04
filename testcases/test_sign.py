@@ -110,6 +110,5 @@ class TestSign(BaseCase):
             mp.enter_login_page()
             lg = LoginPage(to_home_page)
             lg.user_login(**settings.TEST_USER)
+            lg.delay(2)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-

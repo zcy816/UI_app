@@ -17,7 +17,7 @@ class CloudPage(AppBasePage, BaseCase):
     cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
 
     # 挂机中
-    onhook_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]')
+    onhook_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("挂机中")')
 
     # 云试玩悬浮球
     cloud_floating_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_floating_hide_view')
@@ -29,7 +29,7 @@ class CloudPage(AppBasePage, BaseCase):
     exit_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
     # 启动游戏
-    start_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="点击此处选择游戏云挂机"]')
+    start_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("点击此处选择游戏云挂机")')
 
     # 搜索输入框
     search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_on_hook_game_search_content_et')
@@ -41,7 +41,7 @@ class CloudPage(AppBasePage, BaseCase):
     close_search_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_on_hook_game_search_close_iv')
 
     # 云挂机按钮
-    cloud_onhook_loc = (MobileBy.XPATH, '(//android.widget.TextView[@resource-id="com.smwl.x7market:id/search_result_cloud_on_hook_tv"])[1]')
+    cloud_onhook_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/search_result_cloud_on_hook_tv").instance(0)')
 
     # 清晰度
     definition_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_text_tv')
@@ -53,7 +53,7 @@ class CloudPage(AppBasePage, BaseCase):
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/confirm_action')
 
     # 云挂机截图
-    cloud_onhook_frame = (MobileBy.XPATH, '(//android.widget.ImageView[@resource-id="com.smwl.x7market:id/item_cloud_on_hook_device_background_iv"])[1]')
+    cloud_onhook_frame = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_device_background_iv')
 
     # 暂不重启
     not_restart_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/btn_cancel')
@@ -98,7 +98,7 @@ class CloudPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="闲置中"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("闲置中")'):
                 self.wait_element_is_visible(self.start_btn_loc, "启动游戏").click()
                 self.delay(1)
                 self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
@@ -138,7 +138,7 @@ class CloudPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("挂机中")'):
                 self.wait_element_is_visible(self.cloud_onhook_frame, '云挂机截图').click()
                 self.wait_element_is_visible(self.back_btn_loc, '返回按钮').click()
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_Title', 3):
@@ -154,12 +154,12 @@ class CloudPage(AppBasePage, BaseCase):
         返回云挂机卡片
         :return:
         """
-        if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="返回APP"]'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("返回APP")'):
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
             self.delay(1)
             text = self.wait_element_is_visible(self.onhook_btn_loc, '挂机中').get_text()
             return text
-        elif self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
+        elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("挂机中")'):
             self.logger.info('返回APP弹窗已开启不再提醒弹出')
             text = self.wait_element_is_visible(self.onhook_btn_loc, '挂机中').get_text()
             return text
@@ -174,7 +174,7 @@ class CloudPage(AppBasePage, BaseCase):
         toast:已成功退出挂机
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="挂机中"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("挂机中")'):
                 self.wait_element_is_visible(self.exit_cloud_onhook_loc, '退出挂机').click()
                 self.wait_element_is_visible(self.exit_btn_loc, '确认').click()
             else:

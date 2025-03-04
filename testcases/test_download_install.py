@@ -20,9 +20,10 @@ from page_objects.settings_page import SettingsPage
 @allure.feature('下载安装')
 class TestDownloadInstall(BaseCase):
     name = "下载安装"
+    package_name = 'com.fyd.x7sy'
 
     # 小米设备执行需要关掉 MIUI优化，鸿蒙设备暂不支持
-    @pytest.mark.run(order=62)
+    @pytest.mark.run(order=84)
     @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -45,13 +46,13 @@ class TestDownloadInstall(BaseCase):
             di.return_desktop()
             di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.fyd.x7sy')
+            di.uninstall_game(self.package_name)
             di.delay(1)
             # 3、重启APP
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=63)
+    @pytest.mark.run(order=85)
     @pytest.mark.skip(reason='玩过的游戏列表不可控')
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
@@ -75,13 +76,13 @@ class TestDownloadInstall(BaseCase):
             di.return_desktop()
             di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.fyd.x7sy')
+            di.uninstall_game(self.package_name)
             di.delay(1)
             # 3、重启APP
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=64)
+    @pytest.mark.run(order=86)
     @allure.title('云试玩下载')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -104,7 +105,7 @@ class TestDownloadInstall(BaseCase):
             di.return_desktop()
             di.delay(1)
             # 2、卸载游戏
-            di.uninstall_game('com.fyd.x7sy')
+            di.uninstall_game(self.package_name)
             di.delay(1)
             # 3、清除APP缓存
             di.restart_app()

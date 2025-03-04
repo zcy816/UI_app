@@ -22,7 +22,7 @@ init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data'
 class TestInitAccount(BaseCase):
     name = "开局号功能"
 
-    @pytest.mark.run(order=71)
+    @pytest.mark.run(order=62)
     @allure.title('查看规则说明')
     def test_init_rule(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -41,19 +41,21 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=72)
+    @pytest.mark.run(order=63)
     @allure.title('添加上架提醒')
     def test_add_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测x试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
-        # 2、进入开局号上架提醒页面
+        # 2、查看区服
+        num = int(iap.get_district())
+        # 3、进入开局号上架提醒页面
         iap.enter_remind_page()
-        # 2、添加上架提醒
-        text1, text2 = iap.add_remind("极速82服", "任意角色")
-        # 3、断言
+        # 4、添加上架提醒
+        text1, text2 = iap.add_remind(f"极速{num+5}服", "任意角色")
+        # 5、断言
         try:
-            assert "极速82服" in text1 and text2 == "任意角色"
+            assert f"极速{num+5}服" in text1 and text2 == "任意角色"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -62,18 +64,20 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=73)
+    @pytest.mark.run(order=64)
     @pytest.mark.success
     @allure.title('修改上架提醒')
     def test_modify_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号上架提醒页面
         iap = InitAccountPage(to_init_page)
-        # 2、修改上架提醒
-        text1, text2 = iap.modify_remind("极速83服", "古榕")
-        # 3、断言
+        # 2、查看区服
+        num = int(iap.get_district())
+        # 3、修改上架提醒
+        text1, text2 = iap.modify_remind(f"极速{num-1}服", "古榕")
+        # 4、断言
         try:
-            assert "极速83服" in text1 and text2 == "古榕"
+            assert f"极速{num-1}服" in text1 and text2 == "古榕"
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -84,7 +88,7 @@ class TestInitAccount(BaseCase):
             iap.delete_remind()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=74)
+    @pytest.mark.run(order=65)
     @pytest.mark.fail
     @allure.title('筛选不可选的角色')
     def test_role_not_optional(self, to_init_page):
@@ -106,7 +110,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=75)
+    @pytest.mark.run(order=66)
     @pytest.mark.success
     @allure.title('角色筛选成功')
     def test_role_finish(self, to_init_page):
@@ -114,12 +118,12 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、角色筛选
-        iap.select_role("战神戴沐白")
+        iap.select_role("海魔鬼")
         # 3、完成
         text = iap.role_finish()
         # 4、断言
         try:
-            assert "战神戴沐白" in text
+            assert "海魔鬼" in text
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -128,15 +132,17 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=76)
+    @pytest.mark.run(order=67)
     @allure.title('区服筛选')
     def test_select_district(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
-        # 2、区服筛选
-        text1, text2 = iap.select_district("极速81服")
-        # 3、断言
+        # 2、查看区服
+        num = int(iap.get_district())
+        # 3、区服筛选
+        text1, text2 = iap.select_district(f"极速{num-2}服")
+        # 4、断言
         try:
             assert text1 == text2
         except AssertionError as e:
@@ -147,7 +153,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=77)
+    @pytest.mark.run(order=68)
     @pytest.mark.skipif(reason='数量有限，暂不测试')
     @allure.title('免费领取开局号')
     def test_free_init_account(self, to_init_page):
@@ -175,7 +181,7 @@ class TestInitAccount(BaseCase):
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=78)
+    @pytest.mark.run(order=69)
     @allure.title('购买开局号')
     def test_buy_init_account(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -210,7 +216,7 @@ class TestInitAccount(BaseCase):
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=79)
+    @pytest.mark.run(order=70)
     @pytest.mark.fail
     @allure.title('二次购买')
     def test_buy_init_account_second(self, to_init_page):

@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/9/14 16:01
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:settings_page.py
 # Software:PyCharm
 
@@ -13,7 +13,7 @@ class SettingsPage(AppBasePage):
     name = '设置页面'
 
     # 退出按钮
-    quit_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]')
+    quit_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("退出登录")')
 
     # 确定按钮
     sure_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
@@ -22,19 +22,16 @@ class SettingsPage(AppBasePage):
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
     # 安全与绑定
-    security_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="安全与绑定"]')
+    security_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安全与绑定")')
 
     # 实名认证
-    authentication_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="实名认证"]')
-
-    # 关于小7
-    about_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_setting_center_item_center_tv')
+    authentication_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("实名认证")')
 
     # 通用设置
-    general_setting_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="通用设置"]')
+    general_setting_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("通用设置")')
 
     # 清除缓存
-    clear_cache_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="清除缓存"]')
+    clear_cache_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("清除缓存")')
 
     def logout(self):
         """
@@ -42,11 +39,11 @@ class SettingsPage(AppBasePage):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="退出登录"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("退出登录")'):
                 self.wait_element_is_visible(self.quit_btn_loc, '退出登录').click()
                 self.wait_element_is_visible(self.sure_btn_loc, '确定按钮').click()
                 self.logger.info('退出登录成功')
-            elif self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="未登录"]'):
+            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("未登录")'):
                 self.logger.info('当前处于未登录状态')
             else:
                 self.get_page_screenshot()
@@ -62,20 +59,13 @@ class SettingsPage(AppBasePage):
         """
         try:
             self.wait_element_is_visible(self.security_btn_loc, '安全与绑定').click()
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="去认证"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("去认证")'):
                 self.wait_element_is_visible(self.authentication_btn_loc, '实名认证').click()
             else:
                 self.logger.info('当前处于已实名状态')
         except Exception as e:
             self.get_page_screenshot()
             raise e
-
-    def about_version(self):
-        """
-        进入关于小7
-        :return:
-        """
-        self.wait_element_is_visible(self.about_btn_loc, '关于小7').click()
 
     def clear_cache(self):
         """

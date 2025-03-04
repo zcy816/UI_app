@@ -17,37 +17,37 @@ class PaymentPage(AppBasePage, BaseCase):
     name = '支付功能'
 
     # 10元
-    ten_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="10"]')
+    ten_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("10")')
 
     # 50元
-    fifty_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="50"]')
+    fifty_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("50")')
 
     # 100元
-    one_hundred_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="100"]')
+    one_hundred_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("100")')
 
     # 500元
-    five_hundred_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="500"]')
+    five_hundred_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("500")')
 
     # 1000元
-    one_thousand_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="1,000"]')
+    one_thousand_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("1,000")')
 
     # 2000元
-    two_thousand_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="2,000"]')
+    two_thousand_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("2,000")')
 
     # 随机选择金额
     money = [ten_btn_loc, fifty_btn_loc, one_hundred_btn_loc, five_hundred_btn_loc, one_thousand_btn_loc, two_thousand_btn_loc]
 
     # 支付方式
-    pay_way_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]')
+    pay_way_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")')
 
     # 支付宝
-    Alipay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="支付宝"]')
+    Alipay_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")')
 
     # 支付宝页面
     Alipay_content_loc = (MobileBy.ID, 'com.ali.user.mobile.security.ui:id/profit_sms_cash_title')
 
     # 银联在线
-    UnionPay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="银联在线"]')
+    UnionPay_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")')
 
     # 银联在线页面
     UnionPay_content_loc = (MobileBy.ID, 'com.unionpay:id/btn_register')
@@ -56,7 +56,7 @@ class PaymentPage(AppBasePage, BaseCase):
     close_Unionpay_loc = (MobileBy.ID, 'com.unionpay:id/iv_title_left_image')
 
     # 微信支付
-    WechatPay_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="微信支付"]')
+    WechatPay_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")')
 
     # 微信页面
     WechatPay_content_loc = (MobileBy.ID, 'com.tencent.mm:id/iol')
@@ -66,10 +66,10 @@ class PaymentPage(AppBasePage, BaseCase):
     channel2 = [Alipay_btn_loc, UnionPay_btn_loc]
 
     # 确认支付
-    confirm_pay_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认支付"]')
+    confirm_pay_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确认支付")')
 
     # 确认购买(月卡/云挂机/交易/开局号)
-    confirm_buy_loc = (MobileBy.XPATH, '//android.widget.TextView[@text="确认购买"]')
+    confirm_buy_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确认购买")')
 
     # 开局号规则
     init_rule_loc = (MobileBy.ID, 'com.smwl.x7market:id/select_init_account_rule_iv')
@@ -109,7 +109,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -131,7 +131,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -151,7 +151,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -171,7 +171,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="支付方式"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()

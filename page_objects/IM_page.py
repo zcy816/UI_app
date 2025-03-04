@@ -1,7 +1,7 @@
 # !/usr/bin/env python3.8
 # encoding: utf-8
 # Time:2023/9/18 15:15
-# Author:xiaobin
+# Author:Test-hejunrong
 # File:IM_page.py
 # Software:PyCharm
 
@@ -20,31 +20,28 @@ class IMPage(AppBasePage):
     send_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_tv')
 
     # 撤回按钮
-    withdraw_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_tv" and @text="撤回"]')
+    withdraw_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("撤回")')
 
     # 删除按钮
-    delete_btn_loc = (MobileBy.XPATH, '//android.widget.TextView[@resource-id="com.smwl.x7market:id/item_tv" and @text="删除"]')
+    delete_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("删除")')
 
     # 表情按钮
     emoji_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_emoji_iv')
 
-    # emoji通用表情
-    universal_emoji_loc = (MobileBy.XPATH, '//androidx.viewpager.widget.ViewPager[@resource-id="com.smwl.x7market:id/scrPlugin"]/androidx.recyclerview.widget.RecyclerView/android.widget.RelativeLayout[1]')
-
     # 自定义表情
-    customize_emoji = (MobileBy.XPATH, '//android.widget.ImageButton[2]')
+    customize_emoji = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().className("android.widget.ImageButton").instance(1)')
 
     # 添加按钮
-    add_btn_loc = (MobileBy.XPATH, '//android.widget.GridView/android.widget.LinearLayout[1]')
+    add_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/sticker_thumb_image").instance(0)')
 
     # 添加表情
-    add_emoji_loc = (MobileBy.XPATH, '//android.widget.GridView[@resource-id="com.smwl.x7market:id/act_x7FaceManage_gridView"]/android.widget.RelativeLayout[1]')
+    add_emoji_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().className("android.widget.RelativeLayout").instance(2)')
 
     # 一键获取
     request_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/request_tv')
 
     # 选择图片
-    select_picture = (MobileBy.XPATH, '(//android.widget.FrameLayout[@resource-id="com.smwl.x7market:id/picker_photo_grid_item_select_hotpot"])[1]')
+    select_picture = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/picker_photo_grid_item_select").instance(0)')
 
     # 确定按钮
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_album_community_send_tv')
@@ -53,7 +50,7 @@ class IMPage(AppBasePage):
     sort_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_operate_tv')
 
     # 选择表情
-    select_emoji = (MobileBy.XPATH, '(//android.widget.CheckBox[@resource-id="com.smwl.x7market:id/item_x7FaceManage_checkBox"])[1]')
+    select_emoji = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_x7FaceManage_checkBox").instance(0)')
 
     # 删除表情
     delete_emoji_loc = (MobileBy.ID, 'com.smwl.x7market:id/act_x7FaceManage_delete_tv')
@@ -71,10 +68,10 @@ class IMPage(AppBasePage):
     operate_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/act_myGroup_more_operate_iv')
 
     # 创建群聊
-    create_im_loc = (MobileBy.XPATH, '/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[1]/android.widget.TextView')
+    create_im_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_popup_item_create_group_tv')
 
     # 搜索群聊
-    search_im_loc = (MobileBy.XPATH, '/hierarchy/android.widget.FrameLayout/android.widget.FrameLayout[1]/android.widget.LinearLayout/android.widget.LinearLayout[2]/android.widget.TextView')
+    search_im_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_popup_item_search_group_tv')
 
     # 群聊更多
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_right_iv')
@@ -88,10 +85,10 @@ class IMPage(AppBasePage):
         :param name:
         :return:
         """
-        self.swipe_to_capture_element2(name)
+        self.swipe_to_capture_element(name)
         action = f'进入群聊：{name}'
-        loc = (MobileBy.XPATH, f'//android.widget.TextView[@text="{name}"]')
-        if self.wait(MobileBy.XPATH, f'//android.widget.TextView[@text="{name}"]'):
+        loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{name}").instance(0)')
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{name}").instance(0)'):
             try:
                 self.wait_element_is_visible(loc, action).click()
             except Exception as e:
@@ -150,14 +147,14 @@ class IMPage(AppBasePage):
         while attempts < max_attempts:
             try:
                 # 被撤回的消息/通用表情
-                el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(msg)))
-                TouchAction(self.driver).long_press(el).perform()
+                ele = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")')
+                TouchAction(self.driver).long_press(ele).perform()
                 # 等待撤回按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
+                    self.delay(1)
                     self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
                     toast = self.get_toast_msg()
                     self.logger.info('消息/通用表情撤回成功')
-                    self.delay(2)
                     return toast
             except Exception as e:
                 self.get_page_screenshot()
@@ -177,13 +174,13 @@ class IMPage(AppBasePage):
         while attempts < max_attempts:
             try:
                 # 被删除的消息
-                el = self.driver.find_element(MobileBy.XPATH, ('//android.widget.TextView[@text="{}"]'.format(msg)))
-                TouchAction(self.driver).long_press(el).perform()
+                ele = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")')
+                TouchAction(self.driver).long_press(ele).perform()
                 # 等待删除按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
+                    self.delay(1)
                     self.wait_element_is_visible(self.delete_btn_loc, '删除按钮').click()
                     self.logger.info('违规消息删除成功')
-                    self.delay(1)
                     return
             except Exception as e:
                 self.get_page_screenshot()
@@ -203,12 +200,13 @@ class IMPage(AppBasePage):
             self.wait_element_is_visible(self.customize_emoji, '自定义表情').click()
             self.wait_element_is_visible(self.add_btn_loc, '添加').click()
             self.wait_element_is_visible(self.add_emoji_loc, '添加表情').click()
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7手游需获取如下权限")'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
             self.system_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-            toast = self.get_toast_text()
+            self.delay(0.5)
+            toast = self.get_toast_msg()
             return toast
         except Exception as e:
             self.get_page_screenshot()
@@ -240,7 +238,7 @@ class IMPage(AppBasePage):
         """
         try:
             self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="小7手游需获取如下权限"]'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7手游需获取如下权限")'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
             self.system_allow_permission()
             self.wait_element_is_visible(self.select_picture, '选择图片').click()
@@ -261,14 +259,14 @@ class IMPage(AppBasePage):
         while attempts < max_attempts:
             try:
                 # 被撤回的图片
-                el = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
-                TouchAction(self.driver).long_press(el).perform()
+                ele = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
+                TouchAction(self.driver).long_press(ele).perform()
                 # 等待撤回按钮出现
                 if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
+                    self.delay(1)
                     self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
                     toast = self.get_toast_msg()
                     self.logger.info('图片撤回成功')
-                    self.delay(1)
                     return toast
             except Exception as e:
                 self.get_page_screenshot()
@@ -284,7 +282,7 @@ class IMPage(AppBasePage):
         :return:
         """
         try:
-            if self.wait(MobileBy.XPATH, '//android.widget.TextView[@text="{}"]'.format(msg)):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")'):
                 self.logger.info('发送成功')
                 return True
             else:
