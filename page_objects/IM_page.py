@@ -98,13 +98,6 @@ class IMPage(AppBasePage):
             self.get_page_screenshot()
             self.logger.error('未找到群')
 
-    def enter_im_detail(self):
-        """
-        进入群聊详情页
-        :return:
-        """
-        self.wait_element_is_visible(self.more_btn_loc, '更多').click()
-
     def create_im(self):
         """
         创建群聊
@@ -136,58 +129,94 @@ class IMPage(AppBasePage):
             self.logger.error('定位群聊输入框异常')
             raise e
 
-    def withdraw_messages(self, msg):
+    def send_picture(self):
         """
-        撤回消息/通用表情
-        :param msg: 被撤回的消息内容
+        发送图片
         :return:
         """
-        max_attempts = 5  # 最大尝试次数
-        attempts = 0
-        while attempts < max_attempts:
-            try:
-                # 被撤回的消息/通用表情
-                ele = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")')
-                TouchAction(self.driver).long_press(ele).perform()
-                # 等待撤回按钮出现
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    self.delay(1)
-                    self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
-                    toast = self.get_toast_msg()
-                    self.logger.info('消息/通用表情撤回成功')
-                    return toast
-            except Exception as e:
-                self.get_page_screenshot()
-                self.logger.error('定位群聊输入框异常')
-                attempts += 1
-                if attempts >= max_attempts:
-                    raise e
+        try:
+            self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7手游需获取如下权限")'):
+                self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
+            self.system_allow_permission()
+            self.wait_element_is_visible(self.select_picture, '选择图片').click()
+            self.wait_element_is_visible(self.send_picture_loc, '发送图片').click()
+            self.delay(5)
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('定位群聊图片栏异常')
+            raise e
 
-    def delete_message(self, msg):
+    def handle_message(self, msg=None, action='withdraw', msg_type='text'):
         """
-        删除违规消息
-        :param msg: 被删除的消息内容
+        处理消息（撤回或删除）
+        :param msg: 被处理的消息内容
+        :param action: 操作类型 ('withdraw' 或 'delete')
+        :param msg_type: 消息类型 ('text' 或 'picture')
         :return:
         """
-        max_attempts = 5  # 最大尝试次数
+        max_attempts = 10  # 最大尝试次数
         attempts = 0
+
         while attempts < max_attempts:
             try:
-                # 被删除的消息
-                ele = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")')
-                TouchAction(self.driver).long_press(ele).perform()
-                # 等待删除按钮出现
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    self.delay(1)
-                    self.wait_element_is_visible(self.delete_btn_loc, '删除按钮').click()
-                    self.logger.info('违规消息删除成功')
+                if msg_type == 'text' and msg:
+                    locator = f'new UiSelector().text("{msg}").instance(0)'
+                elif msg_type == 'picture':
+                    locator = 'new UiSelector().resourceId("com.smwl.x7market:id/message_item_thumb_thumbnail").instance(0)'
+                else:
+                    self.logger.error('无效的消息类型或消息内容')
                     return
+
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, locator):
+                    ele = self.driver.find_element(MobileBy.ANDROID_UIAUTOMATOR, locator)
+                    TouchAction(self.driver).long_press(ele).perform()
+                    if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
+                        if action == 'withdraw':
+                            self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
+                            self.logger.info(f'{msg_type} 撤回成功')
+                        elif action == 'delete':
+                            self.wait_element_is_visible(self.delete_btn_loc, '删除按钮').click()
+                            self.logger.info(f'{msg_type} 删除成功')
+                        self.delay(1)
+                    else:
+                        attempts += 1
+                        self.delay(1)
+                else:
+                    self.logger.info(f'不存在需要处理的 {msg_type}')
+                    break
             except Exception as e:
                 self.get_page_screenshot()
-                self.logger.error('定位群聊输入框异常')
-                attempts += 1
-                if attempts >= max_attempts:
-                    raise e
+                self.logger.error(f'处理 {msg_type} 异常: {e}')
+                raise e
+        self.logger.info(f'在尝试 {max_attempts} 次后处理完成 {msg_type}')
+
+    def check_element(self, element_type='message', content=None):
+        """
+        检查元素是否存在
+        :param element_type: 元素类型 ('message', 'alert', 'picture')
+        :param content: 消息内容 (仅在 element_type 为 'message' 时使用)
+        :return: bool
+        """
+        try:
+            if element_type == 'message' and content:
+                locator = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}")')
+            elif element_type == 'alert':
+                locator = (MobileBy.ID, 'com.smwl.x7market:id/message_item_alert')
+            elif element_type == 'picture':
+                locator = (MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
+            else:
+                self.logger.error('无效的元素类型或内容')
+                return False
+
+            if self.wait(*locator):
+                return True
+            else:
+                return False
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error(f'检查 {element_type} 失败: {e}')
+            raise e
 
     def add_emoji(self):
         """
@@ -229,100 +258,4 @@ class IMPage(AppBasePage):
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('删除表情失败')
-            raise e
-
-    def send_picture(self):
-        """
-        发送图片
-        :return:
-        """
-        try:
-            self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7手游需获取如下权限")'):
-                self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
-            self.system_allow_permission()
-            self.wait_element_is_visible(self.select_picture, '选择图片').click()
-            self.wait_element_is_visible(self.send_picture_loc, '发送图片').click()
-            self.delay(5)
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('定位群聊图片栏异常')
-            raise e
-
-    def withdraw_picture(self):
-        """
-        撤回图片
-        :return:
-        """
-        max_attempts = 5  # 最大尝试次数
-        attempts = 0
-        while attempts < max_attempts:
-            try:
-                # 被撤回的图片
-                ele = self.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail')
-                TouchAction(self.driver).long_press(ele).perform()
-                # 等待撤回按钮出现
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_long_press_rv'):
-                    self.delay(1)
-                    self.wait_element_is_visible(self.withdraw_btn_loc, '撤回按钮').click()
-                    toast = self.get_toast_msg()
-                    self.logger.info('图片撤回成功')
-                    return toast
-            except Exception as e:
-                self.get_page_screenshot()
-                self.logger.error('定位群聊输入框异常')
-                attempts += 1
-                if attempts >= max_attempts:
-                    raise e
-
-    def verify_message(self, msg):
-        """
-        校验消息/通用表情发送状态
-        :param msg:
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{msg}")'):
-                self.logger.info('发送成功')
-                return True
-            else:
-                self.get_page_screenshot()
-                self.logger.error('找不到发送的消息/通用表情')
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('发送异常')
-            raise e
-
-    def verify_alert_message(self):
-        """
-        校验是否发言违规/发送失败
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_alert'):
-                self.logger.info('存在违规icon')
-                return True
-            else:
-                self.logger.info('找不到违规icon')
-                return False
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('违规消息发送异常')
-            raise e
-
-    def verify_picture(self):
-        """
-        校验图片发送状态
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_thumb_thumbnail') and self.wait(MobileBy.ID, 'com.smwl.x7market:id/message_item_portrait_right'):
-                self.logger.info('图片发送成功')
-                return True
-            else:
-                self.get_page_screenshot()
-                self.logger.error('找不到发送的图片')
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('图片发送异常')
             raise e

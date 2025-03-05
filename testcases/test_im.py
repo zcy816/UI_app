@@ -26,7 +26,7 @@ class TestIM(BaseCase):
         im.send_messages('test')
         # 3、断言
         try:
-            assert im.verify_message('test') is True
+            assert im.check_element(element_type='message', content='test') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -42,10 +42,10 @@ class TestIM(BaseCase):
         # 1、进入群聊
         im = IMPage(to_im_page)
         # 2、撤回消息
-        toast = im.withdraw_messages('test')
+        im.handle_message(msg='test', action='withdraw', msg_type='text')
         # 3、断言
         try:
-            assert toast == '撤回成功'
+            assert im.check_element(element_type='message', content='test') is False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -65,7 +65,7 @@ class TestIM(BaseCase):
         im.send_messages('共产党')
         # 3、断言
         try:
-            assert im.verify_alert_message() is True
+            assert im.check_element(element_type='alert') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -81,10 +81,10 @@ class TestIM(BaseCase):
         # 1、进入群聊
         im = IMPage(to_im_page)
         # 2、删除消息
-        im.delete_message('共产党')
+        im.handle_message(msg='共产党', action='delete', msg_type='text')
         # 3、断言
         try:
-            assert im.verify_alert_message() is False
+            assert im.check_element(element_type='alert') is False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -103,7 +103,7 @@ class TestIM(BaseCase):
         im.send_messages('[可爱]')
         # 3、断言
         try:
-            assert im.verify_message('[可爱]') is True
+            assert im.check_element(element_type='message', content='[可爱]') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -119,10 +119,10 @@ class TestIM(BaseCase):
         # 1、进入群聊
         im = IMPage(to_im_page)
         # 2、撤回通用表情
-        toast = im.withdraw_messages('[可爱]')
+        im.handle_message(msg='[可爱]', action='withdraw', msg_type='text')
         # 3、断言
         try:
-            assert toast == '撤回成功'
+            assert im.check_element(element_type='message', content='[可爱]') is False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -180,7 +180,7 @@ class TestIM(BaseCase):
         im.send_picture()
         # 3、断言
         try:
-            assert im.verify_picture() is True
+            assert im.check_element(element_type='picture') is True
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -196,10 +196,10 @@ class TestIM(BaseCase):
         # 1、进入群聊
         im = IMPage(to_im_page)
         # 2、撤回图片
-        toast = im.withdraw_picture()
+        im.handle_message(action='withdraw', msg_type='picture')
         # 3、断言
         try:
-            assert toast == '撤回成功'
+            assert im.check_element(element_type='picture') is False
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

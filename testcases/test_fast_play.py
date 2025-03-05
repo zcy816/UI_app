@@ -20,6 +20,7 @@ class TestFastPlay(BaseCase):
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
     @pytest.mark.run(order=82)
+    @pytest.mark.skip(reason='玩过的游戏列表不可控')
     @allure.title('启动32位快玩游戏')
     def test_install_32bit(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

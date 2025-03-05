@@ -98,7 +98,7 @@ class FastPlayPage(AppBasePage, BaseCase):
             # 等待下载安装完成
             down = DownloadInstall(self.driver)
             down.app_install(10)
-            self.delay(30)
+            self.delay(timeout)
         # 启动快玩游戏
         try:
             self.system_allow_permission()
