@@ -234,19 +234,14 @@ class LivePage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bg_iv'):
                 self.wait_element_is_visible(self.group_live_loc,'群聊直播').click()
-                self.delay(1)
-                text = self.wait_element_is_visible(self.live_input_loc,'获取控件文本').get_text()
-                return text
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_entrance_tv'):
                 self.wait_element_is_visible(self.group_live_time, '群聊直播预告').click()
-                self.delay(1)
-                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error("定位群聊直播异常")
+            self.delay(1)
+            text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+            return text
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error("定位群聊直播异常")
             raise e
 
     def exit_group(self):
