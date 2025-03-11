@@ -36,6 +36,9 @@ class NavigationPage(AppBasePage):
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
 
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')
+
     def switch_navigation(self, nav_name):
         """
         切换到名字为nav_name的页面
@@ -55,6 +58,8 @@ class NavigationPage(AppBasePage):
             self.wait_element_is_visible(self.buy_tab_loc, '购买分栏').click()
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_btn_loc, '导航到我的').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("云挂机闲置提醒")'):
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             self.wait_element_is_visible(self.played_tab_loc, '我玩过的分栏').click()
         else:
             raise ValueError('没有这个菜单')
