@@ -218,8 +218,18 @@ class MyPage(AppBasePage):
         self.wait_element_is_visible(self.select_message_loc, '勾选消息').click()
         self.wait_element_is_visible(self.delete_btn_loc, '确认删除').click()
         self.delay(0.5)
-        toast = self.get_toast_msg()
-        return toast
+        try:
+            toast = self.get_toast_msg()
+            return toast
+        except Exception as e:
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7温馨提醒")'):
+                self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
+                toast = self.get_toast_msg()
+                return toast
+            else:
+                self.get_page_screenshot()
+                self.logger.error('删除消息失败')
+                raise e
 
     def enter_voucher_page(self):
         """

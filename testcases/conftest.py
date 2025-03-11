@@ -365,7 +365,6 @@ def to_live_page(driver):
     # 2、进入直播间
     gp = GamePage(driver)
     gp.enter_live_page()
-    gp.delay(3)
     yield driver
 
 
