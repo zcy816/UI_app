@@ -153,7 +153,7 @@ class TradePage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.record_column_loc, '进入记录页面').click()
-        self.wait_element_is_visible(self.record_buy_loc, '记录-购买')
+        self.wait_element_is_visible(self.record_buy_loc, '记录-购买').click()
         self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
         self.delay(1)
 
