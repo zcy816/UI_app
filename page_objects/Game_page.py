@@ -196,6 +196,7 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)', 10):
             game = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
+            self.delay(1)
             self.wait_element_is_visible(game, '选择游戏').click()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")', 10):
                 self.logger.info('进入游戏详情页成功')

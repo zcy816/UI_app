@@ -9,8 +9,6 @@ import pytest
 import allure
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
-from page_objects.live_page import LivePage
-from page_objects.base_page import AppBasePage
 
 
 @pytest.mark.share
@@ -56,8 +54,8 @@ class TestShare(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启APP
-            sp.restart_app()
+            # 返回APP
+            sp.return_app()
             # 清理第三方分享进程
             sp.clear_share_process()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
