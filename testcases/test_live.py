@@ -34,11 +34,6 @@ class TestLive(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 关闭礼物特效
-            lp.close_gift_effect()
-            # 收起列表
-            lp.return_once()
-            lp.delay(1)
             # 返回APP首页
             lp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

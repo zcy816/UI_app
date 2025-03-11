@@ -213,7 +213,7 @@ class TradePage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.rule_btn_loc, '查看规则').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")', 30):
             text = self.wait_element_is_visible(self.hot_question_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc, '返回').click()
             return text
@@ -342,8 +342,8 @@ class TradePage(AppBasePage):
         attempts = 0
         while attempts < max_attempts:
             try:
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_share_iv'):
-                    self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+                self.wait_element_is_visible(self.share_btn_loc, '分享').click()
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信")', 5):
                     break
                 else:
                     attempts += 1

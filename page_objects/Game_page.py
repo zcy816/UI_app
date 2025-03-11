@@ -146,9 +146,19 @@ class GamePage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("直播")'):
                 self.logger.info('首发游戏正在直播')
                 self.wait_element_is_visible(self.enter_live_btn, '进入直播间').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 30):
+                    self.logger.info('进入直播间成功')
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('直播间未找到输入框')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv'):
                 self.logger.info('主播离开一下')
                 self.wait_element_is_visible(self.live_time_icon, '点击直播预告时间').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 30):
+                    self.logger.info('进入直播间成功')
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('直播间未找到输入框')
             else:
                 self.get_page_screenshot()
                 self.logger.error('首发游戏没有进行直播')

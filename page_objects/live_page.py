@@ -135,13 +135,21 @@ class LivePage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/living_entrance_ll'):
                 self.logger.info('首发游戏正在直播')
                 self.wait_element_is_visible(self.live_icon, '直播中icon').click()
-                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
-                return text
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 30):
+                    text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+                    return text
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('直播间未找到输入框')
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv'):
                 self.logger.info('主播离开一下')
                 self.wait_element_is_visible(self.live_time_icon, '预告时间icon').click()
-                text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
-                return text
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_bottom_tv', 30):
+                    text = self.wait_element_is_visible(self.live_input_loc, '获取控件文本').get_text()
+                    return text
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('直播间未找到输入框')
             else:
                 self.get_page_screenshot()
                 self.logger.error('首发游戏没有直播')
@@ -265,27 +273,6 @@ class LivePage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             raise e
-
-    def close_gift_effect(self):
-        """
-        关闭礼物特效
-        :return:
-        toast:已关闭礼物特效
-        """
-        max_attempts = 3  # 最大尝试次数
-        attempts = 0
-        self.wait_element_is_visible(self.live_settings_loc, '直播设置').click()
-        while attempts < max_attempts:
-            try:
-                self.wait_element_is_visible(self.gift_effect_loc, '关闭礼物特效').click()
-                if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                    break
-            except Exception as e:
-                self.get_page_screenshot()
-                self.logger.error('关闭礼物特效失败')
-                attempts += 1
-                if attempts >= max_attempts:
-                    raise e
 
     def live_rule(self):
         """

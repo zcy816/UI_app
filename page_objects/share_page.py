@@ -41,7 +41,7 @@ class SharePage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('分享渠道未找到')
             raise e
-        self.delay(3)
+        self.delay(5)
         self.system_allow_permission()
         text = self.get_current_package()
         return text

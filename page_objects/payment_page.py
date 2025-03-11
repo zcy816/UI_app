@@ -109,7 +109,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -131,7 +131,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -151,7 +151,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()
@@ -171,7 +171,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")'):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
                 p = random.choice(self.channel2)
                 self.wait_element_is_visible(p, '随机选择支付渠道').click()

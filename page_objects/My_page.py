@@ -288,7 +288,7 @@ class MyPage(AppBasePage):
         """
         try:
             self.wait_element_is_visible(self.service_btn_loc, '客服').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/editTextMessage', 5):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/editTextMessage', 30):
                 text = self.wait_element_is_visible(self.input_btn_loc, '获取控件文本').get_text()
                 self.return_once()
                 return text
