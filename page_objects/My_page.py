@@ -227,7 +227,7 @@ class MyPage(AppBasePage):
             toast = self.get_toast_msg()
             return toast
         except Exception as e:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7温馨提醒")'):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv'):
                 self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
                 toast = self.get_toast_msg()
                 return toast
