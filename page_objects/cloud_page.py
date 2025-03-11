@@ -103,7 +103,11 @@ class CloudPage(AppBasePage, BaseCase):
                 self.delay(1)
                 self.wait_element_is_visible(self.search_input_loc, "输入游戏名").send_keys(game_name)
                 self.wait_element_is_visible(self.search_btn_loc, "搜索").click()
-                self.delay(3)
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/search_result_cloud_on_hook_tv', 10):
+                    self.logger.info('搜索成功')
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('搜索失败')
             else:
                 self.get_page_screenshot()
                 self.logger.error('无设备/设备未处于挂机中状态')

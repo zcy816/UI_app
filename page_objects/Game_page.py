@@ -176,7 +176,7 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")', 10):
             search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")')
             text = self.wait_element_is_visible(search_result, '获取控件文本').get_text()
             return text
@@ -190,20 +190,28 @@ class GamePage(AppBasePage, BaseCase):
         :param game_name:
         :return:
         """
-        game = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
         self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
         self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-        self.delay(2)
-        self.wait_element_is_visible(game, '选择游戏').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)', 10):
+            game = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
+            self.wait_element_is_visible(game, '选择游戏').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")', 10):
+                self.logger.info('进入游戏详情页成功')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('没有找到详情页')
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有搜索出对应游戏')
 
     def enter_game_share(self):
         """
         进入游戏详情页分享界面
         :return:
         """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_right_iv',5):
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_right_iv',10):
             self.wait_element_is_visible(self.share_btn_loc, '分享').click()
         else:
             self.get_page_screenshot()
@@ -215,6 +223,11 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.community_loc, '进入社区').click()
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/community_publish_sl'):
+            self.logger.info('进入社区成功')
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有找到社区发布按钮')
 
     def enter_cloud_game(self):
         """

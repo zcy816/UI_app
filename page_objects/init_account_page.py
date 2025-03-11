@@ -207,11 +207,14 @@ class InitAccountPage(AppBasePage, BaseCase):
         删除上架提醒
         :return:
         """
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/remind_set_tv").instance(0)'):
                 self.wait_element_is_visible(self.set_btn_loc, '设置').click()
                 self.wait_element_is_visible(self.delete_btn_loc, '删除').click()
                 self.delay(1)
+                attempts += 1
             else:
                 self.wait_element_is_visible(self.back_btn_loc, '返回开局号列表').click()
                 break
@@ -283,9 +286,13 @@ class InitAccountPage(AppBasePage, BaseCase):
         """
         try:
             self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
-            self.delay(2)
-            text = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()
-            return text
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/root_cl', 5):
+                text = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()
+                self.logger.info(f'角色筛选结果：{text}')
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('未获取到角色筛选结果')
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('角色筛选失败')
@@ -316,9 +323,13 @@ class InitAccountPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.reset_btn_loc, '重置').click()
             self.delay(1)
             self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
-            self.delay(2)
-            text = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()
-            return text
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/root_cl', 5):
+                text = self.wait_element_is_visible(self.choose_role_sort, '获取控件文本').get_text()
+                self.logger.info(f'角色筛选结果：{text}')
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('未获取到角色筛选结果')
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('角色重置失败')

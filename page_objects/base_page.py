@@ -391,13 +391,13 @@ class AppBasePage(BasePage):
                 self.logger.error('捕获toast文本失败')
                 raise e
 
-    def get_toast_msg(self, action='', timeout=3, poll_frequency=0.1, retries=2):
+    def get_toast_msg(self, action='', timeout=3, poll_frequency=0.1, retries=1):
         """
         获取toast信息
         :param action: 操作描述
         :param timeout: 最大等待时间，默认3秒
         :param poll_frequency: 轮询间隔，默认0.1秒
-        :param retries: 重试次数，默认2次
+        :param retries: 重试次数，默认1次
         :return: toast消息的文本
         """
         self.action = action

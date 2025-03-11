@@ -14,10 +14,10 @@ from page_objects.share_page import SharePage
 class CommunityPage(AppBasePage, BaseCase):
     name = '社区功能'
 
-    # 帖子搜索
+    # 搜索输入框
     search_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/community_search_rl')
 
-    # 搜索输入框
+    # 搜索输入框2
     search_input_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/community_search_et')
 
     # 搜索按钮
@@ -105,14 +105,17 @@ class CommunityPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.search_input_loc, '搜索输入框').click()
                 self.wait_element_is_visible(self.search_input_loc2, '输入文本').send_keys(content)
                 self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-                self.delay(3)
-                self.wait_element_is_visible(self.search_new_loc, '最新').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)'):
-                    search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)')
-                    self.wait_element_is_visible(search_result, '进入内页').click()
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("全部")', 10):
+                    self.wait_element_is_visible(self.search_new_loc, '最新').click()
+                    if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)', 10):
+                        search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)')
+                        self.wait_element_is_visible(search_result, '进入内页').click()
+                    else:
+                        self.get_page_screenshot()
+                        self.logger.error('搜索结果异常,无法进入内页')
                 else:
                     self.get_page_screenshot()
-                    self.logger.error('搜索结果异常,无法进入内页')
+                    self.logger.error('搜索功能异常')
             else:
                 self.get_page_screenshot()
                 self.logger.error('定位搜索框异常')

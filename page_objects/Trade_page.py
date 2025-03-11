@@ -200,9 +200,17 @@ class TradePage(AppBasePage):
             self.wait_element_is_visible(self.search_icon, '搜索icon').click()
             self.wait_element_is_visible(self.search_game, '搜索框').send_keys(game_name)
             self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-            self.delay(1)
-            search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
-            self.wait_element_is_visible(search_result, '搜索结果').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")', 10):
+                search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
+                self.wait_element_is_visible(search_result, '搜索结果').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe', 10):
+                    self.logger.info('搜索游戏角色正常')
+                else:
+                    self.get_page_screenshot()
+                    self.logger.error('搜索游戏角色异常')
+            else:
+                self.get_page_screenshot()
+                self.logger.error('没有搜索出对应游戏')
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('搜索游戏角色异常')
@@ -322,17 +330,21 @@ class TradePage(AppBasePage):
         取消收藏角色
         :return:
         """
-        while True:
+        max_attempts = 5  # 最大尝试次数
+        attempts = 0
+        while attempts < max_attempts:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_mydeal_shoucang_more_iv").instance(0)'):
                 try:
                     self.wait_element_is_visible(self.more_btn_loc2, '更多').click()
                     self.wait_element_is_visible(self.cancel_collection_loc, '取消收藏').click()
+                    self.delay(1)
                 except Exception as e:
                     self.get_page_screenshot()
                     self.logger.error('取消收藏角色异常')
                     raise e
             else:
                 break
+            attempts += 1
 
     def share_role(self):
         """
