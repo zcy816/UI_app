@@ -5,23 +5,42 @@
 # @Author: Test-hejunrong
 # @Time: 2023/8/24 18:47
 
-import os
 import time
 import allure
-
+import subprocess
+import webbrowser
+from manage_server import ManageDevices, ManageAppiumServer
 
 if __name__ == '__main__':
-    # 时间戳为文件夹命名
-    name = time.strftime('%Y-%m-%d')
-    reportName = time.strftime('%H-%M-%S')
-    # 执行测试并生成allure的json文件
-    os.system('pytest -vs --durations=0 --alluredir ./result/allure/{}/{}'.format(name, reportName))
-    # 生成测试报告
-    command = os.system('allure generate ./result/allure/{}/{} -o ./result/report/{}/{}'.format(name, reportName, name, reportName))
-    # 异常截图
-    allure.attach(command, name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
-    # 打开测试报告
-    os.system('allure open -h 127.0.0.1 -p 8888 ./result/report/{}/{}'.format(name, reportName))
+    # 获取设备信息
+    md = ManageDevices()
+    devices_info = md.get_devices_info()
+
+    # 启动 Appium 服务器
+    ms = ManageAppiumServer(appium_path='appium')
+    devices_info = ms.start_appium_server(devices_info=devices_info)
+
+    try:
+        # 时间戳为文件夹命名
+        name = time.strftime('%Y-%m-%d')
+        reportName = time.strftime('%H-%M-%S')
+        # 执行测试并生成allure的json文件
+        subprocess.run(['pytest', '-vs', '--durations=0', '--alluredir', f'./result/allure/{name}/{reportName}'])
+        # 生成测试报告
+        command = subprocess.run(['allure', 'generate', f'./result/allure/{name}/{reportName}', '-o', f'./result/report/{name}/{reportName}'])
+        # 异常截图
+        allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
+        # 打开测试报告
+        report_path = f'http://localhost:63342/UI_auto/result/report/{name}/{reportName}/index.html'
+        webbrowser.open(report_path)
+    finally:
+        # 将设备状态从 busy 变为 free
+        for device in devices_info:
+            if device['status'] == 'busy':
+                device['status'] = 'free'
+                print('测试结束,设备状态已重置')
+        # 停止 Appium 服务器
+        ms.stop_appium_server(devices_info=devices_info)
 
     # pytest.main([
     #         '--report=_reports',
