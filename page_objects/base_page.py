@@ -703,7 +703,8 @@ class AppBasePage(BasePage):
         try:
             if brand in ["xiaomi", "redmi"]:
                 permission_locators = [
-                    (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button', '仅在使用中允许'),
+                    (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("仅在使用中允许")', '仅在使用中允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许')
                 ]
             elif brand in ["oppo", "vivo"]:
@@ -714,9 +715,9 @@ class AppBasePage(BasePage):
                 ]
             else:
                 permission_locators = [
+                    (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
-                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续")', '继续'),
-                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")', '确定')
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(1)', '允许'),
                 ]
             max_attempts = 3  # 最大尝试次数
             attempts = 0
