@@ -22,7 +22,6 @@ class TestDownloadInstall(BaseCase):
     name = "下载安装"
     package_name = 'com.fyd.x7sy'
 
-    # 小米设备执行需要关掉 MIUI优化，鸿蒙设备暂不支持
     @pytest.mark.run(order=84)
     @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):

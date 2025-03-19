@@ -699,30 +699,46 @@ class AppBasePage(BasePage):
         系统允许权限，兼容不同品牌设备的权限弹窗处理。
         :return:
         """
-        # 权限弹窗元素
-        permission_locators = [
-            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
-            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续") ', '继续'),
-            (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")', '确定')
-        ]
-        max_attempts = 3  # 最大尝试次数
-        attempts = 0
-        # 检查并点击权限弹窗元素
-        while attempts < max_attempts:
-            element_clicked = False
-            for locator in permission_locators:
-                try:
-                    if self.wait_element_is_visible_without_log(locator[:2], locator[2], timeout=1):
-                        self.click()
-                        self.logger.info(f"点击{locator[2]}按钮成功")
-                        element_clicked = True
-                        break  # 点击后跳出内层循环，重新开始检查
-                except Exception:
-                    continue  # 如果当前定位器点击失败，尝试下一个定位器
-            if not element_clicked:
-                attempts += 1
-            if attempts >= max_attempts:
-                break  # 如果达到最大尝试次数，终止循环
+        brand = self.get_phone_brand()
+        try:
+            if brand in ["xiaomi", "redmi"]:
+                permission_locators = [
+                    (MobileBy.ID, 'com.lbe.security.miui:id/permission_allow_foreground_only_button', '仅在使用中允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许')
+                ]
+            elif brand in ["oppo", "vivo"]:
+                permission_locators = [
+                    (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许")', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许本次安装")', '允许本次安装')
+                ]
+            else:
+                permission_locators = [
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续")', '继续'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")', '确定')
+                ]
+            max_attempts = 3  # 最大尝试次数
+            attempts = 0
+            # 检查并点击权限弹窗元素
+            while attempts < max_attempts:
+                element_clicked = False
+                for locator in permission_locators:
+                    try:
+                        if self.wait_element_is_visible_without_log(locator[:2], locator[2], timeout=1):
+                            self.click()
+                            self.logger.info(f"点击{locator[2]}按钮成功")
+                            element_clicked = True
+                            break  # 点击后跳出内层循环，重新开始检查
+                    except Exception:
+                        continue  # 如果当前定位器点击失败，尝试下一个定位器
+                if not element_clicked:
+                    attempts += 1
+                if attempts >= max_attempts:
+                    break  # 如果达到最大尝试次数，终止循环
+        except Exception as e:
+            self.logger.error(f"处理权限弹窗时发生异常：{e}")
+            raise e
 
     @staticmethod
     def check_live_time():
@@ -815,6 +831,7 @@ class AppBasePage(BasePage):
         """
         device_id = AppBasePage.get_device_id()
         brand = subprocess.check_output(f'adb -s {device_id} shell getprop ro.product.brand', shell=True).decode().strip().lower()
+        logger.info(f"手机品牌：{brand}")
         return brand
 
     @staticmethod
@@ -825,6 +842,7 @@ class AppBasePage(BasePage):
         """
         device_id = AppBasePage.get_device_id()
         sim = subprocess.check_output(f'adb -s {device_id} shell getprop gsm.sim.state', shell=True).decode().strip().lower().split(',')[0]
+        logger.info(f'sim卡状态：{sim}')
         return sim
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):

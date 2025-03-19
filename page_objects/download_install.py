@@ -39,17 +39,14 @@ class DownloadInstall(AppBasePage, BaseCase):
     # MIUI安装按钮
     miui_install_btn = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")')
 
-    # MIUI/vivo完成按钮
+    # MIUI完成按钮
     finish_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("完成")')
 
-    # OPPO完成按钮
-    oppo_finish_btn = (MobileBy.ID, 'com.android.packageinstaller:id/done_button')
+    # 安装完成文本
+    finish_text_Loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装完成")')
 
-    # OPPO继续安装
-    oppo_continue_install = (MobileBy.ID, 'com.oplus.appdetail:id/view_bottom_guide_continue_install_btn')
-
-    # vivo继续安装
-    vivo_continue_install = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")')
+    # OPPO/vivo继续安装
+    continue_install_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")')
 
     def details_download(self):
         """
@@ -82,6 +79,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.definition_btn_loc, '查看清晰度').click()
+        self.delay(1)
         self.wait_element_is_visible(self.cloud_download_btn_loc, '点击下载').click()
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/title_tv', 30):
@@ -101,14 +99,11 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         brand = self.get_phone_brand()
         try:
-            if brand == "xiaomi" or "redmi":
+            if brand in ["xiaomi", "redmi"]:
                 text = self.install_for_xiaomi(timeout)
                 return text
-            elif brand == "vivo":
-                text = self.install_for_vivo(timeout)
-                return text
-            elif brand == "oppo":
-                text = self.install_for_oppo(timeout)
+            elif brand in ["oppo", "vivo"]:
+                text = self.install_for_oppo_vivo(timeout)
                 return text
             else:
                 self.logger.error(f'不支持的手机品牌：{brand}')
@@ -140,42 +135,20 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def install_for_oppo(self, timeout):
+    def install_for_oppo_vivo(self, timeout):
         """
-        oppo手机安装
+        OPPO/vivo手机安装
         :param timeout:
         :return:
         """
         try:
             self.system_allow_permission()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
-                self.delay(5)
-                self.wait_element_is_visible(self.oppo_continue_install, '继续安装').click()
-                if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/center_text', timeout):
-                    text = self.wait_element_is_visible(self.oppo_finish_btn, '获取控件文本').get_text()
-                    self.wait_element_is_visible(self.oppo_finish_btn, '完成').click()
-                    return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error("游戏安装页面异常")
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
-
-    def install_for_vivo(self, timeout):
-        """
-        vivo手机安装
-        :param self:
-        :param timeout:
-        :return:
-        """
-        self.system_allow_permission()
-        try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
-                self.wait_element_is_visible(self.vivo_continue_install, '继续安装').click()
+                self.delay(10)
+                self.wait_element_is_visible(self.continue_install_loc, '继续安装').click()
                 if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装完成")', timeout):
-                    text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
-                    self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+                    text = self.wait_element_is_visible(self.finish_text_Loc, '获取控件文本').get_text()
+                    self.return_desktop()
                     return text
             else:
                 self.get_page_screenshot()
