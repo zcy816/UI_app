@@ -63,10 +63,10 @@ class TestCommunity(BaseCase):
         # 1、进入社区页
         cp = CommunityPage(to_community_page)
         # 2、点赞评论
-        text1, text2 = cp.like_post()
+        text = cp.like_post()
         # 3、断言
         try:
-            assert text1 < text2
+            assert text == '1'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

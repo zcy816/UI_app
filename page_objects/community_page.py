@@ -56,8 +56,11 @@ class CommunityPage(AppBasePage, BaseCase):
     # 云信发送按钮
     send_icon_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_commit_iv')
 
+    # 点赞icon
+    like_icon_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/click_like_iv").instance(1)')
+
     # 点赞数
-    like_num_loc = (MobileBy.ID, 'com.smwl.x7market:id/comment_like_amount_tv')
+    like_num_loc = (MobileBy.ID, 'com.smwl.x7market:id/click_like_number_tv')
 
     # 更多按钮
     more_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_operate_tv')
@@ -149,12 +152,11 @@ class CommunityPage(AppBasePage, BaseCase):
         :return:
         """
         try:
+            self.wait_element_is_visible(self.like_icon_loc, '点赞icon').click()
+            self.delay(1)
             number = self.wait_element_is_visible(self.like_num_loc, '点赞数')
-            text1 = number.get_text()
-            self.wait_element_is_visible(self.like_num_loc, '点赞').click()
-            number = self.wait_element_is_visible(self.like_num_loc, '点赞数')
-            text2 = number.get_text()
-            return text1, text2
+            text = number.get_text()
+            return text
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('点赞失败')
