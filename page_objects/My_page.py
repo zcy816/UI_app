@@ -326,6 +326,7 @@ class MyPage(AppBasePage):
                     self.wait_element_is_visible(self.service_btn_loc, '联系客服').click()
                     self.return_once()
                 else:
+                    self.return_home()
                     break
             except Exception as e:
                 self.get_page_screenshot()
