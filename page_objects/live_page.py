@@ -17,6 +17,7 @@ class LivePage(AppBasePage, BaseCase):
 
     # 今日首发游戏名称
     game_name = (MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv')
+    game_name2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/gameName_tv").instance(0)')
 
     # 直播中icon
     live_icon = (MobileBy.ID, 'com.smwl.x7market:id/living_entrance_ll')
@@ -127,7 +128,10 @@ class LivePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            live_game = self.wait_element_is_visible(self.game_name, '获取首发游戏名称').get_text()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv'):
+                live_game = self.wait_element_is_visible(self.game_name, '获取首发游戏名称').get_text()
+            else:
+                live_game = self.wait_element_is_visible(self.game_name2, '获取首发游戏名称').get_text()
             self.wait_element_is_visible(self.search_game_loc, '首页搜索游戏框').click()
             self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(live_game)
             self.delay(1)

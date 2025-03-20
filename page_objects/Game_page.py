@@ -36,7 +36,7 @@ class GamePage(AppBasePage, BaseCase):
     sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_transition_iv')
 
     # 今日首发游戏
-    first_publish_loc = (MobileBy.ID, 'com.smwl.x7market:id/banner_game_name_tv')
+    first_publish_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日首发")')
 
     # 进入直播间
     enter_live_btn = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("进入直播间")')

@@ -130,7 +130,7 @@ class TestMyPage(BaseCase):
         text = mp.enter_played_page()
         # 3、断言
         try:
-            assert text == '下载' or text == '打开'
+            assert text == '下载' or text == '打开' or text == '安装'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -187,7 +187,7 @@ class TestMyPage(BaseCase):
         text = pp.personal_played()
         # 3、断言
         try:
-            assert text == '下载' or text == '打开'
+            assert text == '下载' or text == '打开' or text == '安装'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

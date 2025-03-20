@@ -280,7 +280,7 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.balance_btn_loc, '余额').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("2,000")', 30):
             self.logger.info('充值页面正常')
         else:
             self.get_page_screenshot()

@@ -41,18 +41,14 @@ class TestDownloadInstall(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 1、返回手机桌面
-            di.return_desktop()
-            di.delay(1)
-            # 2、卸载游戏
+            # 1、卸载游戏
             di.uninstall_game(self.package_name)
             di.delay(1)
-            # 3、重启APP
+            # 2、重启APP
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=85)
-    @pytest.mark.skip(reason='玩过的游戏列表不可控')
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -71,13 +67,10 @@ class TestDownloadInstall(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 1、返回手机桌面
-            di.return_desktop()
-            di.delay(1)
-            # 2、卸载游戏
+            # 1、卸载游戏
             di.uninstall_game(self.package_name)
             di.delay(1)
-            # 3、重启APP
+            # 2、重启APP
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
@@ -100,13 +93,10 @@ class TestDownloadInstall(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 1、返回手机桌面
-            di.return_desktop()
-            di.delay(1)
-            # 2、卸载游戏
+            # 1、卸载游戏
             di.uninstall_game(self.package_name)
             di.delay(1)
-            # 3、清除APP缓存
+            # 2、清除APP缓存
             di.restart_app()
             np = NavigationPage(to_cloud_game_page)
             np.switch_navigation('我的')

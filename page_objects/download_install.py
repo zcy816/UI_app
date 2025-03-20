@@ -30,9 +30,6 @@ class DownloadInstall(AppBasePage, BaseCase):
     # 前往安装按钮
     go_to_install = (MobileBy.ID, 'com.smwl.x7market:id/go_to_install_tv')
 
-    # 确定按钮
-    confirm_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")')
-
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/tv_I_know')
 
@@ -128,6 +125,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+                    self.return_desktop()
                     return text
                 else:
                     return None
@@ -164,9 +162,11 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         卸载游戏
         :param package_name
+        :param device_id:
         :return:
         """
-        command = ["adb", "uninstall", package_name]
+        device_id = self.get_device_id()
+        command = ["adb", "-s", device_id, "uninstall", package_name]
         process = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         stdout = process.stdout
         stderr = process.stderr

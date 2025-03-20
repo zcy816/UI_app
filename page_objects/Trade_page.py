@@ -356,7 +356,7 @@ class TradePage(AppBasePage):
         while attempts < max_attempts:
             try:
                 self.wait_element_is_visible(self.share_btn_loc, '分享').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信")', 5):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("朋友圈")', 5):
                     break
                 else:
                     attempts += 1
