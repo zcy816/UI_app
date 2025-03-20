@@ -705,17 +705,28 @@ class AppBasePage(BasePage):
                 permission_locators = [
                     (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("仅在使用中允许")', '仅在使用中允许'),
-                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许')
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(1)', '允许')
                 ]
             elif brand in ["oppo", "vivo"]:
                 permission_locators = [
                     (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许")', '允许'),
-                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许本次安装")', '允许本次安装')
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许本次安装")', '允许本次安装'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("始终允许")', '始终允许')
+                ]
+            elif brand == "sony":
+                permission_locators = [
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")', '确定'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(1)', '允许'),
                 ]
             else:
                 permission_locators = [
                     (MobileBy.ID, 'com.android.permissioncontroller:id/permission_allow_button', '允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("仅在使用中允许")', '仅在使用中允许'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("允许本次安装")', '允许本次安装'),
+                    (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("始终允许")', '始终允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(0)', '允许'),
                     (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("允许").instance(1)', '允许'),
                 ]

@@ -100,10 +100,13 @@ class DownloadInstall(AppBasePage, BaseCase):
         brand = self.get_phone_brand()
         try:
             if brand in ["xiaomi", "redmi"]:
-                text = self.install_for_xiaomi(timeout)
+                text = self.install_for_general(timeout)
                 return text
             elif brand in ["oppo", "vivo"]:
                 text = self.install_for_oppo_vivo(timeout)
+                return text
+            elif brand == "sony":
+                text = self.install_for_general(timeout)
                 return text
             else:
                 self.logger.error(f'不支持的手机品牌：{brand}')
@@ -113,9 +116,9 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.logger.error(f"安装过程中发生异常：{e}")
             return None
 
-    def install_for_xiaomi(self, timeout):
+    def install_for_general(self, timeout):
         """
-        小米手机安装：关闭MIUI优化
+        通用安装：索尼直接调用，小米手机需要关闭MIUI优化
         :param timeout:
         :return:
         """
