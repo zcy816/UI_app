@@ -414,10 +414,10 @@ class AppBasePage(BasePage):
                 return text
             except Exception as e:
                 self.get_page_screenshot()
-                self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
+                self.logger.warning(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
                 attempt += 1
                 if attempt == retries:
-                    self.logger.error(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
+                    self.logger.warning(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
                     raise e
 
     def swipe_by_direction(self, direct='up', distance=200, duration=0, action=''):
@@ -767,7 +767,7 @@ class AppBasePage(BasePage):
         morning_start_hour, morning_start_minute = 9, 30
         morning_end_hour, morning_end_minute = 12, 30
         afternoon_start_hour, afternoon_start_minute = 15, 0
-        afternoon_end_hour, afternoon_end_minute = 17, 30
+        afternoon_end_hour, afternoon_end_minute = 17, 0
 
         # 检查当前时间是否在直播时间范围内
         if ((hour > morning_start_hour or (hour == morning_start_hour and minute >= morning_start_minute)) and
