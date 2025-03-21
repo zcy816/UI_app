@@ -302,6 +302,7 @@ class TradePage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.select_role, '进入角色详情页').click()
+        self.delay(2)
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/include'):
             self.logger.info('进入角色详情页正常')
         else:

@@ -223,6 +223,7 @@ class GamePage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('没有搜索出对应游戏')
+        self.delay(2)
 
     def enter_game_share(self):
         """
