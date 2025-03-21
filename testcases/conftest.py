@@ -332,6 +332,7 @@ def to_cloud_onhook_payment(driver):
     # 2、进入云挂机支付页面
     mp = MyPage(driver)
     mp.enter_cloud_onhook_payment()
+    mp.delay(1)
     yield driver
 
 

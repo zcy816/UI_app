@@ -399,6 +399,7 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机').click()
+        self.delay(1)
 
     def enter_cloud_onhook_payment(self):
         """
@@ -406,6 +407,7 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.cloud_onhook_loc, '云挂机').click()
+        self.delay(1)
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_tv'):
             self.wait_element_is_visible(self.cloud_buy_loc, '购买设备').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_title_tv'):
