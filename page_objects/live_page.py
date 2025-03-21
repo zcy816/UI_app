@@ -114,10 +114,10 @@ class LivePage(AppBasePage, BaseCase):
     share_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("分享")')
 
     # 微信分享
-    wechat_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信")')
+    wechat_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("微信")')
 
     # QQ分享
-    qq_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("QQ")')
+    qq_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("QQ")')
 
     # 直播分享渠道
     share_channel = [wechat_share, qq_share]

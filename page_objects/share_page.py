@@ -15,10 +15,10 @@ class SharePage(AppBasePage, BaseCase):
     name = '分享页面'
 
     # 微信好友分享
-    wechat_friend_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信")')
+    wechat_friend_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("微信")')
 
     # QQ好友分享
-    qq_friend_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("QQ")')
+    qq_friend_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("QQ")')
 
     # 微信朋友圈分享
     wechat_circle_share = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("朋友圈")')
