@@ -404,6 +404,8 @@ class InitAccountPage(AppBasePage, BaseCase):
         try:
             self.return_home()
             self.wait_element_is_visible(self.trade_btn_loc, '导航到交易').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv'):
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             tp = TradePage(self.driver)
             tp.view_buy_record()
             self.delay(1)
