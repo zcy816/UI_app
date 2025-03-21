@@ -89,7 +89,7 @@ class CommunityPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.create_btn_loc, '新建').click()
         self.wait_element_is_visible(self.edit_content_loc, '输入文本').send_keys(content)
         self.wait_element_is_visible(self.release_btn_loc, '发布').click()
-        self.delay(2)
+        self.delay(5)
         try:
             text = self.wait_element_is_visible(self.first_content_loc, '发布内容').get_text()
             return text
