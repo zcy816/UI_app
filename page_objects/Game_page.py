@@ -35,6 +35,9 @@ class GamePage(AppBasePage, BaseCase):
     # 签到按钮
     sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_transition_iv')
 
+    # 今日推荐游戏
+    first_recommend_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日推荐")')
+
     # 今日首发游戏
     first_publish_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日首发")')
 
@@ -124,10 +127,17 @@ class GamePage(AppBasePage, BaseCase):
 
     def enter_first_publish_page(self):
         """
-        进入今日首发游戏详情页
+        进入今日推荐/首发游戏详情页
         :return:
         """
-        self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日推荐")'):
+            self.wait_element_is_visible(self.first_recommend_loc, '今日推荐').click()
+        elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日首发")'):
+            self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('没有找到今日推荐/首发')
+            return self
         try:
             text = self.wait_element_is_visible(self.details_title_loc, '获取控件文本').get_text()
             return text
@@ -142,7 +152,14 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日推荐")'):
+                self.wait_element_is_visible(self.first_recommend_loc, '今日推荐').click()
+            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日首发")'):
+                self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
+            else:
+                self.get_page_screenshot()
+                self.logger.error('没有找到今日推荐/首发')
+                return self
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("直播")'):
                 self.logger.info('首发游戏正在直播')
                 self.wait_element_is_visible(self.enter_live_btn, '进入直播间').click()

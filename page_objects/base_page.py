@@ -747,6 +747,7 @@ class AppBasePage(BasePage):
                 if not element_clicked:
                     attempts += 1
                 if attempts >= max_attempts:
+                    self.logger.warning("未找到任何权限弹窗元素")
                     break  # 如果达到最大尝试次数，终止循环
         except Exception as e:
             self.logger.error(f"处理权限弹窗时发生异常：{e}")

@@ -153,7 +153,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                     return text
             else:
                 self.get_page_screenshot()
-                self.logger.error("游戏安装页面异常")
+                self.logger.error("游戏安装失败")
         except Exception as e:
             self.get_page_screenshot()
             raise e
