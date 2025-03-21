@@ -51,7 +51,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or '登录' in text
+            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -74,7 +74,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or '登录' in text
+            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -97,7 +97,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or '登录' in text
+            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

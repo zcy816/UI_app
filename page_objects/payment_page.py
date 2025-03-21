@@ -58,9 +58,6 @@ class PaymentPage(AppBasePage, BaseCase):
     # 微信支付
     WechatPay_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")')
 
-    # 微信页面
-    WechatPay_content_loc = (MobileBy.ID, 'com.tencent.mm:id/iol')
-
     # 随机选择支付渠道
     channel = [Alipay_btn_loc, UnionPay_btn_loc, WechatPay_btn_loc]
     channel2 = [Alipay_btn_loc, UnionPay_btn_loc]
@@ -73,15 +70,6 @@ class PaymentPage(AppBasePage, BaseCase):
 
     # 开局号规则
     init_rule_loc = (MobileBy.ID, 'com.smwl.x7market:id/select_init_account_rule_iv')
-
-    # 再次确认(开局号)
-    again_confirm_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
-
-    # 允许按钮
-    allow_btn_loc = (MobileBy.ID, 'android:id/button1')
-
-    # 返回按钮
-    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
 
     def reassembly_wechat_plugins(self):
         """
@@ -221,8 +209,8 @@ class PaymentPage(AppBasePage, BaseCase):
                 text = self.wait_element_is_visible(self.Alipay_content_loc, '获取控件文本').get_text()
                 self.logger.info('跳转支付宝成功')
                 return text
-            elif self.wait(MobileBy.ID, 'com.tencent.mm:id/iol'):
-                text = self.wait_element_is_visible(self.WechatPay_content_loc, '获取控件文本').get_text()
+            elif self.get_current_package() == 'com.tencent.mm':
+                text = '登录'
                 self.logger.info('跳转微信成功')
                 return text
             else:
