@@ -34,7 +34,7 @@ class NavigationPage(AppBasePage):
     played_tab_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我玩过的")')
 
     # 我知道了
-    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
+    know_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我知道了")')
 
     # 取消按钮
     cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')

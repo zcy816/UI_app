@@ -31,12 +31,12 @@ class DownloadInstall(AppBasePage, BaseCase):
     go_to_install = (MobileBy.ID, 'com.smwl.x7market:id/go_to_install_tv')
 
     # 我知道了
-    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/tv_I_know')
+    know_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我知道了")')
 
-    # MIUI安装按钮
-    miui_install_btn = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")')
+    # 安装按钮
+    install_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")')
 
-    # MIUI完成按钮
+    # 完成按钮
     finish_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("完成")')
 
     # 安装完成文本
@@ -121,7 +121,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")', timeout):
-                self.wait_element_is_visible(self.miui_install_btn, '安装').click()
+                self.wait_element_is_visible(self.install_btn_loc, '安装').click()
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()

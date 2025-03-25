@@ -20,7 +20,7 @@ class InitAccountPage(AppBasePage, BaseCase):
     go_to_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_item_new_notice_click_goto_tv')
 
     # 我知道了
-    know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_sign_rule_cancel_tv')
+    know_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我知道了")')
 
     # 选择游戏区服
     choose_game_district = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/select_tv").instance(0)')

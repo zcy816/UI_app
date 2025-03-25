@@ -6,6 +6,7 @@
 # @Time: 2024/8/21 14:42
 
 import os
+import platform
 import datetime
 import subprocess
 import threading
@@ -55,7 +56,11 @@ class ManageAppiumServer:
 
     @staticmethod
     def is_port_free(port):
-        result = os.popen(f'lsof -i :{port}').read().strip()
+        system = platform.system()
+        if system == 'Windows':
+            result = os.popen(f'netstat -ano | findstr :{port}').read().strip()
+        else:
+            result = os.popen(f'lsof -i :{port}').read().strip()
         return not result
 
     def find_free_port(self, start_port, devices_info):
@@ -100,7 +105,7 @@ class ManageAppiumServer:
                     process = threading.Thread(target=self.run_command, args=(command,))
                     process.start()
                     self.processes.append(process)
-                    print(f"Appium 服务已在端口 {port} 启动，设备 ID: {device_id}")
+                    print(f"Appium 服务正在端口 {port} 启动，设备 ID: {device_id}")
                 except Exception as e:
                     print(f"Error: {e}")
         return devices_info
@@ -114,20 +119,33 @@ class ManageAppiumServer:
         for device in devices_info:
             if device['status'] == 'free' and device['port']:
                 try:
-                    # 获取指定端口的进程信息
-                    result = os.popen(f'lsof -i :{device["port"]}').read().strip()
-                    print(result)
-                    if result:
-                        # 提取进程ID
-                        lines = result.splitlines()
-                        if len(lines) > 1:
-                            pid = int(lines[1].split()[1])
-                            print(f'Appium 服务进程 ID: {pid}')
-                            # 终止进程
-                            os.popen(f'kill -9 {pid}')
-                            print(f'端口 {device["port"]} 上的 Appium 服务已停止.')
-                        else:
-                            print(f'端口 {device["port"]} 上没有运行的 Appium 服务.')
+                    system = platform.system()
+                    if system == 'Windows':
+                        # 获取指定端口的进程信息
+                        result = os.popen(f'netstat -ano | findstr :{device["port"]}').read().strip()
+                        if result:
+                            # 提取进程ID
+                            lines = result.splitlines()
+                            if len(lines) > 0:
+                                pid = int(lines[0].split()[-1])
+                                # 终止进程
+                                os.popen(f'taskkill /PID {pid} /F')
+                                print(f'端口 {device["port"]} 上的 Appium 服务已停止.')
+                            else:
+                                print(f'端口 {device["port"]} 上没有运行的 Appium 服务.')
+                    else:
+                        # 获取指定端口的进程信息
+                        result = os.popen(f'lsof -i :{device["port"]}').read().strip()
+                        if result:
+                            # 提取进程ID
+                            lines = result.splitlines()
+                            if len(lines) > 1:
+                                pid = int(lines[1].split()[1])
+                                # 终止进程
+                                os.popen(f'kill -9 {pid}')
+                                print(f'端口 {device["port"]} 上的 Appium 服务已停止.')
+                            else:
+                                print(f'端口 {device["port"]} 上没有运行的 Appium 服务.')
                 except Exception as e:
                     print(f"停止端口 {device['port']} 上的 Appium 服务时出错: {e}")
 
