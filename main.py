@@ -25,9 +25,9 @@ if __name__ == '__main__':
         name = time.strftime('%Y-%m-%d')
         reportName = time.strftime('%H-%M-%S')
         # 执行测试并生成allure的json文件
-        subprocess.run(['pytest', '-vs', '--durations=0', '--alluredir', f'./result/allure/{name}/{reportName}'])
+        subprocess.run(['pytest', '-vs', '--durations=0', '--alluredir', f'./result/allure/{name}/{reportName}'], shell=True)
         # 生成测试报告
-        command = subprocess.run(['allure', 'generate', f'./result/allure/{name}/{reportName}', '-o', f'./result/report/{name}/{reportName}'])
+        command = subprocess.run(['allure', 'generate', f'./result/allure/{name}/{reportName}', '-o', f'./result/report/{name}/{reportName}'], shell=True)
         # 异常截图
         allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
         # 打开测试报告
