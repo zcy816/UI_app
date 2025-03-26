@@ -3,6 +3,6 @@ logs
 appium_logs
 result/allure/*
 result/report/*
+result/pytest-html/*
 screenshots
-reports
 *.pyc

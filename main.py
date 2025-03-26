@@ -8,7 +8,6 @@
 import time
 import allure
 import subprocess
-import webbrowser
 from manage_server import ManageDevices, ManageAppiumServer
 
 if __name__ == '__main__':
@@ -20,19 +19,26 @@ if __name__ == '__main__':
     ms = ManageAppiumServer(appium_path='appium')
     devices_info = ms.start_appium_server(devices_info=devices_info)
 
+    # 时间戳为文件夹命名
+    name = time.strftime('%Y-%m-%d')
+    reportName = time.strftime('%H-%M-%S')
+
     try:
-        # 时间戳为文件夹命名
-        name = time.strftime('%Y-%m-%d')
-        reportName = time.strftime('%H-%M-%S')
+        # # 执行测试并生成 pytest-html 报告
+        # subprocess.run(f'pytest -vs --durations=0 --html=./result/pytest-html/{name}/{reportName}/report.html', shell=True)
+        #
+        # # 打开 pytest-html 测试报告
+        # report_path = os.path.abspath(f'./result/pytest-html/{name}/{reportName}/report.html')
+        # os.system(f'open {report_path}')
+
         # 执行测试并生成allure的json文件
-        subprocess.run(['pytest', '-vs', '--durations=0', '--alluredir', f'./result/allure/{name}/{reportName}'], shell=True)
-        # 生成测试报告
-        command = subprocess.run(['allure', 'generate', f'./result/allure/{name}/{reportName}', '-o', f'./result/report/{name}/{reportName}'], shell=True)
+        subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
+
+        # 生成allure-pytest测试报告
+        command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
+
         # 异常截图
         allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
-        # 打开测试报告
-        report_path = f'http://localhost:63342/UI_auto/result/report/{name}/{reportName}/index.html'
-        webbrowser.open(report_path)
     finally:
         # 将设备状态从 busy 变为 free
         for device in devices_info:
@@ -41,6 +47,8 @@ if __name__ == '__main__':
                 print('测试结束,设备状态已重置')
         # 停止 Appium 服务器
         ms.stop_appium_server(devices_info=devices_info)
+        # 启动allure服务，并打开allure-pytest测试报告
+        subprocess.run(f'allure serve ./result/allure/{name}/{reportName}', shell=True)
 
     # pytest.main([
     #         '--report=_reports',

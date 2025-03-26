@@ -45,7 +45,7 @@ def driver():
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    # 执行所有其他钩子以获取 Report对象
+    # 执行所有其他钩子以获取 Report 对象
     outcome = yield
     rep = outcome.get_result()
     if rep.when == "call" and rep.failed:
