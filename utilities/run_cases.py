@@ -14,7 +14,7 @@ import requests
 import subprocess
 import uvicorn
 from pydantic import BaseModel
-from apk_handler import ApkHandler
+from utilities.apk_handler import ApkHandler
 from fastapi import FastAPI, BackgroundTasks, HTTPException
 from typing import Optional, Dict, List, Any
 
@@ -34,7 +34,7 @@ class TestResult:
         marker_pattern = re.compile(r'^\s*(\w+):', re.MULTILINE)
         markers = []
         try:
-            with open('pytest.ini', 'r', encoding='utf-8') as file:
+            with open('../pytest.ini', 'r', encoding='utf-8') as file:
                 content = file.read()
                 markers = marker_pattern.findall(content)
         except FileNotFoundError:
@@ -113,8 +113,8 @@ class TestResult:
         :param report_name: 新生成的测试报告名称
         :return:
         """
-        allure_path = os.path.join("./result/allure/", name)
-        report_path = os.path.join("./result/report/", name)
+        allure_path = os.path.join("../result/allure/", name)
+        report_path = os.path.join("../result/report/", name)
 
         def delete_old_files(path, exclude):
             if os.path.exists(path):

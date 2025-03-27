@@ -1,8 +1,6 @@
 .idea
+*.pyc
 logs
 appium_logs
-result/allure/*
-result/report/*
-result/pytest-html/*
+result
 screenshots
-*.pyc

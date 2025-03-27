@@ -5,8 +5,8 @@
 # @Author: Test-hejunrong
 # @Time: 2023/8/24 18:47
 
+import os
 import time
-import allure
 import subprocess
 from manage_server import ManageDevices, ManageAppiumServer
 
@@ -24,21 +24,24 @@ if __name__ == '__main__':
     reportName = time.strftime('%H-%M-%S')
 
     try:
-        # # 执行测试并生成 pytest-html 报告
-        # subprocess.run(f'pytest -vs --durations=0 --html=./result/pytest-html/{name}/{reportName}/report.html', shell=True)
-        #
-        # # 打开 pytest-html 测试报告
-        # report_path = os.path.abspath(f'./result/pytest-html/{name}/{reportName}/report.html')
-        # os.system(f'open {report_path}')
+        # 执行测试并生成 pytest-testreport 报告
+        subprocess.run(f'pytest -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
 
-        # 执行测试并生成allure的json文件
-        subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
+        # # 执行测试并生成 pytest-html-reporter 报告
+        # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{reportName}/report.html', shell=True)
 
-        # 生成allure-pytest测试报告
-        command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
+        # 打开 pytest测试报告
+        report_path = os.path.abspath(f'./result/pytest-testreport/{name}_{reportName}_report.html')
+        os.system(f'open {report_path}')
 
-        # 异常截图
-        allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
+        # # 执行测试并生成allure的json文件
+        # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
+
+        # # 生成allure-pytest测试报告
+        # command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
+
+        # # 异常截图
+        # allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
     finally:
         # 将设备状态从 busy 变为 free
         for device in devices_info:
@@ -48,11 +51,4 @@ if __name__ == '__main__':
         # 停止 Appium 服务器
         ms.stop_appium_server(devices_info=devices_info)
         # 启动allure服务，并打开allure-pytest测试报告
-        subprocess.run(f'allure serve ./result/allure/{name}/{reportName}', shell=True)
-
-    # pytest.main([
-    #         '--report=_reports',
-    #         '--title=小7手游测试报告',
-    #         '--tester=测试人',
-    #         '--desc=报告描述信息',
-    #         '--template=1'])
+        # subprocess.run(f'allure serve ./result/allure/{name}/{reportName}', shell=True)
