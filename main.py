@@ -8,6 +8,7 @@
 import os
 import time
 import subprocess
+import webbrowser
 from manage_server import ManageDevices, ManageAppiumServer
 
 if __name__ == '__main__':
@@ -32,7 +33,7 @@ if __name__ == '__main__':
 
         # 打开 pytest测试报告
         report_path = os.path.abspath(f'./result/pytest-testreport/{name}_{reportName}_report.html')
-        os.system(f'open {report_path}')
+        webbrowser.open(report_path)
 
         # # 执行测试并生成allure的json文件
         # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
