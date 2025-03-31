@@ -8,7 +8,7 @@
 import os
 import time
 import subprocess
-import webbrowser
+import platform
 from manage_server import ManageDevices, ManageAppiumServer
 
 if __name__ == '__main__':
@@ -23,17 +23,28 @@ if __name__ == '__main__':
     # 时间戳为文件夹命名
     name = time.strftime('%Y-%m-%d')
     reportName = time.strftime('%H-%M-%S')
+    report_path = os.path.abspath(f'./result/pytest-testreport/{name}_{reportName}_report.html')
 
     try:
         # 执行测试并生成 pytest-testreport 报告
-        subprocess.run(f'pytest -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
+        subprocess.run(f'pytest -m sign -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
 
         # # 执行测试并生成 pytest-html-reporter 报告
         # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{reportName}/report.html', shell=True)
 
         # 打开 pytest测试报告
-        report_path = os.path.abspath(f'./result/pytest-testreport/{name}_{reportName}_report.html')
-        webbrowser.open(report_path)
+        print(f"报告路径: {report_path}")
+        if os.path.exists(report_path):
+            print("报告文件存在")
+            try:
+                if platform.system() == 'Windows':
+                    os.startfile(report_path)
+                else:
+                    subprocess.run(['open', report_path], check=True)
+            except Exception as e:
+                print(f"无法使用浏览器打开报告: {e}")
+        else:
+            print("报告文件不存在")
 
         # # 执行测试并生成allure的json文件
         # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
