@@ -161,7 +161,7 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、进入开局号详情页
-        text1, text2 = iap.enter_init_details("0.00")
+        text1, text2 = iap.enter_init_details(0)
         # 3、领取免费开局号
         text3, text4 = iap.free_init_account()
         # 3、断言
@@ -188,7 +188,7 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、进入开局号详情页
-        text1, text2 = iap.enter_init_details("8.00")
+        text1, text2 = iap.enter_init_details()
         # 3、购买开局号
         text3 = iap.buy_init_account()
         # 4、支付流程
@@ -224,7 +224,7 @@ class TestInitAccount(BaseCase):
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
         # 2、进入开局号详情页
-        text1, text2 = iap.enter_init_details("8.00")
+        text1, text2 = iap.enter_init_details()
         # 3、购买开局号
         text3 = iap.buy_init_account()
         # 4、支付流程

@@ -335,15 +335,16 @@ class InitAccountPage(AppBasePage, BaseCase):
             self.logger.error('角色重置失败')
             raise e
 
-    def enter_init_details(self, price):
+    def enter_init_details(self, price=None):
         """
         进入开局号详情页
-        :param price:
         :return:
         """
         try:
-            self.swipe_to_capture_element(price)
-            init_account = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{price}").instance(0)')
+            if price == 0:
+                init_account = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/trumpet_sell_amount_tv").instance(0)')
+            else:
+                init_account = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/trumpet_amount_tv").instance(0)')
             self.wait_element_is_visible(init_account, '进入开局号详情页').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/init_account_first_deal_tag'):
                 text1 = self.wait_element_is_visible(self.new_server_text, '获取控件文本').get_text()
