@@ -27,7 +27,7 @@ if __name__ == '__main__':
 
     try:
         # 执行测试并生成 pytest-testreport 报告
-        subprocess.run(f'pytest -m sign -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
+        subprocess.run(f'pytest -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
 
         # # 执行测试并生成 pytest-html-reporter 报告
         # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{reportName}/report.html', shell=True)
