@@ -65,7 +65,6 @@ class TestInitAccount(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=64)
-    @pytest.mark.success
     @allure.title('修改上架提醒')
     def test_modify_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -217,7 +216,6 @@ class TestInitAccount(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=70)
-    @pytest.mark.fail
     @allure.title('二次购买')
     def test_buy_init_account_second(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
