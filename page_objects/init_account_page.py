@@ -235,11 +235,10 @@ class InitAccountPage(AppBasePage, BaseCase):
                 num = ''.join(filter(str.isdigit, text))
                 self.logger.info(f'最新区服为：{num}服')
                 return num
-
-
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('获取新区服失败')
+            raise e
 
     def select_district(self, district):
         """

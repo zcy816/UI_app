@@ -8,7 +8,6 @@
 import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
-from page_objects.Game_page import GamePage
 from page_objects.base_page import AppBasePage
 
 
@@ -288,7 +287,7 @@ class LivePage(AppBasePage, BaseCase):
             return text
         except Exception as e:
             self.get_page_screenshot()
-            raise
+            raise e
 
     def live_audience(self):
         """

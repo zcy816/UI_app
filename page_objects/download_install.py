@@ -57,9 +57,10 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.details_download_btn_loc2, '点击下载').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tv_installation_guid_title'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
-        except Exception:
+        except Exception as e:
             self.get_page_screenshot()
             self.logger.info('游戏详情页下载异常')
+            raise e
 
     def center_download(self):
         """
@@ -162,7 +163,6 @@ class DownloadInstall(AppBasePage, BaseCase):
         """
         卸载游戏
         :param package_name
-        :param device_id:
         :return:
         """
         device_id = self.get_device_id()

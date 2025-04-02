@@ -9,7 +9,6 @@ import pytest
 import allure
 from common.base_case import BaseCase
 from page_objects.fast_play_page import FastPlayPage
-from page_objects.navigation_page import NavigationPage
 
 
 @pytest.mark.play
