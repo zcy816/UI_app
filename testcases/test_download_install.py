@@ -42,6 +42,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、卸载游戏
+            di.return_desktop()
             di.uninstall_game(self.package_name)
             di.delay(1)
             # 2、重启APP
@@ -68,6 +69,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、卸载游戏
+            di.return_desktop()
             di.uninstall_game(self.package_name)
             di.delay(1)
             # 2、重启APP
@@ -94,6 +96,7 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('{}测试成功'.format(self.name))
         finally:
             # 1、卸载游戏
+            di.return_desktop()
             di.uninstall_game(self.package_name)
             di.delay(1)
             # 2、清除APP缓存

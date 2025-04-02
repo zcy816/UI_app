@@ -579,6 +579,7 @@ class AppBasePage(BasePage):
         subprocess.Popen(f"adb -s {device_id} shell am start -n com.smwl.x7market/.activity.SplashActivity", shell=True, stdout=subprocess.PIPE)
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tab_icon_iv',10):
             self.logger.info('重启APP成功')
+        self.delay(2)
 
     def return_app(self):
         """

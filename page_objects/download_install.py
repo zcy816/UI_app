@@ -150,7 +150,6 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.continue_install_loc, '继续安装').click()
                 if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装完成")', timeout):
                     text = self.wait_element_is_visible(self.finish_text_Loc, '获取控件文本').get_text()
-                    self.return_desktop()
                     return text
             else:
                 self.get_page_screenshot()

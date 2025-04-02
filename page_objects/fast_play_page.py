@@ -22,6 +22,9 @@ class FastPlayPage(AppBasePage, BaseCase):
     start_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_quick_play_tv").instance(0)')
     start_btn_loc2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_quick_play_tv").instance(1)')
 
+    # 关闭导航
+    close_guide_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_new_people_guide_back_iv')
+
     # 确定按钮
     confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
 
@@ -68,44 +71,46 @@ class FastPlayPage(AppBasePage, BaseCase):
         :param timeout: 等待时间
         :return:
         """
-        brand = self.get_phone_brand()
-        if brand == 'huawei':
-            self.logger.info('鸿蒙系统脚本不支持下载安装启动器')
-            if bit == 'auxiliary64bit':
-                self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
-            elif bit == 'auxiliary':
-                self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('传参错误')
+        if bit == 'auxiliary64bit':
+            self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
+        elif bit == 'auxiliary':
+            self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
         else:
-            # 卸载快玩启动器
-            device_id = self.get_device_id()
-            subprocess.Popen(f"adb -s {device_id} shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
-            if bit == 'auxiliary64bit':
-                self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
-            elif bit == 'auxiliary':
-                self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('传参错误')
-            # 下载快玩启动器
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("温馨提示")', timeout):
-                self.wait_element_is_visible(self.install_btn_loc, '安装启动器').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('未弹出启动器下载弹窗')
-            # 等待下载安装完成
-            down = DownloadInstall(self.driver)
-            down.app_install(10)
-            self.delay(timeout)
-        # 启动快玩游戏
+            self.get_page_screenshot()
+            self.logger.error('传参错误')
+        # 卸载快玩启动器
+        device_id = self.get_device_id()
+        subprocess.Popen(f"adb -s {device_id} shell pm uninstall com.smwl.{bit}", shell=True, stdout=subprocess.PIPE)
+        if bit == 'auxiliary64bit':
+            self.wait_element_is_visible(self.start_btn_loc, '64位游戏双开').click()
+        elif bit == 'auxiliary':
+            self.wait_element_is_visible(self.start_btn_loc2, '32位游戏双开').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('传参错误')
+        # 下载快玩启动器
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("温馨提示")', timeout):
+            self.wait_element_is_visible(self.install_btn_loc, '安装启动器').click()
+        else:
+            self.get_page_screenshot()
+            self.logger.error('未弹出启动器下载弹窗')
+        # 等待下载安装完成
+        down = DownloadInstall(self.driver)
+        down.app_install(10)
+
+    def start_game(self):
+        """
+        列表启动快玩游戏
+        :return:
+        """
         try:
-            self.system_allow_permission()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn'):
+            self.wait_element_is_visible(self.start_btn_loc, '双开').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_new_people_guide_next_tv'):
+                self.wait_element_is_visible(self.close_guide_loc, '关闭导航').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 10):
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             self.system_allow_permission()
-            self.delay(1)
+            self.delay(5)
             text = self.get_current_package()
             return text
         except Exception as e:
@@ -180,10 +185,21 @@ class FastPlayPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.download_list_loc, '下载列表').click()
-        self.wait_element_is_visible(self.more_btn_loc, '更多操作').click()
-        self.wait_element_is_visible(self.cancel_download_loc, '取消下载').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/sure_tv'):
-            self.wait_element_is_visible(self.confirm_cancel_loc, '确认取消').click()
-        else:
-            self.get_page_screenshot()
-            self.logger.error('未弹出取消下载弹窗')
+        max_attempts = 3  # 最大尝试次数
+        attempts = 0
+
+        while attempts < max_attempts:
+            try:
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/more_operation_ll").instance(0)'):
+                    self.wait_element_is_visible(self.more_btn_loc, '更多操作').click()
+                    self.wait_element_is_visible(self.cancel_download_loc, '取消下载').click()
+                    self.wait_element_is_visible(self.confirm_cancel_loc, '确认取消').click()
+                else:
+                    self.logger.info('不存在需要卸载的快玩游戏')
+                    break
+            except Exception as e:
+                self.get_page_screenshot()
+                self.logger.error(f'卸载快玩游戏异常: {e}')
+                raise e
+            attempts += 1
+            self.delay(1)

@@ -13,13 +13,13 @@ from page_objects.fast_play_page import FastPlayPage
 
 @pytest.mark.play
 @allure.feature('快玩功能')
-@pytest.mark.skip(reason='玩过的游戏列表不可控')
 class TestFastPlay(BaseCase):
     name = "快玩功能"
+    package_name = 'com.fyd.x7sy'
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
     @pytest.mark.run(order=82)
-    @pytest.mark.skip(reason='玩过的游戏列表不可控')
+    @pytest.mark.skip(reason='32位游戏数量不足,暂不测试')
     @allure.title('启动32位快玩游戏')
     def test_install_32bit(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -29,7 +29,7 @@ class TestFastPlay(BaseCase):
         text = fp.install_initiator('auxiliary',300)
         # 3、断言
         try:
-            assert text != 'com.smwl.x7market'
+            assert text == self.package_name
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -50,15 +50,15 @@ class TestFastPlay(BaseCase):
 
     @pytest.mark.run(order=83)
     @allure.title('启动64位快玩游戏')
-    def test_install_64bit(self, to_played_page):
+    def test_start_game(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人中心
         fp = FastPlayPage(to_played_page)
-        # 2、安装64位快玩启动器，并安装64位快玩游戏
-        text = fp.install_initiator('auxiliary64bit')
+        # 2、启动64位快玩游戏
+        text = fp.start_game()
         # 3、断言
         try:
-            assert text != 'com.smwl.x7market'
+            assert text == self.package_name
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
