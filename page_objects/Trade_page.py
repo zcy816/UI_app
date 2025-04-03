@@ -68,7 +68,7 @@ class TradePage(AppBasePage):
     confirm_filter_loc = (MobileBy.ID, 'com.smwl.x7market:id/detail_filter_confirm_tv')
 
     # 求购角色
-    ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/footer_adapter_ask_buy_tv')
+    ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/trade_buy_askBuy_tv')
 
     # 发起求购
     start_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_ask_buy_confirm_btn_tv')
