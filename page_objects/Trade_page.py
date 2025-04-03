@@ -266,7 +266,7 @@ class TradePage(AppBasePage):
         求购角色
         :return:
         """
-        self.swipe_to_capture_element('求购角色')
+        self.swipe_to_capture_element('求购该游戏的角色')
         self.wait_element_is_visible(self.ask_buy_loc, '求购角色').click()
         try:
             text = self.get_toast_msg()
