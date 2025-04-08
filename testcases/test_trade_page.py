@@ -61,7 +61,7 @@ class TestTradePage(BaseCase):
         # 1、进入交易
         tp = TradePage(to_trade_page)
         # 2、小号筛选
-        boolean = tp.account_filter(300)
+        boolean = tp.account_filter(10000)
         # 3、断言
         try:
             assert boolean is True
