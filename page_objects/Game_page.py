@@ -74,6 +74,12 @@ class GamePage(AppBasePage, BaseCase):
     # 放心玩
     free_to_play = (MobileBy.ID, 'com.smwl.x7market:id/free_to_play_title_tv')
 
+    # 免费版标签
+    free_tag = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_free_tag_click_tv')
+
+    # 游戏折扣标签
+    game_discount = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_click_tv')
+
     def enter_home_list(self):
         """
         进入首页分栏
@@ -215,7 +221,16 @@ class GamePage(AppBasePage, BaseCase):
             game = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
             self.delay(1)
             self.wait_element_is_visible(game, '选择游戏').click()
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")', 10):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_free_tag_title_tv'):
+                self.logger.info('免费版标签')
+                self.wait_element_is_visible(self.free_tag, '免费版标签').click()
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_title_tv'):
+                    self.logger.info('游戏折扣标签')
+                    self.wait_element_is_visible(self.game_discount, '折扣标签').click()
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_title_tv'):
+                self.logger.info('游戏折扣标签')
+                self.wait_element_is_visible(self.game_discount, '折扣标签').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")', 5):
                 self.logger.info('进入游戏详情页成功')
             else:
                 self.get_page_screenshot()
