@@ -131,20 +131,20 @@ def run(url: str):
     # 删除APP文件
     delete_result = ah.delete_app()
 
-    # 请求服务端接口返回结果
-    try:
-        response = requests.post("http://server_endpoint/api/notify", json={
-            "download_result": download_result,
-            "install_result": install_result,
-            "delete_result": delete_result,
-            "status": "completed"
-        })
-        response.raise_for_status()
-        print(f"通知服务端成功: {response.json()}")
-        return {"code": 0, "msg": "数据处理完成"}
-    except requests.exceptions.RequestException as e:
-        print(f"通知服务端失败: {e}")
-        raise RuntimeError(f"通知服务端失败: {e}")
+    # # 请求服务端接口返回结果
+    # try:
+    #     response = requests.post("http://server_endpoint/api/notify", json={
+    #         "download_result": download_result,
+    #         "install_result": install_result,
+    #         "delete_result": delete_result,
+    #         "status": "completed"
+    #     })
+    #     response.raise_for_status()
+    #     print(f"通知服务端成功: {response.json()}")
+    #     return {"code": 0, "msg": "数据处理完成"}
+    # except requests.exceptions.RequestException as e:
+    #     print(f"通知服务端失败: {e}")
+    #     raise RuntimeError(f"通知服务端失败: {e}")
 
 
 class FrontRequest(BaseModel):
