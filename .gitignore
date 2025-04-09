@@ -1,6 +1,6 @@
-.idea
 *.pyc
+.idea
 logs
-appium_logs
-result
 screenshots
+appium_logs
+result/pytest-testreport

@@ -75,7 +75,3 @@ TEST_USER2 = {
     'username': 'amu629434',
     'password': '12345678'
 }
-# test phone
-TEST_PHONE = {
-    'phone': '15307565939'
-}

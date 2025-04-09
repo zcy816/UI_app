@@ -19,6 +19,7 @@ from selenium.common.exceptions import TimeoutException
 
 T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
+P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
 C_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
 
@@ -61,9 +62,9 @@ class TestCodeLogin(BaseCase):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
-        lg.phone_login(**settings.TEST_PHONE)
+        lg.phone_login(phone=eval(case['request_data'])['phone'])
         # 2、验证码校验
-        lg.code_login(**eval(case['request_data']))
+        lg.code_login(code=eval(case['request_data'])['code'])
         # 2、断言
         try:
             assert case['error_msg'] in lg.get_toast_msg()
@@ -77,7 +78,7 @@ class TestCodeLogin(BaseCase):
 
     @pytest.mark.run(order=4)
     @pytest.mark.success
-    @pytest.mark.parametrize('case', T_cases[1:2], ids=[str(T_cases[1])])
+    @pytest.mark.parametrize('case', P_cases)
     @allure.title('验证码校验成功')
     def test_code_login_s(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -105,7 +106,7 @@ class TestCodeLogin(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @pytest.mark.run(order=5)
-    @pytest.mark.parametrize('case', T_cases[1:2], ids=[str(T_cases[1])])
+    @pytest.mark.parametrize('case', P_cases)
     @allure.title('验证码自动登录')
     @allure.description("验证码登录后，重新打开APP自动登录")
     def test_code_login_auto(self, case, to_my_page):

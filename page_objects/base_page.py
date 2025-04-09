@@ -856,7 +856,10 @@ class AppBasePage(BasePage):
         """
         device_id = AppBasePage.get_device_id()
         sim = subprocess.check_output(f'adb -s {device_id} shell getprop gsm.sim.state', shell=True).decode().strip().lower().split(',')[0]
-        logger.info(f'sim卡状态：{sim}')
+        if sim == 'loaded':
+            logger.info('设备手机卡已插入')
+        else:
+            logger.info(f'设备手机卡未插入,SIM卡状态：{sim}')
         return sim
 
     # def ocr_crop_and_save(self, image_path, pixel_coordinates, output_path):

@@ -23,7 +23,10 @@ if __name__ == '__main__':
     # 时间戳为文件夹命名
     name = time.strftime('%Y-%m-%d')
     reportName = time.strftime('%H-%M-%S')
-    report_path = os.path.abspath(f'./result/pytest-testreport/{name}_{reportName}_report.html')
+    report_dir = './result/pytest-testreport'
+    if not os.path.exists(report_dir):
+        os.makedirs(report_dir)
+    report_path = os.path.abspath(f'{report_dir}/{name}_{reportName}_report.html')
 
     try:
         # 执行测试并生成 pytest-testreport 报告

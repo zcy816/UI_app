@@ -93,24 +93,6 @@ def to_login_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_code_page(driver):
-    """
-    进入到验证码页面
-    :param driver:
-    :return:
-    """
-    # 1、进入我的页面
-    np = NavigationPage(driver)
-    np.switch_navigation('我的')
-    # 2、进入登录页面
-    mp = MyPage(driver)
-    mp.enter_login_page()
-    lg = LoginPage(driver)
-    lg.phone_login(**settings.TEST_PHONE)
-    yield driver
-
-
-@pytest.fixture(scope='class')
 def to_my_page(driver):
     """
     进入到我的页面
