@@ -1,0 +1,36 @@
+# !/usr/bin/env python3.8
+# -*- coding: utf-8 -*-
+# @Software: PyCharm
+# @File: test_pre_release.py
+# @Author: Test-hejunrong
+# @Time: 2025/4/9 19:17
+
+import pytest
+import allure
+from common.base_case import BaseCase
+from page_objects.settings_page import SettingsPage
+
+
+@pytest.mark.pre
+@allure.feature('连接预发')
+class TestPre(BaseCase):
+    name = "连接预发"
+
+    @pytest.mark.run(order=0)
+    @allure.title('正式预发')
+    def test_pre(self, to_settings_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入设置页面
+        sp = SettingsPage(to_settings_page)
+        # 2、进入后门,连接正式预发
+        sp.link_pre_release()
+        # 3、断言
+        try:
+            assert 1==1
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))

@@ -40,10 +40,6 @@ def driver():
         # gp.system_allow_permission()
         # gp.close_popup_ad()
         # gp.click_remind_text()
-        mp = MyPage(session)
-        mp.enter_settings_page()
-        sp = SettingsPage(session)
-        sp.link_pre_release()
         cp = CloudPage(session)
         cp.close_idle_cloud()
         yield session
@@ -128,9 +124,9 @@ def to_download_page(driver):
 
 
 @pytest.fixture(scope='class')
-def to_settings_drawer(driver):
+def to_settings_page(driver):
     """
-    进入到设置抽屉
+    进入到设置页面
     :param driver:
     :return:
     """
@@ -139,7 +135,7 @@ def to_settings_drawer(driver):
     np.switch_navigation('我的')
     # 2、进入设置页面
     mp = MyPage(driver)
-    mp.enter_settings_drawer()
+    mp.enter_settings_page()
     yield driver
 
 
