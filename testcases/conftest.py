@@ -40,8 +40,10 @@ def driver():
         # gp.system_allow_permission()
         # gp.close_popup_ad()
         # gp.click_remind_text()
-        # sp = SettingsPage(session)
-        # sp.link_pre_release()
+        mp = MyPage(session)
+        mp.enter_settings_page()
+        sp = SettingsPage(session)
+        sp.link_pre_release()
         cp = CloudPage(session)
         cp.close_idle_cloud()
         yield session
