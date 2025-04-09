@@ -16,10 +16,10 @@ class SettingsPage(AppBasePage):
     quit_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("退出登录")')
 
     # 确定按钮
-    sure_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
+    sure_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确定")')
 
     # 确认按钮
-    confirm_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn')
+    confirm_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("确认")')
 
     # 安全与绑定
     security_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安全与绑定")')
@@ -32,6 +32,15 @@ class SettingsPage(AppBasePage):
 
     # 清除缓存
     clear_cache_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("清除缓存")')
+
+    # 密码输入框
+    password_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_message')
+
+    # 正式预发
+    pre_release_loc = (MobileBy.ID, 'com.smwl.x7market:id/net_pre_prod_tv')
+
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')
 
     def logout(self):
         """
@@ -81,4 +90,37 @@ class SettingsPage(AppBasePage):
                 self.get_page_screenshot()
                 self.logger.error('清除缓存失败')
         except Exception as e:
+            raise e
+
+    def link_pre_release(self):
+        """
+        APP连接正式预发
+        :return:
+        """
+        self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
+        max_clicks = 20
+        click_count = 0
+
+        while click_count < max_clicks:
+            self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
+            click_count += 1
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")', timeout=1):
+                break
+        if click_count == max_clicks:
+            self.logger.error('超过最大点击次数，未能进入正式预发页面')
+            raise Exception('超过最大点击次数，未能进入正式预发页面')
+        try:
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
+                self.wait_element_is_visible(self.password_input_loc, '输入后门密码').send_keys('4ed230')
+                self.wait_element_is_visible(self.sure_btn_loc, '确定').click()
+                self.delay(1)
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("已连接正式预发")'):
+                self.logger.info('已连接正式预发')
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+            else:
+                self.wait_element_is_visible(self.pre_release_loc, '连接正式预发').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+        except Exception as e:
+            self.get_page_screenshot()
             raise e

@@ -14,6 +14,12 @@ from page_objects.init_account_page import InitAccountPage
 class GamePage(AppBasePage, BaseCase):
     name = 'APP首页'
 
+    # 隐私政策同意按钮
+    agree_policy_loc = (MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv')
+
+    # 弹窗广告关闭按钮
+    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img')
+
     # 首页分栏
     home_column_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("首页")')
 
@@ -79,6 +85,24 @@ class GamePage(AppBasePage, BaseCase):
 
     # 游戏折扣标签
     game_discount = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_click_tv')
+
+    def agree_popup_policy(self):
+        """
+        同意隐私政策弹窗
+        :return:
+        """
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv'):
+            self.logger.info('弹出隐私政策弹窗')
+            self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
+
+    def close_popup_ad(self):
+        """
+        关闭弹窗广告
+        :return:
+        """
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img'):
+            self.logger.info('弹出弹窗广告')
+            self.wait_element_is_visible(self.close_btn_loc, '关闭').click()
 
     def enter_home_list(self):
         """
@@ -279,13 +303,13 @@ class GamePage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_title_tv'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             self.click_remind_text()
-        max_attempts = 3  # 最大尝试次数
+        max_attempts = 5  # 最大尝试次数
         attempts = 0
         iap = InitAccountPage(self.driver)
         while attempts < max_attempts:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/init_account_empty_list_desc'):
                 num = int(iap.get_district())
-                iap.select_district(f'极速{num - 2}服')
+                iap.select_district(f'极速{num - 1}服')
                 attempts += 1
             else:
                 break

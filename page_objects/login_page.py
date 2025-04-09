@@ -13,12 +13,6 @@ from page_objects.base_page import AppBasePage
 class LoginPage(AppBasePage, BaseCase):
     name = '登录页面'
 
-    # 隐私政策同意按钮
-    agree_policy_loc = (MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv')
-
-    # 弹窗广告关闭按钮
-    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img')
-
     # 密码登录按钮
     password_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/password_login_tv')
 
@@ -57,24 +51,6 @@ class LoginPage(AppBasePage, BaseCase):
 
     # 同意按钮
     agree_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv')
-
-    def app_policy(self):
-        """
-        隐私政策
-        :return:
-        """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/privacy_policy_agree_tv'):
-            self.logger.info('弹出隐私政策弹窗')
-            self.wait_element_is_visible(self.agree_policy_loc, '同意').click()
-
-    def popup_ad(self):
-        """
-        弹窗广告
-        :return:
-        """
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_dismiss_img'):
-            self.logger.info('弹出弹窗广告')
-            self.wait_element_is_visible(self.close_btn_loc, '关闭').click()
 
     def user_login(self, username, password):
         """

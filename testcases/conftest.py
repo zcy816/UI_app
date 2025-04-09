@@ -10,7 +10,7 @@ import allure
 import settings
 from appium import webdriver
 from page_objects.navigation_page import NavigationPage
-from page_objects.login_page import LoginPage
+from page_objects.cloud_page import CloudPage
 from page_objects.My_page import MyPage
 from page_objects.Game_page import GamePage
 from page_objects.Trade_page import TradePage
@@ -35,11 +35,15 @@ def driver():
     with webdriver.Remote(
             settings.APPIUM_SERVER_HOST,
             desired_capabilities=settings.DESIRED_CAPS) as session:
-        # lg = LoginPage(session)
-        # lg.app_policy()
-        # lg.system_allow_permission()
-        # lg.popup_ad()
-        # lg.click_remind_text()
+        # gp = GamePage(session)
+        # gp.agree_popup_policy()
+        # gp.system_allow_permission()
+        # gp.close_popup_ad()
+        # gp.click_remind_text()
+        # sp = SettingsPage(session)
+        # sp.link_pre_release()
+        cp = CloudPage(session)
+        cp.close_idle_cloud()
         yield session
 
 

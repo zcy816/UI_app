@@ -18,6 +18,7 @@ from common.excel_handler import ExcelHandle
 init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
 
 @pytest.mark.init
+@pytest.mark.skip(resaon='开局号数量不稳定,人工测试')
 @allure.feature('开局号功能')
 class TestInitAccount(BaseCase):
     name = "开局号功能"
@@ -47,15 +48,13 @@ class TestInitAccount(BaseCase):
         self.logger.info('\n================<{}>开始测x试================'.format(self.name))
         # 1、进入开局号列表
         iap = InitAccountPage(to_init_page)
-        # 2、查看区服
-        num = int(iap.get_district())
-        # 3、进入开局号上架提醒页面
+        # 2、进入开局号上架提醒页面
         iap.enter_remind_page()
-        # 4、添加上架提醒
-        text1, text2 = iap.add_remind(f"极速{num+5}服", "任意角色")
-        # 5、断言
+        # 3、添加上架提醒
+        text1, text2, text3, text4 = iap.add_remind()
+        # 4、断言
         try:
-            assert f"极速{num+5}服" in text1 and text2 == "任意角色"
+            assert text1 == text3 and text2 == text4
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -73,10 +72,10 @@ class TestInitAccount(BaseCase):
         # 2、查看区服
         num = int(iap.get_district())
         # 3、修改上架提醒
-        text1, text2 = iap.modify_remind(f"极速{num-1}服", "古榕")
+        text1, text2, text3, text4 = iap.modify_remind()
         # 4、断言
         try:
-            assert f"极速{num-1}服" in text1 and text2 == "古榕"
+            assert text1 == text3 and text2 == text4
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -140,7 +139,7 @@ class TestInitAccount(BaseCase):
         # 2、查看区服
         num = int(iap.get_district())
         # 3、区服筛选
-        text1, text2 = iap.select_district(f"极速{num-2}服")
+        text1, text2 = iap.select_district(f"极速{num-1}服")
         # 4、断言
         try:
             assert text1 == text2

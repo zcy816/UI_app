@@ -150,54 +150,54 @@ class InitAccountPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.more_btn_loc, '更多').click()
         self.wait_element_is_visible(self.list_remind_loc, '上架提醒').click()
 
-    def add_remind(self, district, role):
+    def add_remind(self):
         """
         添加上架提醒
-        :param district:
-        :param role:
         :return:
         """
         try:
             self.wait_element_is_visible(self.add_remind_loc, '添加提醒').click()
             self.delay(1)
-            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{district}")')
+            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("极速").instance(0)')
+            text1 = self.wait_element_is_visible(district_loc, '获取区服1').get_text()
             self.wait_element_is_visible(district_loc, '选择区服').click()
             self.delay(1)
-            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{role}")')
+            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("任意角色")')
+            text2 = self.wait_element_is_visible(role_loc, '获取角色1').get_text()
             self.wait_element_is_visible(role_loc, '选择角色').click()
             self.delay(1)
             self.wait_element_is_visible(self.submit_btn_loc, '提交').click()
-            text1 = self.wait_element_is_visible(self.remind_district_name, '获取控件文本1').get_text()
-            text2 = self.wait_element_is_visible(self.remind_role_name, '获取控件文本2').get_text()
-            return text1, text2
+            text3 = self.wait_element_is_visible(self.remind_district_name, '获取区服2').get_text()
+            text4 = self.wait_element_is_visible(self.remind_role_name, '获取角色2').get_text()
+            return text1, text2, text3, text4
         except Exception as e:
             self.get_page_screenshot()
             raise e
 
-    def modify_remind(self, district, role):
+    def modify_remind(self):
         """
         修改上架提醒
-        :param district:
-        :param role:
         :return:
         """
         try:
             self.wait_element_is_visible(self.set_btn_loc, '设置').click()
             self.wait_element_is_visible(self.district_modify_loc, '修改区服').click()
             self.delay(1)
-            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{district}")')
+            district_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("极速").instance(1)')
+            text1 = self.wait_element_is_visible(district_loc, '获取区服1').get_text()
             self.wait_element_is_visible(district_loc, '选择区服').click()
             self.delay(1)
             self.wait_element_is_visible(self.role_modify_loc, '修改角色').click()
             self.wait_element_is_visible(self.reset_btn_loc2, '重置角色').click()
-            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{role}")')
+            role_loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("古榕")')
+            text2 = self.wait_element_is_visible(role_loc, '获取角色1').get_text()
             self.wait_element_is_visible(role_loc, '选择角色').click()
             self.wait_element_is_visible(self.submit_btn_loc, '提交').click()
             self.wait_element_is_visible(self.finish_modify_loc, '完成').click()
             self.delay(1)
-            text1 = self.wait_element_is_visible(self.remind_district_name, '获取控件文本1').get_text()
-            text2 = self.wait_element_is_visible(self.remind_role_name, '获取控件文本2').get_text()
-            return text1, text2
+            text3 = self.wait_element_is_visible(self.remind_district_name, '获取控件文本1').get_text()
+            text4 = self.wait_element_is_visible(self.remind_role_name, '获取控件文本2').get_text()
+            return text1, text2, text3, text4
         except Exception as e:
             self.get_page_screenshot()
             raise e

@@ -13,6 +13,9 @@ from page_objects.base_page import AppBasePage
 class CloudPage(AppBasePage, BaseCase):
     name = '云玩功能'
 
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')
+
     # 云试玩
     cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
 
@@ -60,6 +63,14 @@ class CloudPage(AppBasePage, BaseCase):
 
     # 退出挂机
     exit_cloud_onhook_loc = (MobileBy.ID, 'com.smwl.x7market:id/item_cloud_on_hook_quit_ll')
+
+    def close_idle_cloud(self):
+        """
+        关闭云挂机闲置提醒弹窗
+        :return:
+        """
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("云挂机闲置提醒")'):
+            self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
 
     def enter_cloud_game(self):
         """
