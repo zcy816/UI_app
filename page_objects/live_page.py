@@ -206,7 +206,7 @@ class LivePage(AppBasePage, BaseCase):
         self.delay(1)
         self.wait_element_is_visible(self.password_btn_loc, '输入支付密码').send_keys(password)
         self.wait_element_is_visible(self.ensure_btn_loc, '确认支付').click()
-        self.delay(3)
+        self.delay(2)
         try:
             text = self.wait_element_is_visible(self.give_btn_loc, '获取控件文本').get_text()
             return text

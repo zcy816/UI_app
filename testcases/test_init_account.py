@@ -18,7 +18,7 @@ from common.excel_handler import ExcelHandle
 init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
 
 @pytest.mark.init
-@pytest.mark.skip(resaon='开局号数量不稳定,人工测试')
+@pytest.mark.skip(reason='开局号数量不稳定,人工测试')
 @allure.feature('开局号功能')
 class TestInitAccount(BaseCase):
     name = "开局号功能"

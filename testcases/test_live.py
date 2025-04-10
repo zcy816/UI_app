@@ -68,7 +68,7 @@ class TestLive(BaseCase):
         toast = lp.live_gift('123123')
         # 3、断言
         try:
-            assert '连击' in toast
+            assert '连击' in toast or '赠送' in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

@@ -98,17 +98,16 @@ class SettingsPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
-        max_clicks = 20
-        click_count = 0
+        max_clicks = 30
 
-        while click_count < max_clicks:
+        # 快速连续点击
+        for _ in range(max_clicks):
             self.wait_element_is_visible(self.general_setting_loc, '通用设置').click()
-            click_count += 1
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")', timeout=1):
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")'):
                 break
-        if click_count == max_clicks:
-            self.logger.error('超过最大点击次数，未能进入正式预发页面')
-            raise Exception('超过最大点击次数，未能进入正式预发页面')
+        else:
+            self.logger.error('超过最大点击次数，未能进入后门页面')
+            raise Exception('超过最大点击次数，未能进入后门页面')
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
                 self.wait_element_is_visible(self.password_input_loc, '输入后门密码').send_keys('4ed230')

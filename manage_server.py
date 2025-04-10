@@ -6,6 +6,8 @@
 # @Time: 2024/8/21 14:42
 
 import os
+import time
+import socket
 import platform
 import datetime
 import subprocess
@@ -74,6 +76,18 @@ class ManageAppiumServer:
             attempts += 1
         return None
 
+    @staticmethod
+    def wait_for_service(host, port, timeout=30):
+        start_time = time.time()
+        while time.time() - start_time < timeout:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                try:
+                    s.connect((host, port))
+                    return True
+                except:
+                    time.sleep(1)
+        return False
+
     def start_appium_server(self, host='127.0.0.1', start_port=4723, devices_info=None):
         if devices_info is None:
             devices_info = []
@@ -106,22 +120,44 @@ class ManageAppiumServer:
                     process.start()
                     self.processes.append(process)
                     print(f"Appium 服务正在端口 {port} 启动，设备 ID: {device_id}")
+                    # 检查服务是否启动
+                    if not self.wait_for_service(host, port, timeout=30):
+                        print(f"Appium 服务在端口 {port} 启动失败")
+                        device['status'] = 'free'
+                        continue
+                    print(f"Appium 服务在端口 {port} 启动成功")
                 except Exception as e:
                     print(f"Error: {e}")
-        return devices_info
+                return devices_info
 
     @staticmethod
     def run_command(command):
         subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True).communicate()
 
     @staticmethod
-    def stop_appium_server(devices_info):
+    def wait_for_release(port, timeout=30):
+        start_time = time.time()
+        while time.time() - start_time < timeout:
+            system = platform.system()
+            if system == 'Windows':
+                result = os.popen(f'netstat -ano | findstr :{port}').read().strip()
+                if not result:
+                    return True
+            else:
+                result = os.popen(f'lsof -i :{port}').read().strip()
+                if not result:
+                    return True
+            time.sleep(1)
+        return False
+
+    @staticmethod
+    def stop_appium_server(devices_info, initial_wait_timeout=30, max_wait_time=300):
         for device in devices_info:
             if device['status'] == 'free' and device['port']:
                 try:
                     system = platform.system()
                     if system == 'Windows':
-                        # 获取指定端口的进程信息
+                        # 检查端口是否被占用
                         result = os.popen(f'netstat -ano | findstr :{device["port"]}').read().strip()
                         if result:
                             # 提取进程ID
@@ -130,11 +166,13 @@ class ManageAppiumServer:
                                 pid = int(lines[0].split()[-1])
                                 # 终止进程
                                 os.popen(f'taskkill /PID {pid} /F')
-                                print(f'端口 {device["port"]} 上的 Appium 服务已停止.')
+                                print(f'端口 {device["port"]} 上的 Appium 服务正在停止.')
                             else:
                                 print(f'端口 {device["port"]} 上没有运行的 Appium 服务.')
+                        else:
+                            print(f'端口 {device["port"]} 未被占用，无需停止服务.')
                     else:
-                        # 获取指定端口的进程信息
+                        # 检查端口是否被占用
                         result = os.popen(f'lsof -i :{device["port"]}').read().strip()
                         if result:
                             # 提取进程ID
@@ -143,9 +181,25 @@ class ManageAppiumServer:
                                 pid = int(lines[1].split()[1])
                                 # 终止进程
                                 os.popen(f'kill -9 {pid}')
-                                print(f'端口 {device["port"]} 上的 Appium 服务已停止.')
+                                print(f'端口 {device["port"]} 上的 Appium 服务正在停止.')
                             else:
                                 print(f'端口 {device["port"]} 上没有运行的 Appium 服务.')
+                        else:
+                            print(f'端口 {device["port"]} 未被占用，无需停止服务.')
+
+                    # 等待端口释放
+                    current_wait_time = initial_wait_timeout
+                    while current_wait_time <= max_wait_time:
+                        if ManageAppiumServer.wait_for_release(device['port'], timeout=current_wait_time):
+                            print(f"端口 {device['port']} 已成功释放。")
+                            break
+                        else:
+                            print(f"端口 {device['port']} 在 {current_wait_time} 秒内未能释放，继续等待...")
+                            current_wait_time += initial_wait_timeout  # 增加等待时间
+
+                    if current_wait_time > max_wait_time:
+                        print(f"端口 {device['port']} 在最大等待时间 {max_wait_time} 秒内仍未释放。")
+
                 except Exception as e:
                     print(f"停止端口 {device['port']} 上的 Appium 服务时出错: {e}")
 

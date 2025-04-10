@@ -189,7 +189,6 @@ class IMPage(AppBasePage):
                 self.get_page_screenshot()
                 self.logger.error(f'处理 {msg_type} 异常: {e}')
                 raise e
-        self.logger.info(f'在尝试 {max_attempts} 次后处理完成 {msg_type}')
 
     def check_element(self, element_type='message', content=None):
         """

@@ -168,6 +168,15 @@ class GamePage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('没有找到今日推荐/首发')
             return self
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_free_tag_title_tv'):
+            self.logger.info('免费版标签')
+            self.wait_element_is_visible(self.free_tag, '免费版标签').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_title_tv'):
+                self.logger.info('游戏折扣标签')
+                self.wait_element_is_visible(self.game_discount, '折扣标签').click()
+        elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_title_tv'):
+            self.logger.info('游戏折扣标签')
+            self.wait_element_is_visible(self.game_discount, '折扣标签').click()
         try:
             text = self.wait_element_is_visible(self.details_title_loc, '获取控件文本').get_text()
             return text
@@ -182,14 +191,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日推荐")'):
-                self.wait_element_is_visible(self.first_recommend_loc, '今日推荐').click()
-            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("今日首发")'):
-                self.wait_element_is_visible(self.first_publish_loc, '今日首发').click()
-            else:
-                self.get_page_screenshot()
-                self.logger.error('没有找到今日推荐/首发')
-                return self
+            self.enter_first_publish_page()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("直播")'):
                 self.logger.info('首发游戏正在直播')
                 self.wait_element_is_visible(self.enter_live_btn, '进入直播间').click()
