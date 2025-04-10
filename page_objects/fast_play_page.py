@@ -107,7 +107,8 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.start_btn_loc, '双开').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_new_people_guide_next_tv'):
                 self.wait_element_is_visible(self.close_guide_loc, '关闭导航').click()
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 10):
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_title_tv', 10):
+                self.delay(1)
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
             self.system_allow_permission()
             self.delay(5)
@@ -184,6 +185,7 @@ class FastPlayPage(AppBasePage, BaseCase):
         卸载已下载的快玩游戏
         :return:
         """
+        self.wait_element_is_visible(self.my_btn_loc, '我的').click()
         self.wait_element_is_visible(self.download_list_loc, '下载列表').click()
         max_attempts = 3  # 最大尝试次数
         attempts = 0

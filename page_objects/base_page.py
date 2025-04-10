@@ -656,7 +656,7 @@ class AppBasePage(BasePage):
         """
         device_id = self.get_device_id()
         subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.auxiliary64bit", shell=True, stdout=subprocess.PIPE).wait()
-        subprocess.Popen(f"adb -s {device_id} shell am force-stop com.smwl.x7market", shell=True, stdout=subprocess.PIPE).wait()
+        self.delay(1)
 
     def click_coordinates(self, x: int, y: int) -> None:
         """

@@ -40,8 +40,6 @@ class TestFastPlay(BaseCase):
             fp.clear_fastplay_process()
             # 重启APP
             fp.restart_app()
-            # 进入我的页面
-            fp.close_popup()
             # 卸载已安装的32位快玩游戏
             fp.uninstall_fastgame()
             # 返回APP首页
@@ -69,8 +67,6 @@ class TestFastPlay(BaseCase):
             fp.clear_fastplay_process()
             # 重启APP
             fp.restart_app()
-            # 进入我的页面
-            fp.close_popup()
             # 卸载已安装的64位快玩游戏
             fp.uninstall_fastgame()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
