@@ -99,9 +99,11 @@ class PaymentPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("2,000")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")', 10) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
                     p = random.choice(self.channel)
+                    self.delay(1)
                     self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                    self.delay(1)
                     m = random.choice(self.money)
                     self.wait_element_is_visible(m, '随机充值金额').click()
                     self.delay(2)
@@ -126,9 +128,11 @@ class PaymentPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")', 10) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
                     p = random.choice(self.channel)
+                    self.delay(1)
                     self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                    self.delay(1)
                     self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
                     self.system_allow_permission()
                     self.delay(5)
@@ -150,9 +154,11 @@ class PaymentPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")', 10) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
                     p = random.choice(self.channel2)
+                    self.delay(1)
                     self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                    self.delay(1)
                     self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
                     self.system_allow_permission()
                     self.delay(5)
@@ -174,9 +180,11 @@ class PaymentPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
                 self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")', 10) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
                     p = random.choice(self.channel2)
+                    self.delay(1)
                     self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                    self.delay(1)
                     self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
                     if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
                         self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
