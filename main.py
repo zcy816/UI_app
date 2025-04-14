@@ -10,6 +10,7 @@ import time
 import subprocess
 import platform
 from manage_server import ManageDevices, ManageAppiumServer
+from utilities.send_dingtalk import send_dingtalk_message
 
 if __name__ == '__main__':
     # 获取设备信息
@@ -35,6 +36,15 @@ if __name__ == '__main__':
         # # 执行测试并生成 pytest-html-reporter 报告
         # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{reportName}/report.html', shell=True)
 
+        # # 执行测试并生成allure的json文件
+        # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
+
+        # # 生成allure-pytest测试报告
+        # command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
+
+        # # 异常截图
+        # allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
+
         # 打开 pytest测试报告
         print(f"报告路径: {report_path}")
         if os.path.exists(report_path):
@@ -49,14 +59,14 @@ if __name__ == '__main__':
         else:
             print("报告文件不存在")
 
-        # # 执行测试并生成allure的json文件
-        # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
-
-        # # 生成allure-pytest测试报告
-        # command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
-
-        # # 异常截图
-        # allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
+        # 发送钉钉消息
+        webhook = "https://oapi.dingtalk.com/robot/send?access_token=3e456043bf32bd17e6efa0137da7cadcb0fce850a021a9936f5bab8721cec738"
+        secret = "SEC8bde4bba7265f3ea2cd28ca5d6478af66a485cb338fb85296b493ad742bcc20a"
+        message = f"{name}/{reportName}/report.html"  # 构造消息内容
+        at_mobiles = []  # 艾特的成员手机号列表
+        is_at_all = False  # 是否艾特所有人
+        response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)
+        print(response)
     finally:
         # 将设备状态从 busy 变为 free
         for device in devices_info:
