@@ -8,7 +8,6 @@
 import os
 import time
 import subprocess
-import platform
 from manage_server import ManageDevices, ManageAppiumServer
 from utilities.send_dingtalk import send_dingtalk_message
 
@@ -45,24 +44,24 @@ if __name__ == '__main__':
         # # 异常截图
         # allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
 
-        # 打开 pytest测试报告
-        print(f"报告路径: {report_path}")
-        if os.path.exists(report_path):
-            print("报告文件存在")
-            try:
-                if platform.system() == 'Windows':
-                    os.startfile(report_path)
-                else:
-                    subprocess.run(['open', report_path], check=True)
-            except Exception as e:
-                print(f"无法使用浏览器打开报告: {e}")
-        else:
-            print("报告文件不存在")
+        # # 打开 pytest测试报告
+        # print(f"报告路径: {report_path}")
+        # if os.path.exists(report_path):
+        #     print("报告文件存在")
+        #     try:
+        #         if platform.system() == 'Windows':
+        #             os.startfile(report_path)
+        #         else:
+        #             subprocess.run(['open', report_path], check=True)
+        #     except Exception as e:
+        #         print(f"无法使用浏览器打开报告: {e}")
+        # else:
+        #     print("报告文件不存在")
 
         # 发送钉钉消息
-        webhook = "https://oapi.dingtalk.com/robot/send?access_token=3e456043bf32bd17e6efa0137da7cadcb0fce850a021a9936f5bab8721cec738"
-        secret = "SEC8bde4bba7265f3ea2cd28ca5d6478af66a485cb338fb85296b493ad742bcc20a"
-        message = f"{name}_{reportName}_report.html"  # 构造消息内容
+        webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
+        secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
+        message = f"xxx/result/pytest-testreport/{name}_{reportName}_report.html"  # 构造消息内容
         at_mobiles = []  # 艾特的成员手机号列表
         is_at_all = False  # 是否艾特所有人
         response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)

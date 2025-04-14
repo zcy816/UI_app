@@ -32,7 +32,7 @@ def send_dingtalk_message(webhook, secret, message, at_mobiles=None, is_at_all=F
     data = {
         "msgtype": "text",
         "text": {
-            "content": f"测试报告(安卓xxx)：http://192.168.12.200/auto/Androidxxx/result/pytest-testreport/{message}"
+            "content": f"测试报告(安卓xxx)：http://192.168.12.200/auto/{message}"
         },
         "at": {
             "atMobiles": at_mobiles,
