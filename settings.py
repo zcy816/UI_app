@@ -41,9 +41,6 @@ ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots', LOG_DATE)
 # 确保截图目录存在
 os.makedirs(ERROR_SCREENSHOT_DIR, exist_ok=True)
 
-# APP相关配置
-APPIUM_SERVER_HOST = 'http://127.0.0.1:4723/wd/hub'
-
 # 获取设备信息
 from page_objects.base_page import AppBasePage
 device_id = AppBasePage.get_device_id()

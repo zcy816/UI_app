@@ -39,6 +39,7 @@ class ManageDevices:
 
     def get_devices_info(self):
         self.devices_info = []
+        self.restart_adb()
         devices = self.get_connected_devices()
         for device in devices:
             version = self.get_device_version(device)
@@ -65,9 +66,9 @@ class ManageAppiumServer:
             result = os.popen(f'lsof -i :{port}').read().strip()
         return not result
 
-    def find_free_port(self, start_port, devices_info):
+    def find_free_port(self, start_port):
         port = start_port
-        max_attempts = len(devices_info)
+        max_attempts = 10
         attempts = 0
         while attempts < max_attempts:
             if self.is_port_free(port):
@@ -90,45 +91,64 @@ class ManageAppiumServer:
 
     def start_appium_server(self, host='127.0.0.1', start_port=4723, devices_info=None):
         if devices_info is None:
-            devices_info = []
-        for device in devices_info:
+            raise ValueError("设备信息为空")
+
+        used_ports = set()  # 记录已分配的端口
+
+        def start_server_for_device(device):
             if device['status'] == 'free':
-                port = self.find_free_port(start_port, devices_info)
+                # 动态查找空闲端口
+                port = self.find_free_port(start_port)
+                while port in used_ports:  # 确保端口未被使用
+                    port = self.find_free_port(port + 2)
                 if port is None:
-                    print(f"设备 {device['device_id']} 需要排队，未找到可用端口")
+                    print(f"设备 {device['device_id']} 未找到可用端口")
                     device['status'] = 'queued'
-                    continue
+                    return
+                used_ports.add(port)  # 记录已使用的端口
                 device['port'] = port
                 device['status'] = 'busy'
+
+                # 动态生成 Appium 服务器地址
+                appium_server_host = f'http://{host}:{port}/wd/hub'
+                device['appium_server_host'] = appium_server_host  # 将地址存入设备信息
+                print(f"设备 {device['device_id']} 的 Appium 服务器地址: {appium_server_host}")
+
                 try:
                     # appium日志配置
                     base_dir = os.path.dirname(os.path.abspath(__file__))
                     appium_logs_dir = os.path.join(base_dir, 'appium_logs')
                     log_dir = os.path.join(appium_logs_dir, f"{port}", datetime.datetime.now().strftime('%Y-%m-%d'))
                     log_file = os.path.join(log_dir, f"{datetime.datetime.now().strftime('%H-%M-%S')}.log")
-
                     # 确保日志目录存在
                     os.makedirs(log_dir, exist_ok=True)
-
+                    # 启动 Appium 服务
                     bootstrap_port = str(port + 1)
-                    command = f"appium -a {host} -p {port} -bp {bootstrap_port} -g {log_file} --session-override --local-timezone --log-timestamp"
-                    device_id = device.get('device_id')
-                    if device_id:
-                        command += f' --default-capabilities "{{\\"udid\\": \\"{device_id}\\"}}"'
-                    print(f"Command: {command}")
+                    command = f"appium -a {host} -p {port} -bp {bootstrap_port} --session-override --local-timezone"
+                    if device.get('device_id'):
+                        command += f' --default-capabilities "{{\\"udid\\": \\"{device["device_id"]}\\"}}"'
                     process = threading.Thread(target=self.run_command, args=(command,))
                     process.start()
                     self.processes.append(process)
-                    print(f"Appium 服务正在端口 {port} 启动，设备 ID: {device_id}")
                     # 检查服务是否启动
                     if not self.wait_for_service(host, port, timeout=30):
-                        print(f"Appium 服务在端口 {port} 启动失败")
+                        print(f"设备 {device['device_id']} 的 Appium 服务启动失败")
                         device['status'] = 'free'
-                        continue
-                    print(f"Appium 服务在端口 {port} 启动成功")
+                    else:
+                        print(f"设备 {device['device_id']} 的 Appium 服务启动成功")
                 except Exception as e:
-                    print(f"Error: {e}")
-                return devices_info
+                    print(f"启动设备 {device['device_id']} 的 Appium 服务时出错: {e}")
+
+        threads = []
+        for device in devices_info:
+            thread = threading.Thread(target=start_server_for_device, args=(device,))
+            threads.append(thread)
+            thread.start()
+
+        for thread in threads:
+            thread.join()
+
+        return devices_info
 
     @staticmethod
     def run_command(command):

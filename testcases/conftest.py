@@ -25,15 +25,15 @@ cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_game_search
 C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'community_search_data')
 role_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'role_search_data')
 
-
 @pytest.fixture(scope='class')
-def driver():
+def driver(request):
     """
     打开APP
     :return:
     """
+    appium_server_host = request.config.getoption("--appium-server-host")
     with webdriver.Remote(
-            settings.APPIUM_SERVER_HOST,
+            appium_server_host,
             desired_capabilities=settings.DESIRED_CAPS) as session:
         # gp = GamePage(session)
         # gp.agree_popup_policy()
@@ -44,6 +44,14 @@ def driver():
         cp.close_idle_cloud()
         yield session
 
+def pytest_addoption(parser):
+    """
+    添加自定义命令行参数
+    """
+    parser.addoption(
+        "--appium-server-host", action="store", default="http://127.0.0.1:4723/wd/hub",
+        help="Appium server host URL"
+    )
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -58,7 +66,6 @@ def pytest_runtest_makereport(item, call):
             screenshot = driver.get_screenshot_as_png()
             allure.attach(screenshot, name="异常截图", attachment_type=allure.attachment_type.PNG)
 
-
 @pytest.fixture(scope='class')
 def to_home_page(driver):
     """
@@ -70,7 +77,6 @@ def to_home_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_login_page(driver):
@@ -93,7 +99,6 @@ def to_login_page(driver):
     mp.enter_login_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_my_page(driver):
     """
@@ -105,7 +110,6 @@ def to_my_page(driver):
     np = NavigationPage(driver)
     np.switch_navigation('我的')
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_download_page(driver):
@@ -122,7 +126,6 @@ def to_download_page(driver):
     mp.enter_download_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_settings_page(driver):
     """
@@ -137,7 +140,6 @@ def to_settings_page(driver):
     mp = MyPage(driver)
     mp.enter_settings_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_message_page(driver):
@@ -154,7 +156,6 @@ def to_message_page(driver):
     mp.enter_message_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_personal_page(driver):
     """
@@ -169,7 +170,6 @@ def to_personal_page(driver):
     mp = MyPage(driver)
     mp.enter_personal_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_community_page(driver):
@@ -189,7 +189,6 @@ def to_community_page(driver):
     pp.enter_community_page(**eval(C_data[0]['request_data']))
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_vouchers_page(driver):
     """
@@ -204,7 +203,6 @@ def to_vouchers_page(driver):
     mp = MyPage(driver)
     mp.enter_voucher_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_vouchers_page2(driver):
@@ -221,7 +219,6 @@ def to_vouchers_page2(driver):
     mp.enter_vouchers_page2()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_recharge_page(driver):
     """
@@ -236,7 +233,6 @@ def to_recharge_page(driver):
     mp = MyPage(driver)
     mp.enter_recharge_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_month_card_page(driver):
@@ -253,7 +249,6 @@ def to_month_card_page(driver):
     mp.enter_month_card_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_month_card_payment(driver):
     """
@@ -269,7 +264,6 @@ def to_month_card_payment(driver):
     mp.enter_month_card_payment()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_played_page(driver):
     """
@@ -284,7 +278,6 @@ def to_played_page(driver):
     mp = MyPage(driver)
     mp.enter_played_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_cloud_onhook_page(driver):
@@ -302,7 +295,6 @@ def to_cloud_onhook_page(driver):
     mp.delay(1)
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_cloud_onhook_payment(driver):
     """
@@ -318,7 +310,6 @@ def to_cloud_onhook_payment(driver):
     mp.enter_cloud_onhook_payment()
     mp.delay(1)
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_reserve_page2(driver):
@@ -336,7 +327,6 @@ def to_reserve_page2(driver):
     gp.delay(1)
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_live_page(driver):
     """
@@ -352,7 +342,6 @@ def to_live_page(driver):
     gp.enter_live_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_game_details_page(driver):
     """
@@ -367,7 +356,6 @@ def to_game_details_page(driver):
     gp = GamePage(driver)
     gp.enter_details_page(**eval(G_data[0]['request_data']))
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_community_page2(driver):
@@ -386,7 +374,6 @@ def to_community_page2(driver):
     gp.enter_community_page()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_game_share_page(driver):
     """
@@ -403,7 +390,6 @@ def to_game_share_page(driver):
     # 3、进入分享界面
     gp.enter_game_share()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_cloud_game_page(driver):
@@ -422,7 +408,6 @@ def to_cloud_game_page(driver):
     gp.enter_cloud_game()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_sign_page(driver):
     """
@@ -437,7 +422,6 @@ def to_sign_page(driver):
     gp = GamePage(driver)
     gp.enter_sign_page()
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_im_page(driver):
@@ -455,7 +439,6 @@ def to_im_page(driver):
     im.delay(2)
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_trade_page(driver):
     """
@@ -470,7 +453,6 @@ def to_trade_page(driver):
     tp = TradePage(driver)
     tp.search_role(**eval(role_data[0]['request_data']))
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_role_details_page(driver):
@@ -488,7 +470,6 @@ def to_role_details_page(driver):
     tp.enter_role_details()
     tp.delay(1)
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_role_share_page(driver):
@@ -508,7 +489,6 @@ def to_role_share_page(driver):
     tp.share_role()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_init_page(driver):
     """
@@ -526,7 +506,6 @@ def to_init_page(driver):
     gp.enter_init_account()
     gp.delay(1)
     yield driver
-
 
 @pytest.fixture(scope='class')
 def to_free_play_page(driver):
