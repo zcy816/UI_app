@@ -35,14 +35,14 @@ def run_test(device, report_dir, name, report_name):
         # 钉钉推送
         webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
         secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
-        message = f"测试完成，报告路径: {report_path}"
+        html_path = f'AndroidXXX_SimulatorXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_report.html'
         at_mobiles = []  # 艾特的成员手机号列表
-        is_at_all = False  # 是否艾特所有人
-        response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)
+        is_at_all = True  # 是否艾特所有人
+        response = send_dingtalk_message(webhook, secret, html_path, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
-        screenshot_path = f'AndroidXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_screenshot.png'
+        screenshot_path = f'AndroidXXX_SimulatorXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_screenshot.png'
         sender = 'hejunrong666@qq.com'  # 发件人邮箱
         code = 'hjaxsdckcmajbjae'   # 邮箱授权码
         receiver = ['heyu@shangminet.net'] # 收件人邮箱列表
@@ -85,16 +85,16 @@ if __name__ == '__main__':
 
     # try:
     #     # 执行测试并生成 pytest-testreport 报告
-    #     subprocess.run(f'pytest -vs --reportPath=./result/pytest-testreport --report={name}_{reportName}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
+    #     subprocess.run(f'pytest -vs --reportPath=./result/pytest-testreport --report={name}_{report_name}_report.html --title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1', shell=True)
     #
     #     # # 执行测试并生成 pytest-html-reporter 报告
-    #     # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{reportName}/report.html', shell=True)
+    #     # subprocess.run(f'pytest -vs --durations=0 --html-report=./result/pytest-html-reporter/{name}/{report_name}/report.html', shell=True)
     #
     #     # # 执行测试并生成allure的json文件
-    #     # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{reportName}', shell=True)
+    #     # subprocess.run(f'pytest -vs --durations=0 --alluredir ./result/allure/{name}/{report_name}', shell=True)
     #
     #     # # 生成allure-pytest测试报告
-    #     # command = subprocess.run(f'allure generate ./result/allure/{name}/{reportName} -o ./result/report/{name}/{reportName}', shell=True)
+    #     # command = subprocess.run(f'allure generate ./result/allure/{name}/{report_name} -o ./result/report/{name}/{report_name}', shell=True)
     #
     #     # # 异常截图
     #     # allure.attach(str(command), name="allure生成输出", attachment_type=allure.attachment_type.TEXT)
@@ -116,7 +116,7 @@ if __name__ == '__main__':
     #     # 发送钉钉消息
     #     webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
     #     secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
-    #     message = f"xxx/result/pytest-testreport/{name}_{reportName}_report.html"  # 构造消息内容
+    #     message = f"xxx/result/pytest-testreport/{name}_{report_name}_report.html"  # 构造消息内容
     #     at_mobiles = []  # 艾特的成员手机号列表
     #     is_at_all = False  # 是否艾特所有人
     #     response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)
@@ -130,4 +130,4 @@ if __name__ == '__main__':
     #     # 停止 Appium 服务器
     #     ms.stop_appium_server(devices_info=devices_info)
     #     # 启动allure服务，并打开allure-pytest测试报告
-    #     # subprocess.run(f'allure serve ./result/allure/{name}/{reportName}', shell=True)
+    #     # subprocess.run(f'allure serve ./result/allure/{name}/{report_name}', shell=True)
