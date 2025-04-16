@@ -10,6 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
 from utilities.send_dingtalk import send_dingtalk_message
+from utilities.send_email import send_email_with_picture
 
 def run_test(device, report_dir, name, report_name):
     """
@@ -24,14 +25,14 @@ def run_test(device, report_dir, name, report_name):
     command = (
         f'pytest -vs --appium-server-host={appium_server_host} '
         f'--reportPath={report_dir} --report={name}_{report_name}_{device["device_id"]}_report.html '
-        f'--title=APP自动化测试 --tester=hejunrong --desc=APP上线前必测 --template=1'
+        f'--title=APP自动化测试 --tester=hejunrong --desc=安卓XXX/模拟器XXX --template=1'
     )
     try:
         print(f"设备 {device['device_id']} 执行命令: {command}")
         os.system(command)
         print(f"设备 {device['device_id']} 测试完成，报告路径: {report_path}")
 
-        # 发送钉钉消息
+        # 钉钉推送
         webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
         secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
         message = f"测试完成，报告路径: {report_path}"
@@ -39,6 +40,14 @@ def run_test(device, report_dir, name, report_name):
         is_at_all = False  # 是否艾特所有人
         response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
+
+        # 邮箱推送
+        screenshot_path = f'AndroidXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_screenshot.png'
+        sender = 'hejunrong666@qq.com'  # 发件人邮箱
+        code = 'hjaxsdckcmajbjae'   # 邮箱授权码
+        receiver = ['heyu@shangminet.net'] # 收件人邮箱列表
+        response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
+        print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
     finally:
         # 重置设备状态
         device['status'] = 'free'
