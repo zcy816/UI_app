@@ -5,7 +5,11 @@
 # File:__init__.py
 # Software:PyCharm
 
+import sys
+import os
+# 将项目根目录添加到 sys.path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import settings
-from common.log_handler import get_logger
+from .log_handler import get_logger
 
 logger = get_logger(**settings.LOG_CONFIG)
