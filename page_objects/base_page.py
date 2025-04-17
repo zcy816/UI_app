@@ -419,6 +419,7 @@ class AppBasePage(BasePage):
                 if attempt == retries:
                     self.logger.warning(f'在{self.name}页面，{self.action}操作时，获取toast信息失败，错误信息：{e}')
                     raise e
+        return None
 
     def swipe_by_direction(self, direct='up', distance=200, duration=0, action=''):
         """

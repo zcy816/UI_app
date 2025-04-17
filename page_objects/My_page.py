@@ -309,6 +309,7 @@ class MyPage(AppBasePage):
             else:
                 self.get_page_screenshot()
                 self.logger.error('联系客服页面异常')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -358,6 +359,7 @@ class MyPage(AppBasePage):
         else:
             self.get_page_screenshot()
             self.logger.error('我玩过的页面加载异常')
+            return None
 
     def reserve_game(self):
         """

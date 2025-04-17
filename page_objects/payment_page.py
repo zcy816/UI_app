@@ -224,6 +224,8 @@ class PaymentPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('跳转支付渠道异常')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error(e)
+            raise e

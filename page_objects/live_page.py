@@ -144,6 +144,7 @@ class LivePage(AppBasePage, BaseCase):
                 else:
                     self.get_page_screenshot()
                     self.logger.error('直播间未找到输入框')
+                    return None
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/live_time_entrance_tip_tv'):
                 self.logger.info('主播离开一下')
                 self.wait_element_is_visible(self.live_time_icon, '预告时间icon').click()
@@ -153,9 +154,11 @@ class LivePage(AppBasePage, BaseCase):
                 else:
                     self.get_page_screenshot()
                     self.logger.error('直播间未找到输入框')
+                    return None
             else:
                 self.get_page_screenshot()
                 self.logger.error('首发游戏没有直播')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             raise e
@@ -231,6 +234,7 @@ class LivePage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error("定位加入粉丝群异常")
+                return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error("定位群聊卡片异常")

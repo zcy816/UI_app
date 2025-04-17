@@ -90,12 +90,16 @@ class ApkHandler:
                 os.remove(package_path)
                 print(f"\nAPP安装包删除成功")
                 return {"delete_result": "success"}
+            return None
         except PermissionError:
             print(f"\n无法删除文件或目录，权限不足")
+            return None
         except OSError as e:
             print(f"\n在删除文件或目录时遇到错误: {e.strerror}")
+            return None
         except Exception as e:
             print(f"\n发生未知错误: {e}")
+            return None
 
     @staticmethod
     def check_package_installed():

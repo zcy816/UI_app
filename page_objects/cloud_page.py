@@ -85,6 +85,7 @@ class CloudPage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('云试玩异常')
+            return None
 
     def exit_cloud_game(self):
         """
@@ -181,6 +182,7 @@ class CloudPage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('云挂机返回异常')
+            return None
 
     def exit_cloud_onhook(self):
         """

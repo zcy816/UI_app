@@ -133,6 +133,7 @@ class FastPlayPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('未弹出游戏加载完成弹窗')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             raise e

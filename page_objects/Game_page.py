@@ -232,6 +232,7 @@ class GamePage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('没有搜索出对应游戏')
+            return None
 
     def enter_details_page(self, game_name):
         """

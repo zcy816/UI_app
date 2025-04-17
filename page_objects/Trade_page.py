@@ -228,6 +228,7 @@ class TradePage(AppBasePage):
         else:
             self.get_page_screenshot()
             self.logger.error('查看交易规则异常')
+            return None
 
     def view_transaction_records(self):
         """
@@ -242,6 +243,7 @@ class TradePage(AppBasePage):
         else:
             self.get_page_screenshot()
             self.logger.error('查看成交记录异常')
+            return None
 
     def account_filter(self, price):
         """
@@ -326,25 +328,20 @@ class TradePage(AppBasePage):
             raise e
 
     def cancel_collect_role(self):
-        """
-        取消收藏角色
-        :return:
-        """
-        max_attempts = 5  # 最大尝试次数
-        attempts = 0
-        while attempts < max_attempts:
+        max_attempts = 5
+        for attempt in range(max_attempts):
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_mydeal_shoucang_more_iv").instance(0)'):
                 try:
                     self.wait_element_is_visible(self.more_btn_loc2, '更多').click()
                     self.wait_element_is_visible(self.cancel_collection_loc, '取消收藏').click()
                     self.delay(1)
+                    break
                 except Exception as e:
                     self.get_page_screenshot()
-                    self.logger.error('取消收藏角色异常')
-                    raise e
+                    self.logger.error(f'第{attempt + 1}次尝试取消收藏异常: {str(e)}')
             else:
-                break
-            attempts += 1
+                self.logger.warning(f'第{attempt + 1}次未找到收藏按钮')
+            self.delay(1)
 
     def share_role(self):
         """
@@ -408,6 +405,7 @@ class TradePage(AppBasePage):
             else:
                 self.get_page_screenshot()
                 self.logger.error('订单状态异常')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('查看待支付订单异常')

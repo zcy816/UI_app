@@ -69,11 +69,9 @@ class TestInitAccount(BaseCase):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入开局号上架提醒页面
         iap = InitAccountPage(to_init_page)
-        # 2、查看区服
-        num = int(iap.get_district())
-        # 3、修改上架提醒
+        # 2、修改上架提醒
         text1, text2, text3, text4 = iap.modify_remind()
-        # 4、断言
+        # 3、断言
         try:
             assert text1 == text3 and text2 == text4
         except AssertionError as e:

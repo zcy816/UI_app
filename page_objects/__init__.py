@@ -4,3 +4,8 @@
 # @File: __init__.py
 # @Author: Test-hejunrong
 # @Time: 2024/6/12 09:37
+
+import sys
+import os
+# 将项目根目录添加到 sys.path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))

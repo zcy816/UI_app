@@ -5,6 +5,7 @@
 # @Author: Test-hejunrong
 # @Time: 2023/11/6 12:28
 
+import re
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
@@ -227,14 +228,18 @@ class InitAccountPage(AppBasePage, BaseCase):
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("目标区服：")'):
                 text = self.wait_element_is_visible(self.target_district_loc, '获取控件文本').get_text()
-                num = ''.join(filter(str.isdigit, text))
+                num = "".join(re.findall(r"\d+", text))
                 self.logger.info(f'最新区服为：{num}服')
                 return num
             elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("区服：")'):
                 text = self.wait_element_is_visible(self.choose_game_district, '下拉游戏区服').get_text()
-                num = ''.join(filter(str.isdigit, text))
+                num = "".join(re.findall(r"\d+", text))
                 self.logger.info(f'最新区服为：{num}服')
                 return num
+            else:
+                self.get_page_screenshot()
+                self.logger.error('未获取到区服')
+            return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('获取新区服失败')
@@ -256,6 +261,7 @@ class InitAccountPage(AppBasePage, BaseCase):
                 text1 = self.wait_element_is_visible(self.choose_game_district, '获取控件文本1').get_text()
                 text2 = self.wait_element_is_visible(self.game_district_loc, '获取控件文本2').get_text()
                 return text1, text2
+            return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('区服筛选失败')
@@ -292,6 +298,7 @@ class InitAccountPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('未获取到角色筛选结果')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('角色筛选失败')
@@ -329,6 +336,7 @@ class InitAccountPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('未获取到角色筛选结果')
+                return None
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('角色重置失败')
@@ -429,5 +437,6 @@ class InitAccountPage(AppBasePage, BaseCase):
             else:
                 self.get_page_screenshot()
                 self.logger.error('未获取到支付提醒')
+                return None
         except Exception as e:
             raise e
