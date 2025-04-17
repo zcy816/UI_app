@@ -9,8 +9,8 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
-from utilities.send_dingtalk import send_dingtalk_message
-from utilities.send_email import send_email_with_picture
+from common.send_dingtalk import send_dingtalk_message
+from common.send_email import send_email_with_picture
 
 def run_test(device, report_dir, name, report_name):
     """
@@ -35,17 +35,16 @@ def run_test(device, report_dir, name, report_name):
         # 钉钉推送
         webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
         secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
-        html_path = f'AndroidXXX_SimulatorXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_report.html'
         at_mobiles = []  # 艾特的成员手机号列表
         is_at_all = True  # 是否艾特所有人
-        response = send_dingtalk_message(webhook, secret, html_path, at_mobiles, is_at_all)
+        response = send_dingtalk_message(webhook, secret, report_path, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
-        screenshot_path = f'AndroidXXX_SimulatorXXX/result/pytest-testreport/{name}_{report_name}_{device["device_id"]}_screenshot.png'
+        screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_screenshot.png')
         sender = 'hejunrong666@qq.com'  # 发件人邮箱
-        code = 'hjaxsdckcmajbjae'   # 邮箱授权码
-        receiver = ['heyu@shangminet.net'] # 收件人邮箱列表
+        code = 'vklmypwomwlabiae'   # 邮箱授权码
+        receiver = ['zhongzhenbin@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
         response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
         print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
     finally:
