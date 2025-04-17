@@ -111,15 +111,6 @@ if __name__ == '__main__':
     #     #         print(f"无法使用浏览器打开报告: {e}")
     #     # else:
     #     #     print("报告文件不存在")
-    #
-    #     # 发送钉钉消息
-    #     webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
-    #     secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
-    #     message = f"xxx/result/pytest-testreport/{name}_{report_name}_report.html"  # 构造消息内容
-    #     at_mobiles = []  # 艾特的成员手机号列表
-    #     is_at_all = False  # 是否艾特所有人
-    #     response = send_dingtalk_message(webhook, secret, message, at_mobiles, is_at_all)
-    #     print(response)
     # finally:
     #     # 将设备状态从 busy 变为 free
     #     for device in devices_info:
