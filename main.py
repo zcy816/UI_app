@@ -9,8 +9,8 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
-from common.send_dingtalk import send_dingtalk_message
-from common.send_email import send_email_with_picture
+from uti_lib.send_dingtalk import send_dingtalk_message
+from uti_lib.send_email import send_email_with_picture
 
 def run_test(device, report_dir, name, report_name):
     """

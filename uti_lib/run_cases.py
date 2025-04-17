@@ -14,7 +14,7 @@ import requests
 import subprocess
 import uvicorn
 from pydantic import BaseModel
-from common.apk_handler import ApkHandler
+from uti_lib.apk_handler import ApkHandler
 from fastapi import FastAPI, BackgroundTasks, HTTPException
 from typing import Optional, Dict, List, Any
 
