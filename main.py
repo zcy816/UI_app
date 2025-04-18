@@ -37,7 +37,8 @@ def run_test(device, report_dir, name, report_name):
         secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
         at_mobiles = []  # 艾特的成员手机号列表
         is_at_all = True  # 是否艾特所有人
-        response = send_dingtalk_message(webhook, secret, report_path, at_mobiles, is_at_all)
+        html_path = os.path.relpath(report_path, start=os.path.dirname(os.getcwd()))
+        response = send_dingtalk_message(webhook, secret, html_path, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
