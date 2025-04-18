@@ -8,11 +8,12 @@ import time
 import requests
 import json
 
-def send_dingtalk_message(webhook, secret, path, at_mobiles=None, is_at_all=False):
+def send_dingtalk_message(webhook, secret, version, path, at_mobiles=None, is_at_all=False):
     """
     发送消息到钉钉群聊机器人，并艾特指定成员
     :param webhook: 钉钉机器人的Webhook URL
     :param secret: 机器人的密钥（如果设置了加签）
+    :param version: 安卓版本号
     :param path: 测试报告的路径
     :param at_mobiles: 要艾特的成员手机号列表
     :param is_at_all: 是否艾特所有人
@@ -32,7 +33,7 @@ def send_dingtalk_message(webhook, secret, path, at_mobiles=None, is_at_all=Fals
     data = {
         "msgtype": "text",
         "text": {
-            "content": f"测试报告(安卓XXX/模拟器XXX)：http://192.168.12.200/auto/{path}"
+            "content": f"APP自动化测试报告(安卓{version})：http://192.168.12.200/auto/{path}"
         },
         "at": {
             "atMobiles": at_mobiles,

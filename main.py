@@ -20,12 +20,13 @@ def run_test(device, report_dir, name, report_name):
     :param name: 报告日期
     :param report_name: 报告时间
     """
+    version = device['version']
     appium_server_host = device['appium_server_host']
     report_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_report.html')
     command = (
         f'pytest -vs --appium-server-host={appium_server_host} '
         f'--reportPath={report_dir} --report={name}_{report_name}_{device["device_id"]}_report.html '
-        f'--title=APP自动化测试 --tester=hejunrong --desc=安卓XXX/模拟器XXX --template=1'
+        f'--title=APP自动化测试 --tester=hejunrong --desc=安卓{version} --template=1'
     )
     try:
         print(f"设备 {device['device_id']} 执行命令: {command}")
@@ -38,7 +39,7 @@ def run_test(device, report_dir, name, report_name):
         at_mobiles = []  # 艾特的成员手机号列表
         is_at_all = True  # 是否艾特所有人
         html_path = os.path.relpath(report_path, start=os.path.dirname(os.getcwd()))
-        response = send_dingtalk_message(webhook, secret, html_path, at_mobiles, is_at_all)
+        response = send_dingtalk_message(webhook, secret, version, html_path, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
