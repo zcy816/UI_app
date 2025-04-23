@@ -22,7 +22,7 @@ def run_test(device, report_dir, name, report_name):
     """
     version = device['version']
     appium_server_host = device['appium_server_host']
-    report_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_report.html')
+    report_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"].replace(":", "_")}_report.html')
     command = (
         f'pytest -vs --appium-server-host={appium_server_host} '
         f'--reportPath={report_dir} --report={name}_{report_name}_{device["device_id"]}_report.html '

@@ -22,7 +22,7 @@ class TestTradePage(BaseCase):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入交易
         tp = TradePage(to_trade_page)
-        # 2、查看角色转移须知
+        # 2、查看平台交易规则
         text = tp.view_role_rule()
         # 3、断言
         try:

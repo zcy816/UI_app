@@ -45,8 +45,8 @@ class TradePage(AppBasePage):
     # 规则按钮
     rule_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_rule_iv')
 
-    # 热点问题
-    hot_question_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")')
+    # 平台交易规则
+    trade_role_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("平台交易规则")')
 
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
@@ -217,12 +217,12 @@ class TradePage(AppBasePage):
 
     def view_role_rule(self):
         """
-        查看角色转移须知
+        查看平台交易规则
         :return:
         """
         self.wait_element_is_visible(self.rule_btn_loc, '查看规则').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("热点问题")', 30):
-            text = self.wait_element_is_visible(self.hot_question_loc, '获取控件文本').get_text()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("平台交易规则")', 10):
+            text = self.wait_element_is_visible(self.trade_role_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc, '返回').click()
             return text
         else:
