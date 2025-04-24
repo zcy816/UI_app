@@ -26,7 +26,7 @@ class TestTradePage(BaseCase):
         text = tp.view_role_rule()
         # 3、断言
         try:
-            assert text == '热点问题'
+            assert text == '平台交易规则'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

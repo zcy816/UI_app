@@ -1,5 +1,9 @@
-#!/usr/bin/env python3
+# !/usr/bin/env python3.8
 # -*- coding: utf-8 -*-
+# @Software: PyCharm
+# @File: send_dingtalk.py
+# @Author: Test-hejunrong
+# @Time: 2025/4/12 15:00
 
 import hashlib
 import hmac
@@ -7,6 +11,21 @@ import base64
 import time
 import requests
 import json
+import socket
+
+def get_local_ip():
+    """
+    获取本地IP地址
+    :return: 本地IP地址字符串
+    """
+    try:
+        hostname = socket.gethostname()
+        local_ip = socket.gethostbyname(hostname)
+        print(f'本地ip地址：{local_ip}')
+        return local_ip
+    except Exception as e:
+        print(f"获取本地IP地址失败: {e}")
+        return "192.168.12.210"  # 返回固定ip地址
 
 def send_dingtalk_message(webhook, secret, version, path, at_mobiles=None, is_at_all=False):
     """
@@ -28,12 +47,13 @@ def send_dingtalk_message(webhook, secret, version, path, at_mobiles=None, is_at
     sign = base64.b64encode(hmac_code).decode('utf-8')
 
     webhook_url = f"{webhook}&timestamp={timestamp}&sign={sign}"
+    server_ip = get_local_ip()
 
     headers = {'Content-Type': 'application/json;charset=utf-8'}
     data = {
         "msgtype": "text",
         "text": {
-            "content": f"APP自动化测试报告(安卓{version})：http://192.168.12.200/auto/{path}"
+            "content": f"APP自动化测试报告(安卓{version})：http://{server_ip}/auto/{path}"
         },
         "at": {
             "atMobiles": at_mobiles,
