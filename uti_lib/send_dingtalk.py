@@ -25,7 +25,7 @@ def get_local_ip():
         return local_ip
     except Exception as e:
         print(f"获取本地IP地址失败: {e}")
-        return "192.168.12.210"  # 返回固定ip地址
+        return "127.0.0.1"  # 返回默认ip地址
 
 def send_dingtalk_message(webhook, secret, version, path, at_mobiles=None, is_at_all=False):
     """
