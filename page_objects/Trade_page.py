@@ -268,7 +268,7 @@ class TradePage(AppBasePage):
         求购角色
         :return:
         """
-        self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=500)
+        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
         self.wait_element_is_visible(self.ask_buy_loc, '求购角色').click()
         try:
             text = self.get_toast_msg()
