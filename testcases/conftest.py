@@ -293,8 +293,10 @@ def to_cloud_onhook_page(driver):
     # 1、进入个人中心
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    # 2、进入云挂机卡片页面
+    # 2、进入我玩过的页面
     mp = MyPage(driver)
+    mp.enter_played_page()
+    # 3、进入云挂机卡片页面
     mp.enter_cloud_onhook_page()
     mp.delay(1)
     yield driver
@@ -309,8 +311,10 @@ def to_cloud_onhook_payment(driver):
     # 1、进入个人中心
     np = NavigationPage(driver)
     np.switch_navigation('我的')
-    # 2、进入云挂机支付页面
+    # 2、进入我玩过的页面
     mp = MyPage(driver)
+    mp.enter_played_page()
+    # 3、进入云挂机支付页面
     mp.enter_cloud_onhook_payment()
     mp.delay(1)
     yield driver

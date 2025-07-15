@@ -25,8 +25,8 @@ class PersonalPage(AppBasePage, BaseCase):
     # 回复的
     reply_columns_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("回复的")')
 
-    # 时长切换
-    duration_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/user_center_duration_range_tv')
+    # 两周内
+    two_weeks_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("两周内")')
 
     # 下载/安装/打开
     download_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_download_helper_tv").instance(0)')
@@ -43,10 +43,14 @@ class PersonalPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.played_columns_loc, '玩过的').click()
-        self.wait_element_is_visible(self.duration_btn_loc, '切换总时长').click()
-        self.delay(3)
-        text = self.wait_element_is_visible(self.download_btn_loc, '下载').get_text()
-        return text
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("两周内")'):
+            self.wait_element_is_visible(self.two_weeks_loc, '两周内').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_download_helper_tv").instance(0)', 5):
+            text = self.wait_element_is_visible(self.download_btn_loc, '下载').get_text()
+            return text
+        else:
+            self.logger.info('没有下载按钮')
+            return None
 
     def personal_release(self):
         """

@@ -13,6 +13,9 @@ from appium.webdriver.common.touch_action import TouchAction
 class IMPage(AppBasePage):
     name = '群聊页面'
 
+    # 不常用群聊
+    not_common_im_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("不常用群聊")')
+
     # 群聊输入框
     im_input_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_editTextMessage_et')
 
@@ -85,10 +88,16 @@ class IMPage(AppBasePage):
         :param name:
         :return:
         """
-        self.swipe_to_capture_element(name)
         action = f'进入群聊：{name}'
         loc = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{name}").instance(0)')
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{name}").instance(0)'):
+            try:
+                self.wait_element_is_visible(loc, action).click()
+            except Exception as e:
+                self.logger.error('未找到群聊：{}'.format(name))
+                raise Exception('未找到群聊：{}'.format(name)) from e
+        elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("不常用群聊")'):
+            self.wait_element_is_visible(self.not_common_im_loc, '不常用群聊').click()
             try:
                 self.wait_element_is_visible(loc, action).click()
             except Exception as e:

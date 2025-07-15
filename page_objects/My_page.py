@@ -349,7 +349,9 @@ class MyPage(AppBasePage):
         :return:
         """
         self.wait_element_is_visible(self.played_btn_loc, '我玩过的').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_download_helper_tv").instance(0)'):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("两周内")'):
+            self.wait_element_is_visible(self.two_weeks_loc, '两周内').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/mine_download_helper_tv").instance(0)', 5):
             try:
                 text = self.wait_element_is_visible(self.download_btn_loc, '下载/打开').get_text()
                 return text
