@@ -7,6 +7,7 @@
 
 import os
 import time
+import datetime
 from concurrent.futures import ThreadPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
 from uti_lib.send_dingtalk import send_dingtalk_message
@@ -43,12 +44,16 @@ def run_test(device, report_dir, name, report_name):
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
-        screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_screenshot.png')
-        sender = 'hejunrong666@qq.com'  # 发件人邮箱
-        code = 'vklmypwomwlabiae'   # 邮箱授权码
-        receiver = ['zhongzhenbin@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
-        response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
-        print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
+        current_time = datetime.datetime.now().time()
+        if current_time >= datetime.time(20, 0):
+            screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_screenshot.png')
+            sender = 'hejunrong666@qq.com'  # 发件人邮箱
+            code = 'qymktltbjnfdbhae'  # 邮箱授权码
+            receiver = ['zhongzhenbin@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
+            response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
+            print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
+        else:
+            print("当前时间未到20:00，不发送邮件。")
     finally:
         # 重置设备状态
         device['status'] = 'free'
