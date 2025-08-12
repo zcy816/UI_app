@@ -49,7 +49,7 @@ def run_test(device, report_dir, name, report_name):
             screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_screenshot.png')
             sender = 'hejunrong666@qq.com'  # 发件人邮箱
             code = 'qymktltbjnfdbhae'  # 邮箱授权码
-            receiver = ['zhongzhenbin@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
+            receiver = ['zhoucaiyun@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
             response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
             print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
         else:

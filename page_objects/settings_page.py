@@ -92,7 +92,7 @@ class SettingsPage(AppBasePage):
         except Exception as e:
             raise e
 
-    def link_pre_release(self):
+    def link_pre_release(self, code):
         """
         APP连接正式预发
         :return:
@@ -110,7 +110,7 @@ class SettingsPage(AppBasePage):
             raise Exception('超过最大点击次数，未能进入后门页面')
         try:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/smallhao_alertdialog_tv_title'):
-                self.wait_element_is_visible(self.password_input_loc, '输入后门密码').send_keys('6C@a9s')
+                self.wait_element_is_visible(self.password_input_loc, '输入后门密码').send_keys(code)
                 self.wait_element_is_visible(self.sure_btn_loc, '确定').click()
                 self.delay(1)
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("已连接正式预发")'):
