@@ -10,9 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
-from page_objects.navigation_page import NavigationPage
-from page_objects.My_page import MyPage
-from page_objects.settings_page import SettingsPage
 
 
 @pytest.mark.down
@@ -22,7 +19,7 @@ class TestDownloadInstall(BaseCase):
     name = "下载安装"
     package_name = 'com.fyd.x7sy'
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=82)
     @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -49,7 +46,7 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=85)
+    @pytest.mark.run(order=83)
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -76,7 +73,7 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=86)
+    @pytest.mark.run(order=84)
     @allure.title('云试玩下载')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -99,12 +96,4 @@ class TestDownloadInstall(BaseCase):
             di.return_desktop()
             di.uninstall_game(self.package_name)
             di.delay(1)
-            # 2、清除APP缓存
-            di.restart_app()
-            np = NavigationPage(to_cloud_game_page)
-            np.switch_navigation('我的')
-            mp = MyPage(to_cloud_game_page)
-            mp.enter_settings_page()
-            sp = SettingsPage(to_cloud_game_page)
-            sp.clear_cache()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

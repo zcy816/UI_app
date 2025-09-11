@@ -98,7 +98,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         brand = self.get_phone_brand()
         try:
             if brand in ["xiaomi", "redmi"]:
-                text = self.install_for_general(timeout)
+                text = self.install_for_xiaomi(timeout)
                 return text
             elif brand in ["oppo", "vivo"]:
                 text = self.install_for_oppo_vivo(timeout)
@@ -113,6 +113,30 @@ class DownloadInstall(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error(f"安装过程中发生异常：{e}")
             return None
+
+    def install_for_xiaomi(self, timeout):
+        """
+        小米手机MIUI优化安装
+        :param timeout:
+        :return:
+        """
+        self.system_allow_permission()
+        try:
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
+                self.wait_element_is_visible(self.continue_install_loc, '继续安装').click()
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("完成")', timeout):
+                    text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
+                    self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
+                    self.return_desktop()
+                    return text
+                else:
+                    return None
+            else:
+                self.get_page_screenshot()
+                self.logger.error("游戏安装页面异常")
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
 
     def install_for_general(self, timeout):
         """

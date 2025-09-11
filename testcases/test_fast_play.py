@@ -9,6 +9,9 @@ import pytest
 import allure
 from common.base_case import BaseCase
 from page_objects.fast_play_page import FastPlayPage
+from page_objects.navigation_page import NavigationPage
+from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
 
 
 @pytest.mark.play
@@ -18,7 +21,7 @@ class TestFastPlay(BaseCase):
     package_name = 'com.fyd.x7sy'
 
     # 执行需要卸载快玩页面的游戏；鸿蒙系统不支持插件重装，需要安装最新插件
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=85)
     @pytest.mark.skip(reason='32位游戏数量不足,暂不测试')
     @allure.title('启动32位快玩游戏')
     def test_install_32bit(self, to_played_page):
@@ -46,7 +49,7 @@ class TestFastPlay(BaseCase):
             fp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=86)
     @allure.title('启动64位快玩游戏')
     def test_start_game(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -69,4 +72,12 @@ class TestFastPlay(BaseCase):
             fp.restart_app()
             # 卸载已安装的64位快玩游戏
             fp.uninstall_fastgame()
+            # 清除APP缓存
+            fp.restart_app()
+            np = NavigationPage(to_played_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_played_page)
+            mp.enter_settings_page()
+            sp = SettingsPage(to_played_page)
+            sp.clear_cache()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
