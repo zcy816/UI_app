@@ -23,7 +23,7 @@ class TestPre(BaseCase):
         # 1、进入设置页面
         sp = SettingsPage(to_settings_page)
         # 2、进入后门,连接正式预发
-        sp.link_pre_release('&03+ca')
+        sp.link_pre_release('e*1=04')
         # 3、断言
         try:
             assert 1==1

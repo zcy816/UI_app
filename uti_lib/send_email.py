@@ -18,6 +18,7 @@ from selenium.webdriver.common.by import By
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from settings import model
 
 def send_email_with_html(report_path, sender, code, receiver):
     """
@@ -34,7 +35,7 @@ def send_email_with_html(report_path, sender, code, receiver):
 
         # 创建邮件对象
         msg = MIMEMultipart('alternative')
-        msg['Subject'] = '自动化测试报告'
+        msg['Subject'] = f'APP自动化测试报告({model})'
         msg['From'] = sender
         msg['To'] = ', '.join(receiver)
 
@@ -117,7 +118,7 @@ def send_email_with_picture(html_path, screenshot_path, sender, code, receiver):
 
         # 创建邮件对象
         msg = MIMEMultipart('related')
-        msg['Subject'] = '自动化测试报告截图'
+        msg['Subject'] = 'APP自动化测试报告截图'
         msg['From'] = sender
         msg['To'] = ', '.join(receiver)
 

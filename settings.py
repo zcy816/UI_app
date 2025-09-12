@@ -72,3 +72,5 @@ TEST_USER2 = {
     'username': 'amu629434',
     'password': '123456'
 }
+
+model = "test"

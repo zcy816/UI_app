@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
 from uti_lib.send_dingtalk import send_dingtalk_message
 from uti_lib.send_email import send_email_with_picture
+from settings import model
 
 def run_test(device, report_dir, name, report_name):
     """
@@ -27,7 +28,7 @@ def run_test(device, report_dir, name, report_name):
     command = (
         f'pytest -vs --appium-server-host={appium_server_host} '
         f'--reportPath={report_dir} --report={name}_{report_name}_{device["device_id"].replace(":", "_")}_report.html '
-        f'--title=APP自动化测试 --tester=hejunrong --desc=安卓{version} --template=1'
+        f'--title=APP自动化测试 --tester=hejunrong --desc="{model}(安卓{version})" --template=1'
     )
     try:
         print(f"设备 {device['device_id']} 执行命令: {command}")
@@ -40,7 +41,7 @@ def run_test(device, report_dir, name, report_name):
         at_mobiles = []  # 艾特的成员手机号列表
         is_at_all = True  # 是否艾特所有人
         html_path = os.path.relpath(report_path, start=os.path.dirname(os.getcwd()))
-        response = send_dingtalk_message(webhook, secret, version, html_path, at_mobiles, is_at_all)
+        response = send_dingtalk_message(webhook, secret, model, version, html_path, at_mobiles, is_at_all)
         print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
 
         # 邮箱推送
