@@ -5,11 +5,12 @@
 # @Author: Test-hejunrong
 # @Time: 2023/10/17 19:05
 
+from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
 
-class TradePage(AppBasePage):
+class TradePage(AppBasePage, BaseCase):
     name = '交易系统'
 
     # 购买页面

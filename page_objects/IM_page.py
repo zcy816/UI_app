@@ -5,12 +5,13 @@
 # File:IM_page.py
 # Software:PyCharm
 
+from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 from appium.webdriver.common.touch_action import TouchAction
 
 
-class IMPage(AppBasePage):
+class IMPage(AppBasePage, BaseCase):
     name = '群聊页面'
 
     # 不常用群聊
