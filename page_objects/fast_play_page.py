@@ -152,35 +152,6 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-
-    def start_card(self):
-        """
-        启动快玩游戏
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/more_operation_iv'):
-                self.wait_element_is_visible(self.start_btn_loc, '启动').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 5):
-                    self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                    self.delay(1)
-                    self.system_allow_permission()
-                    text = self.get_current_package()
-                    return text
-                else:
-                    self.system_allow_permission()
-                    if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_ensure_btn', 5):
-                        self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
-                        self.delay(1)
-                    text = self.get_current_package()
-                    return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error('不存在已安装快玩游戏')
-        except Exception as e:
-            self.get_page_screenshot()
-            raise e
-
     def uninstall_fastgame(self):
         """
         卸载已下载的快玩游戏
