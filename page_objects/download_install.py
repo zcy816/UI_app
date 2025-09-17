@@ -166,8 +166,8 @@ class DownloadInstall(AppBasePage, BaseCase):
         :param timeout:
         :return:
         """
+        self.system_allow_permission()
         try:
-            self.system_allow_permission()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("继续安装")', timeout):
                 self.delay(10)
                 self.wait_element_is_visible(self.continue_install_loc, '继续安装').click()
