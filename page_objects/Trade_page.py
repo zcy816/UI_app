@@ -53,6 +53,12 @@ class TradePage(AppBasePage, BaseCase):
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
     back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
 
+    # 交易消息
+    trade_message_loc = (MobileBy.ID, 'com.smwl.x7market.internation1:id/frag_deal_group_iv')
+
+    # 暂无消息
+    no_message_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")')
+
     # 成交记录
     transaction_record_loc = (MobileBy.ID, 'com.smwl.x7market:id/record_of_transaction_tv')
 
@@ -65,10 +71,13 @@ class TradePage(AppBasePage, BaseCase):
     # 最低价格
     minimum_price_loc = (MobileBy.ID, 'com.smwl.x7market:id/filter_price_range_minimum_price_et')
 
+    # 重置按钮
+    reset_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("重置")')
+
     # 确认筛选
     confirm_filter_loc = (MobileBy.ID, 'com.smwl.x7market:id/detail_filter_confirm_tv')
 
-    # 求购角色
+    # 求购小号
     ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/trade_buy_askBuy_tv')
 
     # 发起求购
@@ -91,7 +100,7 @@ class TradePage(AppBasePage, BaseCase):
     cancel_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/collection_remarks_cancel_tv')
 
     # 选择角色
-    select_role = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe").instance(0)')
+    select_role = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/deal_account_fixed_info_ll").instance(0)')
 
     # 收藏/取消收藏按钮
     collection_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_collect_iv')
@@ -203,7 +212,7 @@ class TradePage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")', 10):
                 search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)')
                 self.wait_element_is_visible(search_result, '搜索结果').click()
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_frag_deal_buyaccount_tv_describe', 10):
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_frag_deal_buyaccount_image_ll', 10):
                     self.logger.info('搜索游戏角色正常')
                 else:
                     self.get_page_screenshot()
@@ -222,7 +231,7 @@ class TradePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.rule_btn_loc, '查看规则').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("平台交易规则")', 10):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("购买")', 10) or self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("出售")', 10):
             text = self.wait_element_is_visible(self.trade_role_loc, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc, '返回').click()
             return text
@@ -246,7 +255,22 @@ class TradePage(AppBasePage, BaseCase):
             self.logger.error('查看成交记录异常')
             return None
 
-    def account_filter(self, price):
+    def view_trade_message(self):
+        """
+        查看交易消息
+        :return:
+        """
+        self.wait_element_is_visible(self.trade_message_loc, '交易消息').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")'):
+            text = self.wait_element_is_visible(self.no_message_loc, '获取控件文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('查看成交记录异常')
+            return None
+
+    def filter_role(self):
         """
         小号筛选
         :param price:
@@ -254,23 +278,32 @@ class TradePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.filter_btn_loc, '进入筛选页面').click()
         self.delay(0.5)
-        self.wait_element_is_visible(self.minimum_price_loc, '输入最低价格').send_keys(price)
+        self.wait_element_is_visible(self.minimum_price_loc, '输入最低价格').send_keys(8888)
         self.wait_element_is_visible(self.confirm_filter_loc, '确认筛选').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_option_select_count_tv'):
-            self.logger.info('小号筛选正常')
-            return True
+            text = '小号筛选正常'
+            return text
         else:
             self.get_page_screenshot()
-            self.logger.error('小号筛选异常')
-            return False
+            text = '小号筛选异常'
+            return text
 
-    def start_ask_buy(self):
+    def clear_filter(self):
         """
-        求购角色
+        重置筛选
         :return:
         """
-        self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
-        self.wait_element_is_visible(self.ask_buy_loc, '求购角色').click()
+        self.wait_element_is_visible(self.filter_btn_loc, '进入筛选页面').click()
+        self.delay(1)
+        self.wait_element_is_visible(self.reset_btn_loc, '重置').click()
+        self.delay(3)
+
+    def ask_buy_role(self):
+        """
+        求购小号
+        :return:
+        """
+        self.wait_element_is_visible(self.ask_buy_loc, '求购小号').click()
         try:
             text = self.get_toast_msg()
             return text
@@ -279,9 +312,6 @@ class TradePage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             self.view_ask_record()
             text = self.wait_element_is_visible(self.asking_text_loc, '获取控件文本').get_text()
-            # 取消求购
-            self.cancel_ask_buy()
-            self.enter_buy_page()
             return text
 
     def cancel_ask_buy(self):
@@ -313,7 +343,7 @@ class TradePage(AppBasePage, BaseCase):
 
     def collect_role(self):
         """
-        收藏角色
+        收藏小号
         :return:
         """
         self.wait_element_is_visible(self.collection_btn_loc, '收藏').click()
@@ -354,7 +384,7 @@ class TradePage(AppBasePage, BaseCase):
         while attempts < max_attempts:
             try:
                 self.wait_element_is_visible(self.share_btn_loc, '分享').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("朋友圈")', 5):
+                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("复制链接")', 5):
                     break
                 else:
                     attempts += 1

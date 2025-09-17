@@ -680,12 +680,12 @@ class AppBasePage(BasePage):
         点击提醒文本
         :return:
         """
-        remind_text = (MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv')
+        remind_text = (MobileBy.ID, 'com.smwl.x7market:id/tip_pop_content_tv')
         max_attempts = 3  # 最大尝试次数
         attempts = 0
         while attempts < max_attempts:
             try:
-                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_normal_hint_tv'):
+                if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tip_pop_content_tv'):
                     self.wait_element_is_visible(remind_text, '提醒文本').click()
                     break
                 else:

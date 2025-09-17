@@ -62,8 +62,11 @@ class IMPage(AppBasePage, BaseCase):
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/toolbar_back_iv')
 
+    # 工具栏
+    tool_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_addPic_iv')
+
     # 图片
-    picture_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_addPic_iv')
+    picture_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("发图片")')
 
     # 发送图片
     send_picture_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_album_send_image_number_tv')
@@ -145,6 +148,7 @@ class IMPage(AppBasePage, BaseCase):
         :return:
         """
         try:
+            self.wait_element_is_visible(self.tool_btn_loc, '工具栏').click()
             self.wait_element_is_visible(self.picture_btn_loc, '图片').click()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小7手游需获取如下权限")'):
                 self.wait_element_is_visible(self.request_btn_loc, '一键获取').click()
@@ -174,6 +178,8 @@ class IMPage(AppBasePage, BaseCase):
                     locator = f'new UiSelector().text("{msg}").instance(0)'
                 elif msg_type == 'picture':
                     locator = 'new UiSelector().resourceId("com.smwl.x7market:id/message_item_thumb_thumbnail").instance(0)'
+                elif msg_type == 'share':
+                    locator = 'new UiSelector().resourceId("com.smwl.x7market:id/x7_im_nim_message_item_deal_share_rootView").instance(0)'
                 else:
                     self.logger.error('无效的消息类型或消息内容')
                     return

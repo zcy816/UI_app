@@ -22,6 +22,9 @@ class NavigationPage(AppBasePage, BaseCase):
     # 群聊按钮
     im_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("群聊")')
 
+    # 返回按钮
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_back_iv')
+
     # 交易按钮
     trade_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("交易")')
 
@@ -51,11 +54,15 @@ class NavigationPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.home_tab_loc, '首页分栏')
         elif nav_name == '群聊':
             self.wait_element_is_visible(self.im_btn_loc, '导航到群聊').click()
-            self.click_remind_text()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tip_pop_content_tv'):
+                self.click_remind_text()
+                self.wait_element_is_visible(self.back_btn_loc, '返回群聊列表').click()
         elif nav_name == '交易':
             self.wait_element_is_visible(self.trade_btn_loc, '导航到交易').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_title_tv'):
                 self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/tip_pop_content_tv'):
+                self.click_remind_text()
             self.wait_element_is_visible(self.buy_tab_loc, '购买分栏').click()
         elif nav_name == '我的':
             self.wait_element_is_visible(self.my_btn_loc, '导航到我的').click()

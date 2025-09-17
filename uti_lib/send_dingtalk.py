@@ -54,8 +54,8 @@ def send_dingtalk_message(webhook, secret, model, version, path, at_mobiles=None
     data = {
         "msgtype": "markdown",
         "markdown": {
-            "title": "APP国际版自动化测试报告",
-            "text": f"### APP国际版自动化测试报告\n{model}(安卓{version})[点击查看报告](http://{server_ip}/auto/{path})"
+            "title": "APP自动化测试报告",
+            "text": f"### APP自动化测试报告\n{model}(安卓{version})[点击查看报告](http://{server_ip}/auto/{path})"
         },
         "at": {
             "atMobiles": at_mobiles,

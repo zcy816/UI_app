@@ -351,6 +351,21 @@ def to_live_page(driver):
     yield driver
 
 @pytest.fixture(scope='class')
+def to_cloud_details_page(driver):
+    """
+    进入云游戏详情页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval(cloud_data[0]['request_data']))
+    yield driver
+
+@pytest.fixture(scope='class')
 def to_game_details_page(driver):
     """
     进入游戏详情页
@@ -443,7 +458,7 @@ def to_im_page(driver):
     np.switch_navigation('群聊')
     # 2、进入指定群聊
     im = IMPage(driver)
-    im.enter_im_page('AUTO')
+    im.enter_im_page('auto')
     im.delay(2)
     yield driver
 

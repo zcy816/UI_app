@@ -22,7 +22,7 @@ class TestSign(BaseCase):
     name = "签到功能"
 
     # 签到成功
-    @pytest.mark.run(order=25)
+    @pytest.mark.run(order=24)
     @pytest.mark.success
     @allure.title('签到成功')
     def test_sign_s(self, to_home_page):
@@ -44,7 +44,7 @@ class TestSign(BaseCase):
             sp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=26)
+    @pytest.mark.run(order=25)
     @pytest.mark.fail
     @allure.title('账号已签到')
     def test_sign_f1(self, to_home_page):
@@ -79,7 +79,7 @@ class TestSign(BaseCase):
             np.switch_navigation('游戏')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=27)
+    @pytest.mark.run(order=26)
     @pytest.mark.fail
     @allure.title('设备已签到')
     def test_sign_f2(self, to_home_page):

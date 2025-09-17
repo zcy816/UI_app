@@ -19,7 +19,7 @@ class TestDownloadInstall(BaseCase):
     name = "下载安装"
     package_name = 'com.fyd.x7sy'
 
-    @pytest.mark.run(order=82)
+    @pytest.mark.run(order=79)
     @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -46,7 +46,7 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=83)
+    @pytest.mark.run(order=80)
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -73,7 +73,7 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=84)
+    @pytest.mark.run(order=81)
     @allure.title('云试玩下载')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -94,6 +94,6 @@ class TestDownloadInstall(BaseCase):
         finally:
             # 1、卸载游戏
             di.return_desktop()
-            di.uninstall_game(self.package_name)
+            di.uninstall_game('cn.luoxiangxinxi.mxhdw.x7sy')
             di.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

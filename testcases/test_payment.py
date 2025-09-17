@@ -18,28 +18,8 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    # 执行需要设备安装支付渠道：微信、支付宝、云闪付
-    @pytest.mark.run(order=78)
-    @pytest.mark.skip(reason='支付渠道已安装')
-    @allure.title('卸载重装支付插件')
-    def test_reassembly_plugins(self, to_recharge_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入余额充值页面
-        pm = PaymentPage(to_recharge_page)
-        # 2、卸载重装微信支付插件
-        text = pm.reassembly_wechat_plugins()
-        # 3、断言
-        try:
-            assert text == '完成'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=79)
+    # 执行需要设备安装支付渠道：微信、支付宝、云闪付，需要安装微信支付插件
+    @pytest.mark.run(order=76)
     @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -51,7 +31,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
+            assert text == '新用户注册' or text == '待支付订单' or text == '跳转成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -62,7 +42,7 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=80)
+    @pytest.mark.run(order=77)
     @allure.title('月卡购买')
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -74,7 +54,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
+            assert text == '新用户注册' or text == '待支付订单' or text == '跳转成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -85,8 +65,8 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=81)
-    @allure.title('云挂机续费')
+    @pytest.mark.run(order=78)
+    @allure.title('云挂机购买')
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机购买页面
@@ -97,7 +77,7 @@ class TestPayment(BaseCase):
         text = pm.payment_channels()
         # 4、断言
         try:
-            assert text == '新用户注册' or text == '待支付订单' or text == '登录'
+            assert text == '新用户注册' or text == '待支付订单' or text == '跳转成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

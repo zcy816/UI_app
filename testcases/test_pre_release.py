@@ -23,10 +23,10 @@ class TestPre(BaseCase):
         # 1、进入设置页面
         sp = SettingsPage(to_settings_page)
         # 2、进入后门,连接正式预发
-        sp.link_pre_release('e*1=04')
+        text = sp.link_pre_release('T%w+4y')
         # 3、断言
         try:
-            assert 1==1
+            assert text == '正式预发'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

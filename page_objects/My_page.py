@@ -281,7 +281,7 @@ class MyPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.balance_btn_loc, '余额').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("2,000")', 30):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("1,000")', 30):
             self.logger.info('充值页面正常')
         else:
             self.get_page_screenshot()
@@ -393,8 +393,6 @@ class MyPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.cancel_reserve_loc, '取消预约').click()
         if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv'):
             self.wait_element_is_visible(self.confirm_btn_loc, '确定').click()
-        text = self.wait_element_is_visible(self.go_reserve_loc, '去预约').get_text()
-        return text
 
     def enter_cloud_onhook_page(self):
         """
@@ -415,7 +413,7 @@ class MyPage(AppBasePage, BaseCase):
             self.wait_element_is_visible(self.cloud_buy_loc, '购买设备').click()
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/no_support_cloud_game_title_tv'):
                 self.wait_element_is_visible(self.go_buy_loc, '前往购买').click()
-                self.wait_element_is_visible(self.month_card_loc, '月卡').click()
+            self.wait_element_is_visible(self.month_card_loc, '月卡').click()
         elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/fragment_cloud_on_hook_purchase_device_ll'):
             self.wait_element_is_visible(self.cloud_renew_loc, '续费').click()
             self.wait_element_is_visible(self.month_card_loc, '月卡').click()

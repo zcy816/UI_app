@@ -16,7 +16,7 @@ from page_objects.share_page import SharePage
 class TestShare(BaseCase):
     name = "分享功能"
 
-    @pytest.mark.run(order=58)
+    @pytest.mark.run(order=55)
     @allure.title('游戏分享')
     def test_game_share(self, to_game_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -37,17 +37,17 @@ class TestShare(BaseCase):
             sp.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=59)
+    @pytest.mark.run(order=56)
     @allure.title('角色分享')
     def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入小号页面
         sp = SharePage(to_role_share_page)
-        # 2、随机分享
-        text = sp.channel_share()
+        # 2、群聊分享
+        text = sp.group_share('auto')
         # 3、断言
         try:
-            assert text == 'com.tencent.mm' or text == 'com.tencent.mobileqq'
+            assert text == '分享成功'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

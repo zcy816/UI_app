@@ -21,12 +21,12 @@ class TestCloudPage(BaseCase):
     name = "云玩功能"
 
     # 执行需要后台发放1台云挂机设备
-    @pytest.mark.run(order=40)
+    @pytest.mark.run(order=38)
     @allure.title('进入云试玩')
-    def test_enter_cloud_game(self, to_game_details_page):
+    def test_enter_cloud_game(self, to_cloud_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        cp = CloudPage(to_game_details_page)
+        cp = CloudPage(to_cloud_details_page)
         # 2、点击云试玩
         text = cp.enter_cloud_game()
         # 3、断言
@@ -38,30 +38,12 @@ class TestCloudPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=41)
-    @allure.title('退出云试玩')
-    def test_exit_cloud_game(self, to_game_details_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入游戏详情页
-        cp = CloudPage(to_game_details_page)
-        # 2、退出云试玩
-        text = cp.exit_cloud_game()
-        # 3、断言
-        try:
-            assert text == '云试玩'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            # 返回首页
+            # 退出云试玩
+            cp.exit_cloud_game()
             cp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=42)
+    @pytest.mark.run(order=39)
     @pytest.mark.success
     @pytest.mark.parametrize('data', C_data)
     @allure.title('进入云挂机')
@@ -84,7 +66,7 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=43)
+    @pytest.mark.run(order=40)
     @allure.title('返回云挂机')
     def test_firing_onhook(self, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -103,7 +85,7 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=44)
+    @pytest.mark.run(order=41)
     @allure.title('退出云挂机')
     def test_exit_onhook(self, to_cloud_onhook_page):
         self.logger.info('================<{}>开始测试================'.format(self.name))

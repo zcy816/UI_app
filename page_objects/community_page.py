@@ -97,33 +97,24 @@ class CommunityPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def search_post(self, content):
+    def enter_post(self, content):
         """
-        搜索进入帖子内页
+        进入帖子内页
         :param content:
         :return:
         """
         try:
-            if self.wait(MobileBy.ID, "com.smwl.x7market:id/community_search_rl", 10):
-                self.wait_element_is_visible(self.search_input_loc, '搜索输入框').click()
-                self.wait_element_is_visible(self.search_input_loc2, '输入文本').send_keys(content)
-                self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("全部")', 10):
-                    self.wait_element_is_visible(self.search_new_loc, '最新').click()
-                    if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)', 10):
-                        search_result = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}").instance(1)')
-                        self.wait_element_is_visible(search_result, '进入内页').click()
-                    else:
-                        self.get_page_screenshot()
-                        self.logger.error('搜索结果异常,无法进入内页')
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('搜索功能异常')
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}")', 5):
+                post = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}")')
+                self.wait_element_is_visible(post, '帖子内容').click()
             else:
-                self.get_page_screenshot()
-                self.logger.error('定位搜索框异常')
+                self.wait_element_is_visible(self.order_btn_loc, '切换按钮').click()
+                self.wait_element_is_visible(self.new_release_loc, '最新发布').click()
+                post = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{content}")')
+                self.wait_element_is_visible(post, '帖子内容').click()
         except Exception as e:
             self.get_page_screenshot()
+            self.logger.error('没有帖子，无法进入内页')
             raise e
 
     def comment_post(self, content):

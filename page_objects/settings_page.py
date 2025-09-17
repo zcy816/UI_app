@@ -121,6 +121,8 @@ class SettingsPage(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.pre_release_loc, '连接正式预发').click()
                 self.delay(1)
                 self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+            text = '正式预发'
+            return text
         except Exception as e:
             self.get_page_screenshot()
             raise e

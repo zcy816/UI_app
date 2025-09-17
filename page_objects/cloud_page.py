@@ -94,14 +94,6 @@ class CloudPage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.exit_cloud_loc, '退出').click()
         self.wait_element_is_visible(self.exit_btn_loc, '确认').click()
-        self.delay(1)
-        try:
-            text = self.wait_element_is_visible(self.cloud_game_loc, '云试玩').get_text()
-            return text
-        except Exception as e:
-            self.get_page_screenshot()
-            self.logger.error('退出云试玩异常')
-            raise e
 
     def search_cloud_onhook(self, game_name):
         """

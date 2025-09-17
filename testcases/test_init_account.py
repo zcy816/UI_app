@@ -23,7 +23,7 @@ init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data'
 class TestInitAccount(BaseCase):
     name = "开局号功能"
 
-    @pytest.mark.run(order=62)
+    @pytest.mark.run(order=59)
     @allure.title('查看规则说明')
     def test_init_rule(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -42,7 +42,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=63)
+    @pytest.mark.run(order=60)
     @allure.title('添加上架提醒')
     def test_add_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测x试================'.format(self.name))
@@ -63,7 +63,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=64)
+    @pytest.mark.run(order=61)
     @allure.title('修改上架提醒')
     def test_modify_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -84,7 +84,7 @@ class TestInitAccount(BaseCase):
             iap.delete_remind()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=65)
+    @pytest.mark.run(order=62)
     @pytest.mark.fail
     @allure.title('筛选不可选的角色')
     def test_role_not_optional(self, to_init_page):
@@ -106,7 +106,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=66)
+    @pytest.mark.run(order=63)
     @pytest.mark.success
     @allure.title('角色筛选成功')
     def test_role_finish(self, to_init_page):
@@ -128,7 +128,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=67)
+    @pytest.mark.run(order=64)
     @allure.title('区服筛选')
     def test_select_district(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -149,8 +149,7 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=68)
-    @pytest.mark.skipif(reason='数量有限，暂不测试')
+    @pytest.mark.run(order=65)
     @allure.title('免费领取开局号')
     def test_free_init_account(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -177,7 +176,7 @@ class TestInitAccount(BaseCase):
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=69)
+    @pytest.mark.run(order=66)
     @allure.title('购买开局号')
     def test_buy_init_account(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -212,7 +211,7 @@ class TestInitAccount(BaseCase):
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=70)
+    @pytest.mark.run(order=67)
     @allure.title('二次购买')
     def test_buy_init_account_second(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

@@ -37,9 +37,6 @@ class PaymentPage(AppBasePage, BaseCase):
     # 随机选择金额
     money = [ten_btn_loc, fifty_btn_loc, one_hundred_btn_loc, five_hundred_btn_loc, one_thousand_btn_loc, two_thousand_btn_loc]
 
-    # 支付方式
-    pay_way_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")')
-
     # 支付宝
     Alipay_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("支付宝")')
 
@@ -79,7 +76,6 @@ class PaymentPage(AppBasePage, BaseCase):
         # 卸载插件
         device_id = self.get_device_id()
         subprocess.Popen(f"adb -s {device_id} shell pm uninstall com.smwl.x7xjoffi", shell=True, stdout=subprocess.PIPE)
-        self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
         self.wait_element_is_visible(self.WechatPay_btn_loc, '微信支付').click()
         m = random.choice(self.money)
         self.wait_element_is_visible(m, '随机充值金额').click()
@@ -97,22 +93,15 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("2,000")', 30):
-                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
-                    p = random.choice(self.channel)
-                    self.delay(1)
-                    self.wait_element_is_visible(p, '随机选择支付渠道').click()
-                    self.delay(1)
-                    m = random.choice(self.money)
-                    self.wait_element_is_visible(m, '随机充值金额').click()
-                    self.delay(2)
-                    self.wait_element_is_visible(self.confirm_pay_loc, '确认支付').click()
-                    self.system_allow_permission()
-                    self.delay(5)
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('支付方式加载异常')
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("1,000")', 30) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 30):
+                m = random.choice(self.money)
+                self.wait_element_is_visible(m, '随机充值金额').click()
+                p = random.choice(self.channel)
+                self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.confirm_pay_loc, '确认支付').click()
+                self.system_allow_permission()
+                self.delay(5)
             else:
                 self.get_page_screenshot()
                 self.logger.error('余额充值页面异常')
@@ -126,19 +115,13 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
-                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 10):
-                    p = random.choice(self.channel)
-                    self.delay(1)
-                    self.wait_element_is_visible(p, '随机选择支付渠道').click()
-                    self.delay(1)
-                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                    self.system_allow_permission()
-                    self.delay(5)
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('支付方式加载异常')
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("微信支付")', 30):
+                p = random.choice(self.channel)
+                self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
+                self.system_allow_permission()
+                self.delay(5)
             else:
                 self.get_page_screenshot()
                 self.logger.error('支付页面异常')
@@ -152,19 +135,13 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
-                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
-                    p = random.choice(self.channel2)
-                    self.delay(1)
-                    self.wait_element_is_visible(p, '随机选择支付渠道').click()
-                    self.delay(1)
-                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                    self.system_allow_permission()
-                    self.delay(5)
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('支付方式加载异常')
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 30):
+                p = random.choice(self.channel2)
+                self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
+                self.system_allow_permission()
+                self.delay(5)
             else:
                 self.get_page_screenshot()
                 self.logger.error('支付页面异常')
@@ -178,23 +155,17 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         try:
-            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30):
-                self.wait_element_is_visible(self.pay_way_loc, '支付方式').click()
-                if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 10):
-                    p = random.choice(self.channel2)
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("支付方式")', 30) and self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("银联在线")', 30):
+                p = random.choice(self.channel2)
+                self.wait_element_is_visible(p, '随机选择支付渠道').click()
+                self.delay(1)
+                self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
+                if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+                    self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
                     self.delay(1)
-                    self.wait_element_is_visible(p, '随机选择支付渠道').click()
-                    self.delay(1)
-                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').click()
-                    if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
-                        self.wait_element_is_visible(self.init_rule_loc, '开局号规则').click()
-                        self.delay(1)
-                        self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').double_click()
-                    self.system_allow_permission()
-                    self.delay(5)
-                else:
-                    self.get_page_screenshot()
-                    self.logger.error('支付方式加载异常')
+                    self.wait_element_is_visible(self.confirm_buy_loc, '确认购买').double_click()
+                self.system_allow_permission()
+                self.delay(5)
             else:
                 self.get_page_screenshot()
                 self.logger.error('开局号支付页面异常')
@@ -218,7 +189,7 @@ class PaymentPage(AppBasePage, BaseCase):
                 self.logger.info('跳转支付宝成功')
                 return text
             elif self.get_current_package() == 'com.tencent.mm':
-                text = '登录'
+                text = '跳转成功'
                 self.logger.info('跳转微信成功')
                 return text
             else:

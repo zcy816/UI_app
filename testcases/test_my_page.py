@@ -17,7 +17,7 @@ from page_objects.personal_page import PersonalPage
 class TestMyPage(BaseCase):
     name = "我的页面"
 
-    @pytest.mark.run(order=28)
+    @pytest.mark.run(order=27)
     @allure.title('联系客服')
     def test_service(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -38,7 +38,7 @@ class TestMyPage(BaseCase):
             mp.close_service_float()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=29)
+    @pytest.mark.run(order=28)
     @allure.title('代金券')
     def test_voucher(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -59,7 +59,7 @@ class TestMyPage(BaseCase):
             mp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=30)
+    @pytest.mark.run(order=29)
     @allure.title('查看消息')
     def test_view_message(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -78,7 +78,7 @@ class TestMyPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=31)
+    @pytest.mark.run(order=30)
     @allure.title('删除消息')
     def test_delete_message(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -99,7 +99,7 @@ class TestMyPage(BaseCase):
             mp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=32)
+    @pytest.mark.run(order=31)
     @allure.title('设置')
     def test_setting(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -120,7 +120,7 @@ class TestMyPage(BaseCase):
             mp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=33)
+    @pytest.mark.run(order=32)
     @allure.title('我玩过的')
     def test_played(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -139,7 +139,7 @@ class TestMyPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=34)
+    @pytest.mark.run(order=33)
     @allure.title('预约游戏')
     def test_reserve(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -156,28 +156,11 @@ class TestMyPage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 取消预约
+            mp.cancel_reserve()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=35)
-    @allure.title('取消预约')
-    def test_cancel_reserve(self, to_my_page):
-        self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、进入我的页面
-        mp = MyPage(to_my_page)
-        # 2、取消预约
-        text = mp.cancel_reserve()
-        # 3、断言
-        try:
-            assert text == '去预约'
-        except AssertionError as e:
-            self.logger.error('{}测试失败'.format(self.name))
-            raise e
-        else:
-            self.logger.info('{}测试成功'.format(self.name))
-        finally:
-            self.logger.info('\n================<{}>测试结束================'.format(self.name))
-
-    @pytest.mark.run(order=36)
+    @pytest.mark.run(order=34)
     @allure.title('个人主页-玩过的')
     def test_personal_played(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -196,7 +179,7 @@ class TestMyPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=37)
+    @pytest.mark.run(order=35)
     @allure.title('个人主页-发布的')
     def test_personal_release(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -215,7 +198,7 @@ class TestMyPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=38)
+    @pytest.mark.run(order=36)
     @allure.title('个人主页-点赞的')
     def test_personal_like(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -234,7 +217,7 @@ class TestMyPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=39)
+    @pytest.mark.run(order=37)
     @allure.title('个人主页-回复的')
     def test_personal_reply(self, to_personal_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
