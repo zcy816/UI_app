@@ -127,7 +127,6 @@ class DownloadInstall(AppBasePage, BaseCase):
                 if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("完成")', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
-                    self.return_desktop()
                     return text
                 else:
                     return None
@@ -144,13 +143,13 @@ class DownloadInstall(AppBasePage, BaseCase):
         :param timeout:
         :return:
         """
+        self.system_allow_permission()
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装")', timeout):
                 self.wait_element_is_visible(self.install_btn_loc, '安装').click()
                 if self.wait(MobileBy.ID, 'com.android.packageinstaller:id/install_success', timeout):
                     text = self.wait_element_is_visible(self.finish_btn_loc, '获取控件文本').get_text()
                     self.wait_element_is_visible(self.finish_btn_loc, '完成').click()
-                    self.return_desktop()
                     return text
                 else:
                     return None
@@ -174,6 +173,7 @@ class DownloadInstall(AppBasePage, BaseCase):
                 self.wait_element_is_visible(self.continue_install_loc, '继续安装').click()
                 if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("安装完成")', timeout):
                     text = self.wait_element_is_visible(self.finish_text_Loc, '获取控件文本').get_text()
+                    self.return_desktop()
                     return text
             else:
                 self.get_page_screenshot()
