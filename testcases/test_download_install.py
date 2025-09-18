@@ -94,6 +94,6 @@ class TestDownloadInstall(BaseCase):
         finally:
             # 1、卸载游戏
             di.return_desktop()
-            di.uninstall_game('cn.luoxiangxinxi.mxhdw.x7sy')
+            di.uninstall_game('com.m648sy.mljt01zhf.x7sy')
             di.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

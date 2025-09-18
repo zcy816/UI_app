@@ -78,7 +78,7 @@ class CloudPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.cloud_game_loc, '云试玩').click()
-        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_text_tv'):
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/cloud_game_floating_definition_text_tv', 10):
             self.wait_element_is_visible(self.definition_btn_loc, '清晰度').click()
             text = self.wait_element_is_visible(self.exit_cloud_loc, '退出').get_text()
             return text

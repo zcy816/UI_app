@@ -51,13 +51,17 @@ class TradePage(AppBasePage, BaseCase):
 
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
-    back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+    back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/act_deal_message_center_back_iv')
 
     # 交易消息
-    trade_message_loc = (MobileBy.ID, 'com.smwl.x7market.internation1:id/frag_deal_group_iv')
+    trade_message_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_group_iv')
+
+    # 消息通知
+    message_notice_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("消息通知")')
 
     # 暂无消息
-    no_message_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")')
+    no_message_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无私聊消息")')
+    no_message_loc2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")')
 
     # 成交记录
     transaction_record_loc = (MobileBy.ID, 'com.smwl.x7market:id/record_of_transaction_tv')
@@ -96,8 +100,8 @@ class TradePage(AppBasePage, BaseCase):
     # 撤销
     cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("撤销")')
 
-    # 取消
-    cancel_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/collection_remarks_cancel_tv')
+    # 不设置按钮
+    no_set_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("不设置")')
 
     # 选择角色
     select_role = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/deal_account_fixed_info_ll").instance(0)')
@@ -260,9 +264,14 @@ class TradePage(AppBasePage, BaseCase):
         查看交易消息
         :return:
         """
-        self.wait_element_is_visible(self.trade_message_loc, '交易消息').click()
-        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")'):
+        self.wait_element_is_visible(self.trade_message_loc, '交易消息中心').click()
+        self.wait_element_is_visible(self.message_notice_loc, '消息通知').click()
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无私聊消息")'):
             text = self.wait_element_is_visible(self.no_message_loc, '获取控件文本').get_text()
+            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+            return text
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")'):
+            text = self.wait_element_is_visible(self.no_message_loc2, '获取控件文本').get_text()
             self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
             return text
         else:
@@ -348,7 +357,8 @@ class TradePage(AppBasePage, BaseCase):
         """
         self.wait_element_is_visible(self.collection_btn_loc, '收藏').click()
         try:
-            self.wait_element_is_visible(self.cancel_btn_loc2, '取消').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("不设置")'):
+                self.wait_element_is_visible(self.no_set_btn_loc, '不设置').click()
             self.wait_element_is_visible(self.back_btn_loc, '返回').click()
             self.enter_collection_page()
             text = self.wait_element_is_visible(self.collection_text_loc, '获取控件文本').get_text()

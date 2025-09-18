@@ -14,7 +14,7 @@ class SignPage(AppBasePage, BaseCase):
     name = '签到功能'
 
     # 首页签到按钮
-    sign_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/fragMain_sign_in_status_tv')
+    sign_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/upper_layer_iv").instance(0)')
 
     # 内页签到按钮
     sign_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_tv')

@@ -158,7 +158,7 @@ class MyPage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.login_page_loc, '点击未登录').click()
-        if not self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("未登录")', 10):
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("密码登录")', 10) or self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("验证码登录")', 10):
             self.logger.info('已进入登录页面')
         else:
             self.get_page_screenshot()

@@ -45,7 +45,7 @@ class TestTradePage(BaseCase):
         text = tp.view_trade_message()
         # 3、断言
         try:
-            assert text == '暂无交易消息'
+            assert text == '暂无私聊消息' or text == '暂无交易消息'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

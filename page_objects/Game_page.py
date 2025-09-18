@@ -69,7 +69,7 @@ class GamePage(AppBasePage, BaseCase):
     community_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("社区999+")')
 
     # 详情页云试玩按钮
-    cloud_game_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
+    cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
 
     # 开局号
     init_account_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_title_tv')
@@ -295,7 +295,7 @@ class GamePage(AppBasePage, BaseCase):
         进入云玩
         :return:
         """
-        self.wait_element_is_visible(self.cloud_game_btn_loc, '云试玩').click()
+        self.wait_element_is_visible(self.cloud_game_loc, '云试玩').click()
 
     def enter_init_account(self):
         """
