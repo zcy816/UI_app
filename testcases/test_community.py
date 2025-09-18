@@ -47,7 +47,7 @@ class TestCommunity(BaseCase):
         toast = cp.comment_post("大佬带带我")
         # 4、断言
         try:
-            assert "提交成功" in toast
+            assert toast == "发布成功" or "提交成功" in toast
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

@@ -66,7 +66,7 @@ class IMPage(AppBasePage, BaseCase):
     tool_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/yunXin_messageEdit_addPic_iv')
 
     # 图片
-    picture_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("发图片")')
+    picture_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("图片")')
 
     # 发送图片
     send_picture_loc = (MobileBy.ID, 'com.smwl.x7market:id/x7_album_send_image_number_tv')

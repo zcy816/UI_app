@@ -257,6 +257,7 @@ class TradePage(AppBasePage, BaseCase):
         else:
             self.get_page_screenshot()
             self.logger.error('查看成交记录异常')
+            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
             return None
 
     def view_trade_message(self):

@@ -122,7 +122,7 @@ class CommunityPage(AppBasePage, BaseCase):
         评论帖子
         :param content:
         :return:
-        toast:发布成功
+        toast:提交成功
         """
         self.wait_element_is_visible(self.comment_input_loc, '点击评论输入框').click()
         self.wait_element_is_visible(self.comment_input_loc2, '输入内容').send_keys(content)
