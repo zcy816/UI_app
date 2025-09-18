@@ -15,6 +15,8 @@ from page_objects.community_page import CommunityPage
 @allure.feature('社区功能')
 class TestCommunity(BaseCase):
     name = "社区功能"
+    content = "这个游戏好玩吗"
+    comment = "大佬带带我"
 
     @pytest.mark.run(order=42)
     @allure.title('发布帖子')
@@ -23,10 +25,10 @@ class TestCommunity(BaseCase):
         # 1、进入社区页
         cp = CommunityPage(to_community_page)
         # 2、发布帖子
-        text = cp.release_post("这个游戏好玩吗")
+        text = cp.release_post(self.content)
         # 3、断言
         try:
-            assert text == "这个游戏好玩吗"
+            assert text == self.content
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -42,9 +44,9 @@ class TestCommunity(BaseCase):
         # 1、进入社区页
         cp = CommunityPage(to_community_page)
         # 2、进入帖子内页
-        cp.enter_post("这个游戏好玩吗")
+        cp.enter_post(self.content)
         # 3、评论帖子
-        toast = cp.comment_post("大佬带带我")
+        toast = cp.comment_post(self.comment)
         # 4、断言
         try:
             assert toast == "发布成功" or "提交成功" in toast
