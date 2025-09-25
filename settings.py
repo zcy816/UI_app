@@ -50,7 +50,7 @@ version = AppBasePage.get_version()
 DESIRED_CAPS = {
     "platformName": "Android",
     "appium:platformVersion": version,
-    "appium:deviceName": device_id,
+    "appium:udid": device_id,
     "appium:appPackage": "com.smwl.x7market",
     "appium:appActivity": "com.smwl.x7market.activity.SplashActivity",
     "appium:automationName": "UiAutomator2",
