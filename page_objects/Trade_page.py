@@ -52,6 +52,7 @@ class TradePage(AppBasePage, BaseCase):
     # 返回按钮
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
     back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/act_deal_message_center_back_iv')
+    back_btn_loc3 = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
 
     # 交易消息
     trade_message_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_group_iv')
@@ -64,7 +65,7 @@ class TradePage(AppBasePage, BaseCase):
     no_message_loc2 = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("暂无交易消息")')
 
     # 成交记录
-    transaction_record_loc = (MobileBy.ID, 'com.smwl.x7market:id/record_of_transaction_tv')
+    transaction_record_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("成交记录")')
 
     # 游戏充值金额
     recharge_amount_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("游戏充值：").instance(0)')
@@ -85,7 +86,7 @@ class TradePage(AppBasePage, BaseCase):
     ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/trade_buy_askBuy_tv')
 
     # 发起求购
-    start_ask_buy_loc = (MobileBy.ID, 'com.smwl.x7market:id/deal_ask_buy_confirm_btn_tv')
+    start_ask_buy = (MobileBy.ID, 'com.smwl.x7market:id/deal_ask_buy_confirm_btn_tv')
 
     # 我知道了
     know_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_ensure_tv')
@@ -252,12 +253,12 @@ class TradePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.transaction_record_loc, '成交记录').click()
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/transaction_game_icon_iv").instance(0)'):
             text = self.wait_element_is_visible(self.recharge_amount_loc, '获取控件文本').get_text()
-            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+            self.wait_element_is_visible(self.back_btn_loc3, '返回').click()
             return text
         else:
             self.get_page_screenshot()
             self.logger.error('查看成交记录异常')
-            self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+            self.wait_element_is_visible(self.back_btn_loc3, '返回').click()
             return None
 
     def view_trade_message(self):
@@ -318,7 +319,7 @@ class TradePage(AppBasePage, BaseCase):
             text = self.get_toast_msg()
             return text
         except Exception:
-            self.wait_element_is_visible(self.start_ask_buy_loc, '发起求购').click()
+            self.wait_element_is_visible(self.start_ask_buy, '发起求购').click()
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
             self.view_ask_record()
             text = self.wait_element_is_visible(self.asking_text_loc, '获取控件文本').get_text()
