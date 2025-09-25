@@ -57,8 +57,10 @@ class SharePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.group_chat_share, '小7群聊').click()
+        self.delay(1)
         im_name = (MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{name}")')
         self.wait_element_is_visible(im_name, '点击群聊').click()
+        self.delay(0.5)
         self.wait_element_is_visible(self.confirm_share_loc, '确定分享').click()
         try:
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/x7_im_nim_message_item_deal_share_rootView")'):
