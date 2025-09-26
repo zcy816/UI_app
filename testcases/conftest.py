@@ -67,8 +67,20 @@ def pytest_runtest_makereport(item, call):
         driver = item.funcargs.get('driver')
         if driver:
             # 捕获并附加截图
-            screenshot = driver.get_screenshot_as_png()
-            allure.attach(screenshot, name="异常截图", attachment_type=allure.attachment_type.PNG)
+            try:
+                screenshot = driver.get_screenshot_as_png()
+                allure.attach(screenshot, name="异常截图", attachment_type=allure.attachment_type.PNG)
+            except Exception as e:
+                allure.attach(str(e), name="截图失败原因", attachment_type=allure.attachment_type.TEXT)
+                print(f"截取屏幕截图失败: {e}")
+            # 日志安全写入
+        logger = getattr(item, 'logger', None)
+        if logger:
+            try:
+                logger.info(f"{item.name} 测试失败，已处理截图和异常信息")
+            except Exception as log_e:
+                print(f"日志写入失败: {log_e}")
+
 
 @pytest.fixture(scope='class')
 def to_home_page(driver):
