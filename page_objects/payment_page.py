@@ -12,7 +12,6 @@ from page_objects.download_install import DownloadInstall
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
-
 class PaymentPage(AppBasePage, BaseCase):
     name = '支付功能'
 

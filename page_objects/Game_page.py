@@ -10,7 +10,6 @@ from page_objects.base_page import AppBasePage
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.init_account_page import InitAccountPage
 
-
 class GamePage(AppBasePage, BaseCase):
     name = 'APP首页'
 

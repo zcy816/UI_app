@@ -75,7 +75,6 @@ if __name__ == '__main__':
     report_dir = './result/pytest-testreport'
     if not os.path.exists(report_dir):
         os.makedirs(report_dir)
-
     try:
         # 使用线程池并发执行测试
         with ThreadPoolExecutor() as executor:

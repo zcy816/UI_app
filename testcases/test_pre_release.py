@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.settings_page import SettingsPage
 
-
 @pytest.mark.pre
 @allure.feature('连接预发')
 class TestPre(BaseCase):

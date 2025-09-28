@@ -19,7 +19,6 @@ F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
 F2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases2')
 U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
-
 @pytest.mark.user
 @allure.feature('账号密码登录')
 class TestUserLogin(BaseCase):

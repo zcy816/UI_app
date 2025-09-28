@@ -10,7 +10,6 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 import subprocess
 
-
 class DownloadInstall(AppBasePage, BaseCase):
     name = '下载安装'
 

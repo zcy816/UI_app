@@ -11,7 +11,6 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 from page_objects.IM_page import IMPage
 
-
 class SharePage(AppBasePage, BaseCase):
     name = '分享页面'
 

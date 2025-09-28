@@ -20,7 +20,6 @@ from typing import Optional, Dict, List, Any
 
 auto = FastAPI()
 
-
 class TestResult:
     def __init__(self, json_files: Optional[Dict[str, Any]] = None):
         self.json_files = json_files

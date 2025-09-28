@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.Game_page import GamePage
 
-
 @pytest.mark.home
 @allure.feature('APP首页功能')
 class TestHomePage(BaseCase):

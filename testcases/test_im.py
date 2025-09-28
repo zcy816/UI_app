@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.IM_page import IMPage
 
-
 @pytest.mark.IM
 @allure.feature('群聊功能')
 class TestIM(BaseCase):

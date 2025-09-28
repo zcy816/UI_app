@@ -10,7 +10,6 @@ from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 
-
 class MyPage(AppBasePage, BaseCase):
     name = '我的页面'
 

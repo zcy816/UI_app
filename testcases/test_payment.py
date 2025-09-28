@@ -11,7 +11,6 @@ from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.payment_page import PaymentPage
 
-
 @pytest.mark.pay
 @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
 @allure.feature('支付功能')

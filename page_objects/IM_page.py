@@ -10,7 +10,6 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 from appium.webdriver.common.touch_action import TouchAction
 
-
 class IMPage(AppBasePage, BaseCase):
     name = '群聊页面'
 

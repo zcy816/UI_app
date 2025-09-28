@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.community_page import CommunityPage
 
-
 @pytest.mark.post
 @allure.feature('社区功能')
 class TestCommunity(BaseCase):

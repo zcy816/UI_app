@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.live_page import LivePage
 
-
 @pytest.mark.live
 @pytest.mark.skip(reason='直播不足,人工测试')
 @allure.feature('直播页面')

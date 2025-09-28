@@ -5,11 +5,9 @@
 # @Author: Test-hejunrong
 # @Time: 2023/10/30 14:59
 
-import random
 from common.base_case import BaseCase
 from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
-
 
 class LivePage(AppBasePage, BaseCase):
     name = '直播页面'

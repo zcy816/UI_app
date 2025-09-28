@@ -10,7 +10,6 @@ from appium.webdriver.common.mobileby import MobileBy
 from page_objects.base_page import AppBasePage
 from page_objects.share_page import SharePage
 
-
 class CommunityPage(AppBasePage, BaseCase):
     name = '社区功能'
 

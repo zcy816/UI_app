@@ -21,7 +21,6 @@ apk_dir = settings.APK_DIR
 
 auto = FastAPI()
 
-
 class ApkHandler:
     def __init__(self):
         self.apk_dir = apk_dir

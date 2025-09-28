@@ -10,7 +10,6 @@ import allure
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
 
-
 @pytest.mark.share
 @allure.feature('分享功能')
 class TestShare(BaseCase):

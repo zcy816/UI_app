@@ -13,7 +13,6 @@ import datetime
 import subprocess
 import threading
 
-
 class ManageDevices:
     def __init__(self):
         self.devices_info = []

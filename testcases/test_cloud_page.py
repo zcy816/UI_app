@@ -14,7 +14,6 @@ from common.excel_handler import ExcelHandle
 
 C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_onhook_data')
 
-
 @pytest.mark.cloud
 @allure.feature('云玩功能')
 class TestCloudPage(BaseCase):

@@ -11,7 +11,6 @@ from common.base_case import BaseCase
 from page_objects.My_page import MyPage
 from page_objects.personal_page import PersonalPage
 
-
 @pytest.mark.mine
 @allure.feature('我的页面')
 class TestMyPage(BaseCase):
