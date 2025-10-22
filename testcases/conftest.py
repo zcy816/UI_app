@@ -78,7 +78,6 @@ def pytest_runtest_makereport(item, call):
             except Exception as log_e:
                 print(f"日志写入失败: {log_e}")
 
-
 @pytest.fixture(scope='class')
 def to_home_page(driver):
     """

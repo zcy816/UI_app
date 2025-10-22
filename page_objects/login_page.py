@@ -81,7 +81,7 @@ class LoginPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.submit_btn_loc, '点击登录').click()
         try:
             # 判断是否存在toast提示，如果有toast，则认为已经勾选用户协议
-            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]', 5):
                 self.logger.info('已勾选用户协议')
             # 判断是否出现登录须知
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_know_tv'):

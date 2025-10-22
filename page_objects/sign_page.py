@@ -35,7 +35,7 @@ class SignPage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.sign_btn_loc, '点击首页签到按钮').click()
         try:
             # 签到失败
-            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]'):
+            if self.wait(MobileBy.XPATH, '//*[@class="android.widget.Toast"]', 5):
                 text = self.get_toast_msg()
                 return text
             # 签到成功

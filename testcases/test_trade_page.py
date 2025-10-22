@@ -17,6 +17,7 @@ from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 from common.excel_handler import ExcelHandle
 
+U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 U_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'special_account_data')
 G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
 
@@ -201,7 +202,7 @@ class TestTradePage(BaseCase):
             # 登录账号
             mp.enter_login_page()
             lg = LoginPage(to_trade_page)
-            lg.user_login(**settings.TEST_USER2)
+            lg.user_login(**eval([row for row in U_cases if row.get('title') == '账号密码登录'][0]['request_data']))
             np.switch_navigation('交易')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 

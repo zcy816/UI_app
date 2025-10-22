@@ -22,6 +22,7 @@ U_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'special_account_data'
 G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
 S_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'realname_success_cases')
 F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'realname_fail_cases')
+U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
 @pytest.mark.run(order=9)
 @pytest.mark.real
@@ -236,6 +237,6 @@ class TestAuthentication(BaseCase):
             mp.delay(1)
             mp.enter_login_page()
             lg = LoginPage(to_authentication_page)
-            lg.user_login(**settings.TEST_USER2)
+            lg.user_login(**eval([row for row in U_cases if row.get('title') == '账号密码登录'][0]['request_data']))
             lg.delay(2)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
