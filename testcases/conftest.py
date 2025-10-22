@@ -171,7 +171,6 @@ def to_authentication_page(driver):
     sp.entet_authentication()
     yield driver
 
-
 @pytest.fixture(scope='class')
 def to_message_page(driver):
     """
