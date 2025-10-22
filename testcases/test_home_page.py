@@ -10,12 +10,12 @@ import allure
 from common.base_case import BaseCase
 from page_objects.Game_page import GamePage
 
+@pytest.mark.run(order=6)
 @pytest.mark.home
 @allure.feature('APP首页功能')
 class TestHomePage(BaseCase):
     name = "APP首页功能"
 
-    @pytest.mark.run(order=22)
     @allure.title('今日推荐/首发')
     def test_first_publish_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -36,7 +36,6 @@ class TestHomePage(BaseCase):
             gp.return_home()
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=23)
     @allure.title('首页搜索')
     def test_first_publish_page(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

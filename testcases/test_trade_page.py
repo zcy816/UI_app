@@ -7,16 +7,25 @@
 
 import pytest
 import allure
+import settings
 from common.base_case import BaseCase
 from page_objects.payment_page import PaymentPage
 from page_objects.Trade_page import TradePage
+from page_objects.navigation_page import NavigationPage
+from page_objects.login_page import LoginPage
+from page_objects.My_page import MyPage
+from page_objects.settings_page import SettingsPage
+from common.excel_handler import ExcelHandle
 
+U_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'special_account_data')
+G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
+
+@pytest.mark.run(order=17)
 @pytest.mark.trade
 @allure.feature('交易功能')
 class TestTradePage(BaseCase):
     name = "交易功能"
 
-    @pytest.mark.run(order=68)
     @allure.title('查看规则')
     def test_role_rule(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -35,7 +44,6 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=69)
     @allure.title('查看交易消息')
     def test_trade_message(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -54,7 +62,6 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=70)
     @allure.title('查看成交记录')
     def test_transaction_records(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -71,9 +78,155 @@ class TestTradePage(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
+            # 退出登录
+            np = NavigationPage(to_trade_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_trade_page)
+            mp.enter_settings_drawer()
+            sp = SettingsPage(to_trade_page)
+            sp.logout()
+            # 登录无小号出售账号
+            mp.enter_login_page()
+            lg = LoginPage(to_trade_page)
+            lg.user_login(**eval([row for row in U_data if row.get('title') == '无可用出售小号'][0]['request_data']))
+            np.switch_navigation('交易')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=71)
+    @allure.title('无出售小号')
+    def test_no_role_sell(self, to_trade_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入交易出售页面
+        tp = TradePage(to_trade_page)
+        tp.enter_sell_page()
+        # 2、查看出售页面
+        text = tp.check_sell_role()
+        # 3、断言
+        try:
+            assert text == '帐号无出售小号'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 退出登录
+            np = NavigationPage(to_trade_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_trade_page)
+            mp.enter_settings_drawer()
+            sp = SettingsPage(to_trade_page)
+            sp.logout()
+            # 登录限制出售账号
+            mp.enter_login_page()
+            lg = LoginPage(to_trade_page)
+            lg.user_login(**eval([row for row in U_data if row.get('title') == '限制出售小号'][0]['request_data']))
+            np.switch_navigation('交易')
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+    @allure.title('限制出售小号')
+    def test_limited_sell(self, to_trade_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入交易出售页面
+        tp = TradePage(to_trade_page)
+        # 2、查看出售页面
+        tp.enter_sell_page()
+        # 3、断言
+        try:
+            assert tp.check_limited_sell_role() is True
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 退出登录
+            np = NavigationPage(to_trade_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_trade_page)
+            mp.enter_settings_drawer()
+            sp = SettingsPage(to_trade_page)
+            sp.logout()
+            # 登录禁止购买/出售账号
+            mp.enter_login_page()
+            lg = LoginPage(to_trade_page)
+            lg.user_login(**eval([row for row in U_data if row.get('title') == '禁止购买/出售小号'][0]['request_data']))
+            np.switch_navigation('交易')
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+    @allure.title('禁止出售小号')
+    def test_forbid_sell(self, to_trade_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入交易出售页面
+        tp = TradePage(to_trade_page)
+        # 2、查看出售页面
+        tp.enter_sell_page()
+        # 3、断言
+        text = tp.check_forbid_trade_role()
+        try:
+            assert text == '账号交易违规'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 进入交易购买页面
+            tp.enter_buy_page()
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+    @allure.title('禁止购买小号')
+    def test_forbid_buy(self, to_trade_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入交易出售页面
+        tp = TradePage(to_trade_page)
+        # 2、查看出售页面
+        tp.enter_sell_page()
+        # 3、断言
+        text = tp.check_forbid_trade_role()
+        try:
+            assert text == '账号交易违规'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 退出登录
+            np = NavigationPage(to_trade_page)
+            np.switch_navigation('我的')
+            mp = MyPage(to_trade_page)
+            mp.enter_settings_drawer()
+            sp = SettingsPage(to_trade_page)
+            sp.logout()
+            # 登录账号
+            mp.enter_login_page()
+            lg = LoginPage(to_trade_page)
+            lg.user_login(**settings.TEST_USER2)
+            np.switch_navigation('交易')
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+    @allure.title('搜索出售小号')
+    def test_search_role_sell(self, to_trade_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入交易出售页面
+        tp = TradePage(to_trade_page)
+        tp.enter_sell_page()
+        # 2、出售页面搜索角色
+        text = tp.search_role_trade(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
+        # 3、断言
+        try:
+            assert text == '搜索正常'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 返回交易购买列表
+            tp.return_home()
+            tp.enter_buy_page()
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
     @allure.title('小号筛选')
     def test_role_filter(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -92,7 +245,6 @@ class TestTradePage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=72)
     @allure.title('求购小号')
     def test_start_ask_buy(self, to_trade_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -116,7 +268,6 @@ class TestTradePage(BaseCase):
             tp.clear_filter()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=73)
     @allure.title('收藏小号')
     def test_collect_role(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -142,7 +293,6 @@ class TestTradePage(BaseCase):
             tp.enter_role_details()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=74)
     @allure.title('购买角色')
     def test_buy_role(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -172,7 +322,6 @@ class TestTradePage(BaseCase):
             tp.enter_role_details()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=75)
     @allure.title('二次购买')
     def test_second_buy(self, to_role_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

@@ -10,12 +10,12 @@ import allure
 from common.base_case import BaseCase
 from page_objects.share_page import SharePage
 
+@pytest.mark.run(order=14)
 @pytest.mark.share
 @allure.feature('分享功能')
 class TestShare(BaseCase):
     name = "分享功能"
 
-    @pytest.mark.run(order=55)
     @allure.title('游戏分享')
     def test_game_share(self, to_game_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -36,7 +36,6 @@ class TestShare(BaseCase):
             sp.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=56)
     @allure.title('角色分享')
     def test_role_share(self, to_role_share_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

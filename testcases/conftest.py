@@ -23,11 +23,8 @@ from page_objects.personal_page import PersonalPage
 from page_objects.settings_page import SettingsPage
 from common.excel_handler import ExcelHandle
 
-init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
-G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_search_data')
-cloud_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_game_search_data')
-C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'community_search_data')
-role_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'role_search_data')
+# 读取游戏名称数据
+G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
 
 @pytest.fixture(scope='class')
 def driver(request):
@@ -158,6 +155,25 @@ def to_settings_page(driver):
     yield driver
 
 @pytest.fixture(scope='class')
+def to_authentication_page(driver):
+    """
+    进入到实名认证页面
+    :param driver:
+    :return:
+    """
+    # 1、进入个人中心页面
+    np = NavigationPage(driver)
+    np.switch_navigation('我的')
+    # 2、进入设置抽屉页面
+    mp = MyPage(driver)
+    mp.enter_settings_drawer()
+    # 3、进入实名认证页面
+    sp = SettingsPage(driver)
+    sp.entet_authentication()
+    yield driver
+
+
+@pytest.fixture(scope='class')
 def to_message_page(driver):
     """
     进入到消息列表
@@ -202,7 +218,7 @@ def to_community_page(driver):
     mp.enter_personal_page()
     # 3、进入游戏社区页
     pp = PersonalPage(driver)
-    pp.enter_community_page(**eval(C_data[0]['request_data']))
+    pp.enter_community_page(**eval([row for row in G_data if row.get('title') == '玩家圈子'][0]['request_data']))
     yield driver
 
 @pytest.fixture(scope='class')
@@ -372,9 +388,24 @@ def to_cloud_details_page(driver):
     # 1、进入首页
     np = NavigationPage(driver)
     np.switch_navigation('游戏')
-    # 2、进入游戏详情页
+    # 2、进入云游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(cloud_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '云游戏'][0]['request_data']))
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_h5_game_page(driver):
+    """
+    进入h5游戏详情页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入h5游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == 'h5游戏'][0]['request_data']))
     yield driver
 
 @pytest.fixture(scope='class')
@@ -389,7 +420,22 @@ def to_game_details_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '云挂机/游戏搜索'][0]['request_data']))
+    yield driver
+
+@pytest.fixture(scope='class')
+def to_game_info_page(driver):
+    """
+    进入游戏信息页
+    :param driver:
+    :return:
+    """
+    # 1、进入首页
+    np = NavigationPage(driver)
+    np.switch_navigation('游戏')
+    # 2、进入游戏详情页
+    gp = GamePage(driver)
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '游戏信息'][0]['request_data']))
     yield driver
 
 @pytest.fixture(scope='class')
@@ -404,7 +450,7 @@ def to_community_page2(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(C_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '玩家圈子'][0]['request_data']))
     # 4、进入游戏社区页
     gp.enter_community_page()
     yield driver
@@ -421,7 +467,7 @@ def to_game_share_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(G_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '云挂机/游戏搜索'][0]['request_data']))
     # 3、进入分享界面
     gp.enter_game_share()
     yield driver
@@ -438,7 +484,7 @@ def to_cloud_game_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(cloud_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '云游戏'][0]['request_data']))
     # 3、进入云玩
     gp.enter_cloud_game()
     yield driver
@@ -486,7 +532,8 @@ def to_trade_page(driver):
     np.switch_navigation('交易')
     # 2、搜索指定游戏
     tp = TradePage(driver)
-    tp.search_role(**eval(role_data[0]['request_data']))
+    tp.enter_buy_page()
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
     yield driver
 
 @pytest.fixture(scope='class')
@@ -501,7 +548,8 @@ def to_role_details_page(driver):
     np.switch_navigation('交易')
     # 2、进入角色详情页
     tp = TradePage(driver)
-    tp.search_role(**eval(role_data[0]['request_data']))
+    tp.enter_buy_page()
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
     tp.enter_role_details()
     tp.delay(1)
     yield driver
@@ -518,7 +566,8 @@ def to_role_share_page(driver):
     np.switch_navigation('交易')
     # 2、进入角色详情页
     tp = TradePage(driver)
-    tp.search_role(**eval(role_data[0]['request_data']))
+    tp.enter_buy_page()
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
     tp.enter_role_details()
     # 2、进入分享界面
     tp.share_role()
@@ -536,7 +585,7 @@ def to_init_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(init_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
     # 3、进入开局号列表页
     gp.enter_init_account()
     gp.delay(1)
@@ -554,7 +603,7 @@ def to_free_play_page(driver):
     np.switch_navigation('游戏')
     # 2、进入游戏详情页
     gp = GamePage(driver)
-    gp.enter_details_page(**eval(init_data[0]['request_data']))
+    gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
     # 3、进入放心玩页面
     gp.enter_free_to_play()
     gp.delay(1)

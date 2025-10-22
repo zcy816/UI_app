@@ -11,6 +11,7 @@ from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.payment_page import PaymentPage
 
+@pytest.mark.run(order=18)
 @pytest.mark.pay
 @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
 @allure.feature('支付功能')
@@ -18,7 +19,6 @@ class TestPayment(BaseCase):
     name = "支付功能"
 
     # 执行需要设备安装支付渠道：微信、支付宝、云闪付，需要安装微信支付插件
-    @pytest.mark.run(order=76)
     @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -41,7 +41,6 @@ class TestPayment(BaseCase):
             pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=77)
     @allure.title('月卡购买')
     def test_purchase_month_card(self, to_month_card_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -60,11 +59,8 @@ class TestPayment(BaseCase):
         else:
             self.logger.info('{}测试成功'.format(self.name))
         finally:
-            # 重启APP
-            pm.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=78)
     @allure.title('云挂机购买')
     def test_cloud_onhook_purchase(self, to_cloud_onhook_payment):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

@@ -11,6 +11,7 @@ from common.base_case import BaseCase
 from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
 
+@pytest.mark.run(order=19)
 @pytest.mark.down
 @pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
 @allure.feature('下载安装')
@@ -18,7 +19,6 @@ class TestDownloadInstall(BaseCase):
     name = "下载安装"
     package_name = 'com.fyd.x7sy'
 
-    @pytest.mark.run(order=79)
     @allure.title('游戏详情页下载')
     def test_details_download(self, to_game_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -45,7 +45,6 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=80)
     @allure.title('我玩过的下载')
     def test_center_download(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -72,7 +71,6 @@ class TestDownloadInstall(BaseCase):
             di.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=81)
     @allure.title('云试玩下载')
     def test_cloud_download(self, to_cloud_game_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

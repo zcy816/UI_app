@@ -15,15 +15,17 @@ from page_objects.init_account_page import InitAccountPage
 from page_objects.payment_page import PaymentPage
 from common.excel_handler import ExcelHandle
 
-init_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'init_account_data')
+# 读取游戏名称数据
+G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
+I_data = [row for row in G_data if row.get('title') == '开局号/放心玩']
 
+@pytest.mark.run(order=16)
 @pytest.mark.init
 @pytest.mark.skip(reason='开局号数量不稳定,人工测试')
 @allure.feature('开局号功能')
 class TestInitAccount(BaseCase):
     name = "开局号功能"
 
-    @pytest.mark.run(order=59)
     @allure.title('查看规则说明')
     def test_init_rule(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -42,7 +44,6 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=60)
     @allure.title('添加上架提醒')
     def test_add_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测x试================'.format(self.name))
@@ -63,7 +64,6 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=61)
     @allure.title('修改上架提醒')
     def test_modify_remind(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -84,8 +84,6 @@ class TestInitAccount(BaseCase):
             iap.delete_remind()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=62)
-    @pytest.mark.fail
     @allure.title('筛选不可选的角色')
     def test_role_not_optional(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -106,8 +104,6 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=63)
-    @pytest.mark.success
     @allure.title('角色筛选成功')
     def test_role_finish(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -128,7 +124,6 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=64)
     @allure.title('区服筛选')
     def test_select_district(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -149,7 +144,6 @@ class TestInitAccount(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=65)
     @allure.title('免费领取开局号')
     def test_free_init_account(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -172,11 +166,10 @@ class TestInitAccount(BaseCase):
             np = NavigationPage(to_init_page)
             np.switch_navigation('游戏')
             gp = GamePage(to_init_page)
-            gp.enter_details_page(**eval(init_data[0]['request_data']))
+            gp.enter_details_page(**eval(I_data[0]['request_data']))
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=66)
     @allure.title('购买开局号')
     def test_buy_init_account(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -207,11 +200,10 @@ class TestInitAccount(BaseCase):
             np = NavigationPage(to_init_page)
             np.switch_navigation('游戏')
             gp = GamePage(to_init_page)
-            gp.enter_details_page(**eval(init_data[0]['request_data']))
+            gp.enter_details_page(**eval(I_data[0]['request_data']))
             gp.enter_init_account()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=67)
     @allure.title('二次购买')
     def test_buy_init_account_second(self, to_init_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

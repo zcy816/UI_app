@@ -37,10 +37,12 @@ class TradePage(AppBasePage, BaseCase):
     search_icon = (MobileBy.ID, 'com.smwl.x7market:id/upper_layer_iv')
 
     # 搜索游戏框
-    search_game = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
+    search_game = (MobileBy.ID, 'com.smwl.x7market:id/search_bar_search_et')
+    search_game2 = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
 
     # 搜索按钮
-    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_bar_search_tv')
+    search_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
 
     # 规则按钮
     rule_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_rule_iv')
@@ -52,6 +54,12 @@ class TradePage(AppBasePage, BaseCase):
     back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
     back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/act_deal_message_center_back_iv')
     back_btn_loc3 = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+
+    # 不可出售小号提示
+    limited_sell_role_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("不可出售小号")')
+
+    # 帐号交易违规
+    forbid_sell_role_loc = (MobileBy.ID, 'com.smwl.x7market:id/forbid_title_tv')
 
     # 交易消息
     trade_message_loc = (MobileBy.ID, 'com.smwl.x7market:id/frag_deal_group_iv')
@@ -141,6 +149,8 @@ class TradePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.buy_column_loc, '进入购买页面').click()
         self.swipe_by_direction('down', action='向下滑动', duration=1000, distance=500)
         self.delay(1)
+        if self.wait(MobileBy.ID, 'com.smwl.x7market:id/trade_buy_empty_tv'):
+            self.search_role_buy('斗罗大陆：武魂觉醒-极速版')
 
     def enter_sell_page(self):
         """
@@ -203,9 +213,9 @@ class TradePage(AppBasePage, BaseCase):
             self.logger.error('记录展示异常')
             return False
 
-    def search_role(self, game_name):
+    def search_role_buy(self, game_name):
         """
-        搜索角色列表
+        购买页面搜索角色列表
         :param game_name:
         :return:
         """
@@ -227,6 +237,91 @@ class TradePage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('搜索游戏角色异常')
+            raise e
+
+    def check_sell_role(self):
+        """
+        检测出售页面是否有小号展示
+        :return:
+        """
+        if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("您无任何可出售的小号")'):
+            text = '帐号无出售小号'
+            return text
+        else:
+            self.get_page_screenshot()
+            self.logger.error('出售页面无小号展示异常')
+            return None
+
+    def check_limited_sell_role(self):
+        """
+        查看限制出售小号
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.limited_sell_role_loc, '不可出售小号').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR,'new UiSelector().textContains("不可出售原因")'):
+                self.wait_element_is_visible(self.back_btn_loc3, '返回').click()
+                return True
+            else:
+                self.get_page_screenshot()
+                self.logger.error('查看限制出售小号异常')
+                self.wait_element_is_visible(self.back_btn_loc3, '返回').click()
+                return False
+        except Exception as e:
+            raise e
+
+    def check_forbid_trade_role(self):
+        """
+        查看禁止购买/出售小号
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID,'com.smwl.x7market:id/forbid_iv'):
+                text = self.wait_element_is_visible(self.forbid_sell_role_loc, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('查看禁止出售小号异常')
+                return None
+        except Exception as e:
+            raise e
+
+    def check_forbid_buy_role(self):
+        """
+        查看禁止购买小号
+        :return:
+        """
+        try:
+            if self.wait(MobileBy.ID,'com.smwl.x7market:id/forbid_iv'):
+                text = self.wait_element_is_visible(self.forbid_sell_role_loc, '获取控件文本').get_text()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('查看禁止出售小号异常')
+                return None
+        except Exception as e:
+            raise e
+
+    def search_role_trade(self, game_name):
+        """
+        出售页面搜索角色列表
+        :param game_name:
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.search_icon, '搜索icon').click()
+            self.wait_element_is_visible(self.search_game2, '搜索框').send_keys(game_name)
+            self.wait_element_is_visible(self.search_btn_loc2, '搜索').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("出售")', 10):
+                text = '搜索正常'
+                return text
+            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().textContains("什么都没找到")', 10):
+                text = '搜索正常'
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('搜索游戏角色异常')
+        except Exception as e:
             raise e
 
     def view_role_rule(self):
@@ -283,7 +378,6 @@ class TradePage(AppBasePage, BaseCase):
     def filter_role(self):
         """
         小号筛选
-        :param price:
         :return:
         """
         self.wait_element_is_visible(self.filter_btn_loc, '进入筛选页面').click()
@@ -451,4 +545,21 @@ class TradePage(AppBasePage, BaseCase):
         except Exception as e:
             self.get_page_screenshot()
             self.logger.error('查看待支付订单异常')
+            raise e
+
+    def sell_role(self):
+        """
+        出售角色
+        :return:
+        """
+        self.wait_element_is_visible(self.buy_now_loc, '立即出售').click()
+        try:
+            # 卖家须知
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/deal_seller_notice_title_tv'):
+                self.delay(6)
+                self.wait_element_is_visible(self.confirm_buy_loc, '已阅读,确认出售').click()
+            return True
+        except Exception as e:
+            self.get_page_screenshot()
+            self.logger.error('出售角色异常')
             raise e

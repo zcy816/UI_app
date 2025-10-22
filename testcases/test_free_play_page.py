@@ -10,12 +10,12 @@ import allure
 from common.base_case import BaseCase
 from page_objects.free_play_page import FreePlayPage
 
+@pytest.mark.run(order=15)
 @pytest.mark.free
 @allure.feature('放心玩')
 class TestFreePlay(BaseCase):
     name = "放心玩"
 
-    @pytest.mark.run(order=57)
     @allure.title('查看规则')
     def test_view_rule(self, to_free_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -34,7 +34,6 @@ class TestFreePlay(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=58)
     @allure.title('去玩游戏')
     def test_go_to_play(self, to_free_play_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

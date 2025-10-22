@@ -10,6 +10,7 @@ import allure
 from common.base_case import BaseCase
 from page_objects.community_page import CommunityPage
 
+@pytest.mark.run(order=12)
 @pytest.mark.post
 @allure.feature('社区功能')
 class TestCommunity(BaseCase):
@@ -17,7 +18,6 @@ class TestCommunity(BaseCase):
     content = "这个游戏好玩吗"
     comment = "大佬带带我"
 
-    @pytest.mark.run(order=42)
     @allure.title('发布帖子')
     def test_create_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -36,7 +36,6 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=43)
     @allure.title('评论帖子')
     def test_comment_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -57,7 +56,6 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=44)
     @allure.title('点赞帖子')
     def test_like_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -76,7 +74,6 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=45)
     @pytest.mark.skip(reason="需要审核通过才能分享,人工测试")
     @allure.title('分享帖子')
     def test_share_post(self, to_community_page):
@@ -96,7 +93,6 @@ class TestCommunity(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=46)
     @allure.title('删除帖子')
     def test_delete_post(self, to_community_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

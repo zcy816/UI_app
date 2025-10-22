@@ -10,13 +10,13 @@ import allure
 from common.base_case import BaseCase
 from page_objects.live_page import LivePage
 
+@pytest.mark.run(order=13)
 @pytest.mark.live
 @pytest.mark.skip(reason='直播不足,人工测试')
 @allure.feature('直播页面')
 class TestLive(BaseCase):
     name = "直播页面"
 
-    @pytest.mark.run(order=47)
     @allure.title('搜索直播')
     def test_live_search(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -37,8 +37,6 @@ class TestLive(BaseCase):
             lp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=48)
-    @pytest.mark.fail
     @allure.title('违规发言')
     def test_live_speak(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -57,7 +55,6 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=49)
     @allure.title('直播送礼')
     def test_live_gift(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -79,7 +76,6 @@ class TestLive(BaseCase):
             lp.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=50)
     @allure.title('加入群聊')
     def test_join_group(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -98,7 +94,6 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=51)
     @allure.title('跳转直播')
     def test_group_live(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -117,7 +112,6 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=52)
     @allure.title('退出群聊')
     def test_exit_group(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -136,7 +130,6 @@ class TestLive(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=53)
     @allure.title('查看直播观众列表')
     def test_live_audience(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -158,7 +151,6 @@ class TestLive(BaseCase):
             lp.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=54)
     @allure.title('直播分享')
     def test_live_share(self, to_live_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

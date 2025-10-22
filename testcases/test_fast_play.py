@@ -13,7 +13,7 @@ from page_objects.navigation_page import NavigationPage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 
-
+@pytest.mark.run(order=20)
 @pytest.mark.play
 @allure.feature('快玩功能')
 class TestFastPlay(BaseCase):
@@ -21,7 +21,6 @@ class TestFastPlay(BaseCase):
     package_name = 'com.fyd.x7sy'
 
     # 执行需要卸载快玩页面的游戏，需要安装64位插件
-    @pytest.mark.run(order=82)
     @allure.title('启动64位快玩游戏')
     def test_start_game(self, to_played_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

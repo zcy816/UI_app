@@ -17,21 +17,18 @@ from page_objects.base_page import AppBasePage
 from appium.webdriver.common.mobileby import MobileBy
 from selenium.common.exceptions import TimeoutException
 
-T_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
-F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
-P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
+P_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_fail_cases')
 C_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'code_fail_cases')
 
-
+@pytest.mark.run(order=3)
 @pytest.mark.code
 @pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
 @allure.feature('手机验证码登录')
 class TestCodeLogin(BaseCase):
     name = '手机验证码登录'
 
-    @pytest.mark.run(order=2)
     @pytest.mark.fail
-    @pytest.mark.parametrize('case', F_cases)
+    @pytest.mark.parametrize('case', P_cases)
     @allure.title('手机号校验失败')
     @allure.description("输入异常的手机号码，尝试发送验证码")
     def test_phone_login_f(self, case, to_login_page):
@@ -53,7 +50,6 @@ class TestCodeLogin(BaseCase):
                 lg.driver.find_element(MobileBy.ID, 'com.smwl.x7market:id/login_protocol_cancel_tv').click()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=3)
     @pytest.mark.fail
     @pytest.mark.parametrize('case', C_cases)
     @allure.title('验证码校验失败')
@@ -76,11 +72,9 @@ class TestCodeLogin(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=4)
     @pytest.mark.success
-    @pytest.mark.parametrize('case', P_cases)
     @allure.title('验证码校验成功')
-    def test_code_login_s(self, case, to_login_page):
+    def test_code_login_s(self, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
         lg = LoginPage(to_login_page)
@@ -94,7 +88,7 @@ class TestCodeLogin(BaseCase):
         # 3、断言
         mp = MyPage(to_login_page)
         try:
-            assert case['nick_name'] == mp.get_nick_name()
+            assert mp.get_nick_name() == '我的天空'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e
@@ -105,17 +99,15 @@ class TestCodeLogin(BaseCase):
             lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=5)
-    @pytest.mark.parametrize('case', P_cases)
     @allure.title('验证码自动登录')
     @allure.description("验证码登录后，重新打开APP自动登录")
-    def test_code_login_auto(self, case, to_my_page):
+    def test_code_login_auto(self, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
         mp = MyPage(to_my_page)
         # 2、断言
         try:
-            assert case['nick_name'] == mp.get_nick_name()
+            assert mp.get_nick_name() == '我的天空'
         except AssertionError as e:
             self.logger.error('{}测试失败'.format(self.name))
             raise e

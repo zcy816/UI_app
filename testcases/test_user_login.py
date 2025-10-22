@@ -15,20 +15,18 @@ from page_objects.settings_page import SettingsPage
 from page_objects.navigation_page import NavigationPage
 from common.excel_handler import ExcelHandle
 
-F1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases1')
-F2_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases2')
+F_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_fail_cases')
 U_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'user_success_cases')
 
+@pytest.mark.run(order=4)
 @pytest.mark.user
 @allure.feature('账号密码登录')
 class TestUserLogin(BaseCase):
     name = '账号密码登录'
 
-    @pytest.mark.run(order=6)
-    @pytest.mark.fail
-    @pytest.mark.parametrize('case', F1_cases)
     @allure.title('账号密码登录失败')
     @allure.description('输入错误的账号密码，尝试登录')
+    @pytest.mark.parametrize('case', F_cases[:4], ids=[case['title'] for case in F_cases[:4]])
     def test_user_login_f1(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -46,11 +44,9 @@ class TestUserLogin(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=7)
-    @pytest.mark.success
-    @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
     @allure.title('手机号密码登录成功')
     @allure.description('输入正确的手机号密码，登录')
+    @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
     def test_user_phone_login(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -71,10 +67,9 @@ class TestUserLogin(BaseCase):
             lg.restart_app()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=8)
-    @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
     @allure.title('手机号密码自动登录')
     @allure.description('手机号密码登录成功后，重新打开APP自动登录')
+    @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
     def test_user_phone_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
@@ -95,11 +90,9 @@ class TestUserLogin(BaseCase):
             mp.enter_login_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=9)
-    @pytest.mark.fail
-    @pytest.mark.parametrize('case', F2_cases)
     @allure.title('账号密码登录失败')
     @allure.description('输入错误的账号密码，尝试登录')
+    @pytest.mark.parametrize('case', F_cases[4:], ids=[case['title'] for case in F_cases[4:]])
     def test_user_login_f2(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
@@ -117,11 +110,9 @@ class TestUserLogin(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=10)
-    @pytest.mark.success
-    @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
     @allure.title('账号密码登录成功')
     @allure.description('输入正确的账号密码，登录')
+    @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
     def test_user_login_s(self, case, to_login_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录
@@ -144,10 +135,9 @@ class TestUserLogin(BaseCase):
             np.switch_navigation('我的')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=11)
-    @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
     @allure.title('账号密码自动登录')
     @allure.description('账户密码登录成功后，重新打开APP自动登录')
+    @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
     def test_user_login_auto(self, case, to_my_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面

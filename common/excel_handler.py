@@ -36,5 +36,5 @@ class ExcelHandle:
 
 if __name__ == '__main__':
     import settings
-    T1_cases = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'phone_success_cases')
-    print(T1_cases)
+    G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
+    print(G_data)

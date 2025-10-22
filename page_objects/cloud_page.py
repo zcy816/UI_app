@@ -71,6 +71,20 @@ class CloudPage(AppBasePage, BaseCase):
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("云挂机闲置提醒")'):
             self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
 
+    def cloud_game_interception(self):
+        """
+        云试玩拦截
+        :return:
+        """
+        self.wait_element_is_visible(self.cloud_game_loc, '云试玩').click()
+        try:
+            toast = self.get_toast_msg()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+
     def enter_cloud_game(self):
         """
         进入云试玩

@@ -10,12 +10,12 @@ import allure
 from common.base_case import BaseCase
 from page_objects.settings_page import SettingsPage
 
+@pytest.mark.run(order=1)
 @pytest.mark.pre
 @allure.feature('连接预发')
 class TestPre(BaseCase):
     name = "连接预发"
 
-    @pytest.mark.run(order=0)
     @allure.title('正式预发')
     def test_pre(self, to_settings_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

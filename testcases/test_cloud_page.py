@@ -12,15 +12,17 @@ from common.base_case import BaseCase
 from page_objects.cloud_page import CloudPage
 from common.excel_handler import ExcelHandle
 
-C_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'cloud_onhook_data')
+# 读取游戏名称数据
+G_data = ExcelHandle().read_data(settings.TEST_DATA_FILE, 'game_name_data')
+C_data = [row for row in G_data if row.get('title') == '云游戏']
 
+@pytest.mark.run(order=11)
 @pytest.mark.cloud
 @allure.feature('云玩功能')
 class TestCloudPage(BaseCase):
     name = "云玩功能"
 
     # 执行需要后台发放1台云挂机设备
-    @pytest.mark.run(order=38)
     @allure.title('进入云试玩')
     def test_enter_cloud_game(self, to_cloud_details_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -42,10 +44,8 @@ class TestCloudPage(BaseCase):
             cp.return_home()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=39)
-    @pytest.mark.success
-    @pytest.mark.parametrize('data', C_data)
     @allure.title('进入云挂机')
+    @pytest.mark.parametrize('data', C_data)
     def test_firing_support(self, data, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
@@ -65,7 +65,6 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=40)
     @allure.title('返回云挂机')
     def test_firing_onhook(self, to_cloud_onhook_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -84,7 +83,6 @@ class TestCloudPage(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=41)
     @allure.title('退出云挂机')
     def test_exit_onhook(self, to_cloud_onhook_page):
         self.logger.info('================<{}>开始测试================'.format(self.name))

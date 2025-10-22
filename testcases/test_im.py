@@ -10,12 +10,12 @@ import allure
 from common.base_case import BaseCase
 from page_objects.IM_page import IMPage
 
+@pytest.mark.run(order=5)
 @pytest.mark.IM
 @allure.feature('群聊功能')
 class TestIM(BaseCase):
     name = "群聊功能"
 
-    @pytest.mark.run(order=12)
     @allure.title('发送消息')
     def test_send_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -34,7 +34,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=13)
     @allure.title('撤回消息')
     def test_withdraw_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -53,8 +52,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=14)
-    @pytest.mark.fail
     @allure.title('发送违规消息')
     def test_violation_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -73,7 +70,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=15)
     @allure.title('删除违规消息')
     def test_delete_message(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -92,7 +88,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=16)
     @allure.title('发送通用表情')
     def test_send_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -111,7 +106,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=17)
     @allure.title('撤回表情')
     def test_withdraw_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -130,7 +124,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=18)
     @allure.title('添加自定义表情')
     def test_add_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -150,7 +143,6 @@ class TestIM(BaseCase):
             im.delay(3)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=19)
     @allure.title('删除自定义表情')
     def test_delete_emoji(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -169,7 +161,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=20)
     @allure.title('发送图片')
     def test_send_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
@@ -188,7 +179,6 @@ class TestIM(BaseCase):
         finally:
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
-    @pytest.mark.run(order=21)
     @allure.title('撤回图片')
     def test_withdraw_picture(self, to_im_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

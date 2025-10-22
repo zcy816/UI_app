@@ -54,9 +54,10 @@ class GamePage(AppBasePage, BaseCase):
 
     # 搜索游戏框
     search_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_content')
+    search_game_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/search_bar_search_et')
 
     # 搜索按钮
-    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/searchFrag_search')
+    search_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/search_bar_search_tv')
 
     # 游戏详情页
     details_title_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")')
@@ -65,10 +66,23 @@ class GamePage(AppBasePage, BaseCase):
     share_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_more_right_iv')
 
     # 顶部社区导航栏
-    community_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("社区999+")')
+    community_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("社区")')
 
-    # 详情页云试玩按钮
-    cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
+    # 游戏开服
+    game_kaifu_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_kai_fu_tv')
+
+    # 关闭开服按钮
+    close_kaifu_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_kaiFuList_close_iv')
+
+    # 全部公告
+    all_notice_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_top_notice_all_tv')
+
+    # 第一条公告
+    first_notice_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/item_gameNotice_jianTou_iv").instance(0)')
+
+    # 返回按钮
+    back_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/myView_title_back_iv')
+    back_btn_loc2 = (MobileBy.ID, 'com.smwl.x7market:id/imageview_title_left')
 
     # 开局号
     init_account_loc = (MobileBy.ID, 'com.smwl.x7market:id/init_account_title_tv')
@@ -84,6 +98,57 @@ class GamePage(AppBasePage, BaseCase):
 
     # 游戏折扣标签
     game_discount = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_click_tv')
+
+    # 天天送xxx
+    introduction_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_introduction_tag_question_iv')
+
+    # 代金券
+    voucher_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("张代金券")')
+
+    # 使用
+    use_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("使用").instance(0)')
+
+    # 游戏充值时自动使用代金券
+    voucher_text_loc = (MobileBy.ID, 'com.smwl.x7market:id/explain_tv')
+
+    # 礼包
+    gift_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().textContains("个礼包")')
+
+    # 领取
+    receive_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("领取").instance(0)')
+
+    # 领取成功
+    success_text_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("领取成功")')
+
+    # 复制
+    copy_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("复制").instance(0)')
+
+    # 关闭礼包弹窗
+    close_gift_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_receive_gift_code_close_iv')
+
+    # 进入游戏悬浮球内领取充值礼包哦~
+    gift_text_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_gift_remind_content_tv')
+
+    # 加入群聊
+    enter_group_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("加入群聊")')
+
+    # 隐私政策
+    privacy_policy_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("隐私政策")')
+
+    # 隐私政策内容
+    privacy_policy_content_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_content_tv')
+
+    # 取消按钮
+    cancel_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("取消")')
+
+    # 详情页云试玩按钮
+    cloud_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_download_cloud_try_tv')
+
+    # 开始游戏
+    start_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_bottom_download_layout')
+
+    # 小号1
+    small_account1_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小号1")')
 
     def agree_popup_policy(self):
         """
@@ -177,6 +242,9 @@ class GamePage(AppBasePage, BaseCase):
             self.logger.info('游戏折扣标签')
             self.wait_element_is_visible(self.game_discount, '折扣标签').click()
         try:
+            self.wait_element_is_visible(self.community_loc, '点击社区分栏').click()
+            self.delay(0.5)
+            self.wait_element_is_visible(self.details_title_loc, '点击详情分栏').click()
             text = self.wait_element_is_visible(self.details_title_loc, '获取控件文本').get_text()
             return text
         except Exception as e:
@@ -221,7 +289,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
-        self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
+        self.wait_element_is_visible(self.search_game_loc2, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}")', 10):
@@ -240,7 +308,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.search_game_loc, '搜索游戏框').click()
-        self.wait_element_is_visible(self.search_game_loc, '输入游戏名称').send_keys(game_name)
+        self.wait_element_is_visible(self.search_game_loc2, '输入游戏名称').send_keys(game_name)
         self.delay(1)
         self.wait_element_is_visible(self.search_btn_loc, '搜索').click()
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, f'new UiSelector().text("{game_name}").instance(1)', 10):
@@ -256,6 +324,9 @@ class GamePage(AppBasePage, BaseCase):
             elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_detail_discount_title_tv'):
                 self.logger.info('游戏折扣标签')
                 self.wait_element_is_visible(self.game_discount, '折扣标签').click()
+            self.wait_element_is_visible(self.community_loc, '点击社区分栏').click()
+            self.delay(0.5)
+            self.wait_element_is_visible(self.details_title_loc, '点击详情分栏').click()
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("详情")', 5):
                 self.logger.info('进入游戏详情页成功')
             else:
@@ -324,3 +395,187 @@ class GamePage(AppBasePage, BaseCase):
         self.wait_element_is_visible(self.free_to_play, '点击放心玩').click()
         if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("我知道了")'):
             self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+
+    def view_game_kaifu(self):
+        """
+        查看游戏开服
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.game_kaifu_loc, '游戏开服').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/item_gameDetailKaiFu_left_ll'):
+                self.logger.info('开服信息展示正常')
+                text = '开服正常'
+                self.wait_element_is_visible(self.close_kaifu_loc, '关闭开服').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('没有找到开服信息')
+                self.wait_element_is_visible(self.close_kaifu_loc, '关闭开服').click()
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def view_notice(self):
+        """
+        查看公告
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.all_notice_loc, '全部公告').click()
+            self.wait_element_is_visible(self.first_notice_loc, '第一条公告').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/headerView_gameNoticeDetail_titleName_tv'):
+                self.logger.info('公告内容展示正常')
+                text = '公告正常'
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('没有找到公告内容')
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                self.wait_element_is_visible(self.back_btn_loc2, '返回').click()
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def view_introduction(self):
+        """
+        查看游戏介绍:天天送xxx
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.introduction_loc, '点击天天送xxx').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/daily_coupon_tag_content_tv'):
+                self.logger.info('天天送xxx弹窗正常')
+                text = '天天送xxx正常'
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('天天送xxx弹窗异常')
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def view_voucher(self):
+        """
+        查看代金券
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.voucher_loc, '代金券').click()
+            self.wait_element_is_visible(self.use_btn_loc, '使用').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/explain_tv'):
+                self.logger.info('代金券弹窗正常')
+                text = self.wait_element_is_visible(self.voucher_text_loc, '代金券文本').get_text()
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('代金券弹窗异常')
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def view_gift(self):
+        """
+        查看领取礼包
+        :return:
+        """
+        try:
+            self.wait_element_is_visible(self.gift_loc, '礼包').click()
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("领取")'):
+                self.logger.info('存在可领取礼包')
+                self.wait_element_is_visible(self.receive_btn_loc, '领取').click()
+                text = self.get_toast_msg()
+                self.logger.info(f'礼包领取toast信息：{text}')
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return text
+            elif self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("复制")'):
+                self.logger.info('当前游戏礼包已领取完毕，存在复制按钮')
+                self.wait_element_is_visible(self.copy_btn_loc, '复制').click()
+                text = self.get_toast_msg()
+                self.logger.info(f'礼包复制toast信息：{text}')
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return text
+        except Exception:
+            if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("领取成功")'):
+                self.logger.info('普通礼包领取成功')
+                text = self.wait_element_is_visible(self.success_text_loc, '礼包文本').get_text()
+                self.wait_element_is_visible(self.close_gift_loc, '关闭领取弹窗').click()
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return text
+            elif self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_gift_remind_content_tv'):
+                text = self.wait_element_is_visible(self.gift_text_loc, '礼包文本').get_text()
+                self.logger.info('充值礼包提示弹窗正常')
+                self.wait_element_is_visible(self.know_btn_loc, '我知道了').click()
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('礼包领取异常')
+                self.wait_element_is_visible(self.back_btn_loc, '返回').click()
+                return None
+
+    def view_group(self):
+        """
+        查看游戏群聊
+        :return:
+        """
+        try:
+            self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=500)
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_group_left_avtar_iv') and self.wait(MobileBy.ID, 'com.smwl.x7market:id/game_group_right_avtar_iv'):
+                text = self.wait_element_is_visible(self.enter_group_loc, '加入群聊').get_text()
+                self.logger.info('游戏群聊展示正常')
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('群聊消息展示异常')
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def view_privacy_policy(self):
+        """
+        查看隐私政策
+        :return:
+        """
+        try:
+            self.swipe_by_direction('up', action='向上滑动', duration=1000, distance=500)
+            self.wait_element_is_visible(self.privacy_policy_loc, '隐私政策').click()
+            if self.wait(MobileBy.ID, 'com.smwl.x7market:id/dialog_basics_content_tv'):
+                text = self.wait_element_is_visible(self.privacy_policy_content_loc, '隐私政策内容').get_text()
+                self.logger.info('隐私政策展示正常')
+                self.wait_element_is_visible(self.cancel_btn_loc, '取消').click()
+                return text
+            else:
+                self.get_page_screenshot()
+                self.logger.error('隐私政策跳转异常')
+                return None
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e
+
+    def h5_game_interception(self):
+        """
+        h5游戏拦截
+        :return:
+        """
+        self.wait_element_is_visible(self.start_game_loc, '开始游戏').click()
+        self.wait_element_is_visible(self.small_account1_loc, '小号1').click()
+        try:
+            toast = self.get_toast_msg()
+            return toast
+        except Exception as e:
+            self.get_page_screenshot()
+            raise e

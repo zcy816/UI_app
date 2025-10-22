@@ -61,7 +61,7 @@ class SettingsPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             raise e
 
-    def security(self):
+    def entet_authentication(self):
         """
         进入实名认证
         :return:
