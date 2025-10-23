@@ -281,23 +281,7 @@ class TradePage(AppBasePage, BaseCase):
                 return text
             else:
                 self.get_page_screenshot()
-                self.logger.error('查看禁止出售小号异常')
-                return None
-        except Exception as e:
-            raise e
-
-    def check_forbid_buy_role(self):
-        """
-        查看禁止购买小号
-        :return:
-        """
-        try:
-            if self.wait(MobileBy.ID,'com.smwl.x7market:id/forbid_iv'):
-                text = self.wait_element_is_visible(self.forbid_sell_role_loc, '获取控件文本').get_text()
-                return text
-            else:
-                self.get_page_screenshot()
-                self.logger.error('查看禁止出售小号异常')
+                self.logger.error('查看禁止购买/出售小号异常')
                 return None
         except Exception as e:
             raise e
