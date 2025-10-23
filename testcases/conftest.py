@@ -36,13 +36,10 @@ def driver(request):
     with webdriver.Remote(
             appium_server_host,
             desired_capabilities=settings.DESIRED_CAPS) as session:
-        # gp = GamePage(session)
-        # gp.agree_popup_policy()
-        # gp.system_allow_permission()
-        # gp.close_popup_ad()
-        # gp.click_remind_text()
         cp = CloudPage(session)
-        cp.close_idle_cloud()
+        cp.system_allow_permission()
+        # cp.click_remind_text()
+        # cp.close_idle_cloud()
         yield session
 
 def pytest_addoption(parser):
@@ -531,7 +528,7 @@ def to_trade_page(driver):
     # 2、搜索指定游戏
     tp = TradePage(driver)
     tp.enter_buy_page()
-    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '角色搜索'][0]['request_data']))
     yield driver
 
 @pytest.fixture(scope='class')
@@ -547,7 +544,7 @@ def to_role_details_page(driver):
     # 2、进入角色详情页
     tp = TradePage(driver)
     tp.enter_buy_page()
-    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '角色搜索'][0]['request_data']))
     tp.enter_role_details()
     tp.delay(1)
     yield driver
@@ -565,7 +562,7 @@ def to_role_share_page(driver):
     # 2、进入角色详情页
     tp = TradePage(driver)
     tp.enter_buy_page()
-    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '开局号/放心玩'][0]['request_data']))
+    tp.search_role_buy(**eval([row for row in G_data if row.get('title') == '角色搜索'][0]['request_data']))
     tp.enter_role_details()
     # 2、进入分享界面
     tp.share_role()
