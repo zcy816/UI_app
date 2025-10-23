@@ -16,10 +16,10 @@ class SignPage(AppBasePage, BaseCase):
     sign_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/upper_layer_iv").instance(0)')
 
     # 明天见
-    close_btn_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("明天见")')
+    close_btn_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_reward_anim_close_tv')
 
     # 去看看
-    sign_info_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("去看看")')
+    sign_info_loc = (MobileBy.ID, 'com.smwl.x7market:id/sign_in_reward_anim_confirm_tv')
 
     # 实名认证内容
     realname_content_loc = (MobileBy.ID, 'com.smwl.x7market:id/dialog_user_realname_content_tv')
