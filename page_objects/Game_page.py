@@ -147,8 +147,8 @@ class GamePage(AppBasePage, BaseCase):
     # 开始游戏
     start_game_loc = (MobileBy.ID, 'com.smwl.x7market:id/game_detail_bottom_download_layout')
 
-    # 小号1
-    small_account1_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("小号1")')
+    # 上次登录
+    last_login_loc = (MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("上次登录")')
 
     def agree_popup_policy(self):
         """
@@ -572,7 +572,7 @@ class GamePage(AppBasePage, BaseCase):
         :return:
         """
         self.wait_element_is_visible(self.start_game_loc, '开始游戏').click()
-        self.wait_element_is_visible(self.small_account1_loc, '小号1').click()
+        self.wait_element_is_visible(self.last_login_loc, '上次登录').click()
         try:
             toast = self.get_toast_msg()
             return toast

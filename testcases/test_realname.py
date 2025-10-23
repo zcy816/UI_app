@@ -64,7 +64,7 @@ class TestAuthentication(BaseCase):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入h5游戏详情页
         gp = GamePage(to_h5_game_page)
-        # 2、点击云玩
+        # 2、点击开始游戏
         toast = gp.h5_game_interception()
         # 3、断言
         try:
