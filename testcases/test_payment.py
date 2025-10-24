@@ -18,7 +18,49 @@ from page_objects.payment_page import PaymentPage
 class TestPayment(BaseCase):
     name = "支付功能"
 
-    # 执行需要设备安装支付渠道：微信、支付宝、云闪付，需要安装微信支付插件
+    # 执行需要设备安装支付渠道：微信、支付宝、云闪付
+    @allure.title('安装微信支付插件')
+    def test_install_plugin(self, to_recharge_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入余额充值页面
+        pm = PaymentPage(to_recharge_page)
+        # 2、安装微信支付插件
+        text = pm.reassembly_wechat_plugins()
+        # 4、断言
+        try:
+            assert text == '跳转成功'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 返回APP
+            pm.return_app()
+            pm.return_once()
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
+    @allure.title('微信支付插件更新')
+    def test_update_plugin(self, to_recharge_page):
+        self.logger.info('\n================<{}>开始测试================'.format(self.name))
+        # 1、进入余额充值页面
+        pm = PaymentPage(to_recharge_page)
+        # 2、微信支付插件更新
+        text = pm.update_wechat_plugins()
+        # 3、断言
+        try:
+            assert text == '跳转成功'
+        except AssertionError as e:
+            self.logger.error('{}测试失败'.format(self.name))
+            raise e
+        else:
+            self.logger.info('{}测试成功'.format(self.name))
+        finally:
+            # 返回APP
+            pm.return_app()
+            pm.return_once()
+            self.logger.info('\n================<{}>测试结束================'.format(self.name))
+
     @allure.title('余额充值')
     def test_recharge_balance(self, to_recharge_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))

@@ -27,6 +27,28 @@ class ApkHandler:
         self.apk_name = None
         self.session = requests.Session()
 
+    @staticmethod
+    def uninstall_app():
+        """
+        卸载已安装的APP
+        :return:
+        """
+        device_id = AppBasePage.get_device_id()
+        package_name = settings.DESIRED_CAPS.get("appium:appPackage")
+        command = f"adb -s {device_id} uninstall {package_name}"
+        print(f"\n===============APP卸载中：===============")
+        try:
+            subprocess.check_output(command, stderr=subprocess.STDOUT).decode("utf-8", errors='ignore')
+            print("APP卸载成功")
+            return {"uninstall_result": "success"}
+        except subprocess.CalledProcessError as e:
+            error_output = e.output.decode("utf-8", errors='ignore')
+            print(f"APP卸载失败，错误信息：{error_output}")
+            return {"uninstall_result": "failed"}
+        except Exception as e:
+            print(f"APP卸载失败，错误信息：{str(e)}")
+            return {"uninstall_result": "failed"}
+
     def download_app(self, url):
         """
         下载APP

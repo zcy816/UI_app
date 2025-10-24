@@ -225,7 +225,8 @@ async def run_cases(request: ExecuteRequest, background_tasks: BackgroundTasks =
             raise e
         return HTTPException(status_code=400, detail=error_msg)
 
-    # APP前置处理：下载、安装、删除
+    # APP前置处理：卸载、下载、安装、删除
+    ah.uninstall_app()
     ah.download_app(url)
     ah.install_app()
     ah.delete_app()
