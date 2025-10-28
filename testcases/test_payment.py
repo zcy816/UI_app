@@ -26,7 +26,7 @@ class TestPayment(BaseCase):
         pm = PaymentPage(to_recharge_page)
         # 2、安装微信支付插件
         text = pm.reassembly_wechat_plugins()
-        # 4、断言
+        # 3、断言
         try:
             assert text == '跳转成功'
         except AssertionError as e:

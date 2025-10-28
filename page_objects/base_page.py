@@ -825,6 +825,7 @@ class AppBasePage(BasePage):
         device_id = AppBasePage.get_device_id()
         page = subprocess.check_output(f'adb -s {device_id} shell "dumpsys window | grep mCurrentFocus"', shell=True).decode()
         text = page.split('/')[0].split(' ')[-1]
+        logger.info(f"当前页面package_name：{text}")
         return text
 
     @staticmethod

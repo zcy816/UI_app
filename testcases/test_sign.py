@@ -59,7 +59,7 @@ class TestSign(BaseCase):
     @allure.title('签到设备拦截')
     def test_sign_f(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、切换账号进入签到页面
+        # 1、进入签到页面
         sp = SignPage(to_home_page)
         # 2、点击签到按钮
         text = sp.sign_in()
@@ -86,12 +86,13 @@ class TestSign(BaseCase):
             lg = LoginPage(to_home_page)
             lg.user_login(**eval([row for row in U_data if row.get('title') == '未实名帐号'][0]['request_data']))
             lg.delay(2)
+            np.switch_navigation('游戏')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('签到未实名拦截')
     def test_sign_f2(self, to_home_page):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
-        # 1、切换账号进入签到页面
+        # 1、进入签到页面
         sp = SignPage(to_home_page)
         # 2、点击签到按钮
         text = sp.sign_in()
