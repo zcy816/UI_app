@@ -103,7 +103,7 @@ class PaymentPage(AppBasePage, BaseCase):
         :return:
         """
         self.system_allow_permission()
-        down = DownloadInstall(self.driver)
+        down = DownloadInstall(self.driver, self.udid)
         down.app_install(10)
         self.wait_element_is_visible(self.back_btn_loc, '返回').click()
         self.wait_element_is_visible(self.confirm_pay_loc, '确认支付').click()

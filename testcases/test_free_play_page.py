@@ -17,10 +17,10 @@ class TestFreePlay(BaseCase):
     name = "放心玩"
 
     @allure.title('查看规则')
-    def test_view_rule(self, to_free_play_page):
+    def test_view_rule(self, to_free_play_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入放心玩页面
-        fp = FreePlayPage(to_free_play_page)
+        fp = FreePlayPage(to_free_play_page, udid)
         # 2、查看规则
         text = fp.view_rule()
         # 3、断言
@@ -35,10 +35,10 @@ class TestFreePlay(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('去玩游戏')
-    def test_go_to_play(self, to_free_play_page):
+    def test_go_to_play(self, to_free_play_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入放心玩页面
-        fp = FreePlayPage(to_free_play_page)
+        fp = FreePlayPage(to_free_play_page, udid)
         # 2、去玩游戏
         text = fp.go_to_play()
         # 3、断言

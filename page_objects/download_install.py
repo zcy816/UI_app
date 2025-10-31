@@ -94,7 +94,7 @@ class DownloadInstall(AppBasePage, BaseCase):
         :param timeout: 安装等待的最大时间
         :return: 安装结果的文本描述
         """
-        brand = self.get_phone_brand()
+        brand = AppBasePage.get_phone_brand(self.udid)
         try:
             if brand in ["xiaomi", "redmi"]:
                 text = self.install_for_xiaomi(timeout)
@@ -188,16 +188,21 @@ class DownloadInstall(AppBasePage, BaseCase):
         :param package_name
         :return:
         """
-        device_id = self.get_device_id()
-        command = ["adb", "-s", device_id, "uninstall", package_name]
-        process = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        stdout = process.stdout
-        stderr = process.stderr
+        udid = self.udid
+        command = ["adb", "-s", udid, "uninstall", package_name]
+        try:
+            process = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            stdout = process.stdout
+            stderr = process.stderr
 
-        if process.returncode == 0:
-            self.logger.info(f"\n===============成功卸载游戏：{package_name}===============")
-        else:
+            if process.returncode == 0:
+                self.logger.info(f"\n===============成功卸载游戏：{package_name}===============")
+            else:
+                self.get_page_screenshot()
+                self.logger.error(f"\n===============卸载游戏失败：{package_name}===============")
+                self.logger.error(stderr)
+            return stdout, stderr
+        except Exception as e:
             self.get_page_screenshot()
-            self.logger.error(f"\n===============卸载游戏失败：{package_name}===============")
-            self.logger.error(stderr)
-        return stdout, stderr
+            self.logger.error(f"卸载游戏时发生异常：{e}")
+            return None, str(e)

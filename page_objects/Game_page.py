@@ -378,7 +378,7 @@ class GamePage(AppBasePage, BaseCase):
             self.click_remind_text()
         max_attempts = 5  # 最大尝试次数
         attempts = 0
-        iap = InitAccountPage(self.driver)
+        iap = InitAccountPage(self.driver, self.udid)
         while attempts < max_attempts:
             if self.wait(MobileBy.ID, 'com.smwl.x7market:id/init_account_empty_list_desc'):
                 num = int(iap.get_district())

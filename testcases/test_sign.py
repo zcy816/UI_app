@@ -25,10 +25,10 @@ class TestSign(BaseCase):
     name = "签到功能"
 
     @allure.title('签到')
-    def test_sign_s(self, to_home_page):
+    def test_sign_s(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
-        sp = SignPage(to_home_page)
+        sp = SignPage(to_home_page, udid)
         # 2、点击首页签到
         text = sp.sign_in()
         # 3、断言
@@ -42,25 +42,25 @@ class TestSign(BaseCase):
         finally:
             # 切换账号
             sp.return_home()
-            np = NavigationPage(to_home_page)
+            np = NavigationPage(to_home_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_home_page)
+            mp = MyPage(to_home_page, udid)
             mp.enter_settings_drawer()
-            st = SettingsPage(to_home_page)
+            st = SettingsPage(to_home_page, udid)
             st.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lg = LoginPage(to_home_page)
+            lg = LoginPage(to_home_page, udid)
             lg.user_login(**settings.TEST_USER)
             lg.delay(1)
             np.switch_navigation('游戏')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('签到设备拦截')
-    def test_sign_f(self, to_home_page):
+    def test_sign_f(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入签到页面
-        sp = SignPage(to_home_page)
+        sp = SignPage(to_home_page, udid)
         # 2、点击签到按钮
         text = sp.sign_in()
         # 3、断言
@@ -75,25 +75,25 @@ class TestSign(BaseCase):
             # 返回首页
             sp.return_home()
             # 切换账号
-            np = NavigationPage(to_home_page)
+            np = NavigationPage(to_home_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_home_page)
+            mp = MyPage(to_home_page, udid)
             mp.enter_settings_drawer()
-            st = SettingsPage(to_home_page)
+            st = SettingsPage(to_home_page, udid)
             st.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lg = LoginPage(to_home_page)
+            lg = LoginPage(to_home_page, udid)
             lg.user_login(**eval([row for row in U_data if row.get('title') == '未实名帐号'][0]['request_data']))
             lg.delay(2)
             np.switch_navigation('游戏')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('签到未实名拦截')
-    def test_sign_f2(self, to_home_page):
+    def test_sign_f2(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入签到页面
-        sp = SignPage(to_home_page)
+        sp = SignPage(to_home_page, udid)
         # 2、点击签到按钮
         text = sp.sign_in()
         # 3、断言
@@ -108,11 +108,11 @@ class TestSign(BaseCase):
             # 返回首页
             sp.return_home()
             # 退出登录
-            np = NavigationPage(to_home_page)
+            np = NavigationPage(to_home_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_home_page)
+            mp = MyPage(to_home_page, udid)
             mp.enter_settings_drawer()
-            st = SettingsPage(to_home_page)
+            st = SettingsPage(to_home_page, udid)
             st.logout()
             mp.delay(1)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

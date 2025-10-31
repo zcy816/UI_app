@@ -32,18 +32,18 @@ class TestAuthentication(BaseCase):
 
     @allure.title('云游戏拦截')
     @allure.description('未成年帐号云玩拦截')
-    def test_cloud_interception(self, to_login_page):
+    def test_cloud_interception(self, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录未成年账号
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         lg.user_login(**eval([row for row in U_data if row.get('title') == '未成年帐号'][0]['request_data']))
         # 2、进入云游戏详情页
-        np = NavigationPage(to_login_page)
+        np = NavigationPage(to_login_page, udid)
         np.switch_navigation('游戏')
-        gp = GamePage(to_login_page)
+        gp = GamePage(to_login_page, udid)
         gp.enter_details_page(**eval([row for row in G_data if row.get('title') == '云游戏'][0]['request_data']))
         # 3、点击云玩
-        cp = CloudPage(to_login_page)
+        cp = CloudPage(to_login_page, udid)
         toast = cp.cloud_game_interception()
         # 4、断言
         try:
@@ -60,10 +60,10 @@ class TestAuthentication(BaseCase):
 
     @allure.title('h5游戏拦截')
     @allure.description('未成年帐号h5游戏拦截')
-    def test_h5_interception(self, to_h5_game_page):
+    def test_h5_interception(self, to_h5_game_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入h5游戏详情页
-        gp = GamePage(to_h5_game_page)
+        gp = GamePage(to_h5_game_page, udid)
         # 2、点击开始游戏
         toast = gp.h5_game_interception()
         # 3、断言
@@ -78,25 +78,25 @@ class TestAuthentication(BaseCase):
             # 返回APP首页
             gp.return_home()
             # 退出登录
-            np = NavigationPage(to_h5_game_page)
+            np = NavigationPage(to_h5_game_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_h5_game_page)
+            mp = MyPage(to_h5_game_page, udid)
             mp.enter_settings_drawer()
-            sp = SettingsPage(to_h5_game_page)
+            sp = SettingsPage(to_h5_game_page, udid)
             sp.logout()
             # 登录未实名账号
             mp.enter_login_page()
-            lg = LoginPage(to_h5_game_page)
+            lg = LoginPage(to_h5_game_page, udid)
             lg.user_login(**eval([row for row in U_data if row.get('title') == '未实名帐号'][0]['request_data']))
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('云游戏认证')
     @allure.description('输入正确的姓名，错误的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[:1], ids=[case['title'] for case in F_cases[:1]])
-    def test_cloud_authentication(self, case, to_cloud_details_page):
+    def test_cloud_authentication(self, case, to_cloud_details_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入实名认证页面
-        ac = Authentication(to_cloud_details_page)
+        ac = Authentication(to_cloud_details_page, udid)
         ac.go_to_authentication_page()
         ac.delay(1)
         # 2、实名认证
@@ -115,10 +115,10 @@ class TestAuthentication(BaseCase):
     @allure.title('云游戏认证2')
     @allure.description('输入错误的姓名，正确的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[1:2], ids=[case['title'] for case in F_cases[1:2]])
-    def test_cloud_authentication2(self, case, to_cloud_details_page):
+    def test_cloud_authentication2(self, case, to_cloud_details_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云游戏详情页
-        ac = Authentication(to_cloud_details_page)
+        ac = Authentication(to_cloud_details_page, udid)
         # 2、进入实名认证页面
         ac.go_to_authentication_page()
         ac.delay(1)
@@ -140,10 +140,10 @@ class TestAuthentication(BaseCase):
     @allure.title('月卡购买认证')
     @allure.description('输入正确的姓名，错误的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[:1], ids=[case['title'] for case in F_cases[:1]])
-    def test_monthcard_authentication(self, case, to_month_card_page):
+    def test_monthcard_authentication(self, case, to_month_card_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡购买页面
-        ac = Authentication(to_month_card_page)
+        ac = Authentication(to_month_card_page, udid)
         # 2、进入实名认证页面
         ac.go_to_authentication_page()
         ac.delay(1)
@@ -163,10 +163,10 @@ class TestAuthentication(BaseCase):
     @allure.title('月卡购买认证2')
     @allure.description('输入错误的姓名，正确的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[1:2], ids=[case['title'] for case in F_cases[1:2]])
-    def test_monthcard_authentication2(self, case, to_month_card_page):
+    def test_monthcard_authentication2(self, case, to_month_card_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入月卡购买页面
-        ac = Authentication(to_month_card_page)
+        ac = Authentication(to_month_card_page, udid)
         # 2、进入实名认证页面
         ac.go_to_authentication_page()
         ac.delay(1)
@@ -188,10 +188,10 @@ class TestAuthentication(BaseCase):
     @allure.title('设置页面认证')
     @allure.description('输入正确的姓名，错误的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[:1], ids=[case['title'] for case in F_cases[:1]])
-    def test_setting_authentication(self, case, to_authentication_page):
+    def test_setting_authentication(self, case, to_authentication_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入实名认证页面
-        ac = Authentication(to_authentication_page)
+        ac = Authentication(to_authentication_page, udid)
         ac.delay(1)
         # 2、实名认证
         text = ac.realname_authentication(**eval(case['request_data']))
@@ -209,10 +209,10 @@ class TestAuthentication(BaseCase):
     @allure.title('设置页面认证2')
     @allure.description('输入错误的姓名，正确的身份证号码，进行实名认证')
     @pytest.mark.parametrize('case', F_cases[1:2], ids=[case['title'] for case in F_cases[1:2]])
-    def test_setting_authentication2(self, case, to_authentication_page):
+    def test_setting_authentication2(self, case, to_authentication_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入实名认证页面
-        ac = Authentication(to_authentication_page)
+        ac = Authentication(to_authentication_page, udid)
         ac.delay(1)
         # 2、实名认证
         text = ac.realname_authentication(**eval(case['request_data']))
@@ -228,15 +228,15 @@ class TestAuthentication(BaseCase):
             # 返回首页
             ac.return_home()
             # 退出登录
-            np = NavigationPage(to_authentication_page)
+            np = NavigationPage(to_authentication_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_authentication_page)
+            mp = MyPage(to_authentication_page, udid)
             mp.enter_settings_drawer()
-            sp = SettingsPage(to_authentication_page)
+            sp = SettingsPage(to_authentication_page, udid)
             sp.logout()
             mp.delay(1)
             mp.enter_login_page()
-            lg = LoginPage(to_authentication_page)
+            lg = LoginPage(to_authentication_page, udid)
             lg.user_login(**eval([row for row in U_cases if row.get('title') == '账号密码登录'][0]['request_data']))
             lg.delay(2)
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

@@ -172,7 +172,7 @@ class CommunityPage(AppBasePage, BaseCase):
                 attempts += 1
                 if attempts >= max_attempts:
                     raise e
-        sp = SharePage(self.driver)
+        sp = SharePage(self.driver, self.udid)
         try:
             text = sp.channel_share()
             self.delay(5)

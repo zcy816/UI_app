@@ -22,10 +22,10 @@ class TestFastPlay(BaseCase):
 
     # 执行需要卸载快玩页面的游戏，需要安装64位插件
     @allure.title('启动64位快玩游戏')
-    def test_start_game(self, to_played_page):
+    def test_start_game(self, to_played_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人中心
-        fp = FastPlayPage(to_played_page)
+        fp = FastPlayPage(to_played_page, udid)
         # 2、启动64位快玩游戏
         text = fp.start_game()
         # 3、断言
@@ -45,10 +45,10 @@ class TestFastPlay(BaseCase):
             fp.uninstall_fastgame()
             # 清除APP缓存
             fp.restart_app()
-            np = NavigationPage(to_played_page)
+            np = NavigationPage(to_played_page, udid)
             np.switch_navigation('我的')
-            mp = MyPage(to_played_page)
+            mp = MyPage(to_played_page, udid)
             mp.enter_settings_page()
-            sp = SettingsPage(to_played_page)
+            sp = SettingsPage(to_played_page, udid)
             sp.clear_cache()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

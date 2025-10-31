@@ -8,22 +8,20 @@
 import pytest
 import allure
 from common.base_case import BaseCase
-from page_objects.base_page import AppBasePage
 from page_objects.download_install import DownloadInstall
 
 @pytest.mark.run(order=19)
 @pytest.mark.down
-@pytest.mark.skipif(AppBasePage.get_phone_brand() == "huawei", reason='不支持鸿蒙系统')
 @allure.feature('下载安装')
 class TestDownloadInstall(BaseCase):
     name = "下载安装"
     package_name = 'com.fyd.x7sy'
 
     @allure.title('游戏详情页下载')
-    def test_details_download(self, to_game_details_page):
+    def test_details_download(self, to_game_details_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        di = DownloadInstall(to_game_details_page)
+        di = DownloadInstall(to_game_details_page, udid)
         # 2、下载游戏
         di.details_download()
         # 3、安装
@@ -46,10 +44,10 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('我玩过的下载')
-    def test_center_download(self, to_played_page):
+    def test_center_download(self, to_played_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我玩过的
-        di = DownloadInstall(to_played_page)
+        di = DownloadInstall(to_played_page, udid)
         # 2、点击下载
         di.center_download()
         # 3、安装
@@ -72,10 +70,10 @@ class TestDownloadInstall(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('云试玩下载')
-    def test_cloud_download(self, to_cloud_game_page):
+    def test_cloud_download(self, to_cloud_game_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云试玩内
-        di = DownloadInstall(to_cloud_game_page)
+        di = DownloadInstall(to_cloud_game_page, udid)
         # 2、下载游戏
         di.cloud_download()
         # 3、安装

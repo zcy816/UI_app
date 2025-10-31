@@ -41,28 +41,6 @@ ERROR_SCREENSHOT_DIR = os.path.join(BASE_DIR, 'screenshots', LOG_DATE)
 # 确保截图目录存在
 os.makedirs(ERROR_SCREENSHOT_DIR, exist_ok=True)
 
-# 获取设备信息
-from page_objects.base_page import AppBasePage
-device_id = AppBasePage.get_device_id()
-version = AppBasePage.get_version()
-
-# desired caps
-DESIRED_CAPS = {
-    "platformName": "Android",
-    "appium:platformVersion": version,
-    "appium:udid": device_id,
-    "appium:appPackage": "com.smwl.x7market",
-    "appium:appActivity": "com.smwl.x7market.activity.SplashActivity",
-    "appium:automationName": "UiAutomator2",
-    "appium:newCommandTimeout": 300,
-    "appium:noReset": True,
-    "appium:resetKeyboard": True,
-    "appium:unicodeKeyboard": True,
-    "appium:skipServerInstallation": True,
-    "appium:skipDeviceInitialization": True,
-    "appium:enableMultiWindows": True
-}
-
 # test user
 TEST_USER = {
     'username': 'oft326510',
@@ -72,5 +50,3 @@ TEST_USER2 = {
     'username': 'amu629434',
     'password': '123456'
 }
-
-model = "test"

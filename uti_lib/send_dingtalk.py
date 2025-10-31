@@ -27,12 +27,12 @@ def get_local_ip():
         print(f"获取本地IP地址失败: {e}")
         return "127.0.0.1"  # 返回默认ip地址
 
-def send_dingtalk_message(webhook, secret, model, version, path, at_mobiles=None, is_at_all=False):
+def send_dingtalk_message(webhook, secret, udid, version, path, at_mobiles=None, is_at_all=False):
     """
     发送消息到钉钉群聊机器人，并艾特指定成员
     :param webhook: 钉钉机器人的Webhook URL
     :param secret: 机器人的密钥（如果设置了加签）
-    :param model: 安卓机型
+    :param udid: 设备序列号
     :param version: 安卓版本号
     :param path: 测试报告的路径
     :param at_mobiles: 要艾特的成员手机号列表
@@ -55,7 +55,7 @@ def send_dingtalk_message(webhook, secret, model, version, path, at_mobiles=None
         "msgtype": "markdown",
         "markdown": {
             "title": "APP自动化测试报告",
-            "text": f"### APP自动化测试报告\n{model}(安卓{version})[点击查看报告](http://{server_ip}/auto/{path})"
+            "text": f"### APP自动化测试报告\n{udid}(安卓{version})[点击查看报告](http://{server_ip}/auto/{path})"
         },
         "at": {
             "atMobiles": at_mobiles,

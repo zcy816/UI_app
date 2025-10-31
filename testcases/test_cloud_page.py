@@ -24,10 +24,10 @@ class TestCloudPage(BaseCase):
 
     # 执行需要后台发放1台云挂机设备
     @allure.title('进入云试玩')
-    def test_enter_cloud_game(self, to_cloud_details_page):
+    def test_enter_cloud_game(self, to_cloud_details_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        cp = CloudPage(to_cloud_details_page)
+        cp = CloudPage(to_cloud_details_page, udid)
         # 2、点击云试玩
         text = cp.enter_cloud_game()
         # 3、断言
@@ -46,10 +46,10 @@ class TestCloudPage(BaseCase):
 
     @allure.title('进入云挂机')
     @pytest.mark.parametrize('data', C_data)
-    def test_firing_support(self, data, to_cloud_onhook_page):
+    def test_firing_support(self, data, to_cloud_onhook_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
-        cp = CloudPage(to_cloud_onhook_page)
+        cp = CloudPage(to_cloud_onhook_page, udid)
         # 2、搜索云挂机游戏
         cp.search_cloud_onhook(**eval(data['request_data']))
         # 3、启动云挂机
@@ -66,10 +66,10 @@ class TestCloudPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('返回云挂机')
-    def test_firing_onhook(self, to_cloud_onhook_page):
+    def test_firing_onhook(self, to_cloud_onhook_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
-        cp = CloudPage(to_cloud_onhook_page)
+        cp = CloudPage(to_cloud_onhook_page, udid)
         # 3、返回云挂机卡片
         text = cp.back_to_cloud_onhook()
         # 4、断言
@@ -84,10 +84,10 @@ class TestCloudPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('退出云挂机')
-    def test_exit_onhook(self, to_cloud_onhook_page):
+    def test_exit_onhook(self, to_cloud_onhook_page, udid):
         self.logger.info('================<{}>开始测试================'.format(self.name))
         # 1、进入云挂机卡片页
-        cp = CloudPage(to_cloud_onhook_page)
+        cp = CloudPage(to_cloud_onhook_page, udid)
         # 2、退出云挂机中的游戏
         cp.exit_cloud_onhook()
         # 3、断言

@@ -17,10 +17,10 @@ class TestIM(BaseCase):
     name = "群聊功能"
 
     @allure.title('发送消息')
-    def test_send_message(self, to_im_page):
+    def test_send_message(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、发送消息
         im.send_messages('test')
         # 3、断言
@@ -35,10 +35,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('撤回消息')
-    def test_withdraw_message(self, to_im_page):
+    def test_withdraw_message(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、撤回消息
         im.handle_message(msg='test', action='withdraw', msg_type='text')
         # 3、断言
@@ -53,10 +53,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('发送违规消息')
-    def test_violation_message(self, to_im_page):
+    def test_violation_message(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、发送违规消息
         im.send_messages('共产党')
         # 3、断言
@@ -71,10 +71,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('删除违规消息')
-    def test_delete_message(self, to_im_page):
+    def test_delete_message(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、删除消息
         im.handle_message(msg='共产党', action='delete', msg_type='text')
         # 3、断言
@@ -89,10 +89,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('发送通用表情')
-    def test_send_emoji(self, to_im_page):
+    def test_send_emoji(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、发送通用表情
         im.send_messages('[可爱]')
         # 3、断言
@@ -107,10 +107,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('撤回表情')
-    def test_withdraw_emoji(self, to_im_page):
+    def test_withdraw_emoji(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、撤回通用表情
         im.handle_message(msg='[可爱]', action='withdraw', msg_type='text')
         # 3、断言
@@ -125,10 +125,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('添加自定义表情')
-    def test_add_emoji(self, to_im_page):
+    def test_add_emoji(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、添加自定义表情
         toast = im.add_emoji()
         # 3、断言
@@ -144,10 +144,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('删除自定义表情')
-    def test_delete_emoji(self, to_im_page):
+    def test_delete_emoji(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、删除自定义表情
         toast = im.delete_emoji()
         # 3、断言
@@ -162,10 +162,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('发送图片')
-    def test_send_picture(self, to_im_page):
+    def test_send_picture(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、发送图片
         im.send_picture()
         # 3、断言
@@ -180,10 +180,10 @@ class TestIM(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('撤回图片')
-    def test_withdraw_picture(self, to_im_page):
+    def test_withdraw_picture(self, to_im_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入群聊
-        im = IMPage(to_im_page)
+        im = IMPage(to_im_page, udid)
         # 2、撤回图片
         im.handle_message(action='withdraw', msg_type='picture')
         # 3、断言

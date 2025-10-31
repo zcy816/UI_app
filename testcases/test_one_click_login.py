@@ -7,27 +7,24 @@
 
 import pytest
 import allure
-import settings
 from common.base_case import BaseCase
-from page_objects.base_page import AppBasePage
 from page_objects.login_page import LoginPage
 from page_objects.My_page import MyPage
 from page_objects.settings_page import SettingsPage
 
 @pytest.mark.run(order=2)
 @pytest.mark.one
-@pytest.mark.skipif(AppBasePage.get_sim_state() != "loaded", reason="设备无手机卡")
 @allure.feature('一键登录功能')
 class TestOneClickLogin(BaseCase):
     name = '一键登录功能'
 
     @allure.title('一键登录功能')
-    def test_one_click_login(self, to_login_page):
+    def test_one_click_login(self, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、一键登录
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         lg.one_click_login()
-        mp = MyPage(to_login_page)
+        mp = MyPage(to_login_page, udid)
         # 2、断言
         try:
             assert mp.get_nick_name() == '我的天空'
@@ -39,6 +36,6 @@ class TestOneClickLogin(BaseCase):
         finally:
             # 退出登录
             mp.enter_settings_drawer()
-            sp = SettingsPage(to_login_page)
+            sp = SettingsPage(to_login_page, udid)
             sp.logout()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))

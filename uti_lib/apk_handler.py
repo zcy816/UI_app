@@ -13,7 +13,6 @@ import subprocess
 import settings
 from tqdm import tqdm
 from pydantic import BaseModel
-from page_objects.base_page import AppBasePage
 from fastapi import FastAPI, BackgroundTasks
 
 # 从配置文件中获取路径
@@ -22,20 +21,20 @@ apk_dir = settings.APK_DIR
 auto = FastAPI()
 
 class ApkHandler:
-    def __init__(self):
+    def __init__(self, udid):
+        self.udid = udid
         self.apk_dir = apk_dir
         self.apk_name = None
         self.session = requests.Session()
 
-    @staticmethod
-    def uninstall_app():
+    def uninstall_app(self):
         """
         卸载已安装的APP
         :return:
         """
-        device_id = AppBasePage.get_device_id()
-        package_name = settings.DESIRED_CAPS.get("appium:appPackage")
-        command = f"adb -s {device_id} uninstall {package_name}"
+        udid = self.udid
+        package_name = 'com.smwl.x7market'
+        command = f"adb -s {udid} uninstall {package_name}"
         print(f"\n===============APP卸载中：===============")
         try:
             subprocess.check_output(command, stderr=subprocess.STDOUT).decode("utf-8", errors='ignore')
@@ -85,7 +84,7 @@ class ApkHandler:
         :return:
         """
         package_path = os.path.join(self.apk_dir, self.apk_name)
-        command = f"adb -s {AppBasePage.get_device_id()} install -r {package_path}"
+        command = f"adb -s {self.udid} install -r {package_path}"
         print(f"\n===============APP安装中：===============")
         try:
             subprocess.check_output(command, stderr=subprocess.STDOUT).decode("utf-8", errors='ignore')
@@ -122,15 +121,14 @@ class ApkHandler:
             print(f"\n发生未知错误: {e}")
             return None
 
-    @staticmethod
-    def check_package_installed():
+    def check_package_installed(self):
         """
         检查设备上是否安装了指定的包名
         :return: 是否安装
         """
-        device_id = AppBasePage.get_device_id()
-        package_name = settings.DESIRED_CAPS.get("appium:appPackage")
-        command = f"adb -s {device_id} shell pm list packages {package_name}"
+        udid = self.udid
+        package_name = 'com.smwl.x7market'
+        command = f"adb -s {udid} shell pm list packages {package_name}"
         try:
             result = subprocess.run(command, capture_output=True, text=True, shell=True, check=True)
             return package_name in result.stdout
@@ -148,7 +146,7 @@ def run(url: str):
     :param url: APP下载链接
     :return:
     """
-    ah = ApkHandler()
+    ah = ApkHandler(udid)
     # 下载APP
     download_result = ah.download_app(url)
     # 安装APP

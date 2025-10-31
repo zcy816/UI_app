@@ -95,7 +95,7 @@ class FastPlayPage(AppBasePage, BaseCase):
             self.get_page_screenshot()
             self.logger.error('未弹出启动器下载弹窗')
         # 等待下载安装完成
-        down = DownloadInstall(self.driver)
+        down = DownloadInstall(self.driver, self.udid)
         down.app_install(10)
 
     def start_game(self):

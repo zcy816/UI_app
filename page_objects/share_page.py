@@ -65,7 +65,7 @@ class SharePage(AppBasePage, BaseCase):
             if self.wait(MobileBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("com.smwl.x7market:id/x7_im_nim_message_item_deal_share_rootView")'):
                 text = '分享成功'
                 self.delay(2)
-                im = IMPage(self.driver)
+                im = IMPage(self.driver, self.udid)
                 im.handle_message(action='withdraw', msg_type='share')
                 return text
             else:

@@ -19,10 +19,10 @@ class TestCommunity(BaseCase):
     comment = "大佬带带我"
 
     @allure.title('发布帖子')
-    def test_create_post(self, to_community_page):
+    def test_create_post(self, to_community_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
-        cp = CommunityPage(to_community_page)
+        cp = CommunityPage(to_community_page, udid)
         # 2、发布帖子
         text = cp.release_post(self.content)
         # 3、断言
@@ -37,10 +37,10 @@ class TestCommunity(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('评论帖子')
-    def test_comment_post(self, to_community_page):
+    def test_comment_post(self, to_community_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
-        cp = CommunityPage(to_community_page)
+        cp = CommunityPage(to_community_page, udid)
         # 2、进入帖子内页
         cp.enter_post(self.content)
         # 3、评论帖子
@@ -57,10 +57,10 @@ class TestCommunity(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('点赞帖子')
-    def test_like_post(self, to_community_page):
+    def test_like_post(self, to_community_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
-        cp = CommunityPage(to_community_page)
+        cp = CommunityPage(to_community_page, udid)
         # 2、点赞评论
         text = cp.like_post()
         # 3、断言
@@ -76,10 +76,10 @@ class TestCommunity(BaseCase):
 
     @pytest.mark.skip(reason="需要审核通过才能分享,人工测试")
     @allure.title('分享帖子')
-    def test_share_post(self, to_community_page):
+    def test_share_post(self, to_community_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
-        cp = CommunityPage(to_community_page)
+        cp = CommunityPage(to_community_page, udid)
         # 2、微信好友分享
         text = cp.share_post()
         # 3、断言
@@ -94,10 +94,10 @@ class TestCommunity(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('删除帖子')
-    def test_delete_post(self, to_community_page):
+    def test_delete_post(self, to_community_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入社区页
-        cp = CommunityPage(to_community_page)
+        cp = CommunityPage(to_community_page, udid)
         # 2、删除
         toast = cp.delete_post()
         # 3、断言

@@ -18,10 +18,10 @@ class TestMyPage(BaseCase):
     name = "我的页面"
 
     @allure.title('联系客服')
-    def test_service(self, to_my_page):
+    def test_service(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、进入联系客服，查看页面
         text = mp.enter_service_page()
         # 3、断言
@@ -38,10 +38,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('代金券')
-    def test_voucher(self, to_my_page):
+    def test_voucher(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、进入代金券页面，查看代金券
         text1, text2, text3 = mp.enter_voucher_page()
         # 3、断言
@@ -58,10 +58,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('查看消息')
-    def test_view_message(self, to_my_page):
+    def test_view_message(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、进入消息列表，查看消息
         text = mp.enter_message_page()
         # 3、断言
@@ -76,10 +76,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('删除消息')
-    def test_delete_message(self, to_my_page):
+    def test_delete_message(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、进入消息列表，删除消息
         toast = mp.delete_message()
         # 3、断言
@@ -96,10 +96,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('设置')
-    def test_setting(self, to_my_page):
+    def test_setting(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、进入设置
         text = mp.enter_settings_page()
         # 3、断言
@@ -116,10 +116,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('我玩过的')
-    def test_played(self, to_my_page):
+    def test_played(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、查看我玩过的游戏
         text = mp.enter_played_page()
         # 3、断言
@@ -134,10 +134,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('预约游戏')
-    def test_reserve(self, to_my_page):
+    def test_reserve(self, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、预约游戏
         text = mp.reserve_game()
         # 3、断言
@@ -154,10 +154,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('个人主页-玩过的')
-    def test_personal_played(self, to_personal_page):
+    def test_personal_played(self, to_personal_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
-        pp = PersonalPage(to_personal_page)
+        pp = PersonalPage(to_personal_page, udid)
         # 2、玩过的
         text = pp.personal_played()
         # 3、断言
@@ -172,10 +172,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('个人主页-发布的')
-    def test_personal_release(self, to_personal_page):
+    def test_personal_release(self, to_personal_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
-        pp = PersonalPage(to_personal_page)
+        pp = PersonalPage(to_personal_page, udid)
         # 2、发布的
         pp.personal_release()
         # 3、断言
@@ -190,10 +190,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('个人主页-点赞的')
-    def test_personal_like(self, to_personal_page):
+    def test_personal_like(self, to_personal_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
-        pp = PersonalPage(to_personal_page)
+        pp = PersonalPage(to_personal_page, udid)
         # 2、点赞的
         pp.personal_like()
         # 3、断言
@@ -208,10 +208,10 @@ class TestMyPage(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('个人主页-回复的')
-    def test_personal_reply(self, to_personal_page):
+    def test_personal_reply(self, to_personal_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入个人主页
-        pp = PersonalPage(to_personal_page)
+        pp = PersonalPage(to_personal_page, udid)
         # 2、回复的
         pp.personal_reply()
         # 3、断言

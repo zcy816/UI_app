@@ -17,10 +17,10 @@ class TestHomePage(BaseCase):
     name = "APP首页功能"
 
     @allure.title('今日推荐/首发')
-    def test_first_publish_page(self, to_home_page):
+    def test_first_publish_page(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
-        gp = GamePage(to_home_page)
+        gp = GamePage(to_home_page, udid)
         # 2、查看今日推荐/首发游戏
         text = gp.enter_first_publish_page()
         # 3、断言
@@ -37,10 +37,10 @@ class TestHomePage(BaseCase):
             self.logger.info('\n\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('首页搜索')
-    def test_first_publish_page(self, to_home_page):
+    def test_first_publish_page(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入首页
-        gp = GamePage(to_home_page)
+        gp = GamePage(to_home_page, udid)
         # 2、搜索游戏
         text = gp.enter_search_page('三国')
         # 3、断言

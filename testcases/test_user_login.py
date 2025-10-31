@@ -27,10 +27,10 @@ class TestUserLogin(BaseCase):
     @allure.title('账号密码登录失败')
     @allure.description('输入错误的账号密码，尝试登录')
     @pytest.mark.parametrize('case', F_cases[:4], ids=[case['title'] for case in F_cases[:4]])
-    def test_user_login_f1(self, case, to_login_page):
+    def test_user_login_f1(self, case, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         # 2、账号密码登录
         lg.user_login(**eval(case['request_data']))
         # 3、断言
@@ -47,14 +47,14 @@ class TestUserLogin(BaseCase):
     @allure.title('手机号密码登录成功')
     @allure.description('输入正确的手机号密码，登录')
     @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
-    def test_user_phone_login(self, case, to_login_page):
+    def test_user_phone_login(self, case, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         # 2、手机号密码登录
         lg.user_login(**eval(case['request_data']))
         # 3、断言
-        mp = MyPage(to_login_page)
+        mp = MyPage(to_login_page, udid)
         try:
             assert case['nick_name'] == mp.get_nick_name()
         except AssertionError as e:
@@ -70,10 +70,10 @@ class TestUserLogin(BaseCase):
     @allure.title('手机号密码自动登录')
     @allure.description('手机号密码登录成功后，重新打开APP自动登录')
     @pytest.mark.parametrize('case', U_cases[1:2], ids=[case['title'] for case in U_cases[1:2]])
-    def test_user_phone_auto(self, case, to_my_page):
+    def test_user_phone_auto(self, case, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、断言
         try:
             assert case['nick_name'] == mp.get_nick_name()
@@ -85,7 +85,7 @@ class TestUserLogin(BaseCase):
         finally:
             # 退出登录，回到登录页面
             mp.enter_settings_drawer()
-            sp = SettingsPage(to_my_page)
+            sp = SettingsPage(to_my_page, udid)
             sp.logout()
             mp.enter_login_page()
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
@@ -93,10 +93,10 @@ class TestUserLogin(BaseCase):
     @allure.title('账号密码登录失败')
     @allure.description('输入错误的账号密码，尝试登录')
     @pytest.mark.parametrize('case', F_cases[4:], ids=[case['title'] for case in F_cases[4:]])
-    def test_user_login_f2(self, case, to_login_page):
+    def test_user_login_f2(self, case, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入登录页面
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         # 2、账号密码登录
         lg.user_login(**eval(case['request_data']))
         # 3、断言
@@ -113,14 +113,14 @@ class TestUserLogin(BaseCase):
     @allure.title('账号密码登录成功')
     @allure.description('输入正确的账号密码，登录')
     @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
-    def test_user_login_s(self, case, to_login_page):
+    def test_user_login_s(self, case, to_login_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、登录
-        lg = LoginPage(to_login_page)
+        lg = LoginPage(to_login_page, udid)
         # 2、账号密码登录
         lg.user_login(**eval(case['request_data']))
         # 3、断言
-        mp = MyPage(to_login_page)
+        mp = MyPage(to_login_page, udid)
         try:
             assert case['nick_name'] == mp.get_nick_name()
         except AssertionError as e:
@@ -131,17 +131,17 @@ class TestUserLogin(BaseCase):
         finally:
             # 重启APP
             lg.restart_app()
-            np = NavigationPage(to_login_page)
+            np = NavigationPage(to_login_page, udid)
             np.switch_navigation('我的')
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('账号密码自动登录')
     @allure.description('账户密码登录成功后，重新打开APP自动登录')
     @pytest.mark.parametrize('case', U_cases[:1], ids=[case['title'] for case in U_cases[:1]])
-    def test_user_login_auto(self, case, to_my_page):
+    def test_user_login_auto(self, case, to_my_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入我的页面
-        mp = MyPage(to_my_page)
+        mp = MyPage(to_my_page, udid)
         # 2、断言
         try:
             assert case['nick_name'] == mp.get_nick_name()

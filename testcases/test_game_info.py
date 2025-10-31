@@ -17,10 +17,10 @@ class TestGameInfo(BaseCase):
     name = "游戏信息"
 
     @allure.title('游戏开服')
-    def test_game_kaifu(self, to_game_info_page):
+    def test_game_kaifu(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏开服
         text = gp.view_game_kaifu()
         # 3、断言
@@ -35,10 +35,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('游戏公告')
-    def test_game_notice(self, to_game_info_page):
+    def test_game_notice(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏公告
         text = gp.view_notice()
         # 3、断言
@@ -53,10 +53,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('游戏介绍')
-    def test_game_introduction(self, to_game_info_page):
+    def test_game_introduction(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏介绍:天天送xxx
         text = gp.view_introduction()
         # 3、断言
@@ -71,10 +71,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('游戏代金券')
-    def test_game_voucher(self, to_game_info_page):
+    def test_game_voucher(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏代金券
         text = gp.view_voucher()
         # 3、断言
@@ -89,10 +89,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('领取礼包')
-    def test_game_gift(self, to_game_info_page):
+    def test_game_gift(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看领取游戏礼包
         text = gp.view_gift()
         # 3、断言
@@ -107,10 +107,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('游戏群聊')
-    def test_game_group(self, to_game_info_page):
+    def test_game_group(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏群聊
         text = gp.view_group()
         # 3、断言
@@ -125,10 +125,10 @@ class TestGameInfo(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('游戏隐私政策')
-    def test_game_privacy_policy(self, to_game_info_page):
+    def test_game_privacy_policy(self, to_game_info_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入游戏详情页
-        gp = GamePage(to_game_info_page)
+        gp = GamePage(to_game_info_page, udid)
         # 2、查看游戏隐私政策
         text = gp.view_privacy_policy()
         # 3、断言

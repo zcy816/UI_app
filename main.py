@@ -8,57 +8,69 @@
 import os
 import time
 import datetime
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from manage_server import ManageDevices, ManageAppiumServer
 from uti_lib.send_dingtalk import send_dingtalk_message
 from uti_lib.send_email import send_email_with_picture
-from settings import model
+
+def send_report(device, report_path, name, report_name, report_dir, version):
+    """
+    发送测试报告（钉钉和邮箱）
+    :param device:
+    :param report_path:
+    :param name:
+    :param report_name:
+    :param report_dir:
+    :param version:
+    :return:
+    """
+    # 钉钉推送
+    webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
+    secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
+    at_mobiles = []
+    is_at_all = True
+    udid = device['udid']
+    html_path = os.path.relpath(report_path, start=os.path.dirname(os.getcwd()))
+    dingtalk_response = send_dingtalk_message(webhook, secret, udid, version, html_path, at_mobiles, is_at_all)
+    print(f"设备 {udid} 钉钉消息发送结果: {dingtalk_response}")
+
+    # 邮箱推送
+    current_time = datetime.datetime.now().time()
+    if current_time >= datetime.time(20, 0):
+        screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{udid}_screenshot.png')
+        sender = 'hejunrong666@qq.com'
+        code = 'qymktltbjnfdbhae'
+        receiver = ['zhoucaiyun@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']
+        email_response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
+        print(f'设备 {udid} 邮件发送结果: {email_response}')
+    else:
+        print("当前时间未到20:00，不发送邮件。")
 
 def run_test(device, report_dir, name, report_name):
     """
-    执行测试脚本并发送钉钉消息
-    :param device: 设备信息
-    :param report_dir: 报告目录
-    :param name: 报告日期
-    :param report_name: 报告时间
+    执行测试并生成测试报告
+    :param device:
+    :param report_dir:
+    :param name:
+    :param report_name:
+    :return:
     """
     version = device['version']
     appium_server_host = device['appium_server_host']
-    report_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"].replace(":", "_")}_report.html')
+    udid = device['udid']
+    report_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{udid.replace(":", "_")}_report.html')
     command = (
         f'pytest -vs --appium-server-host={appium_server_host} '
-        f'--reportPath={report_dir} --report={name}_{report_name}_{device["device_id"].replace(":", "_")}_report.html '
-        f'--title=APP自动化测试 --tester=hejunrong --desc="{model}(安卓{version})" --template=1'
+        f'--udid={udid} '
+        f'--reportPath={report_dir} --report={name}_{report_name}_{udid.replace(":", "_")}_report.html '
+        f'--title=APP自动化测试 --tester=hejunrong --desc="{udid}(安卓{version})" --template=1'
     )
-    try:
-        print(f"设备 {device['device_id']} 执行命令: {command}")
-        os.system(command)
-        print(f"设备 {device['device_id']} 测试完成，报告路径: {report_path}")
+    print(f"设备 {udid} 执行命令: {command}")
+    os.system(command)
+    print(f"设备 {udid} 测试完成，报告路径: {report_path}")
 
-        # 钉钉推送
-        webhook = "https://market.x7sy.com/public/dingtalk/robotSend?accessToken=c485a7c946fbfaee301a20649afa3d4b"
-        secret = "SEC34db9ceff547ffecaac664ca1ceb522a26af86d416f520434af438f3efdbf20f"
-        at_mobiles = []  # 艾特的成员手机号列表
-        is_at_all = True  # 是否艾特所有人
-        html_path = os.path.relpath(report_path, start=os.path.dirname(os.getcwd()))
-        response = send_dingtalk_message(webhook, secret, model, version, html_path, at_mobiles, is_at_all)
-        print(f"设备 {device['device_id']} 钉钉消息发送结果: {response}")
-
-        # 邮箱推送
-        current_time = datetime.datetime.now().time()
-        if current_time >= datetime.time(20, 0):
-            screenshot_path = os.path.abspath(f'{report_dir}/{name}_{report_name}_{device["device_id"]}_screenshot.png')
-            sender = 'hejunrong666@qq.com'  # 发件人邮箱
-            code = 'qymktltbjnfdbhae'  # 邮箱授权码
-            receiver = ['zhoucaiyun@shangminet.net', 'hejunrong@shangminet.net', 'heyu@shangminet.net']  # 收件人邮箱列表
-            response = send_email_with_picture(report_path, screenshot_path, sender, code, receiver)
-            print(f'设备 {device["device_id"]} 邮件发送结果: {response}')
-        else:
-            print("当前时间未到20:00，不发送邮件。")
-    finally:
-        # 重置设备状态
-        device['status'] = 'free'
-        print(f"设备 {device['device_id']} 测试结束, 状态已重置")
+    # 发送测试报告
+    # send_report(device, report_path, name, report_name, report_dir, version)
 
 if __name__ == '__main__':
     # 获取设备信息
@@ -76,13 +88,12 @@ if __name__ == '__main__':
     if not os.path.exists(report_dir):
         os.makedirs(report_dir)
     try:
-        # 使用线程池并发执行测试
-        with ThreadPoolExecutor() as executor:
+        # 多进程并发执行多设备测试
+        with ProcessPoolExecutor() as executor:
             futures = [
-                executor.submit(run_test, device, report_dir, name, report_name)
-                for device in devices_info if device['status'] == 'busy'
+                executor.submit(run_test, device.copy(), report_dir, name, report_name)
+                for device in devices_info
             ]
-            # 等待所有任务完成
             for future in futures:
                 future.result()
     finally:
@@ -119,11 +130,6 @@ if __name__ == '__main__':
     #     # else:
     #     #     print("报告文件不存在")
     # finally:
-    #     # 将设备状态从 busy 变为 free
-    #     for device in devices_info:
-    #         if device['status'] == 'busy':
-    #             device['status'] = 'free'
-    #             print('测试结束,设备状态已重置')
     #     # 停止 Appium 服务器
     #     ms.stop_appium_server(devices_info=devices_info)
     #     # 启动allure服务，并打开allure-pytest测试报告

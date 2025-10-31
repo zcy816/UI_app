@@ -18,10 +18,10 @@ class TestPre(BaseCase):
     name = "前置测试"
 
     @allure.title('查看隐私政策和用户协议')
-    def test_privacy_policy(self, driver):
+    def test_privacy_policy(self, driver, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开APP
-        pp = PrePage(driver)
+        pp = PrePage(driver, udid)
         # 2、查看隐私政策弹窗
         text = pp.get_privacy_policy_content()
         # 3、断言
@@ -36,10 +36,10 @@ class TestPre(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('进入简化版APP')
-    def test_simplified_mode(self, driver):
+    def test_simplified_mode(self, driver, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开APP
-        pp = PrePage(driver)
+        pp = PrePage(driver, udid)
         # 2、进入简易模式
         text = pp.enter_simplified_mode()
         # 3、断言
@@ -54,10 +54,10 @@ class TestPre(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('切换完整版APP')
-    def test_switch_complete_mode(self, driver):
+    def test_switch_complete_mode(self, driver, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、打开APP
-        pp = PrePage(driver)
+        pp = PrePage(driver, udid)
         # 2、切换完整模式
         text = pp.switch_complete_mode()
         # 3、断言
@@ -72,10 +72,10 @@ class TestPre(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('连接正式预发')
-    def test_link_pre(self, to_settings_page):
+    def test_link_pre(self, to_settings_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入设置页面
-        sp = SettingsPage(to_settings_page)
+        sp = SettingsPage(to_settings_page, udid)
         # 2、进入后门,连接正式预发
         text = sp.link_pre_release('c4!#ea')
         # 3、断言

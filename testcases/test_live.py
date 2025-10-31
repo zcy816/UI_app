@@ -18,10 +18,10 @@ class TestLive(BaseCase):
     name = "直播页面"
 
     @allure.title('搜索直播')
-    def test_live_search(self, to_home_page):
+    def test_live_search(self, to_home_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_home_page)
+        lp = LivePage(to_home_page, udid)
         # 2、搜索直播
         text = lp.search_live()
         # 3、断言
@@ -38,10 +38,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('违规发言')
-    def test_live_speak(self, to_live_page):
+    def test_live_speak(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、违规发言
         lp.live_speak("共产党")
         # 3、断言
@@ -56,10 +56,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('直播送礼')
-    def test_live_gift(self, to_live_page):
+    def test_live_gift(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、直播送礼
         toast = lp.live_gift('123123')
         # 3、断言
@@ -77,10 +77,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('加入群聊')
-    def test_join_group(self, to_live_page):
+    def test_join_group(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、加入群聊
         text = lp.join_group()
         # 3、断言
@@ -95,10 +95,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('跳转直播')
-    def test_group_live(self, to_live_page):
+    def test_group_live(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、群聊进入直播
         text = lp.enter_live()
         # 3、断言
@@ -113,10 +113,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('退出群聊')
-    def test_exit_group(self, to_live_page):
+    def test_exit_group(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、退出群聊
         text = lp.exit_group()
         # 3、断言
@@ -131,10 +131,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('查看直播观众列表')
-    def test_live_audience(self, to_live_page):
+    def test_live_audience(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、查看直播观众列表
         text = lp.live_audience()
         # 3、断言
@@ -152,10 +152,10 @@ class TestLive(BaseCase):
             self.logger.info('\n================<{}>测试结束================'.format(self.name))
 
     @allure.title('直播分享')
-    def test_live_share(self, to_live_page):
+    def test_live_share(self, to_live_page, udid):
         self.logger.info('\n================<{}>开始测试================'.format(self.name))
         # 1、进入直播内页
-        lp = LivePage(to_live_page)
+        lp = LivePage(to_live_page, udid)
         # 2、随机分享
         text = lp.live_share()
         # 3、断言
